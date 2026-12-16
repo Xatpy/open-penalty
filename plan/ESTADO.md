@@ -101,6 +101,30 @@ Corte de traspaso del 15/12/2026. Añadir una sección por sesión y conservar d
 - **Base productiva v1:** `data/open-penalty.sqlite` intacta (`53cb19c0b0cba0361e560c2b74c6fb36ece5d70d9380048ed0c6f1cd148c803f`).
 - **Coste acumulado:** 0 €.
 - **Decisiones pendientes de autorización del promotor (punto natural de pausa):**
-  1. ¿Autorizar inicialización de repositorio Git local (y eventual remoto público) manteniendo `data/raw/`, `data/open-penalty.sqlite` y `data/backups/` fuera de Git?
-  2. ¿Autorizar el envío de los mensajes preparados de `VIDEOS.md` / `FASE-0.md` (David Schoch para confirmar procedencia de `goals_time2`, Pablo Landeros para CC BY 4.0 de movimientos de portero, o autores de vídeo)?
-  3. ¿Qué dirección de expansión priorizar a continuación: (a) escalar la verificación de porteros a los 92 partidos restantes de LaLiga 2018/19 (`OP-01.12`), (b) publicar `dist/open-penalty-public-v1.zip` en un hosting estático gratuito (p. ej. GitHub Pages / Cloudflare Pages a 0 €), o (c) incorporar Liga F / tandas femeninas (`OP-06.04`–`OP-06.05`)?
+  1. ¿Autorizar inicialización de repositorio Git local (y eventual remoto público) manteniendo `data/raw/`, `data/open-penalty.sqlite` y `data/backups/` fuera de Git? -> **Autorizado (Sesión 4).**
+  2. ¿Autorizar el envío de los mensajes preparados de `VIDEOS.md` / `FASE-0.md` (David Schoch para confirmar procedencia de `goals_time2`, Pablo Landeros para CC BY 4.0 de movimientos de portero, o autores de vídeo)? -> **Pospuesto por decisión del promotor.**
+  3. ¿Qué dirección de expansión priorizar a continuación: (a) escalar la verificación de porteros a los 92 partidos restantes de LaLiga 2018/19 (`OP-01.12`), (b) publicar `dist/open-penalty-public-v1.zip` en un hosting estático gratuito (p. ej. GitHub Pages / Cloudflare Pages a 0 €), o (c) incorporar Liga F / tandas femeninas (`OP-06.04`–`OP-06.05`)? -> **Autorizadas (a) y despliegue público a 0 € (Sesión 4).**
+
+## Sesión 4 · 2026-12-16 · Git local/remoto, LaLiga 2018/19 al 100 % de porteros (`OP-01.12`) y despliegue público en GitHub Pages (0 €)
+
+- **Fecha y versión de partida:** 2026-12-16 · Partiendo de Sesión 3 (`data/open-penalty.sqlite` intacta SHA-256 `53cb19c0b0cba0361e560c2b74c6fb36ece5d70d9380048ed0c6f1cd148c803f`).
+- **Objetivo y tareas completadas:**
+  - **Git local y remoto (`0 €`):** Inicializado repositorio Git en rama `main` con `.gitignore` estricto (excluyendo `data/raw/`, `data/*.sqlite*`, `data/backups/`, `data/reports/`, `web/data/demo/`, `dist/` y `*.zip`) y publicado el código fuente y configuraciones en `https://github.com/Xatpy/open-penalty`.
+  - **Opción A · `OP-01.12` (LaLiga 2018/19 completa):** Verificados los 92 partidos y 104 penaltis restantes de LaLiga 2018/19 frente a alineaciones/registros de temporada y continuidad completa de sustituciones y rojas de Schoch (0 cambios ni expulsiones de portero en los 112 partidos con penalti).
+    - Catálogo `config/history/keepers.csv` ampliado de 18 a **33 porteros persistentes** (`OP00516`–`OP00548`, sin solape con `OP00001`–`OP00515`).
+    - Creado `config/history/keepers_2018_19.csv`: **130/130 penaltis en 112/112 partidos (100 % de LaLiga 2018/19)**, integrados en `pipeline/canonical.py` (LaLiga pasa de 139 a **243** ejecuciones con portero: 113 en 2017/18 + 130 en 2018/19), `pipeline/keeper_pilot.py` (`data/reports/e1/season_2018_19_full_resolutions.json`, 130/130 resueltos, 0 abstenciones), `config/rights/sources_rights.json` y pruebas `tests/test_keepers.py` + `tests/test_canonical_metrics_e2_e5.py` (incluyendo degradación limpia `withdraw_source` de los 130 porteros de 2018/19).
+  - **Web consciente del modo (`web/app.js`):** Adaptada la portada (`#inicio`) para mostrar casos verificables reales en `public-release` (Pacheco `wy:247586643`, portero de emergencia Amadou `wy:178487325`, Tandas Mundial 2018, Messi `OP00129`, Cristiano Ronaldo `OP00175`, Oblak `OP00535`) y en `demo-local` (Girona–Real Madrid 2018/19 y LaLiga 2018/19 130/130 porteros), corrigiendo el enlace previo de Cristiano Ronaldo (`OP00175`).
+  - **Despliegue público P0 en GitHub Pages (`0 €`):** Regenerado `dist/public-site-v1/` y `dist/open-penalty-public-v1.zip` (113.313 bytes, SHA-256 `71f820e750a390be5ea062e0a998325c35ff05b2f6ca4d61149380ccc0b1dacc`, puerta P0 `6/6` OK, simulacro de retirada P07 OK) y desplegada rama huérfana `gh-pages` con **exclusivamente** los 22 archivos públicos autorizados CC BY 4.0 (541 tiros de 5 ligas 2017/18 + 39 tiros de 4 tandas Mundial 2018; 2.279 filas restringidas excluidas; sin `annotator.html` ni datos demo) en `https://xatpy.github.io/open-penalty/`.
+  - **Comunicación externa:** No se envió ningún mensaje a terceros (David Schoch, Pablo Landeros ni autores de vídeo), respetando la instrucción del promotor.
+- **Pruebas ejecutadas:**
+  - `python3 -m pipeline.keeper_pilot` -> 113/113 control 2017/18 (0 discrepancias), 26/26 muestra 2018/19, **130/130 LaLiga 2018/19 completa** (112 partidos, 33 porteros, 100 % cobertura).
+  - `python3 -m pipeline.export_static --mode demo-local` -> 2.820 registros, 863 personas, 29 ediciones.
+  - `python3 -m pipeline.release --drill-revocation` -> puerta P0 `passed=true`, retirada P07 OK.
+  - `node --check web/app.js` -> OK.
+  - `python3 -m unittest -v` -> **51/51 pruebas superadas** (`OK`, 32,2 s).
+  - `shasum -a 256 data/open-penalty.sqlite` -> `53cb19c0b0cba0361e560c2b74c6fb36ece5d70d9380048ed0c6f1cd148c803f` (sin cambios).
+- **Coste acumulado:** 0 €.
+- **Próximos pasos recomendados:**
+  1. Escalar porteros a la siguiente temporada prioritaria de LaLiga (p. ej. 2019/20 o 2024/25 a partir de la muestra congelada en `data/reports/e1/sample_2024_25_20matches.json`).
+  2. Incorporar Liga F / tandas femeninas (`OP-06.04`–`OP-06.05`) con fuentes abiertas verificadas a 0 €.
+  3. Cuando el promotor lo decida, cursar las consultas preparadas de licencia/procedencia para desbloquear redistribución abierta de temporadas adicionales o movimiento de portero.
