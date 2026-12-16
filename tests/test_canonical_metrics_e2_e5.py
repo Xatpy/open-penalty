@@ -239,7 +239,7 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
                 self.assertTrue(parity["parity_ok"])
                 self.assertEqual(parity["v2_attempts_view"], (2820, 2820))
                 self.assertEqual(parity["v2_fixtures"], 10946)
-                self.assertEqual(parity["v2_laliga_with_keeper"], 139)  # 113 (2017/18) + 26 (2018/19 sample)
+                self.assertEqual(parity["v2_laliga_with_keeper"], 243)  # 113 (2017/18) + 130 (100% of 2018/19)
 
                 # D06: review items never duplicate on repeated runs, and distinct events < total issues
                 self.assertGreater(parity["v2_review_items"], parity["v2_review_distinct_events"])
@@ -256,9 +256,9 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
                 ).fetchone()
                 self.assertEqual(contra, (None, "disputed"))
 
-                # D04: Withdrawing 2018/19 sample source cleanly degrades all 26 keepers back to 113
-                w = withdraw_source(db, "config/history/keepers_2018_19_sample.csv")
-                self.assertEqual(w["keepers_degraded"], 26)
+                # D04: Withdrawing 2018/19 full season source cleanly degrades all 130 keepers back to 113
+                w = withdraw_source(db, "config/history/keepers_2018_19.csv")
+                self.assertEqual(w["keepers_degraded"], 130)
                 after = db.execute(
                     "SELECT count(keeper_person_id) FROM v2_attempts_view WHERE competition='LaLiga'"
                 ).fetchone()[0]

@@ -278,6 +278,16 @@ class KeeperRealDataIntegrationTests(unittest.TestCase):
             self.assertEqual(summary["control_2017_18"], {"total": 113, "discrepancies": 0})
             self.assertEqual(summary["sample_2018_19"]["matches"], 20)
             self.assertEqual(len(summary["girona_real_madrid"]), 2)
+            # OP-01.12: Full LaLiga 2018/19 coverage (112 matches, 130 penalties, 33 keepers, 100% resolved)
+            full = summary["season_2018_19_full"]
+            self.assertEqual(full["matches"], 112)
+            self.assertEqual(full["penalties"], 130)
+            self.assertEqual(full["distinct_keepers"], 33)
+            self.assertEqual(full["evaluation"]["assigned"], 130)
+            self.assertEqual(full["evaluation"]["abstained"], 0)
+            self.assertEqual(full["evaluation"]["coverage_pct"], 100.0)
+            self.assertEqual(full["evaluation"]["correct"], 130)
+            self.assertEqual(full["evaluation"]["incorrect"], 0)
 
 
 if __name__ == "__main__":

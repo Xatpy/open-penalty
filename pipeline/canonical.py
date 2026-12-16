@@ -233,13 +233,20 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
         pid = f"wy:player:{wy_id}"
         _add_person(pid, name, wy_id, "unknown")
 
-    # Load verified 2018/19 sample keeper resolutions (config/history/keepers_2018_19_sample.csv)
-    sample_keepers_by_key: dict[str, dict] = {}
+    # Load verified 2018/19 keeper resolutions (full season if present, else 20-match sample)
+    verified_keepers_by_key: dict[str, dict] = {}
+    full_k_path = root / "config/history/keepers_2018_19.csv"
     sample_k_path = root / "config/history/keepers_2018_19_sample.csv"
-    if sample_k_path.exists():
-        with sample_k_path.open(encoding="utf-8", newline="") as f:
+    active_k_path = full_k_path if full_k_path.exists() else sample_k_path
+    active_k_source_id = (
+        "config/history/keepers_2018_19.csv"
+        if active_k_path == full_k_path
+        else "config/history/keepers_2018_19_sample.csv"
+    )
+    if active_k_path.exists():
+        with active_k_path.open(encoding="utf-8", newline="") as f:
             for row in csv.DictReader(f):
-                sample_keepers_by_key[row["event_key"]] = row
+                verified_keepers_by_key[row["event_key"]] = row
 
     # 5. Awards, Executions, Legacy Keys, Field Observations & Review Queue (OP-02.04 to OP-02.08)
     obs_counter = 0
@@ -300,7 +307,7 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
         is_valid = 0 if is_pass else 1
         excl_reason = "indirect_pass_executed" if is_pass else None
 
-        # Keeper resolution: 2017/18 Wyscout OR verified 2018/19 sample
+        # Keeper resolution: 2017/18 Wyscout OR verified 2018/19 keepers
         keeper_pid = None
         keeper_role = "unknown"
         keeper_method = "unknown"
@@ -312,8 +319,8 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
             keeper_method = wy_kmethod
             keeper_status = "corroborated_event" if wy_kmethod == "lineup+event" else "inferred_intervals"
             _grant_role(keeper_pid, "emergency_keeper" if keeper_role == "emergency_gk" else "keeper")
-        elif event_key in sample_keepers_by_key:
-            sk = sample_keepers_by_key[event_key]
+        elif event_key in verified_keepers_by_key:
+            sk = verified_keepers_by_key[event_key]
             keeper_pid = sk["keeper_person_id"]
             keeper_role = "gk"
             keeper_method = "documented_starter+schoch_subs"
@@ -350,9 +357,9 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
             _add_obs(exec_id, "keeper", "matches.zip", wy_keeper_id, keeper_pid, keeper_method)
             if provider_side:
                 _add_obs(exec_id, "ball_zone", "e.zip", provider_side, provider_side, "provider_tag", perspective="provider_unvalidated")
-        elif event_key in sample_keepers_by_key:
-            sk = sample_keepers_by_key[event_key]
-            _add_obs(exec_id, "keeper", "config/history/keepers_2018_19_sample.csv",
+        elif event_key in verified_keepers_by_key:
+            sk = verified_keepers_by_key[event_key]
+            _add_obs(exec_id, "keeper", active_k_source_id,
                      sk["keeper_name"], keeper_pid, "documented_starter+schoch_subs", url=sk["starter_evidence_url"])
 
         # Review items (multiple reasons per event, never duplicating tickets, D06)

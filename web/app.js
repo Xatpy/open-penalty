@@ -311,20 +311,74 @@ function renderAttemptsTable(rows, limit = 100) {
 async function viewInicio() {
   const m = state.manifest;
   const ov = m.overall_metrics;
+  const isPublic = m.mode === "public-release";
   const main = document.getElementById("main-content");
+  const leadScope = isPublic
+    ? "Proyección pública abierta (<strong>CC BY 4.0</strong>): <strong>541 penaltis</strong> de las cinco grandes ligas europeas 2017/18 más las <strong>4 tandas (39 tiros)</strong> del Mundial 2018."
+    : "Especialidad inicial: <strong>Primera División española (2000/01–2024/25)</strong> más las cinco grandes ligas europeas 2017/18 (incluyendo 100 % de porteros en LaLiga 2017/18 y 2018/19).";
+  const keeperSub = isPublic
+    ? "100 % en las 5 ligas europeas 2017/18"
+    : "541 en 2017/18 + 130 completos en 2018/19";
+  const featuredCard = isPublic
+    ? `
+      <section class="card">
+        <h2>Casos verificables destacados · 2017/18</h2>
+        <p>Explora casos límite reales con evidencia evento a evento: el doble penalti ante <strong>Fernando Pacheco</strong> tras entrar en el 63' (Alavés 0–1 Atlético, 29/04/2018), el portero de emergencia <strong>Ibrahim Amadou</strong> (Strasbourg–Lille) y las <strong>4 tandas del Mundial 2018</strong>:</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#intento/wy%3A247586643">Parada Pacheco (71')</a>
+          <a class="btn btn-primary" href="#intento/wy%3A178487325">Portero emergencia (82')</a>
+          <a class="btn" href="#tandas">Tandas Mundial 2018</a>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Accesos rápidos verificables</h2>
+        <div class="btn-row">
+          <a class="btn" href="#explorar?comp=LaLiga&season=2017%2F18">LaLiga 2017/18 (113 tiros)</a>
+          <a class="btn" href="#persona/OP00129">Lionel Messi (OP00129)</a>
+          <a class="btn" href="#persona/OP00175">Cristiano Ronaldo (OP00175)</a>
+          <a class="btn" href="#persona/OP00535">Jan Oblak (OP00535)</a>
+          <a class="btn" href="#persona/OP00523">Fernando Pacheco (OP00523)</a>
+          <a class="btn" href="#duelo">Comparar cara a cara</a>
+        </div>
+      </section>`
+    : `
+      <section class="card">
+        <h2>Demostración destacada · LaLiga 2018/19 (100 % porteros)</h2>
+        <p>Sigue los dos penaltis del <strong>Girona 1–4 Real Madrid (26/08/2018)</strong> desde el partido hasta la ficha de cada lanzador y del portero <strong>Yassine Bounou</strong>, con evidencia documental y continuidad de sustituciones:</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#intento/es%3A2018%2F19%3A362%3A2">Penalti 1 · Ramos (39')</a>
+          <a class="btn btn-primary" href="#intento/es%3A2018%2F19%3A362%3A3">Penalti 2 · Benzema (52')</a>
+          <a class="btn" href="#persona/OP00517">Ficha Yassine Bounou</a>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Accesos rápidos verificables</h2>
+        <div class="btn-row">
+          <a class="btn" href="#explorar?comp=LaLiga&season=2017%2F18">LaLiga 2017/18 (113 con zona)</a>
+          <a class="btn" href="#explorar?comp=LaLiga&season=2018%2F19">LaLiga 2018/19 (130/130 porteros)</a>
+          <a class="btn" href="#persona/OP00129">Lionel Messi (OP00129)</a>
+          <a class="btn" href="#persona/OP00175">Cristiano Ronaldo (OP00175)</a>
+          <a class="btn" href="#persona/OP00535">Jan Oblak (OP00535)</a>
+          <a class="btn" href="#duelo">Comparar cara a cara</a>
+        </div>
+      </section>`;
+  const covNote = isPublic
+    ? `<strong>Nota de cobertura y licencia:</strong> Esta publicación abierta contiene exclusivamente registros redistribuibles bajo <strong>CC BY 4.0</strong> (Wyscout Open Data / Pappalardo &amp; Massucco 2019). Consulta atribución, hashes SHA-256 y descargas en <a href="#datos">Datos y metodología</a>.`
+    : `<strong>Nota de cobertura:</strong> El archivo histórico español es parcial en 2000/01–2002/03 (837 partidos sin incidencias) y sesgado hacia goles en 2003/04. Consulta siempre los denominadores y la cobertura antes de comparar épocas en <a href="#datos">Datos y metodología</a>.`;
+
   main.innerHTML = `
     <h1>Archivo abierto y verificable de penaltis de fútbol</h1>
     <p class="lead">
       Consulta tendencias, inspecciona cada lanzamiento individual y rastrea la fuente exacta detrás de cada cifra.
-      Especialidad inicial: <strong>Primera División española (2000/01–2024/25)</strong> más las cinco grandes ligas europeas 2017/18.
+      ${leadScope}
     </p>
 
     <section class="card">
       <h2 style="margin-bottom:0.35rem;">Buscar lanzador, portero o club</h2>
-      <p class="muted" style="margin:0 0 0.5rem;font-size:0.88rem;">Búsqueda sin tildes con desambiguación explícita de homónimos (prueba «Suarez», «Mata», «Bounou», «Messi» o «Oblak»).</p>
+      <p class="muted" style="margin:0 0 0.5rem;font-size:0.88rem;">Búsqueda sin tildes con desambiguación explícita de homónimos (prueba «Suarez», «Messi», «Oblak», «Pacheco» o «Ramos»).</p>
       <div class="search-wrap">
         <label for="global-search" class="skip-link">Buscar persona</label>
-        <input id="global-search" class="search-input" type="text" placeholder="Escribe un nombre (p. ej. Suarez, Bounou, Sergio Ramos, Pacheco)…">
+        <input id="global-search" class="search-input" type="text" placeholder="Escribe un nombre (p. ej. Messi, Oblak, Sergio Ramos, Pacheco)…">
         <div id="global-search-results" class="search-results" aria-live="polite"></div>
       </div>
     </section>
@@ -343,7 +397,7 @@ async function viewInicio() {
       <div class="kpi">
         <div class="kpi-label">Con portero identificado</div>
         <div class="kpi-value">${ov.coverage.keeper_identified.known}/${ov.coverage.keeper_identified.eligible}</div>
-        <div class="kpi-sub">541 en 2017/18 + 26 piloto 2018/19</div>
+        <div class="kpi-sub">${keeperSub}</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Movimiento de portero</div>
@@ -353,30 +407,11 @@ async function viewInicio() {
     </div>
 
     <div class="grid grid-2">
-      <section class="card">
-        <h2>Demostración destacada · Piloto 2018/19</h2>
-        <p>Sigue los dos penaltis del <strong>Girona 1–4 Real Madrid (26/08/2018)</strong> desde el partido hasta la ficha de cada lanzador y del portero <strong>Yassine Bounou</strong>, con evidencia documental y continuidad de sustituciones:</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="#intento/es%3A2018%2F19%3A362%3A2">Penalti 1 · Ramos (39')</a>
-          <a class="btn btn-primary" href="#intento/es%3A2018%2F19%3A362%3A3">Penalti 2 · Benzema (52')</a>
-          <a class="btn" href="#persona/OP00517">Ficha Yassine Bounou</a>
-        </div>
-      </section>
-      <section class="card">
-        <h2>Accesos rápidos verificables</h2>
-        <div class="btn-row">
-          <a class="btn" href="#explorar?comp=LaLiga&season=2017%2F18">LaLiga 2017/18 (113 con zona)</a>
-          <a class="btn" href="#explorar?comp=LaLiga&season=2018%2F19">LaLiga 2018/19 (130 tiros)</a>
-          <a class="btn" href="#persona/OP00129">Lionel Messi (OP00129)</a>
-          <a class="btn" href="#persona/OP00148">Cristiano Ronaldo (OP00148)</a>
-          <a class="btn" href="#duelo">Comparar cara a cara</a>
-        </div>
-      </section>
+      ${featuredCard}
     </div>
 
     <div class="alert">
-      <strong>Nota de cobertura:</strong> El archivo histórico español es parcial en 2000/01–2002/03 (837 partidos sin incidencias) y sesgado hacia goles en 2003/04.
-      Consulta siempre los denominadores y la cobertura antes de comparar épocas en <a href="#datos">Datos y metodología</a>.
+      ${covNote}
     </div>
   `;
 

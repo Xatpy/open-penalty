@@ -467,6 +467,76 @@ def export_e1_artifacts(out_dir: Path, db_path: Path = DEFAULT_DB, raw_dir: Path
             encoding="utf-8",
         )
 
+    # 5. Full LaLiga 2018/19 (112 matches, 130 penalties) resolution & evaluation (OP-01.12)
+    full_csv = ROOT / "config/history/keepers_2018_19.csv"
+    full_resolutions = []
+    full_eval = None
+    full_matches_count = 0
+    full_keepers_count = 0
+    if full_csv.exists():
+        with full_csv.open(encoding="utf-8", newline="") as f:
+            doc_rows = list(csv.DictReader(f))
+        by_game_full: dict[int, list[dict]] = {}
+        for dr in doc_rows:
+            by_game_full.setdefault(int(dr["game_idx"]), []).append(dr)
+        full_matches_count = len(by_game_full)
+        full_keepers_count = len({dr["keeper_person_id"] for dr in doc_rows})
+
+        eval_batch_full = []
+        for gidx, rows_for_game in sorted(by_game_full.items()):
+            game = games_2018[gidx]
+            starters_map_full: dict[str, list[Participation]] = {}
+            urls_full = []
+            expected_by_key_full = {}
+            for dr in rows_for_game:
+                side = dr["defending_side"]
+                if side not in starters_map_full:
+                    starters_map_full[side] = [
+                        Participation(
+                            player_id=dr["keeper_person_id"],
+                            role="GK",
+                            starter=True,
+                            name=dr["keeper_name"],
+                        )
+                    ]
+                if dr["starter_evidence_url"] not in urls_full:
+                    urls_full.append(dr["starter_evidence_url"])
+                expected_by_key_full[dr["event_key"]] = dr
+
+            cards_full = resolve_schoch_match_penalties(
+                "2018/19", gidx, game, starters_map_full, substitutions_complete=True, source_urls=urls_full
+            )
+            for c in cards_full:
+                dr = expected_by_key_full[c["event_key"]]
+                c["keeper_name"] = dr["keeper_name"]
+                c["wyscout_id"] = int(dr["wyscout_id"]) if dr["wyscout_id"] else None
+                c["evidence_type"] = dr["evidence_type"]
+                c["notes"] = dr["notes"]
+                full_resolutions.append(c)
+                eval_batch_full.append({
+                    "predicted_keeper": c["keeper_id"],
+                    "status": c["status"],
+                    "reference_keeper": dr["keeper_person_id"],
+                    "source": dr["evidence_type"],
+                })
+
+        full_eval = evaluate_keeper_batch(eval_batch_full)
+        (out_dir / "season_2018_19_full_resolutions.json").write_text(
+            json.dumps(
+                {
+                    "note": "Resolución completa de LaLiga 2018/19 (112 partidos, 130 penaltis, 33 porteros) combinando titular documentado/verificado y continuidad completa de sustituciones/rojas de Schoch (OP-01.12).",
+                    "matches": full_matches_count,
+                    "penalties": len(full_resolutions),
+                    "distinct_keepers": full_keepers_count,
+                    "evaluation": full_eval,
+                    "resolutions": full_resolutions,
+                },
+                indent=2,
+                ensure_ascii=False,
+            ) + "\n",
+            encoding="utf-8",
+        )
+
     return {
         "control_2017_18": {"total": len(control_rows), "discrepancies": discrepancies},
         "sample_2018_19": {
@@ -474,6 +544,12 @@ def export_e1_artifacts(out_dir: Path, db_path: Path = DEFAULT_DB, raw_dir: Path
             "penalties": sample_2018["sample_penalties_count"],
             "strata": sample_2018["strata_counts"],
             "evaluation": sample_eval,
+        },
+        "season_2018_19_full": {
+            "matches": full_matches_count,
+            "penalties": len(full_resolutions),
+            "distinct_keepers": full_keepers_count,
+            "evaluation": full_eval,
         },
         "girona_real_madrid": [
             {"event_key": c["event_key"], "clock": c["clock"], "keeper_id": c["keeper_id"], "status": c["status"]}

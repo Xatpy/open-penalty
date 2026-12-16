@@ -186,7 +186,9 @@
         "config/history/aliases.csv",
         "config/history/decisions.csv",
         "config/history/keepers.csv",
-        "config/history/keepers_2018_19_sample.csv"
+        "config/history/keepers_2018_19_sample.csv",
+        "config/history/keepers_2018_19.csv",
+        "config/history/outcome_decisions.csv"
       ],
       "titular": "Open Penalty (elaboración propia con enlaces a referencias públicas)",
       "url": "local://config/history/",
