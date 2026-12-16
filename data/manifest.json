@@ -1,0 +1,679 @@
+{
+  "version": "2026.12.16-v1",
+  "mode": "public-release",
+  "budget_eur": 0,
+  "records_exported": 541,
+  "records_excluded_by_rights": 2992,
+  "people_count": 390,
+  "editions_count": 5,
+  "overall_metrics": {
+    "counts": {
+      "physical_records": 541,
+      "direct_valid": 541,
+      "excluded": 0,
+      "passes": 0,
+      "known_outcome": 541,
+      "unknown_outcome": 0,
+      "goals": 393,
+      "saves": 113,
+      "saves_confirmed": 2,
+      "saves_inferred": 111,
+      "woodwork": 16,
+      "off_target": 19,
+      "keeper_faced_classifiable": 541
+    },
+    "rates": {
+      "conversion": {
+        "n": 541,
+        "k": 393,
+        "pct": 72.6,
+        "low_pct": 68.7,
+        "high_pct": 76.2
+      },
+      "save_per_attempt": {
+        "n": 541,
+        "k": 113,
+        "pct": 20.9,
+        "low_pct": 17.7,
+        "high_pct": 24.5
+      },
+      "save_among_goals_and_saves": {
+        "n": 506,
+        "k": 113,
+        "pct": 22.3,
+        "low_pct": 18.9,
+        "high_pct": 26.2
+      },
+      "keeper_save_per_faced": {
+        "n": 541,
+        "k": 113,
+        "pct": 20.9,
+        "low_pct": 17.7,
+        "high_pct": 24.5
+      },
+      "keeper_save_among_goals_and_saves": {
+        "n": 506,
+        "k": 113,
+        "pct": 22.3,
+        "low_pct": 18.9,
+        "high_pct": 26.2
+      },
+      "lateral_coincidence": null
+    },
+    "coverage": {
+      "ball_side": {
+        "known": 541,
+        "eligible": 541
+      },
+      "ball_height": {
+        "known": 541,
+        "eligible": 541
+      },
+      "keeper_identified": {
+        "known": 541,
+        "eligible": 541
+      },
+      "keeper_direction": {
+        "known": 0,
+        "eligible": 541
+      },
+      "lateral_pairs": {
+        "known": 0,
+        "eligible": 541
+      }
+    },
+    "distributions": {
+      "perspective": "taker",
+      "ball_side": {
+        "left": 241,
+        "center": 128,
+        "right": 172
+      },
+      "ball_side_pct": {
+        "left": 44.5,
+        "center": 23.7,
+        "right": 31.8
+      },
+      "cells_3x3": {
+        "center_right": 47,
+        "low_left": 146,
+        "low_right": 108,
+        "center_center": 34,
+        "low_center": 59,
+        "high_left": 11,
+        "high_center": 24,
+        "center_left": 68,
+        "high_right": 9
+      },
+      "targets": {
+        "goal": 506,
+        "post": 16,
+        "out": 19
+      },
+      "keeper_direction": {
+        "left": 0,
+        "center": 0,
+        "right": 0
+      },
+      "joint_3x3": {},
+      "keeper_methods": {
+        "lineup+event": 504,
+        "emergency+event": 1,
+        "lineup": 36
+      }
+    },
+    "warnings": {
+      "small_sample": false,
+      "no_keeper_movement_data": true,
+      "includes_inferred": true
+    }
+  },
+  "historical_aggregates": [
+    {
+      "competition": "Bundesliga",
+      "season": "2017/18",
+      "direct_valid": 93,
+      "goals": 68,
+      "saves_confirmed": 0,
+      "saves_inferred": 16,
+      "woodwork": 3,
+      "off_target": 6,
+      "not_scored_unclassified": 0,
+      "with_keeper": 93,
+      "conversion_pct": 73.1
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2000/01",
+      "direct_valid": 15,
+      "goals": 13,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 0,
+      "with_keeper": 0,
+      "conversion_pct": 86.7
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2001/02",
+      "direct_valid": 27,
+      "goals": 17,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 0,
+      "with_keeper": 0,
+      "conversion_pct": 63.0
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2002/03",
+      "direct_valid": 15,
+      "goals": 11,
+      "saves_confirmed": 1,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 0,
+      "with_keeper": 0,
+      "conversion_pct": 73.3
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2003/04",
+      "direct_valid": 91,
+      "goals": 91,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 0,
+      "with_keeper": 0,
+      "conversion_pct": 100.0
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2004/05",
+      "direct_valid": 67,
+      "goals": 61,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 2,
+      "with_keeper": 0,
+      "conversion_pct": 91.0
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2005/06",
+      "direct_valid": 78,
+      "goals": 70,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 8,
+      "with_keeper": 0,
+      "conversion_pct": 89.7
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2006/07",
+      "direct_valid": 89,
+      "goals": 81,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 7,
+      "with_keeper": 0,
+      "conversion_pct": 91.0
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2007/08",
+      "direct_valid": 93,
+      "goals": 87,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 2,
+      "with_keeper": 0,
+      "conversion_pct": 93.5
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2008/09",
+      "direct_valid": 93,
+      "goals": 87,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 1,
+      "with_keeper": 0,
+      "conversion_pct": 93.5
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2009/10",
+      "direct_valid": 71,
+      "goals": 59,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 12,
+      "with_keeper": 0,
+      "conversion_pct": 83.1
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2010/11",
+      "direct_valid": 96,
+      "goals": 86,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 10,
+      "with_keeper": 0,
+      "conversion_pct": 89.6
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2011/12",
+      "direct_valid": 92,
+      "goals": 80,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 12,
+      "with_keeper": 0,
+      "conversion_pct": 87.0
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2012/13",
+      "direct_valid": 104,
+      "goals": 93,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 11,
+      "with_keeper": 0,
+      "conversion_pct": 89.4
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2013/14",
+      "direct_valid": 115,
+      "goals": 80,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 35,
+      "with_keeper": 0,
+      "conversion_pct": 69.6
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2014/15",
+      "direct_valid": 110,
+      "goals": 86,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 24,
+      "with_keeper": 0,
+      "conversion_pct": 78.2
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2015/16",
+      "direct_valid": 96,
+      "goals": 69,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 27,
+      "with_keeper": 0,
+      "conversion_pct": 71.9
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2016/17",
+      "direct_valid": 121,
+      "goals": 88,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 33,
+      "with_keeper": 0,
+      "conversion_pct": 72.7
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2017/18",
+      "direct_valid": 113,
+      "goals": 81,
+      "saves_confirmed": 0,
+      "saves_inferred": 25,
+      "woodwork": 4,
+      "off_target": 3,
+      "not_scored_unclassified": 0,
+      "with_keeper": 113,
+      "conversion_pct": 71.7
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2018/19",
+      "direct_valid": 130,
+      "goals": 106,
+      "saves_confirmed": 4,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 1,
+      "not_scored_unclassified": 19,
+      "with_keeper": 130,
+      "conversion_pct": 81.5
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2019/20",
+      "direct_valid": 149,
+      "goals": 124,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 25,
+      "with_keeper": 149,
+      "conversion_pct": 83.2
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2020/21",
+      "direct_valid": 141,
+      "goals": 105,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 36,
+      "with_keeper": 141,
+      "conversion_pct": 74.5
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2021/22",
+      "direct_valid": 133,
+      "goals": 99,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 34,
+      "with_keeper": 133,
+      "conversion_pct": 74.4
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2022/23",
+      "direct_valid": 115,
+      "goals": 83,
+      "saves_confirmed": 0,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 32,
+      "with_keeper": 115,
+      "conversion_pct": 72.2
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2023/24",
+      "direct_valid": 107,
+      "goals": 80,
+      "saves_confirmed": 17,
+      "saves_inferred": 0,
+      "woodwork": 8,
+      "off_target": 2,
+      "not_scored_unclassified": 0,
+      "with_keeper": 107,
+      "conversion_pct": 74.8
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2024/25",
+      "direct_valid": 130,
+      "goals": 106,
+      "saves_confirmed": 20,
+      "saves_inferred": 0,
+      "woodwork": 2,
+      "off_target": 2,
+      "not_scored_unclassified": 0,
+      "with_keeper": 130,
+      "conversion_pct": 81.5
+    },
+    {
+      "competition": "Ligue 1",
+      "season": "2017/18",
+      "direct_valid": 129,
+      "goals": 99,
+      "saves_confirmed": 2,
+      "saves_inferred": 22,
+      "woodwork": 1,
+      "off_target": 5,
+      "not_scored_unclassified": 0,
+      "with_keeper": 129,
+      "conversion_pct": 76.7
+    },
+    {
+      "competition": "Premier League",
+      "season": "2017/18",
+      "direct_valid": 80,
+      "goals": 56,
+      "saves_confirmed": 0,
+      "saves_inferred": 20,
+      "woodwork": 2,
+      "off_target": 2,
+      "not_scored_unclassified": 0,
+      "with_keeper": 80,
+      "conversion_pct": 70.0
+    },
+    {
+      "competition": "Premier League",
+      "season": "2018/19",
+      "direct_valid": 103,
+      "goals": 84,
+      "saves_confirmed": 16,
+      "saves_inferred": 0,
+      "woodwork": 1,
+      "off_target": 2,
+      "not_scored_unclassified": 0,
+      "with_keeper": 103,
+      "conversion_pct": 81.6
+    },
+    {
+      "competition": "Premier League",
+      "season": "2019/20",
+      "direct_valid": 92,
+      "goals": 72,
+      "saves_confirmed": 17,
+      "saves_inferred": 0,
+      "woodwork": 3,
+      "off_target": 0,
+      "not_scored_unclassified": 0,
+      "with_keeper": 92,
+      "conversion_pct": 78.3
+    },
+    {
+      "competition": "Premier League",
+      "season": "2020/21",
+      "direct_valid": 125,
+      "goals": 102,
+      "saves_confirmed": 13,
+      "saves_inferred": 0,
+      "woodwork": 5,
+      "off_target": 5,
+      "not_scored_unclassified": 0,
+      "with_keeper": 125,
+      "conversion_pct": 81.6
+    },
+    {
+      "competition": "Premier League",
+      "season": "2021/22",
+      "direct_valid": 103,
+      "goals": 84,
+      "saves_confirmed": 12,
+      "saves_inferred": 0,
+      "woodwork": 3,
+      "off_target": 4,
+      "not_scored_unclassified": 0,
+      "with_keeper": 103,
+      "conversion_pct": 81.6
+    },
+    {
+      "competition": "Premier League",
+      "season": "2022/23",
+      "direct_valid": 99,
+      "goals": 74,
+      "saves_confirmed": 17,
+      "saves_inferred": 0,
+      "woodwork": 2,
+      "off_target": 5,
+      "not_scored_unclassified": 1,
+      "with_keeper": 99,
+      "conversion_pct": 74.7
+    },
+    {
+      "competition": "Premier League",
+      "season": "2023/24",
+      "direct_valid": 107,
+      "goals": 96,
+      "saves_confirmed": 8,
+      "saves_inferred": 0,
+      "woodwork": 2,
+      "off_target": 1,
+      "not_scored_unclassified": 0,
+      "with_keeper": 107,
+      "conversion_pct": 89.7
+    },
+    {
+      "competition": "Premier League",
+      "season": "2024/25",
+      "direct_valid": 83,
+      "goals": 69,
+      "saves_confirmed": 14,
+      "saves_inferred": 0,
+      "woodwork": 0,
+      "off_target": 0,
+      "not_scored_unclassified": 0,
+      "with_keeper": 83,
+      "conversion_pct": 83.1
+    },
+    {
+      "competition": "Serie A",
+      "season": "2017/18",
+      "direct_valid": 126,
+      "goals": 89,
+      "saves_confirmed": 0,
+      "saves_inferred": 28,
+      "woodwork": 6,
+      "off_target": 3,
+      "not_scored_unclassified": 0,
+      "with_keeper": 126,
+      "conversion_pct": 70.6
+    }
+  ],
+  "editions": {
+    "bundesliga_2017-18": {
+      "path": "editions/bundesliga_2017-18.json",
+      "competition": "Bundesliga",
+      "season": "2017/18",
+      "records": 93,
+      "with_keeper": 93,
+      "with_zone": 93,
+      "sha256": "2f3e0ed7bc464fd8e63523e97e0f0f1f6a1a34eeef1bd21047fe7f0bf319d0f3",
+      "bytes": 108908
+    },
+    "laliga_2017-18": {
+      "path": "editions/laliga_2017-18.json",
+      "competition": "LaLiga",
+      "season": "2017/18",
+      "records": 113,
+      "with_keeper": 113,
+      "with_zone": 113,
+      "sha256": "d2e15cb2800068c961c930709ee0214977c0c61745629237031a874c76211f18",
+      "bytes": 121178
+    },
+    "ligue-1_2017-18": {
+      "path": "editions/ligue-1_2017-18.json",
+      "competition": "Ligue 1",
+      "season": "2017/18",
+      "records": 129,
+      "with_keeper": 129,
+      "with_zone": 129,
+      "sha256": "debd991bed64803839ee51de173e8cbc9a0c0bcd851890269a696cb5f82110a4",
+      "bytes": 149120
+    },
+    "premier-league_2017-18": {
+      "path": "editions/premier-league_2017-18.json",
+      "competition": "Premier League",
+      "season": "2017/18",
+      "records": 80,
+      "with_keeper": 80,
+      "with_zone": 80,
+      "sha256": "580c71d26e1de22b99cbf3e4882d8a6c339a0f4e1c171a58818aeba4602d6e79",
+      "bytes": 94343
+    },
+    "serie-a_2017-18": {
+      "path": "editions/serie-a_2017-18.json",
+      "competition": "Serie A",
+      "season": "2017/18",
+      "records": 126,
+      "with_keeper": 126,
+      "with_zone": 126,
+      "sha256": "ab73b931c9b11287e72ec8827be55e67e541e68c35e98d2491918828a7e27d46",
+      "bytes": 145339
+    }
+  },
+  "files": {
+    "people_index.json": {
+      "sha256": "17fbd869469b150632957c9c1bee00d6eb818590fc5fc69fcad480b85c378fe9",
+      "bytes": 71881
+    },
+    "coverage.json": {
+      "sha256": "73a40e26aad9dbb8cfe461121e830babc43a58217f2f44c521c3f773679953ac",
+      "bytes": 1461
+    },
+    "coverage.csv": {
+      "sha256": "1733fd416e4e68b0c63320efbb445386eb4c614013e12f42598e6c5be18fcdc0",
+      "bytes": 382
+    },
+    "attempts.csv": {
+      "sha256": "9fae00c683c8b8787619b320cc81d0e3110ff4a7c4111629524abeecb98c5565",
+      "bytes": 147796
+    },
+    "data_dictionary.csv": {
+      "sha256": "ec33af946e64f83a859f2007e3376a7eec0d917e180fb0c20af968e7fd7be530",
+      "bytes": 2839
+    },
+    "CREDITS_AND_LICENSES.md": {
+      "sha256": "48c22f6f5640e44885f482eb4df3b86073015a641ebf5d19bdce61c0b96be3a1",
+      "bytes": 1322
+    }
+  }
+}

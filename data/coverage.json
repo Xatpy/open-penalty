@@ -1,0 +1,62 @@
+[
+  {
+    "competition": "Bundesliga",
+    "season": "2017/18",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 306,
+    "attempts": 93,
+    "goals_including_inferred": 68,
+    "with_keeper": 93,
+    "with_zone": 93,
+    "with_keeper_direction": 0
+  },
+  {
+    "competition": "LaLiga",
+    "season": "2017/18",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 113,
+    "goals_including_inferred": 81,
+    "with_keeper": 113,
+    "with_zone": 113,
+    "with_keeper_direction": 0
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2017/18",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 129,
+    "goals_including_inferred": 99,
+    "with_keeper": 129,
+    "with_zone": 129,
+    "with_keeper_direction": 0
+  },
+  {
+    "competition": "Premier League",
+    "season": "2017/18",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 80,
+    "goals_including_inferred": 56,
+    "with_keeper": 80,
+    "with_zone": 80,
+    "with_keeper_direction": 0
+  },
+  {
+    "competition": "Serie A",
+    "season": "2017/18",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 126,
+    "goals_including_inferred": 89,
+    "with_keeper": 126,
+    "with_zone": 126,
+    "with_keeper_direction": 0
+  }
+]

@@ -1,0 +1,101 @@
+{
+  "version": "2026.12.16-v1",
+  "mode": "public-release",
+  "budget_eur": 0,
+  "league_records": 541,
+  "excluded_by_rights": 2992,
+  "wc2018_shootout_kicks": 39,
+  "all_shootouts_count": 16,
+  "all_shootout_kicks": 142,
+  "files_count": 22,
+  "files": {
+    "CHANGES.md": {
+      "sha256": "aa4c6840f77a79eaf8161a9368d6896a1c0fda1034d9c85ec1f77f3a9d0cf689",
+      "bytes": 639
+    },
+    "README.en.md": {
+      "sha256": "e39ca8bdf5cbe3d107fddb6e8cb40af2a0567df5442377ffee04364873c89323",
+      "bytes": 1052
+    },
+    "README.es.md": {
+      "sha256": "faa3148fdc58899d401a165d6ddc901e547b8f88d44e868ecb854172d17e89b5",
+      "bytes": 1819
+    },
+    "app.js": {
+      "sha256": "363fd6b7d4b89bf98e61056d08045bbdda320303ae9ff63b266ddf4051cb2430",
+      "bytes": 73347
+    },
+    "data/CREDITS_AND_LICENSES.md": {
+      "sha256": "48c22f6f5640e44885f482eb4df3b86073015a641ebf5d19bdce61c0b96be3a1",
+      "bytes": 1322
+    },
+    "data/attempts.csv": {
+      "sha256": "9fae00c683c8b8787619b320cc81d0e3110ff4a7c4111629524abeecb98c5565",
+      "bytes": 147796
+    },
+    "data/coverage.csv": {
+      "sha256": "1733fd416e4e68b0c63320efbb445386eb4c614013e12f42598e6c5be18fcdc0",
+      "bytes": 382
+    },
+    "data/coverage.json": {
+      "sha256": "73a40e26aad9dbb8cfe461121e830babc43a58217f2f44c521c3f773679953ac",
+      "bytes": 1461
+    },
+    "data/data_dictionary.csv": {
+      "sha256": "ec33af946e64f83a859f2007e3376a7eec0d917e180fb0c20af968e7fd7be530",
+      "bytes": 2839
+    },
+    "data/editions/bundesliga_2017-18.json": {
+      "sha256": "2f3e0ed7bc464fd8e63523e97e0f0f1f6a1a34eeef1bd21047fe7f0bf319d0f3",
+      "bytes": 108908
+    },
+    "data/editions/laliga_2017-18.json": {
+      "sha256": "d2e15cb2800068c961c930709ee0214977c0c61745629237031a874c76211f18",
+      "bytes": 121178
+    },
+    "data/editions/ligue-1_2017-18.json": {
+      "sha256": "debd991bed64803839ee51de173e8cbc9a0c0bcd851890269a696cb5f82110a4",
+      "bytes": 149120
+    },
+    "data/editions/premier-league_2017-18.json": {
+      "sha256": "580c71d26e1de22b99cbf3e4882d8a6c339a0f4e1c171a58818aeba4602d6e79",
+      "bytes": 94343
+    },
+    "data/editions/serie-a_2017-18.json": {
+      "sha256": "ab73b931c9b11287e72ec8827be55e67e541e68c35e98d2491918828a7e27d46",
+      "bytes": 145339
+    },
+    "data/manifest.json": {
+      "sha256": "6a7b5ecc71cafeccbf82cdadd95df0e662d8091b063a3f98157dbad424ea6c08",
+      "bytes": 16360
+    },
+    "data/people_index.json": {
+      "sha256": "17fbd869469b150632957c9c1bee00d6eb818590fc5fc69fcad480b85c378fe9",
+      "bytes": 71881
+    },
+    "data/shootouts_all.csv": {
+      "sha256": "64efa951a26db048e813744a8dd66f6c00de75b60062eb11fd2a034f4b00acdd",
+      "bytes": 41690
+    },
+    "data/shootouts_all.json": {
+      "sha256": "b851302fc81135d6e2b6b8c14340f51842acbec1daa7583d864686d1c31bbfe5",
+      "bytes": 294912
+    },
+    "data/shootouts_wc2018.csv": {
+      "sha256": "80b431d134572c539640625c01880f0e869c5e64759225c22c80432a02aaea22",
+      "bytes": 7120
+    },
+    "data/shootouts_wc2018.json": {
+      "sha256": "d8db4301e3795c80dda8cd36cb0b3d0b6d4c08ac5697d5154a002f4e88059299",
+      "bytes": 75333
+    },
+    "index.html": {
+      "sha256": "46cb16429f7a65d6b7687e155e0fe8a5127f622d4b706948344c4ca6d8637d1a",
+      "bytes": 2037
+    },
+    "styles.css": {
+      "sha256": "37818e93fbf605119819dd0ad650a33c1d920eb8639a15a95b21c6e7f9ec07dc",
+      "bytes": 9717
+    }
+  }
+}

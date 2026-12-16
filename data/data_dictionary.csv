@@ -1,0 +1,31 @@
+column,type,description,nullability
+execution_id,string,ID canónico persistente de ejecución física (independiente del orden del proveedor).,no nulo
+event_key,string,Clave heredada v1 (wy:<id> o es:<season>:<game_idx>:<incident_idx>) mantenida por compatibilidad.,no nulo
+competition,string,Nombre de la competición.,no nulo
+season,string,Temporada deportiva (p. ej. 2017/18).,no nulo
+local_date,date,Fecha local del partido en formato ISO YYYY-MM-DD.,no nulo
+home,string,Equipo local normalizado.,no nulo
+away,string,Equipo visitante normalizado.,no nulo
+team,string,Equipo ejecutor del penalti.,no nulo
+defending_team,string,Equipo defensor del penalti.,no nulo
+context,enum,"Contexto competitivo: open_play, extra_time o shootout.",no nulo
+period,enum,"Periodo estructurado: 1H, HT, 2H, ET1, ET_HT, ET2, P.",no nulo
+clock,string,Etiqueta original de reloj conservando tiempo añadido (p. ej. 45+6').,no nulo
+base_minute,integer,Minuto base dentro del periodo.,no nulo
+added_minute,integer,Minutos de tiempo añadido (0 si no aplica).,no nulo
+taker_person_id,string,ID persistente del lanzador (OP00001+ o wy:player:<id>); vacío si está en disputa.,nulo si disputado
+taker,string,Nombre normalizado del lanzador.,no nulo
+keeper_person_id,string,ID persistente del portero efectivo en el instante del tiro.,nulo si desconocido
+keeper,string,Nombre normalizado del portero efectivo.,nulo si desconocido
+keeper_role,enum,"Rol efectivo: gk, emergency_gk o unknown.",no nulo
+keeper_method,string,"Método de identificación del portero (lineup+event, lineup, emergency+event, documented_starter+schoch_subs, unknown).",no nulo
+keeper_status,string,"Estado de evidencia del portero (corroborated_event, inferred_intervals, emergency_event, insufficient_source).",no nulo
+foot,enum,"Pie utilizado en el lanzamiento: left, right o vacío.",nulo si desconocido
+provider_side,enum,"Lado reportado por el proveedor (sin asumir perspectiva canónica hasta validación): left, center, right.",nulo si sin zona
+height,enum,"Altura reportada: low, center, high.",nulo si sin zona
+target,string,"Destino reportado por el proveedor (goal, post, out).",nulo si sin zona
+keeper_direction,enum,Dirección principal del movimiento del portero (actualmente 0 observaciones en este corte).,nulo si no observado
+execution_type,enum,direct_shot o indirect_pass (los pases indirectos se excluyen del denominador de tiros directos).,no nulo
+is_valid,boolean,1 si la ejecución física cuenta en el cómputo de tiros directos válidos; 0 si excluida.,no nulo
+outcome,enum,"Desenlace oficial o inferido (goal, goal_inferred, save_confirmed, save_inferred, woodwork, off_target, not_scored_inferred, pass, unknown).",no nulo
+outcome_method,string,"Método de clasificación del desenlace (paired, score_event, score_balance, goals_csv, pass, unknown).",no nulo
