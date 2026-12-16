@@ -24,8 +24,10 @@ const OUTCOME_LABELS = {
   not_scored: ["No convertido", "badge-miss"],
   not_scored_inferred: ["No convertido (inferido)", "badge-miss"],
   pass: ["Pase indirecto", "badge-info"],
+  annulled_retake: ["Repetición anulada", "badge-neutral"],
   unknown: ["Desconocido", "badge-warn"],
 };
+const GITHUB_REPO = "https://github.com/Xatpy/open-penalty";
 const FORMULA_PREFIXES = ["=", "+", "-", "@", "\t", "\r"];
 
 function esc(val) {
@@ -795,8 +797,8 @@ async function viewIntento(eventKey) {
     ${renderGoalMap([r], { title: "Visualización de zona del intento" })}
 
     <section class="card">
-      <h2>Proponer una corrección (flujo local moderado)</h2>
-      <p class="muted" style="font-size:0.88rem;">Genera un fichero JSON local versionado con tu propuesta y referencia. No se modifica automáticamente la base ni se envían datos personales.</p>
+      <h2>Proponer una corrección (GitHub Issues o JSON local)</h2>
+      <p class="muted" style="font-size:0.88rem;">Puedes abrir una propuesta moderada directamente en <strong>GitHub Issues</strong> (sin servidor propio, 0 €) o descargar un fichero JSON local versionado. No se modifica automáticamente la base.</p>
       <form id="corr-form" class="grid grid-2">
         <div class="filter-field">
           <label for="c-field">Campo a corregir</label>
@@ -820,26 +822,32 @@ async function viewIntento(eventKey) {
           <label for="c-exp">Explicación breve</label>
           <input id="c-exp" name="explanation" type="text" required placeholder="Motivo verificable de la corrección">
         </div>
-        <div>
+        <div class="btn-row" style="grid-column:1 / -1;">
           <button type="submit" class="btn btn-primary btn-sm">Descargar propuesta JSON</button>
+          <button type="button" id="corr-gh-btn" class="btn btn-sm">Abrir en GitHub Issues ↗</button>
         </div>
       </form>
     </section>
   `;
 
-  document.getElementById("corr-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    const payload = {
+  function buildCorrectionPayload() {
+    const form = document.getElementById("corr-form");
+    const fd = new FormData(form);
+    return {
       event_key: r.event_key,
       execution_id: r.execution_id,
       dataset_version: state.manifest.version,
-      field_name: fd.get("field_name"),
-      proposed_value: fd.get("proposed_value"),
-      evidence_url: fd.get("evidence_url"),
-      explanation: fd.get("explanation"),
+      field_name: String(fd.get("field_name") || ""),
+      proposed_value: String(fd.get("proposed_value") || "").trim(),
+      evidence_url: String(fd.get("evidence_url") || "").trim(),
+      explanation: String(fd.get("explanation") || "").trim(),
       state: "recibida_local",
     };
+  }
+
+  document.getElementById("corr-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const payload = buildCorrectionPayload();
     const blob = new Blob([JSON.stringify(payload, null, 2) + "\n"], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -848,7 +856,284 @@ async function viewIntento(eventKey) {
     a.click();
     URL.revokeObjectURL(url);
   });
+
+  document.getElementById("corr-gh-btn").addEventListener("click", () => {
+    const form = document.getElementById("corr-form");
+    if (!form.reportValidity()) return;
+    const p = buildCorrectionPayload();
+    const title = `[Corrección] ${p.event_key} · ${p.field_name}`;
+    const body = [
+      `### Propuesta de corrección · Open Penalty`,
+      `- **Clave de evento:** \`${p.event_key}\``,
+      `- **ID canónico:** \`${p.execution_id}\``,
+      `- **Partido:** ${r.competition} ${r.season} · ${r.local_date} · ${r.home} ${r.home_goals}–${r.away_goals} ${r.away}`,
+      `- **Versión del paquete:** \`${p.dataset_version}\``,
+      `- **Campo a corregir:** \`${p.field_name}\``,
+      `- **Valor propuesto:** ${p.proposed_value}`,
+      `- **Evidencia pública:** ${p.evidence_url}`,
+      `- **Explicación:** ${p.explanation}`,
+    ].join("\n");
+    const ghUrl = `${GITHUB_REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+    window.open(ghUrl, "_blank", "noopener,noreferrer");
+  });
   bindPerspectiveButtons();
+}
+
+async function viewRankings(params) {
+  const main = document.getElementById("main-content");
+  main.innerHTML = `<div class="loading-box">Calculando rankings y comparativa…</div>`;
+  const all = await loadAllRecords();
+
+  const tab = params.get("tab") || "comparativa";
+  const compFilter = params.get("comp") || "";
+  const minN = Math.max(1, Number(params.get("min") || (state.manifest.mode === "public-release" ? 3 : 8)));
+  const comps = [...new Set(all.map((r) => r.competition))].sort();
+  const aggs = state.manifest.historical_aggregates || [];
+
+  // 1. LaLiga vs Premier League 2017/18–2024/25 parallel comparison (from permitted numeric aggregates)
+  const parallelSeasons = ["2017/18", "2018/19", "2019/20", "2020/21", "2021/22", "2022/23", "2023/24", "2024/25"];
+  const aggMap = new Map(aggs.map((a) => [`${a.competition}|${a.season}`, a]));
+  const compRows = parallelSeasons.map((s) => ({
+    season: s,
+    ll: aggMap.get(`LaLiga|${s}`) || null,
+    pl: aggMap.get(`Premier League|${s}`) || null,
+  })).filter((x) => x.ll || x.pl);
+
+  function sumAgg(list) {
+    const tot = { direct_valid: 0, goals: 0, saves: 0, woodwork: 0, off_target: 0, unclass: 0, with_keeper: 0 };
+    for (const x of list) {
+      if (!x) continue;
+      tot.direct_valid += x.direct_valid;
+      tot.goals += x.goals;
+      tot.saves += (x.saves_confirmed || 0) + (x.saves_inferred || 0);
+      tot.woodwork += x.woodwork || 0;
+      tot.off_target += x.off_target || 0;
+      tot.unclass += x.not_scored_unclassified || 0;
+      tot.with_keeper += x.with_keeper || 0;
+    }
+    return tot;
+  }
+  const llTot = sumAgg(compRows.map((x) => x.ll));
+  const plTot = sumAgg(compRows.map((x) => x.pl));
+  const llW = wilson(llTot.goals, llTot.direct_valid);
+  const plW = wilson(plTot.goals, plTot.direct_valid);
+
+  // 2. Player rankings computed strictly from currently loaded direct valid records
+  const filtered = all.filter((r) => isDirectValid(r) && (!compFilter || r.competition === compFilter));
+  const takerMap = new Map();
+  const keeperMap = new Map();
+
+  for (const r of filtered) {
+    if (!r.outcome || r.outcome === "unknown") continue;
+    const isGoal = r.outcome === "goal" || r.outcome === "goal_inferred";
+    const isSave = r.outcome === "save_confirmed" || r.outcome === "save_inferred";
+    const isWood = r.outcome === "woodwork";
+    const isOff = r.outcome === "off_target";
+    const isUnclass = r.outcome === "not_scored" || r.outcome === "not_scored_inferred";
+
+    if (r.taker_person_id) {
+      const t = takerMap.get(r.taker_person_id) || { id: r.taker_person_id, name: r.taker, n: 0, goals: 0, misses: 0, comps: new Set() };
+      t.n++;
+      if (isGoal) t.goals++;
+      else t.misses++;
+      t.comps.add(r.competition);
+      takerMap.set(r.taker_person_id, t);
+    }
+    if (r.keeper_person_id) {
+      const k = keeperMap.get(r.keeper_person_id) || {
+        id: r.keeper_person_id, name: r.keeper, n: 0, goals: 0, saves: 0, woodwork: 0, off_target: 0, unclass: 0, comps: new Set(),
+      };
+      k.n++;
+      if (isGoal) k.goals++;
+      else if (isSave) k.saves++;
+      else if (isWood) k.woodwork++;
+      else if (isOff) k.off_target++;
+      else if (isUnclass) k.unclass++;
+      k.comps.add(r.competition);
+      keeperMap.set(r.keeper_person_id, k);
+    }
+  }
+
+  const topTakers = [...takerMap.values()]
+    .filter((t) => t.n >= minN)
+    .map((t) => ({ ...t, w: wilson(t.goals, t.n), pct: (100 * t.goals) / t.n }))
+    .sort((a, b) => b.pct - a.pct || b.goals - a.goals || a.name.localeCompare(b.name))
+    .slice(0, 40);
+
+  const topKeepers = [...keeperMap.values()]
+    .filter((k) => k.n >= minN)
+    .map((k) => ({
+      ...k,
+      classifiedMisses: k.saves + k.woodwork + k.off_target,
+      totalMisses: k.saves + k.woodwork + k.off_target + k.unclass,
+      wSave: wilson(k.saves, k.n),
+      wSaveOnTarget: wilson(k.saves, k.goals + k.saves),
+      savePct: (100 * k.saves) / k.n,
+      stopPct: (100 * (k.n - k.goals)) / k.n,
+    }))
+    .sort((a, b) => b.savePct - a.savePct || b.saves - a.saves || b.stopPct - a.stopPct || a.name.localeCompare(b.name))
+    .slice(0, 40);
+
+  const tabUrl = (t) => `#rankings?tab=${t}&comp=${encodeURIComponent(compFilter)}&min=${minN}`;
+
+  main.innerHTML = `
+    <h1>Rankings y comparativa entre ligas</h1>
+    <p class="lead">
+      Estadísticas calculadas con denominadores explícitos e intervalos de confianza de Wilson al 95 %.
+      ${state.manifest.mode === "public-release"
+        ? "En la edición pública se muestran agregados históricos numéricos permitidos (2017/18–2024/25) y rankings individuales sobre los 541 tiros CC BY 4.0."
+        : "Edición local completa: 3.533 registros verificados con 8 temporadas paralelas (2017/18–2024/25) en LaLiga y Premier League."}
+    </p>
+
+    <div class="tabs" role="tablist">
+      <a class="tab-btn ${tab === "comparativa" ? "active" : ""}" href="${tabUrl("comparativa")}">LaLiga vs Premier (2017–25)</a>
+      <a class="tab-btn ${tab === "porteros" ? "active" : ""}" href="${tabUrl("porteros")}">Top porteros (${topKeepers.length})</a>
+      <a class="tab-btn ${tab === "lanzadores" ? "active" : ""}" href="${tabUrl("lanzadores")}">Top lanzadores (${topTakers.length})</a>
+    </div>
+
+    ${tab === "comparativa" ? `
+      <div class="grid grid-2" style="margin-bottom:1rem;">
+        <section class="kpi">
+          <div class="kpi-label">LaLiga · 2017/18–2024/25 (8 campañas)</div>
+          <div class="kpi-value">${llW ? `${llW.pct}%` : "—"} <span class="muted" style="font-size:0.95rem;font-weight:400;">(${llTot.goals}/${llTot.direct_valid})</span></div>
+          <div class="kpi-sub">IC 95 %: ${llW ? `[${llW.low}%, ${llW.high}%]` : "—"} · Portero identificado: ${llTot.with_keeper}/${llTot.direct_valid} · Paradas confirmadas: ${llTot.saves}</div>
+        </section>
+        <section class="kpi">
+          <div class="kpi-label">Premier League · 2017/18–2024/25 (8 campañas)</div>
+          <div class="kpi-value">${plW ? `${plW.pct}%` : "—"} <span class="muted" style="font-size:0.95rem;font-weight:400;">(${plTot.goals}/${plTot.direct_valid})</span></div>
+          <div class="kpi-sub">IC 95 %: ${plW ? `[${plW.low}%, ${plW.high}%]` : "—"} · Portero identificado: ${plTot.with_keeper}/${plTot.direct_valid} · Paradas confirmadas: ${plTot.saves} (100 % desglosado)</div>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>Evolución temporada a temporada · LaLiga vs Premier League (2017/18–2024/25)</h2>
+        <p class="muted" style="font-size:0.86rem;margin-top:0;">
+          Barras verdes: <strong>LaLiga</strong> · Barras azules: <strong>Premier League</strong>. Incluye solo agregados numéricos (sin filas restringidas).
+          Desglose parada/madera/fuera verificado al 100 % en las 8 campañas de Premier League y en LaLiga 2017/18, 2023/24 y 2024/25.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Temporada</th>
+                <th>LaLiga (Goles/Tiros)</th>
+                <th>Conv. LaLiga</th>
+                <th>LaLiga Par/Mad/Fue</th>
+                <th>Premier (Goles/Tiros)</th>
+                <th>Conv. Premier</th>
+                <th>Premier Par/Mad/Fue</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${compRows.map(({ season, ll, pl }) => {
+                const llSaves = ll ? (ll.saves_confirmed || 0) + (ll.saves_inferred || 0) : 0;
+                const plSaves = pl ? (pl.saves_confirmed || 0) + (pl.saves_inferred || 0) : 0;
+                return `
+                  <tr>
+                    <td class="mono"><strong>${esc(season)}</strong></td>
+                    <td>${ll ? `${ll.goals}/${ll.direct_valid}` : "—"}</td>
+                    <td style="min-width:130px;">
+                      ${ll ? `<strong>${ll.conversion_pct}%</strong><div class="bar-track"><div class="bar-fill" style="width:${ll.conversion_pct}%"></div></div>` : "—"}
+                    </td>
+                    <td class="mono">${ll ? `${llSaves}/${ll.woodwork}/${ll.off_target}${ll.not_scored_unclassified ? ` <span class="muted">(+${ll.not_scored_unclassified} s/d)</span>` : ""}` : "—"}</td>
+                    <td>${pl ? `${pl.goals}/${pl.direct_valid}` : "—"}</td>
+                    <td style="min-width:130px;">
+                      ${pl ? `<strong>${pl.conversion_pct}%</strong><div class="bar-track"><div class="bar-fill-alt" style="width:${pl.conversion_pct}%"></div></div>` : "—"}
+                    </td>
+                    <td class="mono">${pl ? `${plSaves}/${pl.woodwork}/${pl.off_target}${pl.not_scored_unclassified ? ` <span class="muted">(+${pl.not_scored_unclassified} s/d)</span>` : ""}` : "—"}</td>
+                  </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ` : `
+      <section class="card">
+        <form id="rank-filters" class="filters-grid">
+          <div class="filter-field">
+            <label for="rf-comp">Competición</label>
+            <select id="rf-comp" name="comp">
+              <option value="">Todas las cargadas</option>
+              ${comps.map((c) => `<option value="${esc(c)}" ${compFilter === c ? "selected" : ""}>${esc(c)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="rf-min">Mínimo de penaltis (n)</label>
+            <select id="rf-min" name="min">
+              ${[3, 5, 8, 10, 15, 20, 30].map((v) => `<option value="${v}" ${minN === v ? "selected" : ""}>n ≥ ${v}</option>`).join("")}
+            </select>
+          </div>
+          <div class="filter-field" style="display:flex;align-items:flex-end;">
+            <button type="submit" class="btn btn-primary btn-sm">Aplicar</button>
+          </div>
+        </form>
+
+        ${tab === "porteros" ? `
+          <h2>Top porteros por % de paradas acreditadas (n ≥ ${minN})</h2>
+          <p class="muted" style="font-size:0.86rem;margin-top:0;">
+            Las paradas acreditadas incluyen únicamente <code>save_confirmed</code> y <code>save_inferred</code>.
+            Si un portero tiene fallos aún marcados como <code>not_scored_inferred</code> (columna <em>Sin desglose</em>, p. ej. LaLiga 2018–2023), nunca se suman como parada.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th><th>Portero</th><th>Tiros (n)</th><th>Paradas</th><th>% Paradas (IC 95 %)</th>
+                  <th>% vs Goles+Par.</th><th>Mad/Fue</th><th>Sin desglose</th><th>Ligas</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${topKeepers.map((k, idx) => `
+                  <tr>
+                    <td class="rank-num">${idx + 1}</td>
+                    <td><a href="#persona/${encodeURIComponent(k.id)}?rol=keeper">${esc(k.name)}</a></td>
+                    <td>${k.n}</td>
+                    <td><strong>${k.saves}</strong></td>
+                    <td><strong>${k.wSave.pct}%</strong> <span class="muted">[${k.wSave.low}–${k.wSave.high}%]</span></td>
+                    <td>${k.wSaveOnTarget ? `${k.wSaveOnTarget.pct}%` : "—"}</td>
+                    <td class="mono">${k.woodwork}/${k.off_target}</td>
+                    <td>${k.unclass ? `<span class="badge badge-warn">${k.unclass}</span>` : `<span class="muted">0</span>`}</td>
+                    <td class="muted">${esc([...k.comps].sort().join(", "))}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        ` : `
+          <h2>Top lanzadores por % de conversión (n ≥ ${minN})</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Lanzador</th><th>Tiros (n)</th><th>Goles</th><th>Fallos</th><th>% Conversión (IC 95 %)</th><th>Ligas</th></tr>
+              </thead>
+              <tbody>
+                ${topTakers.map((t, idx) => `
+                  <tr>
+                    <td class="rank-num">${idx + 1}</td>
+                    <td><a href="#persona/${encodeURIComponent(t.id)}?rol=taker">${esc(t.name)}</a></td>
+                    <td>${t.n}</td>
+                    <td><strong>${t.goals}</strong></td>
+                    <td>${t.misses}</td>
+                    <td><strong>${t.w.pct}%</strong> <span class="muted">[${t.w.low}–${t.w.high}%]</span></td>
+                    <td class="muted">${esc([...t.comps].sort().join(", "))}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `}
+      </section>
+    `}
+  `;
+
+  const rf = document.getElementById("rank-filters");
+  if (rf) {
+    rf.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(rf);
+      location.hash = `#rankings?tab=${encodeURIComponent(tab)}&comp=${encodeURIComponent(fd.get("comp") || "")}&min=${encodeURIComponent(fd.get("min") || minN)}`;
+    });
+  }
 }
 
 async function viewTandas(params) {
@@ -1019,6 +1304,7 @@ async function router() {
   });
   try {
     if (route === "explorar") await viewExplorar(params);
+    else if (route === "rankings") await viewRankings(params);
     else if (route === "tandas") await viewTandas(params);
     else if (route === "persona") await viewPersona(arg, params);
     else if (route === "duelo") await viewDuelo(params);

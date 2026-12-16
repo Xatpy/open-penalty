@@ -181,3 +181,18 @@ Corte de traspaso del 15/12/2026. Añadir una sección por sesión y conservar d
   - `python3 -m unittest` → **51/51 pruebas superadas** (`OK`).
   - `shasum -a 256 data/open-penalty.sqlite` → `53cb19c0b0cba0361e560c2b74c6fb36ece5d70d9380048ed0c6f1cd148c803f` (sin cambios).
 - **Coste acumulado:** 0 €.
+
+## Sesión 7 · 2026-12-16 · Clasificación verificada de fallos (parada/madera/fuera), `#rankings` + comparativa LaLiga vs Premier, GitHub Issues y CI en GitHub Actions
+
+- **Fecha y versión de partida:** 2026-12-16 · Partiendo de Sesión 6 (`f189654`, `data/open-penalty.sqlite` v1 intacta SHA-256 `53cb19c0b0cba0361e560c2b74c6fb36ece5d70d9380048ed0c6f1cd148c803f`).
+- **Objetivo y tareas completadas:**
+  - **Desglose verificado de penaltis no convertidos (`config/history/outcome_decisions.csv`, 192 decisiones documentadas):**
+    - **Premier League `2018/19`–`2024/25` (`132/132` = 100 %):** `97` `save_confirmed` (cruce 1-a-1 con `penalties_saved` oficial Opta/FPL vía `vaastav/Fantasy-Premier-League`), `16` `woodwork`, `17` `off_target`, `1` `not_scored` (doble toque reglamentario de Mitrović `en:2022/23:195:5`) y `1` `annulled_retake` (`en:2020/21:369:6` Jordan Ayew vs De Gea `72'`, repetición ordenada por VAR y marcada por Zaha `74'`, marcada `is_valid=0` conforme a `M01`).
+    - **LaLiga `2023/24` + `2024/25` (`51/51` = 100 %):** extraídos los eventos oficiales `missedPenalty` de `laliga.com` (`37` `save_confirmed` [`Saved`], `10` `woodwork` [`Post`], `4` `off_target` [`Missed`], 0 incidencias), más `5` fallos verificados de la muestra `2018/19` (`4` paradas + `1` fuera) y los `4` registros históricos 2000–2003. Los `146` fallos restantes de LaLiga `2018/19`–`2022/23` (temporadas sin endpoint de eventos activo en `laliga.com`) permanecen honestamente como `not_scored_inferred`.
+  - **Integración E2 y agregados históricos públicos (`pipeline/canonical.py`, `pipeline/export_static.py`):** Aplicadas las decisiones documentadas sobre `v2_executions` y `v2_field_observations` sin alterar v1 ni debilitar P02 (`public-release` sigue excluyendo las `2.992` filas restringidas); añadidos `historical_aggregates` estrictamente numéricos (sin nombres ni fechas de partido) al manifiesto conforme a `mostrar_agregados: "permitida"`.
+  - **Web `#rankings`, comparativa LaLiga vs Premier y colaboración GitHub Issues (`web/index.html`, `web/styles.css`, `web/app.js`):**
+    - Nueva pestaña `#rankings` con: (1) comparativa visual temporada a temporada **LaLiga vs Premier League `2017/18`–`2024/25`** (visible tanto en `demo-local` como en la web pública), (2) **Top porteros** con `% paradas acreditadas (IC 95 % Wilson)`, `% entre goles+paradas`, `madera/fuera` y aviso explícito de fallos sin desglose, y (3) **Top lanzadores** con mínimo configurable `n`.
+    - Botón **«Abrir en GitHub Issues ↗»** en `#intento/<key>` que pre-rellena una propuesta verificable en `Xatpy/open-penalty` a 0 € manteniendo la descarga local JSON.
+  - **CI automatizado (`.github/workflows/ci.yml`):** Workflow de GitHub Actions que ejecuta `node --check web/app.js`, validación de `sources_rights.json` (`budget_eur=0`) y `python3 -m unittest discover -s tests -v` en cada push/PR a `main`.
+- **Pruebas ejecutadas:** `python3 -m unittest` → **51/51 pruebas superadas** (`OK`), `python3 -m pipeline.release --drill-revocation` → P0 `6/6` OK, retirada P07 OK, `data/open-penalty.sqlite` intacta (`53cb19c0b0cba0361e560c2b74c6fb36ece5d70d9380048ed0c6f1cd148c803f`).
+- **Coste acumulado:** 0 €.

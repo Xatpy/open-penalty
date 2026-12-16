@@ -248,6 +248,15 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
             for row in csv.DictReader(f):
                 verified_keepers_by_key[row["event_key"]] = (row, rel_source_id)
 
+    # Load verified field-level outcome decisions (save_confirmed / woodwork / off_target / annulled_retake)
+    outcome_decisions_by_key: dict[str, dict] = {}
+    outcome_dec_path = root / "config/history/outcome_decisions.csv"
+    if outcome_dec_path.exists():
+        with outcome_dec_path.open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                if row.get("field_name") == "outcome" and row.get("status") == "documented":
+                    outcome_decisions_by_key[row["event_key"]] = row
+
     # 5. Awards, Executions, Legacy Keys, Field Observations & Review Queue (OP-02.04 to OP-02.08)
     obs_counter = 0
 
@@ -307,6 +316,19 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
         is_valid = 0 if is_pass else 1
         excl_reason = "indirect_pass_executed" if is_pass else None
 
+        # Apply documented field-level outcome refinement (never altering v1 tables)
+        od_es = outcome_decisions_by_key.get(event_key)
+        if od_es is not None and not attempt_id:
+            dec_val = od_es["decided_value"]
+            if dec_val == "annulled_retake":
+                outcome = "annulled_retake"
+                is_valid = 0
+                excl_reason = "annulled_retake"
+                method = "documented_outcome"
+            else:
+                outcome = "goal" if dec_val == "goal_confirmed" else dec_val
+                method = "documented_outcome"
+
         # Keeper resolution: 2017/18 Wyscout OR verified 2018/19 keepers
         keeper_pid = None
         keeper_role = "unknown"
@@ -356,6 +378,9 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
 
         # Field observations
         _add_obs(exec_id, "outcome", "e.zip" if attempt_id else source_file, outcome, outcome, method, url=ref_url)
+        if od_es is not None and not attempt_id:
+            _add_obs(exec_id, "outcome", "config/history/outcome_decisions.csv",
+                     od_es["decided_value"], outcome, "documented_outcome", url=od_es["evidence_url"])
         _add_obs(exec_id, "taker", id_url or source_file, raw_name, person_id, id_basis or "unknown", url=id_url)
         if wy_keeper_id is not None:
             _add_obs(exec_id, "keeper", "matches.zip", wy_keeper_id, keeper_pid, keeper_method)
@@ -542,6 +567,20 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
                     else:
                         outcome, out_method = "unknown", "unknown"
 
+                    en_is_valid = 1
+                    en_excl_reason = None
+                    od_en = outcome_decisions_by_key.get(event_key)
+                    if od_en is not None:
+                        dec_val = od_en["decided_value"]
+                        if dec_val == "annulled_retake":
+                            outcome = "annulled_retake"
+                            en_is_valid = 0
+                            en_excl_reason = "annulled_retake"
+                            out_method = "documented_outcome"
+                        else:
+                            outcome = "goal" if dec_val == "goal_confirmed" else dec_val
+                            out_method = "documented_outcome"
+
                     taker_pid = krow["taker_person_id"]
                     keeper_pid = krow["keeper_person_id"]
                     _grant_role(taker_pid, "taker")
@@ -563,11 +602,14 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
                             exec_id, award_id, 1, event_key, taker_pid, inc["player_name"], "bdfutbol_squad",
                             keeper_pid, "gk", kmethod_en, "inferred_intervals",
                             None, None, None, None, None, None,
-                            "direct_shot", 1, None, outcome, out_method,
+                            "direct_shot", en_is_valid, en_excl_reason, outcome, out_method,
                         ),
                     )
                     db.execute("INSERT INTO v2_legacy_keys VALUES (?,?,?)", (event_key, exec_id, "schoch_en"))
                     _add_obs(exec_id, "outcome", schoch_fn, outcome, outcome, out_method)
+                    if od_en is not None:
+                        _add_obs(exec_id, "outcome", "config/history/outcome_decisions.csv",
+                                 od_en["decided_value"], outcome, "documented_outcome", url=od_en["evidence_url"])
                     _add_obs(exec_id, "taker", kcsv_rel, inc["player_name"], taker_pid, "bdfutbol_squad", url=krow["starter_evidence_url"])
                     _add_obs(exec_id, "keeper", kcsv_rel, krow["keeper_name"], keeper_pid, kmethod_en, url=krow["starter_evidence_url"])
 

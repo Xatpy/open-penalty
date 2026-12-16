@@ -251,6 +251,20 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
                 }
                 self.assertEqual(cr7_comps, {"LaLiga", "Premier League"})
 
+                # Documented outcome decisions: 97 PL saves + 1 annulled retake + 51 LaLiga 23/24-24/25 classified misses
+                pl_saves = db.execute(
+                    "SELECT count(*) FROM v2_attempts_view WHERE competition='Premier League' AND season>='2018/19' AND outcome='save_confirmed'"
+                ).fetchone()[0]
+                self.assertEqual(pl_saves, 97)
+                retake = db.execute(
+                    "SELECT outcome, is_valid, exclusion_reason FROM v2_attempts_view WHERE event_key='en:2020/21:369:6'"
+                ).fetchone()
+                self.assertEqual(retake, ("annulled_retake", 0, "annulled_retake"))
+                ll_recent_unclass = db.execute(
+                    "SELECT count(*) FROM v2_attempts_view WHERE competition='LaLiga' AND season IN ('2023/24','2024/25') AND outcome='not_scored_inferred'"
+                ).fetchone()[0]
+                self.assertEqual(ll_recent_unclass, 0)
+
                 # D03: Marko Dmitrovic unified under single persistent ID OP00425 as both taker and keeper
                 dmitrovic = db.execute(
                     "SELECT primary_role, wyscout_id FROM v2_people WHERE person_id='OP00425'"
@@ -317,6 +331,8 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
             manifest = export_bundle(cand, pub_dir, mode="public-release", root=ROOT)
             self.assertEqual(manifest["records_exported"], 541)
             self.assertEqual(manifest["records_excluded_by_rights"], 2992)
+            # Permitted numeric historical aggregates are present in public manifest without leaking any row strings
+            self.assertGreaterEqual(len(manifest.get("historical_aggregates", [])), 16)
 
             # P02: Sentinel must NOT appear in ANY file inside public_out
             for p in pub_dir.rglob("*"):

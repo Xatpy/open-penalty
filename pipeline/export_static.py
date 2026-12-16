@@ -196,6 +196,54 @@ def export_bundle(
                 and (mode == "demo-local" or f["season"] == "2017/18")
             ]
 
+            # Build strictly numeric season-level aggregates for editions where mostrar_agregados is permitted (zero row/PII strings, P01/P02 safe)
+            agg_by_ed: dict[tuple[str, str], dict] = {}
+            for r in all_rows:
+                eid = r["execution_id"]
+                obs_list = obs_by_exec.get(eid, [])
+                out_sources = [o["source_id"] for o in obs_list if o["field_name"] == "outcome"]
+                if not out_sources:
+                    continue
+                if mode == "public-release":
+                    if not evaluate_publication(out_sources, ("mostrar_agregados",), reg_path)["publishable"]:
+                        continue
+                if r.get("is_valid") == 0 or r.get("outcome") in ("pass", "annulled_retake"):
+                    continue
+                key = (r["competition"], r["season"])
+                a = agg_by_ed.setdefault(key, {
+                    "competition": r["competition"],
+                    "season": r["season"],
+                    "direct_valid": 0,
+                    "goals": 0,
+                    "saves_confirmed": 0,
+                    "saves_inferred": 0,
+                    "woodwork": 0,
+                    "off_target": 0,
+                    "not_scored_unclassified": 0,
+                    "with_keeper": 0,
+                })
+                a["direct_valid"] += 1
+                out = r.get("outcome")
+                if out in ("goal", "goal_inferred"):
+                    a["goals"] += 1
+                elif out == "save_confirmed":
+                    a["saves_confirmed"] += 1
+                elif out == "save_inferred":
+                    a["saves_inferred"] += 1
+                elif out == "woodwork":
+                    a["woodwork"] += 1
+                elif out == "off_target":
+                    a["off_target"] += 1
+                elif out in ("not_scored", "not_scored_inferred"):
+                    a["not_scored_unclassified"] += 1
+                if r.get("keeper_person_id"):
+                    a["with_keeper"] += 1
+            historical_aggregates = []
+            for a in sorted(agg_by_ed.values(), key=lambda x: (x["competition"], x["season"])):
+                n = a["direct_valid"]
+                a["conversion_pct"] = round(100.0 * a["goals"] / n, 1) if n else None
+                historical_aggregates.append(a)
+
     # Partition attempts by edition_id (so profiles and explorer load only needed partitions)
     by_edition: dict[str, list[dict]] = defaultdict(list)
     for r in selected_rows:
@@ -374,6 +422,7 @@ def export_bundle(
         "people_count": len(people_list),
         "editions_count": len(edition_files),
         "overall_metrics": overall_metrics,
+        "historical_aggregates": historical_aggregates,
         "editions": edition_files,
         "files": {
             "people_index.json": {"sha256": digest(people_path), "bytes": people_path.stat().st_size},
