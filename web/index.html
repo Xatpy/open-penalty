@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Penalty · Archivo abierto de penaltis de fútbol</title>
+  <meta name="description" content="Plataforma abierta, trazable y verificable de datos de penaltis de fútbol. Pasa de cualquier estadística a los lanzamientos y evidencias que la respaldan.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Open Penalty Inicio">
+        <span class="brand-mark" aria-hidden="true">OP</span>
+        <span class="brand-text">
+          <strong>OPEN PENALTY</strong>
+          <small>Archivo abierto de penaltis</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#inicio" data-nav="inicio">Inicio</a>
+        <a href="#explorar" data-nav="explorar">Explorar</a>
+        <a href="#tandas" data-nav="tandas">Tandas 2018</a>
+        <a href="#duelo" data-nav="duelo">Cara a cara</a>
+        <a href="#datos" data-nav="datos">Datos y metodología</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="mode-banner" class="mode-banner" role="status" aria-live="polite"></div>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <div class="loading-box">Cargando manifiesto e índices de Open Penalty…</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Open Penalty</strong> · Infraestructura abierta de datos de penaltis · Presupuesto 0 € · Sin telemetría ni cuentas.
+      </div>
+      <div id="footer-version" class="mono"></div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+event_key,field_name,decided_value,status,evidence_url,rationale
+es:2000/01:199:11,outcome,goal_confirmed,documented,https://www.ultimahora.es/deportes/futbol/2001/01/22/871383/partidos-de-la-jornada-241.html,Decisión separada de desenlace: la crónica documenta el gol de penalti de Fernando para el empate.
+es:2000/01:118:4,outcome,disputed,disputed,https://www.bdfutbol.com/es/p/p.php?id=22266,Mantenido en disputa: BDFutbol registra autogol de Luiz Alberto en el 58' pero no descarta sin acta un lanzamiento previo.
+es:2001/02:316:6,outcome,goal_confirmed,documented,https://as.com/futbol/2001/10/07/mas_futbol/1002405633_850215.html,Decisión separada de desenlace: la crónica confirma que Nico Olivera marcó el penalti.
+es:2002/03:120:1,outcome,save_confirmed,documented,https://elpais.com/diario/2003/03/17/deportes/1047855613_850215.html,Decisión separada de desenlace: la crónica confirma que Aranzubia detuvo el lanzamiento de Fábio Aurélio.

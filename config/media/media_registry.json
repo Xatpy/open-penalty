@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "budget_eur": 0,
+  "media_items": [
+    {
+      "media_id": "commons:74624622",
+      "event_ref": "int:2018-10-16:FRA-GER:14:Kroos",
+      "title": "Toni Kroos penalty, France vs Germany (2018-10-16, min 14')",
+      "url": "https://commons.wikimedia.org/?curid=74624622",
+      "author": "Like tears in rain",
+      "license": "CC-BY-SA-4.0",
+      "source_kind": "wikimedia_commons_own_work",
+      "checked_date": "2026-12-15",
+      "cost_eur": 0,
+      "permissions": {
+        "consultar_enlace": "permitida",
+        "descargar_copia": "permitida",
+        "anotar_manual": "permitida",
+        "procesar_cv": "pendiente",
+        "entrenar_modelo": "pendiente",
+        "mostrar_capturas": "pendiente",
+        "redistribuir_video": "pendiente"
+      },
+      "notes": "Obra propia declarada bajo CC BY-SA 4.0. Verificar encuadre, audio/recinto y derechos de imagen antes de republicar capturas o entrenar."
+    },
+    {
+      "media_id": "commons:74624617",
+      "event_ref": "int:2018-10-16:FRA-GER:80:Griezmann",
+      "title": "Antoine Griezmann penalty, France vs Germany (2018-10-16, min 80')",
+      "url": "https://commons.wikimedia.org/?curid=74624617",
+      "author": "Like tears in rain",
+      "license": "CC-BY-SA-4.0",
+      "source_kind": "wikimedia_commons_own_work",
+      "checked_date": "2026-12-15",
+      "cost_eur": 0,
+      "permissions": {
+        "consultar_enlace": "permitida",
+        "descargar_copia": "permitida",
+        "anotar_manual": "permitida",
+        "procesar_cv": "pendiente",
+        "entrenar_modelo": "pendiente",
+        "mostrar_capturas": "pendiente",
+        "redistribuir_video": "pendiente"
+      },
+      "notes": "No confundir con el gol de Griezmann en el minuto 62 (no fue penalti)."
+    },
+    {
+      "media_id": "yt:lO36Q8Uj2bE",
+      "event_ref": "wc2018:2058005",
+      "title": "Croatia vs Denmark 2018 World Cup shootout (external link only)",
+      "url": "https://www.youtube.com/watch?v=lO36Q8Uj2bE",
+      "author": "Titular externo en YouTube",
+      "license": "standard_youtube_license",
+      "source_kind": "youtube_standard",
+      "checked_date": "2026-12-15",
+      "cost_eur": 0,
+      "permissions": {
+        "consultar_enlace": "permitida",
+        "descargar_copia": "denegada",
+        "anotar_manual": "permitida",
+        "procesar_cv": "denegada",
+        "entrenar_modelo": "denegada",
+        "mostrar_capturas": "denegada",
+        "redistribuir_video": "denegada"
+      },
+      "notes": "Solo enlace externo de consulta; prohibida descarga automatizada, extracción de fotogramas, CV o redistribución."
+    }
+  ]
+}

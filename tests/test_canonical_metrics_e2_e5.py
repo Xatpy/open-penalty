@@ -1,0 +1,323 @@
+"""Acceptance tests for E2 (D01-D08), E3 (M01-M07), E4 (T01, T03, R01, R02), and E5 (P02-P04)."""
+import csv
+import gzip
+import json
+import sqlite3
+import tempfile
+import unittest
+from contextlib import closing
+from pathlib import Path
+
+from pipeline.audit import diff_snapshots
+from pipeline.canonical import build_canonical_v2, drop_canonical_v2, verify_v1_v2_parity, withdraw_source
+from pipeline.corrections import create_proposal, transition_proposal
+from pipeline.export_static import export_bundle
+from pipeline.metrics import (
+    compute_metrics,
+    export_filtered_csv,
+    filter_records,
+    head_to_head,
+    normalize_search_text,
+    transform_attempt_perspective,
+    wilson_interval,
+)
+from pipeline.shootouts import ShootoutExecution, ShootoutTurn, evaluate_shootout
+from pipeline.sources import digest
+
+ROOT = Path(__file__).resolve().parents[1]
+REAL_DB = ROOT / "data/open-penalty.sqlite"
+
+
+class MetricsAndFiltersTests(unittest.TestCase):
+    """Acceptance tests M01 through M07 and P03."""
+
+    def test_M01_synthetic_14_records_exact_denominators(self):
+        # Exact scenario from PLAN_MAESTRO.md Section 8.2:
+        # 12 valid direct (9 goals, 2 saves, 1 off_target; 10 with side: 6L, 3C, 1R; 8 with keeper) + 1 pass + 1 annulled
+        rows = []
+        # 9 goals (6 left, 3 center)
+        for i in range(6):
+            rows.append({"outcome": "goal", "canonical_ball_side": "left", "keeper_id": 1 if i < 5 else None, "is_valid": 1})
+        for i in range(3):
+            rows.append({"outcome": "goal", "canonical_ball_side": "center", "keeper_id": 1 if i < 1 else None, "is_valid": 1})
+        # 2 saves (1 right, 1 unknown side), both with keeper
+        rows.append({"outcome": "save_confirmed", "canonical_ball_side": "right", "keeper_id": 1, "is_valid": 1})
+        rows.append({"outcome": "save_inferred", "canonical_ball_side": None, "keeper_id": 1, "is_valid": 1})
+        # 1 off_target (unknown side, no keeper)
+        rows.append({"outcome": "off_target", "canonical_ball_side": None, "keeper_id": None, "is_valid": 1})
+        # 1 pass + 1 annulled repeat (excluded from direct valid)
+        rows.append({"outcome": "pass", "execution_type": "indirect_pass", "is_valid": 0})
+        rows.append({"outcome": "goal", "is_valid": 0, "exclusion_reason": "annulled_retake"})
+
+        m = compute_metrics(rows, include_inferred=True)
+        self.assertEqual(m["counts"]["physical_records"], 14)
+        self.assertEqual(m["counts"]["direct_valid"], 12)
+        self.assertEqual(m["counts"]["goals"], 9)
+        self.assertEqual(m["counts"]["saves"], 2)
+        self.assertEqual(m["rates"]["conversion"]["k"], 9)
+        self.assertEqual(m["rates"]["conversion"]["n"], 12)
+        self.assertEqual(m["rates"]["save_per_attempt"]["k"], 2)
+        self.assertEqual(m["rates"]["save_per_attempt"]["n"], 12)
+        self.assertEqual(m["rates"]["save_among_goals_and_saves"]["k"], 2)
+        self.assertEqual(m["rates"]["save_among_goals_and_saves"]["n"], 11)
+        self.assertEqual(m["distributions"]["ball_side"], {"left": 6, "center": 3, "right": 1})
+        self.assertEqual(m["distributions"]["ball_side_pct"]["left"], 60.0)
+        self.assertEqual(m["coverage"]["ball_side"], {"known": 10, "eligible": 12})
+        self.assertIsNone(m["rates"]["lateral_coincidence"])  # No keeper_direction -> never fabricated
+
+        # Empty filter -> zero division yields None, never NaN
+        empty_m = compute_metrics([])
+        self.assertEqual(empty_m["counts"]["direct_valid"], 0)
+        self.assertIsNone(empty_m["rates"]["conversion"])
+
+    def test_M02_filter_union_intersection_unknowns_and_ordering(self):
+        rows = [
+            {"event_key": "e3", "competition": "LaLiga", "season": "2018/19", "local_date": "2018-09-01",
+             "home": "Real Madrid", "away": "Leganés", "team": "Real Madrid", "period": "2H", "base_minute": 66,
+             "added_minute": 0, "outcome": "goal_inferred", "keeper_id": None, "taker": "Sergio Ramos"},
+            {"event_key": "e1", "competition": "LaLiga", "season": "2018/19", "local_date": "2018-08-26",
+             "home": "Girona", "away": "Real Madrid", "team": "Real Madrid", "period": "1H", "base_minute": 39,
+             "added_minute": 0, "outcome": "goal_inferred", "keeper_id": "OP00517", "taker": "Sergio Ramos"},
+            {"event_key": "e2", "competition": "LaLiga", "season": "2018/19", "local_date": "2018-08-26",
+             "home": "Girona", "away": "Real Madrid", "team": "Real Madrid", "period": "2H", "base_minute": 52,
+             "added_minute": 0, "outcome": "goal_inferred", "keeper_id": "OP00517", "taker": "Karim Benzema"},
+        ]
+        # Ordered chronologically regardless of input order
+        res = filter_records(rows, {"season": ["2018/19"]})
+        self.assertEqual([r["event_key"] for r in res], ["e1", "e2", "e3"])
+        # Explicit unknown keeper query
+        unk = filter_records(rows, {"keeper": ["__unknown__"]})
+        self.assertEqual([r["event_key"] for r in unk], ["e3"])
+        # Accent-insensitive search
+        self.assertEqual(normalize_search_text("Leganés — José"), "leganes — jose")
+
+    def test_M03_double_reflection_and_unvalidated_perspective(self):
+        sample = {"canonical_ball_side": "left", "keeper_direction": "right", "height": "high", "provider_side": "left"}
+        k_view = transform_attempt_perspective(sample, "keeper")
+        self.assertEqual(k_view["display_ball_side"], "right")
+        self.assertEqual(k_view["display_keeper_direction"], "left")
+        # Double flip returns to original
+        back = transform_attempt_perspective(
+            {"canonical_ball_side": k_view["display_ball_side"], "keeper_direction": k_view["display_keeper_direction"]},
+            "keeper",
+        )
+        self.assertEqual(back["display_ball_side"], "left")
+        self.assertEqual(back["display_keeper_direction"], "right")
+
+        # Unvalidated provider_side is NOT promoted to canonical display_ball_side
+        unval = transform_attempt_perspective({"provider_side": "left"}, "taker", validated_provider_perspective=False)
+        self.assertFalse(unval["perspective_validated"])
+        self.assertIsNone(unval["display_ball_side"])
+
+    def test_M04_M06_M07_partial_height_zero_keeper_movement_and_head_to_head(self):
+        # M04: 10 known sides (6L, 4R), only 2 with height, 1 woodwork
+        rows = [
+            {"outcome": "goal", "canonical_ball_side": "left", "height": "low", "target": "goal", "taker_person_id": "T1", "keeper_person_id": "K1"},
+            {"outcome": "goal", "canonical_ball_side": "left", "height": "high", "target": "goal", "taker_person_id": "T1", "keeper_person_id": "K1"},
+            {"outcome": "woodwork", "canonical_ball_side": "left", "height": "high", "target": "post", "taker_person_id": "T1", "keeper_person_id": "K1"},
+        ] + [
+            {"outcome": "goal", "canonical_ball_side": "left" if i < 3 else "right", "height": None, "target": "goal", "taker_person_id": "T1", "keeper_person_id": "K1"}
+            for i in range(7)
+        ]
+        m = compute_metrics(rows)
+        self.assertEqual(m["distributions"]["ball_side"]["left"], 6)
+        self.assertEqual(m["coverage"]["ball_height"], {"known": 3, "eligible": 10})
+        # Side-only shots are NEVER distributed into 3x3 cells; woodwork stays out of 3x3 goal cells
+        self.assertEqual(sum(m["distributions"]["cells_3x3"].values()), 2)
+        # M06: 0/10 keeper movement explicitly reported
+        self.assertEqual(m["coverage"]["keeper_direction"], {"known": 0, "eligible": 10})
+        self.assertTrue(m["warnings"]["no_keeper_movement_data"])
+
+        # M07: No direct encounters between T1 and K2
+        rows_with_k2 = rows + [{"outcome": "goal", "taker_person_id": "T2", "keeper_person_id": "K2"}]
+        h2h = head_to_head(rows_with_k2, "T1", "K2")
+        self.assertFalse(h2h["has_direct_encounters"])
+        self.assertEqual(h2h["direct_encounters_count"], 0)
+        self.assertIn("Sin enfrentamientos", h2h["message"])
+
+    def test_P03_csv_export_formula_protection(self):
+        rows = [{"name": "=cmd|' /C calc'!A0", "note": "Álvaro, \"test\"", "empty": None}]
+        csv_text = export_filtered_csv(rows, ["name", "note", "empty"], spreadsheet_safe=True)
+        parsed = list(csv.DictReader(csv_text.splitlines()))
+        self.assertEqual(parsed[0]["name"], "'=cmd|' /C calc'!A0")
+        self.assertEqual(parsed[0]["note"], 'Álvaro, "test"')
+        self.assertEqual(parsed[0]["empty"], "")
+
+
+class ShootoutAndCorrectionsTests(unittest.TestCase):
+    """Acceptance tests T01, T03, R01, R02."""
+
+    def test_T01_unknown_global_order_never_inferred_from_row_order(self):
+        turns = [
+            ShootoutTurn("A", 1, None, executions=[ShootoutExecution(1, "P1", "K1", "goal")]),
+            ShootoutTurn("A", 2, None, executions=[ShootoutExecution(1, "P2", "K1", "missed")]),
+            ShootoutTurn("B", 1, None, executions=[ShootoutExecution(1, "Q1", "K2", "goal")]),
+            ShootoutTurn("B", 2, None, executions=[ShootoutExecution(1, "Q2", "K2", "goal")]),
+        ]
+        res = evaluate_shootout("A", "B", turns, order_known=False)
+        self.assertFalse(res["order_known"])
+        self.assertEqual(res["status"], "order_unknown")
+        self.assertEqual(res["scores"], {"A": 1, "B": 2})
+        self.assertEqual(res["timeline"], [])
+
+    def test_T03_early_finish_retake_forfeit_and_sudden_death(self):
+        # Early finish after 7 turns (A leads 4-1 after 4 kicks, B has only 2 left -> max 3 < 4)
+        early_turns = [
+            ShootoutTurn("A", 1, 1, executions=[ShootoutExecution(1, "A1", "KB", "goal")]),
+            ShootoutTurn("B", 1, 2, executions=[ShootoutExecution(1, "B1", "KA", "goal")]),
+            ShootoutTurn("A", 2, 3, executions=[
+                ShootoutExecution(1, "A2", "KB", "annulled_retake", is_valid=False),
+                ShootoutExecution(2, "A2", "KB", "goal", is_valid=True),
+            ]),
+            ShootoutTurn("B", 2, 4, administrative_forfeit=True),  # lost turn, 0 physical kicks
+            ShootoutTurn("A", 3, 5, executions=[ShootoutExecution(1, "A3", "KB", "goal")]),
+            ShootoutTurn("B", 3, 6, executions=[ShootoutExecution(1, "B3", "KA", "saved")]),
+            ShootoutTurn("A", 4, 7, executions=[ShootoutExecution(1, "A4", "KB", "goal")]),
+        ]
+        res = evaluate_shootout("A", "B", early_turns, initial_series=5, order_known=True)
+        self.assertEqual(res["winner"], "A")
+        self.assertEqual(res["decided_at_turn"], 7)
+        self.assertEqual(res["physical_kicks"], 7)  # 6 kicking turns + 1 retake - 1 forfeit = 7 physical
+        self.assertEqual(res["valid_kicks"], 6)
+        # Adding an 8th kick after mathematical clinch must be rejected
+        with self.assertRaises(ValueError):
+            evaluate_shootout("A", "B", early_turns + [
+                ShootoutTurn("B", 4, 8, executions=[ShootoutExecution(1, "B4", "KA", "missed")])
+            ], initial_series=5, order_known=True)
+
+        # Sudden death: after 5-5, A scores kick 6 -> must NOT close until B responds
+        sd = []
+        t = 1
+        for rnd in range(1, 6):
+            sd.append(ShootoutTurn("A", rnd, t, executions=[ShootoutExecution(1, f"A{rnd}", "KB", "goal")]))
+            t += 1
+            sd.append(ShootoutTurn("B", rnd, t, executions=[ShootoutExecution(1, f"B{rnd}", "KA", "goal")]))
+            t += 1
+        sd.append(ShootoutTurn("A", 6, 11, executions=[ShootoutExecution(1, "A6", "KB", "goal")]))
+        in_prog = evaluate_shootout("A", "B", sd, initial_series=5, order_known=True)
+        self.assertEqual(in_prog["status"], "in_progress")
+        self.assertIsNone(in_prog["winner"])
+        sd.append(ShootoutTurn("B", 6, 12, executions=[ShootoutExecution(1, "B6", "KA", "saved")]))
+        done = evaluate_shootout("A", "B", sd, initial_series=5, order_known=True)
+        self.assertEqual(done["winner"], "A")
+        self.assertEqual(done["decided_at_turn"], 12)
+
+    def test_R01_R02_correction_proposal_duplicate_escape_and_reopen(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Path(tmp) / "proposals.json"
+            p1 = create_proposal(
+                store, "es:2018/19:362:2", "2026.12.16-v1", "keeper",
+                None, "<script>alert(1)</script>Bono", "https://example.org/ref", "Crónica <b>oficial</b>",
+            )
+            self.assertEqual(p1["state"], "recibida")
+            self.assertNotIn("<script>", p1["proposed_value"])
+            # Duplicate detection
+            p2 = create_proposal(
+                store, "es:2018/19:362:2", "2026.12.16-v1", "keeper",
+                None, "<script>alert(1)</script>Bono", "https://example.org/ref", "Repetida",
+            )
+            self.assertEqual(p2["state"], "duplicada")
+            self.assertEqual(p2["duplicate_of"], p1["proposal_id"])
+            # Accept and reopen with immutable history (R02)
+            acc = transition_proposal(store, p1["proposal_id"], "aceptada", "Verificado en acta", "rev1")
+            reop = transition_proposal(store, p1["proposal_id"], "reabierta", "Nueva evidencia contradice", "rev2")
+            self.assertEqual(reop["state"], "reabierta")
+            self.assertEqual([h["state"] for h in reop["history"]], ["recibida", "aceptada", "reabierta"])
+
+
+@unittest.skipUnless(REAL_DB.exists(), "Requiere data/open-penalty.sqlite")
+class CanonicalAndPublicExportTests(unittest.TestCase):
+    """Integration tests for E2 (D01-D08) and E5 (P02, P04)."""
+
+    def test_E2_canonical_parity_10946_fixtures_withdrawal_and_rollback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cand = Path(tmp) / "cand.sqlite"
+            with closing(sqlite3.connect(f"{REAL_DB.as_uri()}?mode=ro", uri=True)) as s, closing(sqlite3.connect(cand)) as d:
+                s.backup(d)
+            with closing(sqlite3.connect(cand)) as db:
+                parity = build_canonical_v2(db, ROOT)
+                self.assertTrue(parity["parity_ok"])
+                self.assertEqual(parity["v2_attempts_view"], (2820, 2820))
+                self.assertEqual(parity["v2_fixtures"], 10946)
+                self.assertEqual(parity["v2_laliga_with_keeper"], 139)  # 113 (2017/18) + 26 (2018/19 sample)
+
+                # D06: review items never duplicate on repeated runs, and distinct events < total issues
+                self.assertGreater(parity["v2_review_items"], parity["v2_review_distinct_events"])
+
+                # D05 / M05: Messi indirect pass OP00129 excluded from direct valid shots
+                messi_pass = db.execute(
+                    "SELECT execution_type, is_valid, outcome FROM v2_attempts_view WHERE event_key='es:2015/16:141:13'"
+                ).fetchone()
+                self.assertEqual(messi_pass, ("indirect_pass", 0, "pass"))
+
+                # D07: Contra disputed event has NULL taker_person_id
+                contra = db.execute(
+                    "SELECT taker_person_id, identity_basis FROM v2_attempts_view WHERE event_key='es:2000/01:118:4'"
+                ).fetchone()
+                self.assertEqual(contra, (None, "disputed"))
+
+                # D04: Withdrawing 2018/19 sample source cleanly degrades all 26 keepers back to 113
+                w = withdraw_source(db, "config/history/keepers_2018_19_sample.csv")
+                self.assertEqual(w["keepers_degraded"], 26)
+                after = db.execute(
+                    "SELECT count(keeper_person_id) FROM v2_attempts_view WHERE competition='LaLiga'"
+                ).fetchone()[0]
+                self.assertEqual(after, 113)
+
+                # OP-02.12: Full rollback leaves v1 100% unchanged
+                drop_canonical_v2(db)
+                db.commit()
+            self.assertFalse(diff_snapshots(REAL_DB, cand)["has_differences"])
+
+    def test_P02_P04_public_release_never_leaks_restricted_data_and_verifies_hashes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            # Inject a sentinel string into a restricted (Schoch-only 2018/19) record on a temp DB copy
+            cand = t / "sentinel.sqlite"
+            with closing(sqlite3.connect(f"{REAL_DB.as_uri()}?mode=ro", uri=True)) as s, closing(sqlite3.connect(cand)) as d:
+                s.backup(d)
+            sentinel = "SENTINEL_RESTRICTED_SCHOCH_998877"
+            with closing(sqlite3.connect(cand)) as db:
+                build_canonical_v2(db, ROOT)
+                db.execute(
+                    "UPDATE v2_executions SET taker_raw_name=? WHERE legacy_event_key='es:2018/19:362:2'",
+                    (sentinel,),
+                )
+                db.commit()
+
+            pub_dir = t / "public_out"
+            manifest = export_bundle(cand, pub_dir, mode="public-release", root=ROOT)
+            self.assertEqual(manifest["records_exported"], 541)
+            self.assertEqual(manifest["records_excluded_by_rights"], 2279)
+
+            # P02: Sentinel must NOT appear in ANY file inside public_out
+            for p in pub_dir.rglob("*"):
+                if p.is_file():
+                    content = p.read_text(encoding="utf-8", errors="replace")
+                    self.assertNotIn(sentinel, content, f"Fuga de dato restringido en {p}")
+
+            # P04: Every SHA-256 in manifest.json matches actual files on disk
+            for rel, meta in manifest["files"].items():
+                self.assertEqual(digest(pub_dir / rel), meta["sha256"])
+            for ed_meta in manifest["editions"].values():
+                self.assertEqual(digest(pub_dir / ed_meta["path"]), ed_meta["sha256"])
+
+    def test_web_first_screen_budget_under_500kb_gzipped(self):
+        web_dir = ROOT / "web"
+        demo_dir = web_dir / "data/demo"
+        if not demo_dir.exists():
+            self.skipTest("Ejecuta python3 -m pipeline.export_static --mode demo-local")
+        first_screen_files = [
+            web_dir / "index.html",
+            web_dir / "styles.css",
+            web_dir / "app.js",
+            demo_dir / "manifest.json",
+            demo_dir / "people_index.json",
+            demo_dir / "coverage.json",
+        ]
+        gz_bytes = sum(len(gzip.compress(p.read_bytes())) for p in first_screen_files)
+        self.assertLess(gz_bytes, 500 * 1024, f"Primera pantalla supera 500 KB gzip: {gz_bytes} bytes")
+
+
+if __name__ == "__main__":
+    unittest.main()

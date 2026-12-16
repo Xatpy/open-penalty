@@ -1,0 +1,707 @@
+person_id,team,raw_name,seasons
+OP00001,Espanyol Barcelona,Galca,2000/01
+OP00002,CD Alavés,Javi Moreno,2000/01
+OP00002,CD Alavés,Moreno,2000/01
+OP00003,UD Las Palmas,Olías,2000/01
+OP00004,Real Valladolid,Jesus,2003/04
+OP00004,Real Valladolid,Jesus Japon,2003/04
+OP00004,Real Valladolid,Jesús,2000/01
+OP00005,Real Betis,Fernando,2003/04 2006/07
+OP00005,Real Valladolid,Fernando,2000/01 2001/02
+OP00005,Real Valladolid,Fernando Fernandez Escribano,2001/02
+OP00006,Rayo Vallecano,Cembranos,2000/01
+OP00007,Real Valladolid,Manuel Victor,2007/08 2008/09
+OP00007,Villarreal CF,Víctor,2000/01
+OP00008,Real Zaragoza,Esnaider,2000/01
+OP00009,FC Barcelona,Gaizka Mendieta,2002/03
+OP00009,Valencia CF,Mendieta,2000/01
+OP00010,Deportivo La Coruña,Diego Tristan,2000/01 2004/05 2005/06
+OP00010,Deportivo La Coruña,Tristan D.,2003/04 2004/05 2005/06
+OP00011,Real Valladolid,Nicolas Olivera,2002/03
+OP00011,Sevilla FC,Andres Nicolas Olivera,2001/02
+OP00012,CD Alavés,Carlos Llorens,2001/02 2002/03
+OP00012,CD Alavés,Llorens,2001/02
+OP00013,Espanyol Barcelona,DE Lucas,2001/02
+OP00014,Real Valladolid,Garcia,2001/02
+OP00014,Real Valladolid,Luis Garcia,2001/02
+OP00015,Espanyol Barcelona,Raul Tamudo,2001/02 2005/06
+OP00015,Espanyol Barcelona,Tamudo R.,2003/04 2004/05 2006/07 2007/08 2008/09
+OP00015,Rayo Vallecano,Tamudo R.,2011/12
+OP00016,FC Barcelona,Patrick Kluivert,2001/02
+OP00017,Real Valladolid,Cuauhtemoc Blanco,2001/02
+OP00018,Sevilla FC,Garcia Moisés,2001/02
+OP00019,Real Zaragoza,Roberto Acuna,2001/02
+OP00020,Rayo Vallecano,Peragon,2001/02
+OP00021,Gimnàstic de Tarragona,Campano A.,2006/07
+OP00021,RCD Mallorca,Campano,2001/02
+OP00022,Real Madrid,Fernando Hierro,2001/02
+OP00023,UD Las Palmas,Nacho Gonzalez,2001/02
+OP00024,Athletic Bilbao,Aitor Larrazabal,2001/02
+OP00024,Athletic Bilbao,Larrazabal A.,2003/04
+OP00025,Espanyol Barcelona,Savo Milosevic,2002/03
+OP00025,RC Celta,Milosevic S.,2003/04
+OP00025,Real Zaragoza,Milosevic,2001/02
+OP00026,Real Sociedad,Darko Kovacevic,2001/02
+OP00027,Real Madrid,Figo L.,2003/04 2004/05
+OP00027,Real Madrid,Luis Figo,2002/03 2003/04 2004/05
+OP00028,Real Valladolid,Colsa,2002/03
+OP00029,RC Celta,Luccin P.,2003/04
+OP00029,RC Celta,Peter Luccin,2002/03
+OP00031,CD Alavés,Ruben Navarro,2002/03
+OP00032,Atlético Madrid,Reyes J. A.,2010/11
+OP00032,Espanyol Barcelona,Reyes J. A.,2016/17
+OP00032,Sevilla FC,Reyes,2002/03
+OP00032,Sevilla FC,Reyes J. A.,2003/04
+OP00034,Valencia CF,Juan Gines Sanchez,2002/03
+OP00035,Real Valladolid,Antonio Lopez,2002/03
+OP00036,CA Osasuna,Aloisi J.,2004/05
+OP00036,CA Osasuna,John Aloisi,2002/03
+OP00036,CD Alavés,John Aloisi,2005/06
+OP00037,CA Osasuna,Francisco Punal,2005/06
+OP00037,CA Osasuna,Punal F.,2003/04 2005/06 2006/07 2007/08
+OP00038,Espanyol Barcelona,Garcia L.,2005/06 2007/08 2008/09 2010/11
+OP00038,RCD Mallorca,Luis Garcia,2004/05
+OP00038,Real Murcia,Garcia L.,2003/04
+OP00039,FC Barcelona,Eto'o S.,2004/05 2008/09
+OP00039,FC Barcelona,Samuel Eto'o,2004/05 2005/06
+OP00039,FC Barcelona,Samuel Eto´o,2004/05
+OP00039,RCD Mallorca,Eto'o S.,2003/04
+OP00040,Real Valladolid,Losada,2003/04
+OP00041,Albacete,Ibanez P.,2003/04
+OP00042,Athletic Bilbao,Etxeberria J.,2003/04
+OP00043,Villarreal CF,Juan Roma Riquelme,2003/04
+OP00043,Villarreal CF,Juan Roman Riquelme,2004/05 2005/06 2006/07
+OP00043,Villarreal CF,Riquelme J.,2003/04 2004/05
+OP00044,Atlético Madrid,Villa D.,2013/14
+OP00044,Real Zaragoza,Villa,2003/04
+OP00044,Real Zaragoza,Villa D.,2003/04 2004/05
+OP00044,Valencia CF,David Villa,2005/06 2006/07 2007/08 2008/09
+OP00044,Valencia CF,Villa D.,2005/06 2006/07 2007/08 2008/09 2009/10
+OP00045,Real Valladolid,Dragan Ciric,2003/04
+OP00046,Levante UD,Ballesta S.,2006/07
+OP00046,Málaga CF,Ballesta S.,2003/04
+OP00046,Málaga CF,Salva,2003/04
+OP00047,Atlético Madrid,Fernando Torres,2003/04 2004/05 2005/06 2006/07
+OP00047,Atlético Madrid,Torres F.,2003/04 2004/05 2005/06 2006/07 2016/17 2017/18
+OP00048,RC Celta,Mostovoj A.,2003/04
+OP00049,RCD Mallorca,Jorge Lopez,2004/05
+OP00049,Valencia CF,Lopez J.,2003/04
+OP00050,Real Sociedad,de Pedro J.,2003/04
+OP00051,Albacete,Aranda C.,2003/04
+OP00051,CD Numancia,Aranda C.,2008/09
+OP00051,Real Zaragoza,Aranda C.,2011/12
+OP00052,Racing Santander,Valle J.,2003/04
+OP00053,RCD Mallorca,Bruggink A.,2003/04
+OP00054,FC Barcelona,Ronaldinho,2003/04 2004/05 2005/06 2006/07 2007/08
+OP00055,Real Sociedad,Karpin V.,2003/04
+OP00055,Real Sociedad,Valeri Karpin,2004/05
+OP00055,Real Sociedad,Valery Karpin,2004/05
+OP00056,Athletic Bilbao,Francisco Yeste,2004/05 2006/07 2008/09
+OP00056,Athletic Bilbao,Yeste F. J.,2003/04
+OP00057,Málaga CF,Baptista J.,2010/11
+OP00057,Real Madrid,Baptista J.,2005/06
+OP00057,Sevilla FC,Baptista,2003/04
+OP00057,Sevilla FC,Baptista J.,2003/04 2004/05
+OP00057,Sevilla FC,Julio Baptista,2004/05
+OP00058,Real Madrid,Ronaldo,2003/04 2004/05 2005/06
+OP00059,Real Betis,Alfonso,2003/04
+OP00060,Racing Santander,Alvarez C.,2003/04
+OP00060,Racing Santander,Cristian Álvarez,2006/07
+OP00061,Atlético Madrid,Paunovic V.,2003/04
+OP00062,Deportivo La Coruña,Djalma Djalminha,2003/04
+OP00063,Racing Santander,Guerrero J.,2003/04
+OP00064,Albacete,Antonio Pacheco,2004/05
+OP00064,Albacete,Pacheco A.,2003/04 2004/05
+OP00065,Athletic Bilbao,Andoni Iraola,2008/09
+OP00065,Athletic Bilbao,Iraola A.,2003/04 2004/05 2008/09 2009/10 2010/11
+OP00066,Real Sociedad,Arteta M.,2004/05
+OP00067,Levante UD,Rivera A.,2004/05
+OP00067,Sporting Gijón,Rivera A.,2009/10
+OP00068,Atlético Madrid,Maxi Rodriguez,2007/08
+OP00068,Espanyol Barcelona,Rodriguez M.,2004/05
+OP00069,Real Betis,Ricardo Oliveira,2004/05 2008/09
+OP00069,Real Zaragoza,Ricardo Oliveira,2007/08
+OP00070,Espanyol Barcelona,Garcia D.,2004/05
+OP00071,Deportivo La Coruña,Luque A.,2004/05
+OP00071,Málaga CF,Alberto Luque,2008/09
+OP00072,Getafe CF,Mario Pernia,2005/06
+OP00072,Getafe CF,Pernia M.,2004/05
+OP00073,Real Madrid,Zidane Z.,2004/05 2005/06
+OP00074,Valencia CF,Pablo Aimar,2004/05
+OP00075,Racing Santander,David Aganzo,2004/05
+OP00076,CD Numancia,Merino C.,2004/05
+OP00077,Valencia CF,Mista,2004/05
+OP00078,Málaga CF,Amoroso M.,2004/05
+OP00079,Athletic Bilbao,Orbaiz P.,2004/05 2005/06
+OP00079,Athletic Bilbao,Pablo Orbaiz,2005/06
+OP00080,Levante UD,Farinos F.,2011/12
+OP00080,RCD Mallorca,Francisco Farinos,2004/05
+OP00081,Atlético Madrid,Diego Forlan,2008/09
+OP00081,Atlético Madrid,Forlan D.,2007/08 2008/09 2009/10 2010/11
+OP00081,Villarreal CF,Diego Forlan,2004/05 2005/06
+OP00081,Villarreal CF,Forlan D.,2006/07
+OP00082,Getafe CF,Cubillo D.,2004/05
+OP00083,CD Numancia,Tevenet L.,2004/05
+OP00084,Málaga CF,Garcia Gerardo,2005/06
+OP00084,Málaga CF,Gerardo,2005/06
+OP00085,CD Numancia,Barkero J. J.,2008/09
+OP00085,CD Numancia,Jose Javier Barkero,2008/09
+OP00085,Levante UD,Barkero J. J.,2011/12 2012/13
+OP00085,Real Sociedad,Jose Javier Barkero,2005/06
+OP00086,CD Alavés,Anderson Luis de Carvalho Nene,2005/06
+OP00086,Espanyol Barcelona,Nene,2008/09
+OP00086,RC Celta,Nene,2006/07
+OP00087,Sevilla FC,Enzo Maresca,2005/06 2007/08
+OP00087,Sevilla FC,Maresca E.,2005/06
+OP00088,Real Sociedad,Prieto X.,2005/06 2006/07 2010/11 2012/13 2014/15 2015/16 2016/17 2017/18
+OP00088,Real Sociedad,Xabi Prieto,2005/06
+OP00088,Real Sociedad,Xabier Prieto,2006/07
+OP00090,Real Madrid,Carlos R.,2005/06
+OP00090,Real Madrid,Roberto Carlos,2005/06
+OP00091,Cádiz CF,Manuel Manolo Pérez,2005/06
+OP00092,Real Zaragoza,Ewerthon,2005/06 2009/10
+OP00093,Racing Santander,Felipe Melo,2005/06 2006/07
+OP00093,UD Almería,Felipe Melo,2007/08
+OP00094,RC Celta,Baiano F.,2005/06 2006/07
+OP00094,RC Celta,Fernando Baiano,2005/06 2006/07
+OP00094,Real Murcia,Baiano F.,2007/08
+OP00094,Real Murcia,Fernando Baiano,2007/08
+OP00095,RCD Mallorca,Leonardo Nicolas Pisculichi,2005/06
+OP00096,Racing Santander,Mauricio Ricardo Pinilla,2005/06
+OP00097,Athletic Bilbao,Roberto Tiko,2005/06
+OP00098,Cádiz CF,Lobos L.,2005/06
+OP00098,Cádiz CF,Lucas Armando Lobos,2005/06
+OP00099,Sevilla FC,Lopez Jordi,2005/06
+OP00100,Real Betis,Robert,2005/06 2006/07
+OP00101,Real Zaragoza,Bortolini Pimentel Savio,2005/06
+OP00102,Sevilla FC,Ocio A.,2005/06
+OP00103,Athletic Bilbao,Aduriz A.,2007/08 2012/13 2013/14 2014/15 2015/16 2016/17 2017/18 2018/19 2019/20
+OP00103,Athletic Bilbao,Aritz Aduritz,2006/07
+OP00103,Athletic Bilbao,Aritz Aduriz,2006/07
+OP00103,RCD Mallorca,Aduriz A.,2009/10
+OP00104,Deportivo La Coruña,Sergio,2006/07 2007/08 2008/09
+OP00105,Gimnàstic de Tarragona,Portillo J.,2006/07
+OP00106,Atlético Madrid,Galletti L.,2006/07
+OP00107,Valencia CF,Vicente,2006/07
+OP00108,Real Sociedad,Alvaro Ramirez,2006/07
+OP00109,Real Zaragoza,Diego Milito,2006/07 2007/08
+OP00110,Gimnàstic de Tarragona,Buades A.,2006/07
+OP00111,Sevilla FC,Frederic Kanoute,2006/07 2007/08
+OP00111,Sevilla FC,Kanoute F.,2006/07 2008/09 2009/10 2010/11
+OP00112,Getafe CF,Manu Del Moral,2006/07 2008/09
+OP00112,Getafe CF,del Moral M.,2008/09 2009/10 2010/11
+OP00113,Racing Santander,Ezequiel Garay,2006/07
+OP00114,Real Betis,Edu,2006/07
+OP00114,Real Betis,Luis Eduardo Schmidt Edu,2007/08
+OP00115,RC Celta,Jose Jesus Perera,2006/07
+OP00116,Sevilla FC,Luis Fabiano,2006/07 2007/08 2009/10 2010/11
+OP00117,RCD Mallorca,Gutierrez J.,2006/07
+OP00118,Real Betis,Assuncao M.,2006/07
+OP00118,Real Betis,Marcos Assuncao,2006/07
+OP00119,Deportivo La Coruña,Estoyanoff F.,2006/07
+OP00120,Athletic Bilbao,Urzaiz I.,2006/07
+OP00121,Recreativo Huelva,Sinama-Pongolle F.,2006/07
+OP00122,Real Madrid,van Nistelrooy R.,2006/07 2007/08
+OP00124,Recreativo Huelva,Antonio Jesús V. Muñoz,2006/07
+OP00124,Recreativo Huelva,Vazquez J.,2006/07
+OP00125,Getafe CF,Daniel Guiza,2006/07
+OP00126,Deportivo La Coruña,Rodriguez J.,2006/07
+OP00127,Levante UD,Rossi G.,2015/16
+OP00127,Villarreal CF,Giuseppe Rossi,2007/08 2008/09
+OP00127,Villarreal CF,Rossi G.,2007/08 2008/09 2010/11 2011/12
+OP00128,RCD Mallorca,Ariel Ibagaza,2007/08
+OP00128,RCD Mallorca,Ibagaza A.,2007/08
+OP00129,FC Barcelona,Messi L.,2007/08 2008/09 2009/10 2010/11 2011/12 2012/13 2013/14 2014/15 2015/16 2016/17 2017/18 2018/19 2019/20 2020/21
+OP00130,Real Madrid,Raul,2007/08
+OP00131,Levante UD,Viqueira E.,2007/08
+OP00132,Málaga CF,Joaquin,2012/13
+OP00132,Real Betis,Joaquin,2019/20
+OP00132,Valencia CF,Joaquin,2007/08
+OP00133,Villarreal CF,Senna M.,2007/08 2011/12
+OP00134,Deportivo La Coruña,Guardado A.,2007/08 2009/10 2010/11
+OP00134,Real Betis,Guardado A.,2017/18
+OP00135,Getafe CF,Hernandez P.,2007/08
+OP00136,Villarreal CF,Fernandez M.,2007/08 2008/09
+OP00137,Getafe CF,Kepa Blanco,2007/08
+OP00138,Real Murcia,Abel Gomez,2007/08
+OP00139,Getafe CF,de la Red R.,2007/08
+OP00140,Villarreal CF,Tomasson J. D.,2007/08
+OP00141,Levante UD,Mustapha R.,2007/08
+OP00142,Cádiz CF,Negredo A.,2021/22
+OP00142,Sevilla FC,Negredo A.,2009/10 2010/11 2011/12 2012/13
+OP00142,UD Almería,Alvaro Negredo,2007/08 2008/09
+OP00142,UD Almería,Negredo A.,2007/08 2008/09
+OP00142,Valencia CF,Negredo A.,2014/15
+OP00143,Real Murcia,Jofre,2007/08
+OP00144,RCD Mallorca,Basinas A.,2007/08
+OP00145,Racing Santander,Duscher A.,2007/08
+OP00146,Deportivo La Coruña,Verdu J.,2007/08 2008/09
+OP00146,Espanyol Barcelona,Verdu J.,2011/12 2012/13
+OP00147,Deportivo La Coruña,Wilhelmsson C.,2007/08
+OP00148,Real Betis,Rafael Sobis,2007/08
+OP00149,Athletic Bilbao,David Lopez,2007/08 2008/09
+OP00149,Athletic Bilbao,Lopez D.,2009/10 2010/11 2011/12
+OP00150,Real Murcia,Alonso I.,2007/08
+OP00150,Real Murcia,Daniel Alonso Vallejo Ivan,2007/08
+OP00151,Real Valladolid,Jonathan Sesma,2007/08
+OP00152,Real Betis,Mark Dennis González,2007/08
+OP00153,Getafe CF,Estaban Granero,2008/09
+OP00153,Getafe CF,Granero E.,2007/08
+OP00154,Getafe CF,David Cortés,2007/08
+OP00155,CA Osasuna,Javad Nekounam,2008/09
+OP00155,CA Osasuna,Nekounam J.,2008/09 2009/10 2010/11 2011/12
+OP00156,Sporting Gijón,Bilic M.,2008/09 2009/10
+OP00156,Sporting Gijón,Mate Bilic,2008/09
+OP00157,Real Valladolid,Javier Baraja,2008/09
+OP00158,Getafe CF,Juan Albin,2008/09
+OP00159,Real Madrid,Gonzalo Higuain,2008/09
+OP00159,Real Madrid,Higuain G.,2008/09
+OP00160,Racing Santander,Tchite M.,2008/09 2009/10 2010/11
+OP00161,Málaga CF,Antonio Apono,2008/09
+OP00161,Málaga CF,Apono,2008/09 2010/11 2011/12
+OP00161,Real Zaragoza,Apono,2011/12 2012/13
+OP00162,Real Betis,Achille Emana,2008/09
+OP00162,Real Betis,Emana A.,2008/09
+OP00163,Getafe CF,Colunga A.,2010/11
+OP00163,Real Zaragoza,Colunga A.,2009/10
+OP00163,Recreativo Huelva,Adrian Colunga,2008/09
+OP00163,Recreativo Huelva,Colunga A.,2008/09
+OP00164,Athletic Bilbao,Fernando Llorente,2008/09
+OP00164,Athletic Bilbao,Llorente F.,2008/09 2009/10 2010/11 2011/12
+OP00165,Málaga CF,Baha N.,2008/09
+OP00166,Getafe CF,Roberto Soldado,2008/09
+OP00166,Getafe CF,Soldado R.,2009/10
+OP00166,Granada CF,Soldado R.,2019/20 2020/21
+OP00166,Valencia CF,Soldado R.,2010/11 2011/12 2012/13
+OP00166,Villarreal CF,Soldado R.,2016/17
+OP00167,RCD Mallorca,Marti J.,2008/09 2009/10
+OP00168,Recreativo Huelva,Ruben M.,2008/09
+OP00168,Villarreal CF,Ruben M.,2011/12
+OP00169,Racing Santander,Zigic N.,2008/09
+OP00170,Levante UD,Barral D.,2013/14 2014/15
+OP00170,Sporting Gijón,Barral D.,2008/09 2010/11
+OP00170,Sporting Gijón,David Barral,2008/09
+OP00171,Deportivo La Coruña,Riki,2008/09 2009/10 2010/11 2012/13
+OP00172,Getafe CF,Francisco Javier Casquero,2008/09
+OP00173,Valencia CF,Juan Mata,2008/09
+OP00173,Valencia CF,Mata J.,2010/11
+OP00174,Racing Santander,Pablo Pinillos,2008/09
+OP00174,Racing Santander,Pinillos P.,2010/11
+OP00175,Real Madrid,Ronaldo C.,2009/10 2010/11 2011/12 2012/13 2013/14 2014/15 2015/16 2016/17 2017/18
+OP00176,RCD Mallorca,Webo P.,2009/10
+OP00177,Real Madrid,Kaka,2009/10 2010/11 2012/13
+OP00178,Getafe CF,Parejo D.,2009/10
+OP00178,Valencia CF,Parejo D.,2014/15 2015/16 2016/17 2017/18 2018/19 2019/20
+OP00178,Villarreal CF,Parejo D.,2021/22 2022/23 2023/24 2024/25
+OP00179,RCD Mallorca,Valero B.,2009/10
+OP00179,Villarreal CF,Valero B.,2011/12
+OP00180,Real Valladolid,Canobbio F.,2009/10
+OP00181,UD Almería,Uche K.,2009/10
+OP00182,FC Barcelona,Ibrahimovic Z.,2009/10
+OP00183,UD Almería,Corona,2009/10
+OP00184,Getafe CF,Castro D.,2011/12 2012/13 2013/14 2014/15
+OP00184,Sporting Gijón,Castro D.,2009/10 2010/11
+OP00185,Real Zaragoza,Suazo H.,2009/10
+OP00186,Real Madrid,Alonso X.,2009/10 2012/13
+OP00187,UD Las Palmas,Momo F. C.,2016/17
+OP00187,Xerez CD,Momo F. C.,2009/10
+OP00188,Athletic Bilbao,Gabilondo I.,2009/10
+OP00189,CD Tenerife,Alfaro A.,2009/10
+OP00190,Xerez CD,Bermejo M.,2009/10
+OP00191,Málaga CF,Castro Irizábal G.,2017/18
+OP00191,RCD Mallorca,Castro Irizábal G.,2009/10 2010/11
+OP00192,CD Tenerife,Ayoze,2009/10
+OP00192,Sporting Gijón,Ayoze,2010/11
+OP00193,Real Valladolid,Nauzet A. V.,2009/10
+OP00194,Levante UD,Ruben,2010/11 2011/12
+OP00195,Hércules CF,Trezeguet D.,2010/11
+OP00196,Athletic Bilbao,San Jose M.,2010/11 2013/14
+OP00197,Atlético Madrid,Gabi,2016/17
+OP00197,Real Zaragoza,Gabi,2010/11
+OP00198,Racing Santander,Nahuelpan A.,2010/11
+OP00199,Real Madrid,Ramos S.,2010/11 2017/18 2018/19 2019/20 2020/21
+OP00200,Espanyol Barcelona,Osvaldo P.,2010/11
+OP00201,Hércules CF,Drenthe R.,2010/11
+OP00202,Deportivo La Coruña,Adrian,2010/11
+OP00203,RCD Mallorca,Ramis I.,2010/11
+OP00204,Espanyol Barcelona,Caicedo F.,2015/16 2016/17
+OP00204,Levante UD,Caicedo F.,2010/11
+OP00205,Atlético Madrid,Aguero S.,2010/11
+OP00206,RCD Mallorca,de Guzman J.,2010/11
+OP00207,FC Barcelona,Krkic B.,2010/11
+OP00208,Sporting Gijón,de las Cuevas M.,2011/12
+OP00209,RCD Mallorca,Sevilla S.,2019/20 2021/22
+OP00209,Real Betis,Sevilla S.,2011/12
+OP00210,Atlético Madrid,Falcao R.,2011/12 2012/13
+OP00210,Rayo Vallecano,Falcao R.,2022/23 2023/24
+OP00211,Athletic Bilbao,Benat,2013/14
+OP00211,Real Betis,Benat,2011/12
+OP00212,Sevilla FC,Banega E.,2015/16 2017/18 2018/19 2019/20
+OP00212,Valencia CF,Banega E.,2011/12 2013/14
+OP00213,RCD Mallorca,Hemed T.,2011/12
+OP00213,UD Almería,Hemed T.,2014/15
+OP00214,Rayo Vallecano,Koke,2011/12
+OP00215,Granada CF,Piti,2013/14
+OP00215,Rayo Vallecano,Piti,2011/12 2012/13
+OP00217,Real Zaragoza,Ponzio L.,2011/12
+OP00218,Atlético Madrid,Siqueira G.,2014/15
+OP00218,Granada CF,Siqueira G.,2011/12 2012/13
+OP00219,Espanyol Barcelona,Stuani C.,2014/15
+OP00219,Girona,Stuani C.,2017/18 2018/19 2022/23 2024/25
+OP00219,Racing Santander,Stuani C.,2011/12
+OP00220,Getafe CF,Fedor M.,2011/12
+OP00221,Villarreal CF,Nilmar,2011/12
+OP00222,Atlético Madrid,Costa D.,2013/14 2019/20 2020/21
+OP00222,Rayo Vallecano,Costa D.,2011/12
+OP00223,Rayo Vallecano,Trashorras R.,2011/12 2013/14 2015/16
+OP00224,Athletic Bilbao,Muniain I.,2011/12 2013/14 2018/19 2021/22
+OP00225,Málaga CF,Cazorla S.,2011/12
+OP00225,Villarreal CF,Cazorla S.,2018/19 2019/20
+OP00226,Real Sociedad,Agirretxe I.,2011/12
+OP00227,Valencia CF,Jonas,2011/12 2012/13 2013/14
+OP00229,Sevilla FC,Trochowski P.,2011/12
+OP00230,Sporting Gijón,Sangoy G.,2011/12
+OP00231,Real Valladolid,Perez V.,2012/13
+OP00232,Deportivo La Coruña,Pizzi,2012/13
+OP00233,Sevilla FC,Rakitic I.,2012/13 2013/14 2020/21 2021/22 2022/23
+OP00234,Real Sociedad,Vela C.,2012/13 2013/14 2014/15 2016/17
+OP00236,RC Celta,Aspas I.,2012/13 2015/16 2016/17 2017/18 2018/19 2019/20 2020/21 2021/22 2022/23 2023/24 2024/25
+OP00237,Granada CF,El Arabi Y.,2012/13 2013/14 2014/15 2015/16
+OP00238,RCD Mallorca,Casadesus V.,2012/13
+OP00239,Málaga CF,Eliseu,2012/13
+OP00240,Rayo Vallecano,Dominguez A.,2012/13
+OP00241,RCD Mallorca,Marquez J.,2012/13
+OP00242,Rayo Vallecano,Bueno,2014/15
+OP00242,Real Valladolid,Bueno,2012/13
+OP00243,Real Betis,Castro R.,2012/13 2013/14 2015/16 2016/17 2017/18
+OP00244,Málaga CF,Isco,2012/13
+OP00244,Real Betis,Isco,2023/24 2024/25
+OP00245,Levante UD,Michel,2012/13
+OP00245,Real Valladolid,Michel,2018/19 2019/20
+OP00246,Getafe CF,Escudero S.,2012/13
+OP00247,Real Zaragoza,Postiga H.,2012/13
+OP00248,Getafe CF,Molina J.,2017/18 2018/19 2019/20
+OP00248,Granada CF,Molina J.,2020/21 2021/22
+OP00248,Real Betis,Molina J.,2012/13 2013/14
+OP00249,Villarreal CF,dos Santos G.,2013/14
+OP00250,Elche,Albacar E.,2013/14 2014/15
+OP00251,Levante UD,Verza,2015/16
+OP00251,UD Almería,Verza,2013/14 2014/15
+OP00252,Eibar,Charles,2017/18 2018/19 2019/20
+OP00252,Málaga CF,Charles,2015/16
+OP00252,RC Celta,Charles,2013/14
+OP00253,Leganés,El Zhar N.,2018/19
+OP00253,Levante UD,El Zhar N.,2013/14
+OP00254,Levante UD,Ivanschitz A.,2013/14 2014/15
+OP00255,Rayo Vallecano,Viera J.,2013/14
+OP00255,UD Las Palmas,Viera J.,2015/16 2016/17 2017/18 2023/24
+OP00256,Real Valladolid,Ebert P.,2013/14
+OP00257,FC Barcelona,Iniesta A.,2013/14
+OP00258,FC Barcelona,Fabregas C.,2013/14
+OP00259,Espanyol Barcelona,Garcia S.,2013/14 2014/15
+OP00260,Villarreal CF,Bruno,2013/14 2014/15 2015/16 2016/17
+OP00261,Granada CF,Brahimi Y.,2013/14
+OP00262,FC Barcelona,Neymar,2013/14 2014/15 2015/16 2016/17
+OP00263,Athletic Bilbao,Susaeta M.,2013/14
+OP00264,Villarreal CF,Perbet J.,2013/14
+OP00265,FC Barcelona,Xavi,2013/14
+OP00266,Rayo Vallecano,Castillo N.,2013/14
+OP00267,Athletic Bilbao,Ibai,2013/14
+OP00267,CD Alavés,Ibai,2017/18 2018/19
+OP00268,Málaga CF,Duda,2013/14 2014/15 2015/16
+OP00269,Rayo Vallecano,Larrivey J.,2013/14
+OP00270,Elche,Coro,2013/14
+OP00271,Granada CF,Rico F.,2013/14 2014/15
+OP00272,Atlético Madrid,Gameiro K.,2016/17 2017/18
+OP00272,Sevilla FC,Gameiro K.,2013/14 2014/15 2015/16
+OP00272,Valencia CF,Gameiro K.,2019/20
+OP00273,Sevilla FC,Bacca C.,2013/14 2014/15
+OP00273,Villarreal CF,Bacca C.,2017/18 2018/19
+OP00274,RC Celta,Nolito,2013/14 2014/15 2015/16 2019/20
+OP00274,Sevilla FC,Nolito,2017/18
+OP00275,Elche,Suarez D.,2013/14
+OP00276,Málaga CF,Amrabat N.,2013/14 2014/15 2015/16
+OP00277,Real Valladolid,Guerra J.,2013/14
+OP00278,UD Almería,Vidal A.,2013/14
+OP00280,Getafe CF,Marica C.,2013/14
+OP00281,Málaga CF,Luis Alberto,2014/15
+OP00282,Deportivo La Coruña,Cuenca I.,2014/15
+OP00283,Deportivo La Coruña,Medunjanin H.,2014/15
+OP00284,Valencia CF,Rodrigo,2014/15 2017/18 2018/19
+OP00285,Athletic Bilbao,Garcia R.,2016/17 2017/18 2018/19 2019/20 2020/21 2021/22
+OP00285,Atlético Madrid,Garcia R.,2014/15
+OP00286,Getafe CF,Antunes V.,2017/18
+OP00286,Málaga CF,Antunes V.,2014/15
+OP00287,Eibar,Arruabarrena M.,2014/15
+OP00288,Córdoba,Cartabia F.,2014/15
+OP00289,Elche,Jonathas,2014/15
+OP00290,Elche,Lomban D.,2014/15
+OP00291,Deportivo La Coruña,Cavaleiro I.,2014/15
+OP00292,Eibar,Orellana F.,2018/19 2019/20
+OP00292,RC Celta,Orellana F.,2014/15 2015/16
+OP00292,Real Valladolid,Orellana F.,2020/21
+OP00293,Atlético Madrid,Mandzukic M.,2014/15
+OP00294,Deportivo La Coruña,Fajr F.,2016/17
+OP00294,Elche,Fajr F.,2014/15
+OP00294,Getafe CF,Fajr F.,2017/18
+OP00295,CA Osasuna,Garcia R.,2019/20 2020/21 2021/22
+OP00295,Levante UD,Garcia R.,2014/15
+OP00296,Córdoba,Ghilas N.,2014/15
+OP00297,Real Madrid,Bale G.,2014/15 2017/18 2018/19
+OP00298,Deportivo La Coruña,Borges C.,2014/15 2016/17
+OP00299,Getafe CF,Vazquez A.,2014/15 2015/16
+OP00300,CD Alavés,Perez L.,2019/20 2020/21
+OP00300,Deportivo La Coruña,Perez L.,2014/15 2015/16 2016/17 2017/18
+OP00301,Villarreal CF,Uche I.,2014/15
+OP00302,RC Celta,Mina S.,2014/15 2020/21 2021/22
+OP00302,Valencia CF,Mina S.,2017/18
+OP00303,Elche,Niguez A.,2014/15
+OP00304,Eibar,Berjon S.,2015/16
+OP00305,Espanyol Barcelona,Moreno G.,2015/16 2016/17 2017/18
+OP00305,Villarreal CF,Moreno G.,2018/19 2019/20 2020/21 2021/22 2022/23 2023/24 2024/25
+OP00306,Atlético Madrid,Griezmann A.,2015/16 2016/17 2017/18 2018/19 2023/24 2024/25
+OP00306,FC Barcelona,Griezmann A.,2020/21
+OP00308,Sevilla FC,Konoplyanka E.,2015/16
+OP00309,Valencia CF,Alcacer P.,2015/16
+OP00309,Villarreal CF,Alcacer P.,2020/21
+OP00310,Atlético Madrid,Suarez L.,2020/21 2021/22
+OP00310,FC Barcelona,Suarez L.,2015/16 2017/18 2018/19 2019/20
+OP00312,Málaga CF,Jony,2016/17
+OP00312,Sporting Gijón,Jony,2015/16
+OP00313,Eibar,Leon P.,2016/17
+OP00313,Getafe CF,Leon P.,2015/16
+OP00314,Eibar,Baston B.,2015/16
+OP00314,Málaga CF,Baston B.,2017/18
+OP00315,Real Betis,Sanabria A.,2018/19
+OP00315,Sporting Gijón,Sanabria A.,2015/16
+OP00316,RC Celta,Guidetti J.,2015/16 2016/17
+OP00317,Málaga CF,Cop D.,2015/16
+OP00317,Sporting Gijón,Cop D.,2016/17
+OP00319,Sevilla FC,Sarabia P.,2016/17 2017/18 2018/19
+OP00320,CA Osasuna,Torres R.,2016/17 2019/20 2020/21 2021/22
+OP00321,Granada CF,Ponce E.,2016/17
+OP00322,Villarreal CF,Alexandre Pato,2016/17
+OP00323,Real Betis,Willian Jose,2021/22 2022/23
+OP00323,Real Sociedad,Willian Jose,2016/17 2017/18 2018/19 2020/21
+OP00324,Leganés,Szymanowski A.,2016/17 2017/18
+OP00325,Villarreal CF,Sansone N.,2016/17 2017/18
+OP00326,CD Alavés,Santos C.,2016/17
+OP00327,Málaga CF,Santos M.,2016/17
+OP00328,Sevilla FC,Ben Yedder W.,2016/17 2018/19
+OP00329,Deportivo La Coruña,Babel R.,2016/17
+OP00330,Leganés,Guerrero M.,2016/17 2017/18 2019/20
+OP00331,Sevilla FC,Iborra V.,2016/17
+OP00332,Eibar,Adrian,2016/17
+OP00332,Málaga CF,Adrian,2017/18
+OP00333,CD Alavés,Mendez E.,2016/17
+OP00334,Sevilla FC,Nasri S.,2016/17
+OP00335,CD Alavés,Garcia M.,2016/17 2017/18
+OP00336,Sporting Gijón,Gomez M.,2016/17
+OP00336,Villarreal CF,Gomez M.,2020/21
+OP00337,Sevilla FC,Jovetic S.,2016/17
+OP00338,Deportivo La Coruña,Colak E.,2016/17
+OP00339,Espanyol Barcelona,Piatti P.,2016/17 2017/18
+OP00340,Sporting Gijón,Traore L.,2016/17
+OP00341,UD Las Palmas,Jese,2016/17
+OP00342,CA Osasuna,Leon S.,2016/17
+OP00342,Real Betis,Leon S.,2017/18
+OP00342,Real Valladolid,Leon S.,2022/23
+OP00343,Atlético Madrid,Carrasco Y.,2016/17 2021/22 2022/23
+OP00344,Atlético Madrid,Partey T.,2016/17
+OP00345,Leganés,Luciano,2016/17
+OP00346,Valencia CF,Nani,2016/17
+OP00347,FC Barcelona,Mascherano J.,2016/17
+OP00348,Málaga CF,Ramirez S.,2016/17
+OP00348,Real Valladolid,Ramirez S.,2019/20
+OP00348,UD Las Palmas,Ramirez S.,2023/24 2024/25
+OP00349,Eibar,Recio,2020/21
+OP00349,Málaga CF,Recio,2016/17 2017/18
+OP00350,Deportivo La Coruña,Andone F.,2017/18
+OP00351,Levante UD,Morales J.,2017/18 2018/19 2020/21 2021/22
+OP00352,Levante UD,Lopez I.,2017/18
+OP00353,Girona,Granell A.,2017/18
+OP00354,Villarreal CF,Bakambu C.,2017/18
+OP00355,Girona,Benitez A.,2017/18
+OP00356,Villarreal CF,Trigueros M.,2017/18 2019/20
+OP00357,CD Alavés,Joan Jordan,2024/25
+OP00357,Eibar,Joan Jordan,2017/18
+OP00358,CD Alavés,Jonathan Calleri,2018/19
+OP00358,UD Las Palmas,Jonathan Calleri,2017/18
+OP00359,Levante UD,Marti R.,2017/18 2018/19 2019/20 2020/21 2021/22
+OP00360,Leganés,Gabriel Pires,2017/18
+OP00361,Real Madrid,Benzema K.,2017/18 2018/19 2019/20 2020/21 2021/22 2022/23
+OP00362,Málaga CF,En Nesyri Y.,2017/18
+OP00362,Sevilla FC,En Nesyri Y.,2021/22 2023/24
+OP00363,Getafe CF,Rodriguez A.,2017/18 2019/20 2020/21
+OP00364,Getafe CF,Portillo F.,2017/18
+OP00365,Getafe CF,Remy L.,2017/18
+OP00366,Espanyol Barcelona,Embarba A.,2019/20
+OP00366,Rayo Vallecano,Embarba A.,2018/19
+OP00366,UD Almería,Embarba A.,2022/23 2023/24
+OP00367,Leganés,Carrillo G.,2018/19
+OP00368,Espanyol Barcelona,Leo Baptistao,2018/19
+OP00369,Rayo Vallecano,Trejo O.,2018/19 2021/22 2022/23
+OP00370,Rayo Vallecano,Kakuta G.,2018/19
+OP00371,Huesca,Melero G.,2018/19
+OP00371,Levante UD,Melero G.,2019/20 2021/22
+OP00371,UD Almería,Melero G.,2022/23
+OP00372,Real Sociedad,Oyarzabal M.,2018/19 2019/20 2020/21 2021/22 2022/23 2023/24 2024/25
+OP00373,Leganés,Gumbau G.,2018/19
+OP00374,Girona,Portu,2018/19
+OP00374,Real Sociedad,Portu,2019/20 2021/22
+OP00375,Real Betis,Lo Celso G.,2018/19 2024/25
+OP00376,Huesca,Cucho Hernandez,2018/19
+OP00377,RC Celta,Gomez M.,2018/19
+OP00377,Valencia CF,Gomez M.,2019/20
+OP00378,Villarreal CF,Toko Ekambi K.,2018/19
+OP00379,Getafe CF,Mata J.,2018/19 2019/20 2020/21
+OP00380,Real Betis,Canales S.,2018/19 2019/20 2020/21 2022/23
+OP00381,Sevilla FC,Promes Q.,2018/19
+OP00382,Espanyol Barcelona,Iglesias B.,2018/19
+OP00382,Real Betis,Iglesias B.,2020/21 2021/22 2022/23
+OP00383,RC Celta,Mendez B.,2018/19 2020/21
+OP00384,Rayo Vallecano,Guardiola S.,2021/22
+OP00384,Real Valladolid,Guardiola S.,2018/19 2019/20 2020/21
+OP00385,Atlético Madrid,Niguez S.,2018/19 2019/20 2020/21
+OP00386,Cádiz CF,Alcaraz R.,2022/23 2023/24
+OP00386,Real Valladolid,Alcaraz R.,2018/19
+OP00387,CA Osasuna,Avila C.,2021/22 2022/23
+OP00387,Huesca,Avila C.,2018/19
+OP00388,Real Valladolid,Verde D.,2018/19
+OP00389,Getafe CF,Unal E.,2020/21 2021/22 2022/23
+OP00389,Real Valladolid,Unal E.,2018/19 2019/20
+OP00390,Huesca,Gallar A.,2018/19
+OP00391,Huesca,Juanpi,2018/19
+OP00393,Atlético Madrid,Morata A.,2019/20 2023/24
+OP00394,RC Celta,Suarez D.,2019/20
+OP00395,RCD Mallorca,Prats A.,2019/20 2024/25
+OP00396,Granada CF,Vadillo A.,2019/20
+OP00397,Cádiz CF,Machis D.,2023/24
+OP00397,Granada CF,Machis D.,2019/20 2020/21
+OP00398,FC Barcelona,Braithwaite M.,2020/21
+OP00398,Leganés,Braithwaite M.,2019/20
+OP00399,RCD Mallorca,Junior L.,2019/20
+OP00400,Espanyol Barcelona,Roca M.,2019/20
+OP00401,CA Osasuna,Villar J.,2019/20
+OP00402,RCD Mallorca,Rodriguez D.,2019/20
+OP00403,Athletic Bilbao,Williams I.,2019/20 2020/21 2021/22 2022/23
+OP00404,Espanyol Barcelona,de Tomas R.,2019/20 2021/22
+OP00404,Rayo Vallecano,de Tomas R.,2022/23 2023/24
+OP00405,Sevilla FC,Ocampos L.,2019/20 2020/21 2022/23 2023/24
+OP00406,Real Betis,Fekir N.,2019/20 2020/21 2022/23
+OP00407,Leganés,Rodriguez O.,2019/20
+OP00408,CD Alavés,Joselu,2019/20 2020/21 2021/22
+OP00408,Espanyol Barcelona,Joselu,2022/23
+OP00408,Real Madrid,Joselu,2023/24
+OP00409,CA Osasuna,Budimir A.,2021/22 2023/24 2024/25
+OP00409,RCD Mallorca,Budimir A.,2019/20
+OP00410,Granada CF,Fernandez C.,2019/20
+OP00410,Real Sociedad,Fernandez C.,2023/24
+OP00411,Leganés,Perez R.,2019/20
+OP00412,Eibar,Exposito,2019/20 2020/21
+OP00413,Eibar,De Blasis P.,2019/20
+OP00414,Real Sociedad,Januzaj A.,2020/21 2021/22
+OP00415,Eibar,Burgos E.,2020/21
+OP00416,Real Valladolid,Rubio W.,2020/21
+OP00417,Granada CF,Montoro A.,2020/21
+OP00418,Atlético Madrid,Joao Felix,2020/21
+OP00419,Valencia CF,Soler C.,2020/21 2021/22 2022/23
+OP00420,Elche,Fidel,2020/21 2021/22 2022/23
+OP00421,Levante UD,Campana J.,2020/21 2021/22
+OP00422,Eibar,Enrich S.,2020/21
+OP00423,Athletic Bilbao,Kodro K.,2020/21
+OP00424,Huesca,Ontiveros J.,2020/21
+OP00425,Eibar,Dmitrovic M.,2020/21
+OP00426,Real Valladolid,Mesa R.,2020/21
+OP00427,Huesca,Mir R.,2020/21
+OP00428,Cádiz CF,Fernandez A.,2020/21 2021/22 2022/23
+OP00429,Valencia CF,Wass D.,2020/21
+OP00430,Real Sociedad,Isak A.,2020/21 2021/22
+OP00431,Cádiz CF,Saponjic I.,2020/21
+OP00432,Cádiz CF,Jose Mari,2020/21
+OP00433,CA Osasuna,Garcia K.,2021/22 2022/23
+OP00433,CD Alavés,Garcia K.,2023/24 2024/25
+OP00435,Getafe CF,Milla L.,2024/25
+OP00435,Granada CF,Milla L.,2021/22
+OP00436,FC Barcelona,Depay M.,2021/22
+OP00437,Athletic Bilbao,Berenguer A.,2021/22 2023/24 2024/25
+OP00438,Levante UD,Bardhi E.,2021/22
+OP00439,Granada CF,Suarez L.,2021/22
+OP00439,UD Almería,Suarez L.,2023/24
+OP00440,FC Barcelona,Coutinho,2021/22
+OP00441,Valencia CF,Guedes G.,2021/22
+OP00442,RCD Mallorca,Olivan B.,2021/22
+OP00443,Real Madrid,Modric L.,2021/22 2022/23
+OP00444,RCD Mallorca,Muriqi V.,2021/22 2022/23 2023/24 2024/25
+OP00445,Getafe CF,Mayoral B.,2021/22 2022/23 2023/24 2024/25
+OP00446,Villarreal CF,Danjuma A.,2021/22 2022/23
+OP00447,Athletic Bilbao,Zarraga O.,2021/22
+OP00448,FC Barcelona,Torres F.,2021/22 2022/23
+OP00449,CA Osasuna,Oroz A.,2022/23 2023/24 2024/25
+OP00450,Real Madrid,Hazard E.,2022/23
+OP00451,Real Sociedad,Merino M.,2022/23
+OP00452,Girona,Saiz S.,2022/23
+OP00453,Athletic Bilbao,Sancet O.,2022/23 2023/24 2024/25
+OP00454,Athletic Bilbao,Vesga M.,2022/23 2023/24 2024/25
+OP00455,Valencia CF,Cavani E.,2022/23
+OP00456,Elche,Milla P.,2022/23
+OP00457,Real Madrid,Rodrygo,2022/23 2023/24
+OP00458,Valencia CF,Gaya J.,2022/23
+OP00459,Rayo Vallecano,Palazon I.,2022/23 2023/24
+OP00460,Elche,Boye L.,2022/23
+OP00461,FC Barcelona,Lewandowski R.,2022/23 2023/24 2024/25
+OP00462,Valencia CF,Guillamon H.,2022/23
+OP00463,Girona,Castellanos T.,2022/23
+OP00464,UD Almería,Ramazani L.,2022/23
+OP00465,Real Madrid,Asensio M.,2022/23
+OP00466,Valencia CF,Duro H.,2022/23 2024/25
+OP00467,Valencia CF,Kluivert J.,2022/23
+OP00468,RCD Mallorca,Larin C.,2024/25
+OP00468,Real Valladolid,Larin C.,2022/23
+OP00469,Cádiz CF,Bongonda T.,2022/23
+OP00470,Rayo Vallecano,Nteka R.,2023/24
+OP00471,Valencia CF,Pepelu,2023/24 2024/25
+OP00472,Granada CF,Uzuni M.,2023/24
+OP00473,Girona,Dovbyk A.,2023/24
+OP00474,Granada CF,Puertas A.,2023/24
+OP00475,Granada CF,Zaragoza B.,2023/24
+OP00476,UD Las Palmas,Cardona M.,2023/24
+OP00477,UD Las Palmas,Munir El Haddadi,2023/24
+OP00478,Rayo Vallecano,Bebe,2023/24
+OP00479,CD Alavés,Hagi I.,2023/24
+OP00480,Getafe CF,Greenwood M.,2023/24
+OP00481,Athletic Bilbao,Guruzeta G.,2023/24
+OP00482,CD Alavés,Rioja L.,2023/24
+OP00482,Valencia CF,Rioja L.,2024/25
+OP00483,FC Barcelona,Gundogan I.,2023/24
+OP00484,Real Madrid,Bellingham J.,2023/24 2024/25
+OP00485,Atlético Madrid,Correa A.,2023/24
+OP00486,Real Sociedad,Andre Silva,2023/24
+OP00487,Villarreal CF,Baena A.,2023/24 2024/25
+OP00488,Real Madrid,Vinicius Junior,2023/24 2024/25
+OP00489,FC Barcelona,Raphinha,2023/24 2024/25
+OP00490,Real Betis,Ezzalzouli A.,2023/24 2024/25
+OP00491,Valencia CF,Mari A.,2023/24
+OP00492,CD Alavés,Simeone G.,2023/24
+OP00493,Leganés,Raba D.,2024/25
+OP00494,CD Alavés,Villalibre A.,2024/25
+OP00495,Real Madrid,Mbappe K.,2024/25
+OP00496,Girona,Ruiz A.,2024/25
+OP00497,CD Alavés,Romero L.,2024/25
+OP00498,Espanyol Barcelona,Puado J.,2024/25
+OP00499,Sevilla FC,Lukebakio D.,2024/25
+OP00500,Athletic Bilbao,Herrera A.,2024/25
+OP00501,Real Valladolid,Sylla M.,2024/25
+OP00502,Real Valladolid,Amallah S.,2024/25
+OP00503,Getafe CF,Arambarri M.,2024/25
+OP00504,Leganés,de la Fuente M.,2024/25
+OP00505,UD Las Palmas,Silva F.,2024/25
+OP00506,CD Alavés,Guridi J.,2024/25
+OP00507,Villarreal CF,Barry T.,2024/25
+OP00508,Sevilla FC,Romero I.,2024/25
+OP00509,Atlético Madrid,Alvarez J.,2024/25
+OP00510,RC Celta,Alonso M.,2024/25
+OP00511,Atlético Madrid,Sorloth A.,2024/25
+OP00512,FC Barcelona,Olmo D.,2024/25
+OP00514,Sevilla FC,Gudelj N.,2024/25
+OP00515,CD Alavés,Vicente C.,2024/25

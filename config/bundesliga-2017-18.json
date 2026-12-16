@@ -1,0 +1,109 @@
+{
+  "competition": "Bundesliga",
+  "season": "2017/18",
+  "competition_id": 426,
+  "season_id": 181137,
+  "archive": "Germany",
+  "timezone": "Europe/Berlin",
+  "schoch": "deutschland_bundesliga-2017-2018.json",
+  "sha256": "119c7f740b0a46de6f87c461fb8083182da80b0edba11bf84367c9cb808af22b",
+  "teams": {
+    "1-fc-koln": 2463,
+    "1-fsv-mainz-05": 2460,
+    "bayer-leverkusen": 2446,
+    "bayern-munchen": 2444,
+    "borussia-dortmund": 2447,
+    "borussia-monchengladbach": 2454,
+    "eintracht-frankfurt": 2462,
+    "fc-augsburg": 2481,
+    "fc-schalke-04": 2449,
+    "hamburg": 2450,
+    "hannover-96": 2455,
+    "hertha-bsc": 2457,
+    "rb-leipzig": 2975,
+    "sc-freiburg": 2453,
+    "tsg-hoffenheim": 2482,
+    "vfb-stuttgart": 2445,
+    "vfl-wolfsburg": 2451,
+    "werder-bremen": 2443
+  },
+  "takers": {
+    "Akolo C.": 328131,
+    "Alario L.": 86489,
+    "Arnold M.": 14938,
+    "Aubameyang P.": 25867,
+    "Augustin J.": 279780,
+    "Bentaleb N.": 144766,
+    "Brosinski D.": 15399,
+    "Caligiuri D.": 14989,
+    "De Blasis P.": 86517,
+    "Demirbay K.": 221333,
+    "Di Santo F.": 8628,
+    "Finnbogason A.": 37948,
+    "Forsberg E.": 51132,
+    "Fullkrug N.": 14705,
+    "Ginczek D.": 14845,
+    "Gnabry S.": 134397,
+    "Gomez M.": 14731,
+    "Goretzka L.": 134387,
+    "Gregoritsch M.": 65180,
+    "Guirassy S.": 263490,
+    "Gunter C.": 216074,
+    "Haberer J.": 15487,
+    "Haller S.": 25512,
+    "Harit A.": 372915,
+    "Hazard T.": 25622,
+    "Hunt A.": 14706,
+    "Ibisevic V.": 14762,
+    "Jonathas": 20728,
+    "Kalou S.": 7904,
+    "Kostic F.": 127796,
+    "Kramaric A.": 69411,
+    "Lewandowski R.": 14817,
+    "Niederlechner F.": 15503,
+    "Petersen N.": 14734,
+    "Raffael": 15107,
+    "Reus M.": 15024,
+    "Robben A.": 14727,
+    "Salihovic S.": 15812,
+    "Schurrle A.": 14789,
+    "Selke D.": 134399,
+    "Terodde S.": 16094,
+    "Verhaegh P.": 15775,
+    "Wagner S.": 15085,
+    "Wendell": 40657,
+    "Werner T.": 173214,
+    "Wood B.": 15232
+  },
+  "expected": {
+    "matches": 306,
+    "attempts": 93,
+    "goals": 68
+  },
+  "excluded_matches": {
+    "0": [
+      "2018-05-21",
+      "holstein-kiel",
+      "vfl-wolfsburg"
+    ],
+    "1": [
+      "2018-05-17",
+      "vfl-wolfsburg",
+      "holstein-kiel"
+    ]
+  },
+  "adjudications": {
+    "224291816": {
+      "original": 388267,
+      "taker": 40657,
+      "reason": "El penalti fue de Wendell. Bailey marcó el primer gol en juego.",
+      "url": "https://www.mainz05.de/news/05er-unterliegen-bayer-leverkusen"
+    },
+    "196253975": {
+      "original": 15812,
+      "foot": "left",
+      "reason": "La etiqueta 403 de Wyscout no identifica pie. El registro del tiro señala izquierda.",
+      "url": "https://badb.info/football/germany/bundesliga/mainz-05-vs-hamburger-sv-2017-10-14-understat-8328"
+    }
+  }
+}

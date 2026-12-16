@@ -1,0 +1,9 @@
+fuente,version,unidad,cantidad,licencia_declarada,decision,url
+Schoch,6ba5e7e,incidencias_candidatas,17171,ODC-By-1.0,validar_resultado_y_procedencia,https://github.com/schochastics/football-data/tree/6ba5e7e8f8657b6ccdeb0e89778765423f8d5aaf/data/goals_time2
+Pappalardo_Massucco,v1,eventos_con_zona,658,CC-BY-4.0,atribuir_y_validar_perspectiva,https://doi.org/10.6084/m9.figshare.7770599.v1
+Jurisoo,ca84241,goles_penalti,3266,CC0-1.0,solo_goles,https://github.com/martj42/international_results/blob/ca84241bb3eed854a1956a2fab442fe4daad40dd/goalscorers.csv
+Jurisoo,ca84241,partidos_con_tanda,734,CC0-1.0,indice_sin_tiros,https://github.com/martj42/international_results/blob/ca84241bb3eed854a1956a2fab442fe4daad40dd/shootouts.csv
+Fjelstul,35a8667,tiros_tanda,396,CC-BY-SA-4.0,coleccion_separada,https://github.com/jfjelstul/worldcup/blob/35a8667f518b07469182ae16d35574dd0e7a00fb/data-csv/penalty_kicks.csv
+Fjelstul,35a8667,goles_penalti,292,CC-BY-SA-4.0,coleccion_separada,https://github.com/jfjelstul/worldcup/blob/35a8667f518b07469182ae16d35574dd0e7a00fb/data-csv/goals.csv
+footballpenaltiesBL,1.0.0,ejecuciones,4599,GPL-2_o_GPL-3_paquete,confirmar_datos,https://cran.r-project.org/package=footballpenaltiesBL
+Landeros,2020,registros_con_lado_portero,279,desconocida,no_redistribuir,https://www.kaggle.com/datasets/pablollanderos33/world-cup-penalty-shootouts

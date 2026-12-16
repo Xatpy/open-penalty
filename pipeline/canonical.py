@@ -1,0 +1,539 @@
+"""Additive canonical v2 migration, fixture/person reconciliation, and field-level provenance (E2: OP-02.01 to OP-02.08, OP-02.12)."""
+import argparse
+import csv
+import hashlib
+import json
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+
+from .keepers import MatchClock
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_DB = ROOT / "data/open-penalty.sqlite"
+SCHEMA_V2 = Path(__file__).with_name("schema_v2.sql")
+
+COMPETITION_META = {
+    "LaLiga": ("es-primera-m", "España", "male", "club_league", "Europe/Madrid"),
+    "Premier League": ("en-premier-m", "Inglaterra", "male", "club_league", "Europe/London"),
+    "Bundesliga": ("de-bundesliga-m", "Alemania", "male", "club_league", "Europe/Berlin"),
+    "Serie A": ("it-serie-a-m", "Italia", "male", "club_league", "Europe/Rome"),
+    "Ligue 1": ("fr-ligue-1-m", "Francia", "male", "club_league", "Europe/Paris"),
+}
+
+
+def _stable_id(prefix: str, *parts) -> str:
+    payload = "|".join(str(p) for p in parts).encode("utf-8")
+    return f"{prefix}:{hashlib.sha256(payload).hexdigest()[:16]}"
+
+
+def drop_canonical_v2(db: sqlite3.Connection) -> None:
+    """Cleanly remove v2 objects for rollback or idempotent rebuild without touching v1 tables/views (OP-02.12)."""
+    for view in ("v2_attempts_view", "v2_review_summary"):
+        db.execute(f"DROP VIEW IF EXISTS {view}")
+    for table in (
+        "v2_review_items",
+        "v2_field_observations",
+        "v2_legacy_keys",
+        "v2_executions",
+        "v2_awards",
+        "v2_person_external_ids",
+        "v2_person_roles",
+        "v2_people",
+        "v2_fixture_sources",
+        "v2_fixtures",
+        "v2_team_aliases",
+        "v2_teams",
+        "v2_editions",
+        "v2_competitions",
+    ):
+        db.execute(f"DROP TABLE IF EXISTS {table}")
+
+
+def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
+    """Populate additive v2_* canonical tables from v1 tables + versioned keeper configs (idempotent)."""
+    drop_canonical_v2(db)
+    db.executescript(SCHEMA_V2.read_text(encoding="utf-8"))
+
+    # 1. Competitions & Editions
+    spain_cfg = json.loads((root / "config/history/spain.json").read_text(encoding="utf-8"))
+    laliga_pilot_cfg = json.loads((root / "config/laliga-2017-18.json").read_text(encoding="utf-8"))
+
+    for comp_name, (cid, country, gender, kind, tz) in COMPETITION_META.items():
+        db.execute(
+            "INSERT INTO v2_competitions VALUES (?,?,?,?,?)",
+            (cid, comp_name, country, gender, kind),
+        )
+
+    editions_map: dict[tuple[str, str], str] = {}
+
+    def _ensure_edition(comp_name: str, season: str, expected_matches: int | None = None) -> str:
+        key = (comp_name, season)
+        if key in editions_map:
+            return editions_map[key]
+        cid, _, _, _, tz = COMPETITION_META[comp_name]
+        eid = f"{cid}:{season.replace('/', '-')}"
+        db.execute(
+            "INSERT INTO v2_editions VALUES (?,?,?,?,?)",
+            (eid, cid, season, tz, expected_matches),
+        )
+        editions_map[key] = eid
+        return eid
+
+    for (season,) in db.execute("SELECT season FROM es_seasons ORDER BY season"):
+        _ensure_edition("LaLiga", season, 380)
+
+    for comp, season, expected_m in db.execute("""
+        SELECT d.competition, d.season, count(m.id)
+        FROM editions d JOIN matches m ON m.edition_id=d.id
+        GROUP BY d.id ORDER BY d.competition, d.season
+    """):
+        _ensure_edition(comp, season, expected_m)
+
+    # 2. Teams & Aliases (unifying Spanish Schoch canonical names with Wyscout teamIds)
+    teams_by_name: dict[tuple[str, str], str] = {}
+    wy_team_to_v2: dict[int, str] = {}
+
+    def _ensure_team(country: str, name: str) -> str:
+        key = (country, name)
+        if key in teams_by_name:
+            return teams_by_name[key]
+        tid = _stable_id("team", country, name)
+        db.execute("INSERT INTO v2_teams VALUES (?,?,?,?)", (tid, name, country, "club"))
+        teams_by_name[key] = tid
+        return tid
+
+    # Load all 42 Spanish clubs from config/history/spain.json
+    slug_to_es_team_id: dict[str, str] = {}
+    for slug, es_name in sorted(spain_cfg["teams"].items()):
+        tid = _ensure_team("España", es_name)
+        slug_to_es_team_id[slug] = tid
+        db.execute(
+            "INSERT OR IGNORE INTO v2_team_aliases VALUES (?,?,?,?,?)",
+            ("schoch_es", slug, tid, "2000/01", "2024/25"),
+        )
+        db.execute(
+            "INSERT OR IGNORE INTO v2_team_aliases VALUES (?,?,?,?,?)",
+            ("laliga_name", es_name, tid, "2000/01", "2024/25"),
+        )
+
+    # Map LaLiga 2017/18 Wyscout teamIds to the exact Spanish canonical teams (shared slugs!)
+    for slug, wy_tid in sorted(laliga_pilot_cfg["teams"].items()):
+        tid = slug_to_es_team_id[slug]
+        wy_team_to_v2[int(wy_tid)] = tid
+        db.execute(
+            "INSERT OR IGNORE INTO v2_team_aliases VALUES (?,?,?,?,?)",
+            ("wyscout", str(wy_tid), tid, "2017/18", "2017/18"),
+        )
+
+    # Remaining teams from the other 4 pilot leagues
+    for wy_tid, name, comp in db.execute("""
+        SELECT DISTINCT t.id, t.name, d.competition
+        FROM teams t
+        JOIN matches m ON m.home_id=t.id OR m.away_id=t.id
+        JOIN editions d ON d.id=m.edition_id
+        ORDER BY t.id
+    """):
+        if wy_tid in wy_team_to_v2:
+            continue
+        country = COMPETITION_META[comp][1]
+        tid = _ensure_team(country, name)
+        wy_team_to_v2[wy_tid] = tid
+        db.execute(
+            "INSERT OR IGNORE INTO v2_team_aliases VALUES (?,?,?,?,?)",
+            ("wyscout", str(wy_tid), tid, "2017/18", "2017/18"),
+        )
+
+    # 3. Fixtures: reconcile 9,500 Spanish fixtures + 1,826 5-league fixtures -> 10,946 unique fixtures (OP-02.02)
+    es_fixture_map: dict[tuple[str, int], str] = {}
+    wy_match_to_fixture: dict[int, str] = {}
+
+    for season, gidx, ldate, home, away, hg, ag, has_ev, sc_comp, corr_url in db.execute("""
+        SELECT season, game_idx, local_date, home, away, home_goals, away_goals, has_events, score_complete, correction_url
+        FROM es_fixtures ORDER BY season, game_idx
+    """):
+        ed_id = editions_map[("LaLiga", season)]
+        htid = teams_by_name[("España", home)]
+        atid = teams_by_name[("España", away)]
+        fid = _stable_id("fix", ed_id, ldate, htid, atid)
+        db.execute(
+            "INSERT INTO v2_fixtures VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (fid, ed_id, ldate, htid, atid, hg, ag, "played", has_ev, sc_comp, corr_url),
+        )
+        db.execute(
+            "INSERT INTO v2_fixture_sources VALUES (?,?,?)",
+            (fid, "schoch_es", f"{season}:{gidx}"),
+        )
+        es_fixture_map[(season, gidx)] = fid
+
+    for mid, comp, season, ldate, hid, aid, hg, ag, sidx in db.execute("""
+        SELECT m.id, d.competition, d.season, m.local_date, m.home_id, m.away_id, m.home_goals, m.away_goals, m.schoch_index
+        FROM matches m JOIN editions d ON d.id=m.edition_id
+        ORDER BY m.id
+    """):
+        ed_id = editions_map[(comp, season)]
+        htid = wy_team_to_v2[hid]
+        atid = wy_team_to_v2[aid]
+        if comp == "LaLiga" and (season, sidx) in es_fixture_map:
+            fid = es_fixture_map[(season, sidx)]
+        else:
+            fid = _stable_id("fix", ed_id, ldate, htid, atid)
+            db.execute(
+                "INSERT INTO v2_fixtures VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                (fid, ed_id, ldate, htid, atid, hg, ag, "played", 1, 1, None),
+            )
+        db.execute(
+            "INSERT INTO v2_fixture_sources VALUES (?,?,?)",
+            (fid, "wyscout", str(mid)),
+        )
+        wy_match_to_fixture[mid] = fid
+
+    # 4. People shared across taker and keeper roles (preserving OP00001..OP00515 + adding keepers.csv OP00516..OP00533, OP-02.03)
+    wy_person_to_v2: dict[int, str] = {}
+    people_roles: dict[str, set[str]] = {}
+
+    def _add_person(pid: str, name: str, wy_id: int | None, role_tag: str):
+        existing = db.execute("SELECT person_id, primary_role FROM v2_people WHERE person_id=?", (pid,)).fetchone()
+        if existing is None:
+            db.execute("INSERT INTO v2_people VALUES (?,?,?,?)", (pid, name, wy_id, role_tag))
+            people_roles[pid] = set()
+        if wy_id is not None:
+            wy_person_to_v2[wy_id] = pid
+            db.execute("INSERT OR IGNORE INTO v2_person_external_ids VALUES (?,?,?)", ("wyscout", str(wy_id), pid))
+
+    def _grant_role(pid: str, role: str):
+        db.execute("INSERT OR IGNORE INTO v2_person_roles VALUES (?,?)", (pid, role))
+        people_roles.setdefault(pid, set()).add(role)
+        roles = people_roles[pid]
+        if "taker" in roles and ("keeper" in roles or "emergency_keeper" in roles):
+            db.execute("UPDATE v2_people SET primary_role='both' WHERE person_id=?", (pid,))
+        elif "keeper" in roles or "emergency_keeper" in roles:
+            db.execute("UPDATE v2_people SET primary_role='GK' WHERE person_id=?", (pid,))
+
+    # Preserve all 515 existing OP Spanish takers
+    for pid, name, wy_id in db.execute("SELECT person_id, display_name, wyscout_id FROM es_people ORDER BY person_id"):
+        _add_person(pid, name, wy_id, "taker")
+        _grant_role(pid, "taker")
+
+    # Add persistent Spanish keepers from config/history/keepers.csv (OP00516+)
+    keepers_csv = root / "config/history/keepers.csv"
+    if keepers_csv.exists():
+        with keepers_csv.open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                wy_id = int(row["wyscout_id"]) if row["wyscout_id"] else None
+                # If this wyscout_id already exists as a taker, share the same OP ID (D03)
+                pid = wy_person_to_v2.get(wy_id, row["person_id"]) if wy_id else row["person_id"]
+                _add_person(pid, row["display_name"], wy_id, "GK")
+                _grant_role(pid, "keeper")
+
+    # Add remaining Wyscout players (other 4 leagues takers & keepers) without duplicating anyone
+    for wy_id, name in db.execute("SELECT id, name FROM players ORDER BY id"):
+        if wy_id in wy_person_to_v2:
+            continue
+        pid = f"wy:player:{wy_id}"
+        _add_person(pid, name, wy_id, "unknown")
+
+    # Load verified 2018/19 sample keeper resolutions (config/history/keepers_2018_19_sample.csv)
+    sample_keepers_by_key: dict[str, dict] = {}
+    sample_k_path = root / "config/history/keepers_2018_19_sample.csv"
+    if sample_k_path.exists():
+        with sample_k_path.open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                sample_keepers_by_key[row["event_key"]] = row
+
+    # 5. Awards, Executions, Legacy Keys, Field Observations & Review Queue (OP-02.04 to OP-02.08)
+    obs_counter = 0
+
+    def _add_obs(exec_id: str, field: str, source_id: str, raw_val, norm_val,
+                 method: str, perspective: str | None = None, url: str | None = None, status: str = "active"):
+        nonlocal obs_counter
+        obs_counter += 1
+        oid = f"obs:{obs_counter:06d}"
+        db.execute(
+            "INSERT INTO v2_field_observations VALUES (?,?,?,?,?,?,?,?,?,?)",
+            (oid, exec_id, field, source_id,
+             None if raw_val is None else str(raw_val),
+             None if norm_val is None else str(norm_val),
+             perspective, method, url, status),
+        )
+
+    def _add_review(exec_id: str, severity: str, category: str, reason: str):
+        db.execute(
+            "INSERT OR IGNORE INTO v2_review_items (execution_id, severity, category, reason) VALUES (?,?,?,?)",
+            (exec_id, severity, category, reason),
+        )
+
+    # 5a. Load all 2,392 Spanish records (including the 113 paired with 2017/18 Wyscout)
+    wy_linked_attempts = set()
+    es_rows = db.execute("""
+        SELECT l.event_key, l.season, l.game_idx, l.incident_idx, l.local_date, l.home, l.away, l.team,
+               l.clock, l.minute, l.raw_name, l.taker, l.taker_id, l.keeper, l.keeper_id, l.foot,
+               l.provider_side, l.height, l.target, l.keeper_direction, l.outcome, l.method,
+               l.attempt_id, l.source, l.reference_url, l.person_id, l.identity_basis, l.identity_url, l.rationale,
+               p.period, p.keeper_method, e.minute_delta, e.next_keeper_event
+        FROM laliga l
+        LEFT JOIN penalties p ON p.id = l.attempt_id
+        LEFT JOIN evidence e ON e.attempt_id = l.attempt_id
+        ORDER BY l.season, l.game_idx, l.incident_idx
+    """).fetchall()
+
+    for r in es_rows:
+        (
+            event_key, season, gidx, inc_idx, ldate, home, away, team,
+            raw_clock, minute, raw_name, taker_name, wy_taker_id, keeper_name, wy_keeper_id, foot,
+            provider_side, height, target, keeper_dir, outcome, method,
+            attempt_id, source_file, ref_url, person_id, id_basis, id_url, rationale,
+            wy_period, wy_kmethod, minute_delta, next_keeper_ev,
+        ) = r
+
+        fid = es_fixture_map[(season, gidx)]
+        att_tid = teams_by_name[("España", team)]
+        def_team = away if team == home else home
+        def_tid = teams_by_name[("España", def_team)]
+
+        clk = MatchClock.from_label(raw_clock, period=wy_period)
+        award_id = _stable_id("awd", fid, att_tid, clk.period, clk.raw_label, inc_idx)
+        exec_id = _stable_id("exe", award_id, 1)
+
+        is_pass = outcome == "pass"
+        exec_type = "indirect_pass" if is_pass else "direct_shot"
+        is_valid = 0 if is_pass else 1
+        excl_reason = "indirect_pass_executed" if is_pass else None
+
+        # Keeper resolution: 2017/18 Wyscout OR verified 2018/19 sample
+        keeper_pid = None
+        keeper_role = "unknown"
+        keeper_method = "unknown"
+        keeper_status = "insufficient_source"
+        if wy_keeper_id is not None:
+            wy_linked_attempts.add(attempt_id)
+            keeper_pid = wy_person_to_v2[wy_keeper_id]
+            keeper_role = "emergency_gk" if wy_kmethod == "emergency+event" else "gk"
+            keeper_method = wy_kmethod
+            keeper_status = "corroborated_event" if wy_kmethod == "lineup+event" else "inferred_intervals"
+            _grant_role(keeper_pid, "emergency_keeper" if keeper_role == "emergency_gk" else "keeper")
+        elif event_key in sample_keepers_by_key:
+            sk = sample_keepers_by_key[event_key]
+            keeper_pid = sk["keeper_person_id"]
+            keeper_role = "gk"
+            keeper_method = "documented_starter+schoch_subs"
+            keeper_status = "inferred_intervals"
+            _grant_role(keeper_pid, "keeper")
+
+        if person_id:
+            _grant_role(person_id, "taker")
+
+        db.execute(
+            "INSERT INTO v2_awards VALUES (?,?,?,?,?,?,?,?,?,?)",
+            (award_id, fid, att_tid, def_tid, "open_play", clk.period, clk.raw_label,
+             clk.base_minute, clk.added_minute, "executed"),
+        )
+        db.execute(
+            "INSERT INTO v2_executions VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                exec_id, award_id, 1, event_key, person_id, raw_name, id_basis,
+                keeper_pid, keeper_role, keeper_method, keeper_status,
+                foot, provider_side, None, height, target, keeper_dir,
+                exec_type, is_valid, excl_reason, outcome, method,
+            ),
+        )
+        # Preserve legacy keys (wy:* AND es:*)
+        db.execute("INSERT INTO v2_legacy_keys VALUES (?,?,?)", (event_key, exec_id, "primary_v1"))
+        if attempt_id is not None:
+            es_alt = f"es:{season}:{gidx}:{inc_idx}"
+            db.execute("INSERT OR IGNORE INTO v2_legacy_keys VALUES (?,?,?)", (es_alt, exec_id, "schoch_es"))
+
+        # Field observations
+        _add_obs(exec_id, "outcome", "e.zip" if attempt_id else source_file, outcome, outcome, method, url=ref_url)
+        _add_obs(exec_id, "taker", id_url or source_file, raw_name, person_id, id_basis or "unknown", url=id_url)
+        if wy_keeper_id is not None:
+            _add_obs(exec_id, "keeper", "matches.zip", wy_keeper_id, keeper_pid, keeper_method)
+            if provider_side:
+                _add_obs(exec_id, "ball_zone", "e.zip", provider_side, provider_side, "provider_tag", perspective="provider_unvalidated")
+        elif event_key in sample_keepers_by_key:
+            sk = sample_keepers_by_key[event_key]
+            _add_obs(exec_id, "keeper", "config/history/keepers_2018_19_sample.csv",
+                     sk["keeper_name"], keeper_pid, "documented_starter+schoch_subs", url=sk["starter_evidence_url"])
+
+        # Review items (multiple reasons per event, never duplicating tickets, D06)
+        if id_basis == "disputed":
+            _add_review(exec_id, "high", "identity", "disputed_event_or_taker")
+        elif id_basis == "club_season":
+            _add_review(exec_id, "low", "identity", "context_only_attribution")
+        if outcome == "unknown":
+            _add_review(exec_id, "high", "outcome", "outcome_unknown")
+        if is_pass:
+            _add_review(exec_id, "low", "special", "indirect_pass_excluded_from_direct")
+        if minute_delta and minute_delta != 0:
+            _add_review(exec_id, "medium", "clock", "clock_delta")
+        if wy_kmethod == "lineup":
+            _add_review(exec_id, "medium", "keeper", "keeper_lineup_only")
+
+    # 5b. Load the 428 non-Spanish 2017/18 pilot records (541 - 113 = 428)
+    other_rows = db.execute("""
+        SELECT p.id, p.competition, p.season, p.local_date, p.home, p.away, p.team,
+               p.period, p.minute, p.schoch_clock, p.minute_delta, p.taker, p.keeper,
+               p.keeper_method, p.keeper_direction, p.foot, p.provider_side, p.height,
+               p.target, p.outcome, p.match_id, p.taker_id, p.keeper_id,
+               a.team_id, e.schoch_name
+        FROM penalties p
+        JOIN attempts a ON a.id = p.id
+        JOIN evidence e ON e.attempt_id = p.id
+        WHERE p.id NOT IN (SELECT attempt_id FROM es_observations WHERE attempt_id IS NOT NULL)
+        ORDER BY p.id
+    """).fetchall()
+
+    for r in other_rows:
+        (
+            aid, comp, season, ldate, home, away, team,
+            period, minute, schoch_clock, minute_delta, taker_name, keeper_name,
+            kmethod, kdir, foot, pside, height, target, outcome,
+            mid, wy_tid_player, wy_kid, att_wy_team, schoch_name,
+        ) = r
+        fid = wy_match_to_fixture[mid]
+        att_tid = wy_team_to_v2[att_wy_team]
+        home_tid, away_tid = db.execute(
+            "SELECT home_team_id, away_team_id FROM v2_fixtures WHERE fixture_id=?", (fid,)
+        ).fetchone()
+        def_tid = away_tid if att_tid == home_tid else home_tid
+
+        raw_clock = schoch_clock or f"{minute}'"
+        clk = MatchClock.from_label(raw_clock, period=period)
+        event_key = f"wy:{aid}"
+        award_id = _stable_id("awd", fid, att_tid, clk.period, clk.raw_label, aid)
+        exec_id = _stable_id("exe", award_id, 1)
+
+        taker_pid = wy_person_to_v2[wy_tid_player]
+        keeper_pid = wy_person_to_v2[wy_kid] if wy_kid is not None else None
+        _grant_role(taker_pid, "taker")
+        krole = "unknown"
+        if keeper_pid:
+            krole = "emergency_gk" if kmethod == "emergency+event" else "gk"
+            _grant_role(keeper_pid, "emergency_keeper" if krole == "emergency_gk" else "keeper")
+
+        kstatus = (
+            "emergency_event" if kmethod == "emergency+event"
+            else "corroborated_event" if kmethod == "lineup+event"
+            else "inferred_intervals" if kmethod == "lineup"
+            else "insufficient_source"
+        )
+
+        db.execute(
+            "INSERT INTO v2_awards VALUES (?,?,?,?,?,?,?,?,?,?)",
+            (award_id, fid, att_tid, def_tid, "open_play", clk.period, clk.raw_label,
+             clk.base_minute, clk.added_minute, "executed"),
+        )
+        db.execute(
+            "INSERT INTO v2_executions VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                exec_id, award_id, 1, event_key, taker_pid, schoch_name or taker_name, "wyscout",
+                keeper_pid, krole, kmethod, kstatus,
+                foot, pside, None, height, target, kdir,
+                "direct_shot", 1, None, outcome, "paired",
+            ),
+        )
+        db.execute("INSERT INTO v2_legacy_keys VALUES (?,?,?)", (event_key, exec_id, "wyscout"))
+        _add_obs(exec_id, "outcome", "e.zip", outcome, outcome, "paired")
+        _add_obs(exec_id, "taker", "e.zip", wy_tid_player, taker_pid, "wyscout")
+        if keeper_pid:
+            _add_obs(exec_id, "keeper", "matches.zip", wy_kid, keeper_pid, kmethod)
+        if pside:
+            _add_obs(exec_id, "ball_zone", "e.zip", pside, pside, "provider_tag", perspective="provider_unvalidated")
+
+        if minute_delta and minute_delta != 0:
+            _add_review(exec_id, "medium", "clock", "clock_delta")
+        if kmethod == "lineup":
+            _add_review(exec_id, "medium", "keeper", "keeper_lineup_only")
+
+    db.commit()
+    return verify_v1_v2_parity(db)
+
+
+def withdraw_source(db: sqlite3.Connection, source_id: str) -> dict:
+    """Withdraw a source's active observations and degrade dependent fields in v2_executions (OP-02.04 / D04)."""
+    affected_keepers = db.execute(
+        "SELECT DISTINCT execution_id FROM v2_field_observations WHERE source_id=? AND field_name='keeper' AND status='active'",
+        (source_id,),
+    ).fetchall()
+    cur = db.execute(
+        "UPDATE v2_field_observations SET status='withdrawn' WHERE source_id=? AND status='active'",
+        (source_id,),
+    )
+    degraded = 0
+    for (exec_id,) in affected_keepers:
+        remaining = db.execute(
+            "SELECT normalized_value, method FROM v2_field_observations WHERE execution_id=? AND field_name='keeper' AND status='active' LIMIT 1",
+            (exec_id,),
+        ).fetchone()
+        if remaining is None:
+            db.execute(
+                "UPDATE v2_executions SET keeper_person_id=NULL, keeper_role='unknown', keeper_method='unknown', keeper_status='insufficient_source' WHERE execution_id=?",
+                (exec_id,),
+            )
+            degraded += 1
+    db.commit()
+    return {"source_id": source_id, "observations_withdrawn": cur.rowcount, "keepers_degraded": degraded}
+
+
+def verify_v1_v2_parity(db: sqlite3.Connection) -> dict:
+    """Verify exact 1-to-1 parity between v1 views and v2 canonical tables (OP-02.06)."""
+    v1_all = db.execute("SELECT count(*), count(DISTINCT event_key) FROM all_records").fetchone()
+    v2_all = db.execute("SELECT count(*), count(DISTINCT event_key) FROM v2_attempts_view").fetchone()
+    v1_es = db.execute("SELECT count(*) FROM laliga").fetchone()[0]
+    v2_es = db.execute("SELECT count(*) FROM v2_attempts_view WHERE competition='LaLiga'").fetchone()[0]
+    v2_es_keepers = db.execute(
+        "SELECT count(keeper_person_id) FROM v2_attempts_view WHERE competition='LaLiga'"
+    ).fetchone()[0]
+    v2_fixtures = db.execute("SELECT count(*) FROM v2_fixtures").fetchone()[0]
+    v2_people = db.execute("SELECT count(*) FROM v2_people").fetchone()[0]
+    v2_reviews_total = db.execute("SELECT count(*) FROM v2_review_items").fetchone()[0]
+    v2_reviews_events = db.execute("SELECT count(DISTINCT execution_id) FROM v2_review_items").fetchone()[0]
+
+    # Exact event_key set equality between v1 all_records and v2_attempts_view
+    missing_in_v2 = db.execute(
+        "SELECT count(*) FROM all_records WHERE event_key NOT IN (SELECT event_key FROM v2_attempts_view)"
+    ).fetchone()[0]
+    extra_in_v2 = db.execute(
+        "SELECT count(*) FROM v2_attempts_view WHERE event_key NOT IN (SELECT event_key FROM all_records)"
+    ).fetchone()[0]
+
+    integrity = db.execute("PRAGMA integrity_check").fetchall()
+    fk = db.execute("PRAGMA foreign_key_check").fetchall()
+
+    return {
+        "parity_ok": (
+            v1_all == v2_all
+            and v1_es == v2_es
+            and missing_in_v2 == 0
+            and extra_in_v2 == 0
+            and integrity == [("ok",)]
+            and len(fk) == 0
+        ),
+        "v1_all_records": v1_all,
+        "v2_attempts_view": v2_all,
+        "v1_laliga": v1_es,
+        "v2_laliga": v2_es,
+        "v2_laliga_with_keeper": v2_es_keepers,
+        "v2_fixtures": v2_fixtures,
+        "v2_people": v2_people,
+        "v2_review_items": v2_reviews_total,
+        "v2_review_distinct_events": v2_reviews_events,
+        "missing_in_v2": missing_in_v2,
+        "extra_in_v2": extra_in_v2,
+        "integrity_ok": integrity == [("ok",)],
+        "foreign_key_errors": len(fk),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Construir y validar el modelo canónico v2 (aditivo)")
+    parser.add_argument("--db", type=Path, default=DEFAULT_DB)
+    parser.add_argument("--verify-only", action="store_true")
+    args = parser.parse_args()
+    with closing(sqlite3.connect(args.db)) as db:
+        result = verify_v1_v2_parity(db) if args.verify_only else build_canonical_v2(db, ROOT)
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

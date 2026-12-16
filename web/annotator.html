@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Penalty · Anotador local interno (E7)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark">OP</span>
+        <span class="brand-text">
+          <strong>ANOTADOR LOCAL · E7</strong>
+          <small>Herramienta interna (excluida de la distribución pública)</small>
+        </span>
+      </div>
+      <a class="btn btn-sm" href="./index.html">Volver al explorador</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="alert">
+      <strong>Manual v1.0 · Sin valores por defecto:</strong> Selecciona explícitamente solo lo que sea observable. Si el balón o el portero quedan ocluidos o la cámara es insuficiente, marca la abstención correspondiente.
+    </div>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <h2>1. Referencia audiovisual autorizada</h2>
+        <div class="filter-field" style="margin-bottom:0.65rem;">
+          <label for="a-event">Clave de ejecución (`event_key`)</label>
+          <input id="a-event" type="text" placeholder="p. ej. int:2018-10-16:FRA-GER:14:Kroos">
+        </div>
+        <div class="filter-field" style="margin-bottom:0.65rem;">
+          <label for="a-media">ID de medio registrado (`media_id`)</label>
+          <input id="a-media" type="text" placeholder="p. ej. commons:74624622">
+        </div>
+        <div class="filter-field" style="margin-bottom:0.65rem;">
+          <label for="a-annotator">Seudónimo del anotador</label>
+          <input id="a-annotator" type="text" placeholder="p. ej. rev_A">
+        </div>
+        <div class="filter-field" style="margin-bottom:0.65rem;">
+          <label for="a-camera">Orientación de cámara observada</label>
+          <select id="a-camera">
+            <option value="">— Seleccionar (obligatorio) —</option>
+            <option value="behind_taker">Tras el lanzador (perspectiva canónica)</option>
+            <option value="behind_goal">Tras la portería (invertida horizontalmente)</option>
+            <option value="broadcast_side">Cámara lateral televisiva</option>
+            <option value="inverted_mirror">Imagen invertida / espejo</option>
+            <option value="camera_insufficient">Cámara insuficiente / no determinable</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="a-ts">Instante de golpeo en el clip (mm:ss)</label>
+          <input id="a-ts" type="text" placeholder="p. ej. 00:08">
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Observación independiente (balón y portero)</h2>
+        <div class="btn-row" style="margin-bottom:0.6rem;">
+          <span class="muted" style="font-size:0.84rem;">Perspectiva visual de trabajo:</span>
+          <button type="button" class="btn btn-sm" id="btn-flip">Vista: <strong id="lbl-view">Lanzador</strong> (no altera valores canónicos)</button>
+        </div>
+        <div class="filters-grid">
+          <div class="filter-field">
+            <label for="a-bside">Lado del balón (canónico lanzador)</label>
+            <select id="a-bside">
+              <option value="">— Sin seleccionar —</option>
+              <option value="left">Izquierda</option>
+              <option value="center">Centro</option>
+              <option value="right">Derecha</option>
+              <option value="not_visible">No visible</option>
+              <option value="occluded">Ocluido</option>
+              <option value="camera_insufficient">Cámara insuficiente</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="a-bheight">Altura del balón</label>
+            <select id="a-bheight">
+              <option value="">— Sin seleccionar —</option>
+              <option value="high">Alta (tercio superior)</option>
+              <option value="center">Media</option>
+              <option value="low">Baja (tercio inferior)</option>
+              <option value="not_visible">No visible</option>
+              <option value="camera_insufficient">Cámara insuficiente</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="a-kstep">Primer paso / amago portero</label>
+            <select id="a-kstep">
+              <option value="">— Sin seleccionar —</option>
+              <option value="left">Izquierda</option>
+              <option value="right">Derecha</option>
+              <option value="none">Sin amago previo</option>
+              <option value="not_visible">No visible</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="a-kmain">Acción principal del portero</label>
+            <select id="a-kmain">
+              <option value="">— Sin seleccionar —</option>
+              <option value="left">Izquierda</option>
+              <option value="stay_center">Permanece en el centro</option>
+              <option value="right">Derecha</option>
+              <option value="not_visible">No visible / fuera de cuadro</option>
+              <option value="occluded">Ocluido</option>
+              <option value="camera_insufficient">Cámara insuficiente</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-field" style="margin-bottom:0.75rem;">
+          <label for="a-notes">Notas de evidencia / incertidumbre</label>
+          <textarea id="a-notes" rows="2" placeholder="Detalles observables que justifiquen la anotación o abstención"></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-export">Exportar borrador JSON</button>
+          <button type="button" class="btn" id="btn-insuff">Marcar clip insuficiente</button>
+          <button type="button" class="btn" id="btn-reset">Limpiar formulario</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    let view = "Lanzador";
+    document.getElementById("btn-flip").addEventListener("click", () => {
+      view = view === "Lanzador" ? "Portero (espejo)" : "Lanzador";
+      document.getElementById("lbl-view").textContent = view;
+    });
+    document.getElementById("btn-insuff").addEventListener("click", () => {
+      ["a-bside", "a-bheight", "a-kmain"].forEach((id) => {
+        document.getElementById(id).value = "camera_insufficient";
+      });
+    });
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      document.querySelectorAll("input, select, textarea").forEach((el) => { el.value = ""; });
+    });
+    document.getElementById("btn-export").addEventListener("click", () => {
+      const payload = {
+        manual_version: "v1.0",
+        event_key: document.getElementById("a-event").value.trim(),
+        media_id: document.getElementById("a-media").value.trim(),
+        annotator_id: document.getElementById("a-annotator").value.trim(),
+        camera_angle: document.getElementById("a-camera").value,
+        strike_timestamp: document.getElementById("a-ts").value.trim(),
+        canonical_perspective: "taker",
+        ball_side: document.getElementById("a-bside").value || "not_visible",
+        ball_height: document.getElementById("a-bheight").value || "not_visible",
+        keeper_first_step: document.getElementById("a-kstep").value || "not_visible",
+        keeper_main_action: document.getElementById("a-kmain").value || "not_visible",
+        notes: document.getElementById("a-notes").value.trim(),
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2) + "\n"], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `anotacion-${(payload.event_key || "caso").replaceAll(":", "_")}-${payload.annotator_id || "anon"}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>

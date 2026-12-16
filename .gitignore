@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+data/raw/
+data/*.sqlite*
+data/*.tmp
+data/backups/
+data/reports/
+web/data/demo/
+dist/
+Open-Penalty-*.zip

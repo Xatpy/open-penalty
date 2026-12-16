@@ -1,0 +1,106 @@
+# Open Penalty · Registro de continuidad
+
+Corte de traspaso del 15/12/2026. Añadir una sección por sesión y conservar decisiones históricas. Este archivo contiene una plantilla de trabajo y no activa ninguna automatización.
+
+## Situación inicial
+
+- Última implementación realizada antes del plan: identidad de lanzadores españoles.
+- Verificación de traspaso: 14 pruebas Python superadas en la carpeta original con caché. SQLite íntegra y sin errores de claves externas. Sin cambios en la implementación durante la planificación.
+- Prioridad: portero efectivo por ejecución en España. Siguiente ID OP-00.01. Se puede investigar OP-01.01 tras el inventario.
+- Bloqueo conocido: no hay fuente gratuita y redistribuible confirmada de alineaciones de las 25 campañas. Existe control de 2017/18.
+- Sin sitio público, API, servicio de ingestión recurrente ni procesamiento automático de vídeo acreditados.
+- Gasto autorizado para el proyecto: 0 €. Sin permiso implícito para difusión externa.
+- No hay plazo ni capacidad de equipo fijados por el promotor. Los hitos y estimaciones del documento son propuestas.
+
+## Plantilla para la siguiente sesión
+
+- Fecha y versión de partida:
+- Objetivo y tareas seleccionadas:
+- Dependencias verificadas:
+- Archivos modificados:
+- Decisiones y alternativas descartadas con su motivo:
+- Comandos y pruebas ejecutadas con resultados, omisiones y errores:
+- Cobertura anterior y posterior por edición:
+- Cambios de IDs, evidencias, permisos, avisos y diferencias:
+- Coste y recursos utilizados:
+- Resultado demostrable y ruta local:
+- Cómo recuperar el estado anterior:
+- Pendientes, bloqueos y acción independiente disponible:
+- Siguiente ID y primer comando recomendado:
+
+## Sesión 1 · 2026-12-16 · Auditoría completa, consolidación E0 e infraestructura + validación E1 (porteros)
+
+- **Fecha y versión de partida:** 2026-12-16 · Corte inicial 2026-12-15 (`data/open-penalty.sqlite` SHA-256 `53cb19c0b0cba0361e560c2b74c6fb36ece5d70d9380048ed0c6f1cd148c803f`, huella lógica `3d6057db5cc69bc497c99601ad7c5cbb7b621b0e5f776391a54e405521b8164e`). Python 3.15.2, SQLite 3.54.1, macOS arm64, `zoneinfo` (`Europe/Madrid`) disponible, sin `.git`.
+- **Objetivo y tareas seleccionadas:** Completar la auditoría técnica y de datos y toda la entrega **E0** (`OP-00.01` a `OP-00.07`), ejecutar la investigación de fuentes gratuitas de porteros (`OP-01.01`), implementar y validar el motor temporal y de reconstrucción de porteros (`OP-01.02` a `OP-01.07`), congelar la muestra de 20 partidos de 2018/19 (`OP-01.08`), procesar los dos penaltis de Girona–Real Madrid (`OP-01.10`) y disponer el evaluador (`OP-01.11`).
+- **Dependencias verificadas:** 34/34 archivos en `data/raw/` con SHA-256 intacto; `PRAGMA integrity_check = ok`; 0 violaciones de claves foráneas; 16/16 CSV en `data/reports/` sincronizados con SQLite; 14/14 pruebas previas superadas antes de introducir cambios.
+- **Archivos creados/modificados:**
+  - `pipeline/audit.py` (nuevo): CLI y API de inventario (`doctor`), manifiesto determinista sin timestamps (`manifest`), copia coherente SQLite (`backup`), restauración verificada (`restore`), comparador lógico por clave primaria y columna (`diff`), validación (`validate`) y promoción controlada (`promote`).
+  - `pipeline/rights.py` y `config/rights/sources_rights.json` (nuevos): registro de derechos, licencias y coste 0 € por versión y artefacto (`OP-00.05` / `P01`) que bloquea publicación ante permisos pendientes o denegados.
+  - `pipeline/__main__.py` (modificado mínimamente): añade `--output` para construir candidatos sin sobrescribir `data/open-penalty.sqlite` manteniendo 100% compatibilidad con `python3 -m pipeline [--offline]`.
+  - `pipeline/keepers.py` (nuevo): reloj estructurado `MatchClock` con periodos, tiempo añadido y precisión (`OP-01.02`), comparador `compare_clocks` con detección de ambigüedad, reconstrucción de intervalos y rol efectivo `resolve_keeper` con sustituciones, expulsiones en campo vs banquillo, portero de emergencia, contraste con evento defensivo (`OP-01.03`–`OP-01.06`) y reprocesado a ciegas de Wyscout (`OP-01.07`).
+  - `pipeline/keeper_pilot.py` (nuevo): selección estratificada determinista de 20 partidos 2018/19 (`OP-01.08`), resolución histórica por partido con continuidad de Schoch y degradación controlada ante retirada de fuente (`OP-01.10`), evaluador cobertura/acierto (`OP-01.11`) y exportación a `data/reports/e1/`.
+  - `tests/test_e0_audit.py` (nuevo): pruebas de aceptación `I01`–`I06` y `P01` (sintéticas sin red + integración combinada 5 ligas + histórico = 2.820 claves únicas).
+  - `tests/test_keepers.py` (nuevo): pruebas de aceptación `K01`–`K10` (unitarias e integración real incluyendo Amadou `178487325`, 113 tiros España 2017/18, muestra 2018/19, recuento 2024/25 y Girona–Real Madrid `es:2018/19:362:2` y `:3`).
+  - `docs/audit/OP-00.01-auditoria-inicial.md` y `docs/research/OP-01.01-fuentes-porteros.md` (nuevos).
+  - `data/backups/corte-2026-12-15/` (nuevo): copia congelada coherente de SQLite + `manifest.json`.
+  - `data/reports/e1/` (nuevo): `control_2017_18_blind.json`, `sample_2018_19_20matches.json`, `sample_2018_19_20matches.csv`, `girona_real_madrid_2018_08_26.json`.
+- **Decisiones y alternativas descartadas con su motivo:**
+  - *Excluida para redistribución:* Zenodo `10.5281/zenodo.7341037` (Sergio Lois, 2000–2022) por licencia `CC-BY-NC-4.0` verificada en Zenodo API (incompatible con uso comercial abierto).
+  - *Bloqueada para redistribución:* `dcaribou/transfermarkt-datasets` (aunque declara `CC0-1.0` en GitHub, extrae datos por scraping de `transfermarkt.co.uk`, riesgo de derechos sui generis UE / TdU).
+  - *Excluida:* StatsBomb Open Data (solo FC Barcelona en LaLiga masculina + licencia restrictiva `LICENSE.pdf`).
+  - *Adoptada:* combinación del motor temporal sobre sustituciones/rojas de Schoch (380/380 partidos en 18 temporadas consecutivas 2007/08–2024/25 y 2003/04) + verificación documental versionada de onces titulares/porteros.
+  - *Conservada:* `data/open-penalty.sqlite` original intacta (0 bytes modificados) y `config/*.json` sin archivos ajenos al piloto.
+- **Comandos y pruebas ejecutadas:**
+  - `python3 -m pipeline.audit doctor` -> entorno íntegro, 34/34 caché intacta, 2.820 claves únicas.
+  - `python3 -m pipeline.audit backup data/backups/corte-2026-12-15` -> respaldo + manifiesto generados.
+  - `python3 -m pipeline.keeper_pilot` -> 113/113 España 2017/18 (0 discrepancias), muestra 20 partidos 2018/19 (26 penaltis), 2 fichas Girona–Real Madrid (`wy:120631` Bono, con y sin fuente de sustituciones).
+  - `python3 -m unittest -v` -> 34/34 pruebas superadas (14 originales + 9 E0 + 11 E1), 0 omitidas, 0 fallos.
+- **Cobertura anterior y posterior por edición:**
+  - Base SQLite productiva sin cambios (`laliga`: 2.392 registros, 113 con portero en 2017/18; `penalties`: 541; `all_records`: 2.820).
+  - Artefacto piloto E1: 113/113 de 2017/18 reprocesados a ciegas (106 `lineup+event` + 7 `lineup`, 0 discrepancias; 541/541 en 5 ligas sin discrepancias) + 2/2 de Girona–Real Madrid 2018/19 resueltos con evidencia documental y prueba de degradación `K09`.
+- **Cambios de IDs, evidencias, permisos, avisos y diferencias:** 0 cambios en IDs `OP*` ni en `event_key`. Detectado en auditoría el bug real del reloj plano en `es:2019/20:264:5` (`45+6'`) vs `es:2019/20:264:6` (`51'`), protegido por `MatchClock` y `test_K02`.
+- **Coste y recursos utilizados:** 0 € (solo Python biblioteca estándar, SQLite local y consultas públicas gratuitas).
+- **Resultado demostrable y ruta local:** `data/backups/corte-2026-12-15/manifest.json`, `data/reports/e1/control_2017_18_blind.json`, `data/reports/e1/sample_2018_19_20matches.csv`, `data/reports/e1/girona_real_madrid_2018_08_26.json`.
+- **Cómo recuperar el estado anterior:** `python3 -m pipeline.audit restore data/backups/corte-2026-12-15 data/open-penalty.sqlite` (la base productiva no ha sido modificada).
+- **Pendientes, bloqueos y acción independiente disponible:**
+  - Bloqueo persistente de fuentes abiertas masivas para onces iniciales redistribuibles de las 25 campañas (documentado en `docs/research/OP-01.01-fuentes-porteros.md`).
+  - Completar la auditoría documental de los 19 partidos restantes de la muestra congelada de 2018/19 (`OP-01.09` + evaluación `OP-01.11` sobre los 20 partidos / 26 penaltis) y preparar la capa de persistencia canónica (`E2: OP-02.01`–`OP-02.04`) para integrar las resoluciones de portero en SQLite sin romper las vistas v1.
+- **Siguiente ID y primer comando recomendado:** `OP-01.09` (auditar y completar la matriz de 20 partidos de `data/reports/e1/sample_2018_19_20matches.csv`) o iniciar `OP-02.01` en paralelo. Primer comando: `python3 -m pipeline.audit doctor && python3 -m unittest -v`.
+
+## Sesión 2 · 2026-12-16 · Cierre de muestra 2018/19 (E1), modelo canónico aditivo (E2), motor de métricas/tandas/correcciones (E3/E4), proyección pública (E5) y web estática
+
+- **Fecha y versión de partida:** 2026-12-16 · Partiendo de Sesión 1 (`data/open-penalty.sqlite` intacta SHA-256 `53cb19c0b0cba0361e560c2b74c6fb36ece5d70d9380048ed0c6f1cd148c803f`).
+- **Objetivo y tareas completadas:**
+  - **E1 (`OP-01.09`, `OP-01.11`):** Completada la auditoría documental con URLs verificadas HTTP 200 de los **20 partidos (26 penaltis)** de la muestra estratificada de LaLiga 2018/19, integrados en `config/history/keepers.csv` (`OP00516`–`OP00533`) y `config/history/keepers_2018_19_sample.csv` y resueltos 26/26 con continuidad completa de sustituciones/rojas de Schoch en `data/reports/e1/sample_2018_19_resolutions.json`.
+  - **E2 (`OP-02.01`–`OP-02.08`, `OP-02.12`):** Implementado el esquema canónico aditivo `pipeline/schema_v2.sql` y el constructor/validador `pipeline/canonical.py`: 2.820 ejecuciones únicas en paridad 1-a-1 con `all_records`, **10.946 partidos únicos** conciliados (`9.500 + 1.826 − 380`), 855 personas compartiendo roles (`OP00001..OP00515` preservados + `OP00516..OP00533`), **139 porteros en LaLiga** (`113` de 2017/18 + `26` de muestra 2018/19), observaciones por campo con retirada probada (`withdraw_source`), cola persistente de revisión (`780` avisos sobre `747` eventos sin duplicados) y rollback limpio con 0 diferencias sobre v1.
+  - **E3 (`OP-03.01`–`OP-03.13`):** Implementado contrato estadístico y filtros (`pipeline/metrics.py`: Wilson 95%, exclusión de pases/anulados, inversión de perspectiva sin inventar validación, CSV seguro contra fórmulas `P03`) y aplicación web estática completa en `web/` (`index.html`, `styles.css`, `app.js`, 0 dependencias, 0 telemetría) con buscador sin tildes y desambiguación de homónimos, explorador con filtros en URL y descarga CSV, portería interactiva accesible con tabla alternativa, fichas de lanzador y portero, duelo cara a cara, ficha de partido, ficha de intento con trazabilidad y generador local de propuesta de corrección, y página de datos abiertos/metodología.
+  - **E4 (`OP-04.01`, `OP-04.04`, `OP-04.05`):** Implementada máquina de estados de tandas IFAB (`pipeline/shootouts.py`, cubriendo orden desconocido `T01`, repeticiones, turnos perdidos, final anticipado y muerte súbita `T03`) y flujo local versionado de correcciones (`pipeline/corrections.py`, detección de duplicados, escape seguro, historial inmutable y reapertura `R01`/`R02`).
+  - **E5 (`OP-05.01`, `OP-05.02`):** Implementada exportación estática particionada (`pipeline/export_static.py`) separando **demo local** (`web/data/demo/`, 2.820 registros, 29 particiones) de **proyección pública autorizada** (`dist/public-v1/`, 541 registros CC BY 4.0, 2.279 excluidos automáticamente por permisos pendientes, prueba de no fuga `P02` con centinela y verificación SHA-256 `P04`).
+- **Archivos creados/modificados:**
+  - `config/history/keepers.csv`, `config/history/keepers_2018_19_sample.csv`, `config/rights/sources_rights.json`
+  - `pipeline/schema_v2.sql`, `pipeline/canonical.py`, `pipeline/metrics.py`, `pipeline/shootouts.py`, `pipeline/corrections.py`, `pipeline/export_static.py`, `pipeline/keeper_pilot.py`
+  - `web/index.html`, `web/styles.css`, `web/app.js`, `web/data/demo/*`, `dist/public-v1/*`
+  - `tests/test_canonical_metrics_e2_e5.py`
+- **Coste:** 0 € (Python estándar, SQLite local, HTML/CSS/JS estático, cero servicios de pago).
+- **Pruebas y peso web verificados:** 45/45 pruebas `unittest` superadas; primera pantalla web = 246,1 KB sin comprimir / **39,3 KB gzip** (límite objetivo < 500 KB); `node --check web/app.js` OK; `data/open-penalty.sqlite` original intacta (`53cb19c0b0cba0361e560c2b74c6fb36ece5d70d9380048ed0c6f1cd148c803f`).
+- **Cómo levantar la web localmente:** `python3 -m http.server -d web 8080` y abrir `http://localhost:8080/`.
+- **Pendientes y próximos pasos recomendados:**
+  1. `OP-01.12` / `OP-01.13`: decidir si escalar el registro documental de porteros al resto de los 92 partidos de 2018/19 (104 penaltis restantes) o auditar la segunda muestra de 2024/25.
+  2. `OP-04.02`: conciliar las cuatro tandas del Mundial 2018 (39 tiros, 26 goles) en colección separada usando `pipeline/shootouts.py`.
+  3. `OP-02.09`–`OP-02.11`: revisión documental de los 32 desenlaces desconocidos, caso `Contra` (`es:2000/01:118:4`) y 83 perfiles solo contextuales.
+  4. `OP-05.04`–`OP-05.06`: acta de aceptación P0 y empaquetado ZIP final de `dist/public-v1/` (sin despliegue externo sin autorización expresa del promotor).
+
+## Sesión 3 · 2026-12-16 · Tandas Mundial 2018 (E4), auditoría 2024/25 e incógnitas (E1/E2), paquete público ZIP + puerta P0 + retirada (E5), anotación ciega y kappa (E7/E8)
+
+- **Objetivo y tareas completadas:**
+  - **E4 (`OP-04.02`, `OP-04.03` / `T02`):** Extraídas y validadas con la máquina de estados IFAB las **4 tandas del Mundial 2018** desde Wyscout Open Data CC BY 4.0 (`pipeline/wc2018_shootouts.py`): 39 tiros, 26 goles (España–Rusia 9, Croacia–Dinamarca 10 con Eriksen antes de Badelj, Colombia–Inglaterra 10, Rusia–Croacia 10), exportadas a `data/reports/e4/`, `web/data/demo/` y `dist/public-v1/`, e integradas en `web/app.js` con vista interactiva turno a turno (`#tandas`, navegación por teclado ←/→ y descarga CSV).
+  - **E1/E2 (`OP-01.13`, `OP-02.09`, `OP-02.11` / `K08`, `D07`, `D08`):** Congelada muestra estratificada de 20 partidos (26 penaltis) de LaLiga 2024/25 (`data/reports/e1/sample_2024_25_20matches.json`), documentado el límite exacto de `esp-primera-division.csv` (`2024-11-04`, dejando 92 de 130 tiros de 2024/25 fuera del cruce de goleadores), creadas decisiones de desenlace separadas por campo en `config/history/outcome_decisions.csv` (3 confirmaciones documentales + `Contra` mantenido en `disputed`), y documentada la cobertura histórica 2000/01–2003/04 en `docs/audit/OP-01.13-y-E2-cobertura-historica.md`.
+  - **E5 (`OP-05.03`–`OP-05.06` / `P05`–`P08`):** Implementado `pipeline/release.py`: paquete público autocontenido `dist/open-penalty-public-v1.zip` (112,7 KB, web configurada en modo `public-release`, 541 tiros de 5 ligas + 39 de tandas Mundial 2018 CC BY 4.0, 2.279 filas restringidas excluidas, README ES/EN, diccionario, créditos y checksums SHA-256), puerta de aceptación P0 (`run_p0_gate`) y ensayo automatizado de retirada y bloqueo de restauración (`simulate_source_revocation`).
+  - **E7/E8 (`OP-07.01`–`OP-07.04`, `OP-08.01`, `OP-08.04`, `OP-08.05`, `OP-08.07` / `V01`–`V05`, `O03`, `O04`):** Implementados `config/media/media_registry.json`, `pipeline/annotation.py` (permisos por operación, `BlindAnnotationStore` ciego, acuerdo bruto + kappa de Cohen + abstenciones, validador anti-fuga de particiones ML por partido/cámara), `docs/manuals/MANUAL_ANOTACION_v1.md`, herramienta interna `web/annotator.html` (excluida del paquete público) y `docs/decisions/ADR-001-arquitectura-y-escala.md`.
+- **Pruebas ejecutadas:** `python3 -m unittest` -> **51/51 pruebas superadas** (`OK`, 0 fallos, 0 omitidas), `node --check web/app.js` -> OK, `python3 -m pipeline.release --drill-revocation` -> `p0_gate.passed=true`, retirada P07 verificada.
+- **Base productiva v1:** `data/open-penalty.sqlite` intacta (`53cb19c0b0cba0361e560c2b74c6fb36ece5d70d9380048ed0c6f1cd148c803f`).
+- **Coste acumulado:** 0 €.
+- **Decisiones pendientes de autorización del promotor (punto natural de pausa):**
+  1. ¿Autorizar inicialización de repositorio Git local (y eventual remoto público) manteniendo `data/raw/`, `data/open-penalty.sqlite` y `data/backups/` fuera de Git?
+  2. ¿Autorizar el envío de los mensajes preparados de `VIDEOS.md` / `FASE-0.md` (David Schoch para confirmar procedencia de `goals_time2`, Pablo Landeros para CC BY 4.0 de movimientos de portero, o autores de vídeo)?
+  3. ¿Qué dirección de expansión priorizar a continuación: (a) escalar la verificación de porteros a los 92 partidos restantes de LaLiga 2018/19 (`OP-01.12`), (b) publicar `dist/open-penalty-public-v1.zip` en un hosting estático gratuito (p. ej. GitHub Pages / Cloudflare Pages a 0 €), o (c) incorporar Liga F / tandas femeninas (`OP-06.04`–`OP-06.05`)?

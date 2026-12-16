@@ -1,0 +1,134 @@
+{
+  "competition": "Ligue 1",
+  "season": "2017/18",
+  "competition_id": 412,
+  "season_id": 181189,
+  "archive": "France",
+  "timezone": "Europe/Paris",
+  "schoch": "frankreich_ligue-1-2017-2018.json",
+  "sha256": "c692fb5953bd69888e9ebf29bd4f0fbe7593ab1f301ffcaad2bcca4e916f1a7d",
+  "teams": {
+    "as-monaco": 19830,
+    "as-st-etienne": 3782,
+    "dijon-fco": 3804,
+    "ea-guingamp": 3785,
+    "es-troyes-ac": 3795,
+    "fc-metz": 3777,
+    "fc-nantes": 3770,
+    "fc-toulouse": 3780,
+    "girondins-bordeaux": 3772,
+    "hsc-montpellier": 3787,
+    "ogc-nizza": 3775,
+    "olympique-lyon": 3766,
+    "olympique-marseille": 3771,
+    "osc-lille": 3776,
+    "paris-saint-germain": 3767,
+    "racing-strassburg": 3779,
+    "sc-amiens": 3789,
+    "sco-angers": 3799,
+    "sm-caen": 3783,
+    "stade-rennes": 3774
+  },
+  "takers": {
+    "Balotelli M.": 8326,
+    "Bamba J.": 276944,
+    "Beric R.": 85438,
+    "Bourigeaud B.": 228981,
+    "Briand J.": 25411,
+    "Cabella R.": 25999,
+    "Camara S.": 26008,
+    "Cavani E.": 21174,
+    "Dabo B.": 26000,
+    "Delort A.": 25745,
+    "Depay M.": 118,
+    "Diaz M.": 5167,
+    "Durmaz J.": 50812,
+    "Fabinho": 207143,
+    "Falcao R.": 3450,
+    "Fekir N.": 28115,
+    "Germain V.": 134494,
+    "Gradel M.": 25860,
+    "Grenier C.": 25407,
+    "Kakuta G.": 26384,
+    "Kamano F.": 334552,
+    "Khaoui S. E.": 275243,
+    "Khazri W.": 25776,
+    "Konate M.": 97582,
+    "Laborde G.": 27955,
+    "Lala K.": 26498,
+    "Lees-Melou P.": 277629,
+    "Lienard D.": 28990,
+    "Malcom": 300485,
+    "Mangani T.": 26120,
+    "Manzala H.": 229198,
+    "Martin J.": 26065,
+    "Mollet F.": 30437,
+    "Mubele F.": 264989,
+    "N'Gbakoto Y. A.": 25741,
+    "Neymar": 40810,
+    "Niane A.": 219350,
+    "Payet D.": 25714,
+    "Peeters S.": 38015,
+    "Pepe N.": 247671,
+    "Plea A.": 25410,
+    "Riviere E.": 25809,
+    "Rodelin R.": 25715,
+    "Roux N.": 25716,
+    "Sala E.": 25605,
+    "Santini I.": 15004,
+    "Sio G.": 14945,
+    "Sliti N.": 26100,
+    "Tavares J.": 27354,
+    "Thauvin F.": 25770,
+    "Toko Ekambi K.": 26638,
+    "de Preville N.": 25923
+  },
+  "expected": {
+    "matches": 380,
+    "attempts": 129,
+    "goals": 99
+  },
+  "excluded_matches": {
+    "0": [
+      "2018-05-27",
+      "fc-toulouse",
+      "ac-ajaccio"
+    ],
+    "1": [
+      "2018-05-23",
+      "ac-ajaccio",
+      "fc-toulouse"
+    ],
+    "2": [
+      "2018-05-20",
+      "ac-ajaccio",
+      "ac-le-havre"
+    ],
+    "13": [
+      "2018-05-15",
+      "ac-le-havre",
+      "stade-brest"
+    ]
+  },
+  "adjudications": {
+    "178487325": {
+      "original": 28990,
+      "emergency_keeper": 28232,
+      "reason": "Ibrahim Amadou, jugador de campo, sustituyó bajo palos a De Préville tras la expulsión de Maignan.",
+      "url": "https://www.leparisien.fr/sports/football/ligue-1-retour-gagnant-pour-strasbourg-face-a-lille-13-08-2017-7190829.php"
+    },
+    "190030056": {
+      "original": 25923,
+      "missing_incident": true,
+      "save": true,
+      "reason": "Falta en Schoch. Parada a Nicolas de Préville antes del gol de Kamano.",
+      "url": "https://www.footmercato.net/live/9003682780548169473-bordeaux-vs-guingamp"
+    },
+    "240631365": {
+      "original": 25999,
+      "save": true,
+      "reason": "Parada a Cabella. El siguiente evento de Wyscout es un despeje.",
+      "url": "https://www.footmercato.net/live/2709095791551680610-saint-etienne-vs-psg"
+    }
+  }
+}

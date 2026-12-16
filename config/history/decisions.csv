@@ -1,0 +1,29 @@
+event_key,local_date,team,raw_name,person_id,url,rationale,kind
+es:2000/01:199:11,2001-01-21,Real Valladolid,Sales,OP00005,https://www.ultimahora.es/deportes/futbol/2001/01/22/871383/partidos-de-la-jornada-241.html,Fernando ejecutó el penalti del empate.,correction
+es:2000/01:118:4,2001-03-18,CD Alavés,Contra,,https://www.bdfutbol.com/es/p/p.php?id=22266,Conflicto de tipo de evento. BDFutbol señala autogol de Luiz Alberto en el minuto 58.,disputed
+es:2001/02:362:1,2001-09-09,CD Alavés,Lorens,OP00012,https://elpais.com/diario/2001/09/10/deportes/1000072805_850215.html,La crónica identifica a Llorens.,confirmation
+es:2001/02:316:6,2001-10-07,Sevilla FC,Andres Nicolas Olivera,OP00011,https://as.com/futbol/2001/10/07/mas_futbol/1002405633_850215.html,Olivera marcó de penalti.,confirmation
+es:2002/03:170:4,2003-02-09,Athletic Bilbao,Santiago Marin,OP00030,https://www.nacion.com/puro-deporte/2-2-el-barca-dilapida-una-ventaja-de-2-0-y-se-hunde-un-poco-mas/OUKZUALL4NGUZHYP6HCUDOIQBY/story/,Santiago Ezquerro Marín figura como Santiago Marin.,confirmation
+es:2002/03:120:1,2003-03-16,Valencia CF,Anthony Réveillere,OP00033,https://elpais.com/diario/2003/03/17/deportes/1047855613_850215.html,Aranzubia detuvo el tiro de Fábio Aurélio.,correction
+es:2002/03:114:7,2003-03-23,Sevilla FC,Javi Navarro,OP00032,https://www.ultimahora.es/deportes/futbol/2003/03/24/733311/partidos-de-la-jornada-primera-division-68.html,La crónica atribuye el penalti a Reyes en el 85. El archivo indica el 79.,correction
+es:2003/04:32:6,2004-05-02,CA Osasuna,Munoz I.,OP00037,https://caracol.com.co/radio/2004/05/02/deportes/1083448800_070266.html,Puñal marcó en el 56. El otro registro de Muñoz pertenece a otro partido.,correction
+es:2004/05:148:0,2005-02-19,RCD Mallorca,Luis Garcia,OP00038,https://es.uefa.com/news-media/news/025e-0f9096f380ef-191bccf7592d-1000--el-barca-se-escapa/,Luis García del Mallorca lanzó ante Valdés.,confirmation
+es:2005/06:271:5,2005-11-06,Real Madrid,Robinho,OP00089,https://elpais.com/diario/2005/11/07/deportes/1131318005_850215.html,Robinho ejecutó el penalti ante el Zaragoza.,confirmation
+es:2005/06:138:1,2006-02-25,FC Barcelona,Ronaldinho,OP00054,https://elpais.com/diario/2006/02/26/deportes/1140908412_850215.html,Larsson anotó otro gol. El penalti lo lanzó Ronaldinho.,confirmation
+es:2006/07:116:1,2007-03-17,CA Osasuna,Munoz I.,OP00123,https://www.athletic-club.eus/equipos/athletic-club/2006-07/partidos/1_3353/,El Athletic atribuye este penalti de Osasuna a Muñoz.,confirmation
+es:2010/11:112:12,2011-03-06,Athletic Bilbao,Lopez D.,OP00065,https://www.rtve.es/deportes/20110306/athletic-recupera-quinta-plaza-ante-sevilla-merecio-mas/414337.shtml,Iraola convirtió el penalti. David López ya había sido sustituido.,correction
+es:2011/12:318:12,2011-10-15,RCD Mallorca,Pereira M.,OP00213,https://as.com/futbol/2011/10/15/mas_futbol/1318629638_850215.html,El penalti final lo lanzó Hemed.,correction
+es:2011/12:246:1,2011-12-03,Valencia CF,Dealbert,OP00216,https://elpais.com/deportes/2011/12/04/actualidad/1322986913_850215.html,Tino Costa marcó de penalti en el minuto 6.,correction
+es:2011/12:29:1,2012-05-01,Racing Santander,Diop P.,OP00228,https://www.ultimahora.es/deportes/futbol/2012/05/01/70567/getafe-despide-europa.html,Pape Diop falló para el Racing.,confirmation
+es:2012/13:323:13,2012-09-30,CA Osasuna,Timor D.,OP00235,https://www.europapress.es/deportes/futbol-00162/noticia-futbol-liga-bbva-cronica-osasuna-levante-20120930195927.html,Timor lanzó el penalti. Nino anotó un gol distinto.,confirmation
+es:2013/14:314:15,2013-09-29,Levante UD,Diop P.,OP00228,https://elpais.com/deportes/2013/09/29/actualidad/1380456669_571176.html,Diop lanzó y Xumetra marcó de rechace.,confirmation
+es:2013/14:73:1,2014-03-30,Elche,Suarez D.,OP00275,https://www.rtve.es/deportes/20140330/villarreal-salva-punto-ante-combativo-elche/907500.shtml,El lanzador del Elche fue Damián Suárez.,confirmation
+es:2013/14:9:10,2014-05-16,Málaga CF,Casado J. M.,OP00279,https://www.laliga.com/noticias/el-malaga-despide-la-temporada-con-victoria,LaLiga identifica a José Manuel Casado.,confirmation
+es:2015/16:299:16,2015-10-23,Espanyol Barcelona,Burgui,OP00307,https://elpais.com/deportes/2015/10/23/actualidad/1445632682_031664.html,Toño paró el lanzamiento de Burgui.,confirmation
+es:2015/16:263:3,2015-11-22,Eibar,Garcia D.,OP00311,https://elpais.com/deportes/2015/11/22/actualidad/1448213069_602937.html,Dani García del Eibar lanzó ante Aréola.,confirmation
+es:2016/17:374:7,2016-08-21,Sporting Gijón,Lopez Blanco I.,OP00318,https://www.athletic-club.eus/equipos/athletic-club/2016-17/liga/partidos/real-sporting-vs-athletic-club/1_5053/,Iraizoz detuvo el tiro de Ismael López.,confirmation
+es:2016/17:147:1,2017-02-25,Eibar,Adrian,OP00332,https://www.enpelotas.com/futbol/partidos/eibar-vs-malaga-n-463790,Adrián González del Eibar ante el Málaga.,confirmation
+es:2019/20:375:3,2019-08-17,Granada CF,Fede,OP00392,https://www.rtve.es/deportes/20190817/liga-villarreal-granada/1977286.shtml,Fede Vico marcó para el Granada.,confirmation
+es:2019/20:100:1,2020-06-14,CA Osasuna,Adrian,OP00202,https://www.rtve.es/deportes/20200614/real-socidad-osasuna-liga/2017960.shtml,Adrián de Osasuna ante la Real Sociedad.,confirmation
+es:2021/22:341:1,2021-09-17,Cádiz CF,Sanchez S.,OP00434,https://www.mundodeportivo.com/futbol/laliga/20210917/1001687646/celta-vigo-cadiz-directo-laliga-santander.html,Salvi Sánchez fue el ejecutor antes del rechace.,confirmation
+es:2024/25:72:2,2025-04-13,Rayo Vallecano,Diaz P.,OP00513,https://www.athletic-club.eus/equipos/athletic-club/2024-25/liga/partidos/athletic-club-vs-rayo-vallecano/1_8459/,Simón detuvo el tiro de Pedro Díaz antes del gol de Ciss.,confirmation

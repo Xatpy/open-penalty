@@ -1,0 +1,202 @@
+{
+  "teams": {
+    "albacete-balompie": "Albacete",
+    "athletic-bilbao": "Athletic Bilbao",
+    "atletico-madrid": "Atlético Madrid",
+    "betis-sevilla": "Real Betis",
+    "ca-osasuna": "CA Osasuna",
+    "cadiz": "Cádiz CF",
+    "cd-leganes": "Leganés",
+    "cd-numancia": "CD Numancia",
+    "cd-teneriffa": "CD Tenerife",
+    "celta-vigo": "RC Celta",
+    "deportivo-alaves": "CD Alavés",
+    "deportivo-la-coruna": "Deportivo La Coruña",
+    "deportivo-xerez": "Xerez CD",
+    "espanyol-barcelona": "Espanyol Barcelona",
+    "fc-barcelona": "FC Barcelona",
+    "fc-cordoba": "Córdoba",
+    "fc-elche": "Elche",
+    "fc-getafe": "Getafe CF",
+    "fc-girona": "Girona",
+    "fc-granada": "Granada CF",
+    "fc-malaga": "Málaga CF",
+    "fc-sevilla": "Sevilla FC",
+    "fc-valencia": "Valencia CF",
+    "gimnastic-de-tarragona": "Gimnàstic de Tarragona",
+    "hercules": "Hércules CF",
+    "huelva": "Recreativo Huelva",
+    "las-palmas": "UD Las Palmas",
+    "murcia": "Real Murcia",
+    "racing-santander": "Racing Santander",
+    "rayo-vallecano": "Rayo Vallecano",
+    "rcd-mallorca": "RCD Mallorca",
+    "real-madrid": "Real Madrid",
+    "real-oviedo": "Real Oviedo",
+    "real-saragossa": "Real Zaragoza",
+    "real-sociedad-san-sebastian": "Real Sociedad",
+    "real-valladolid": "Real Valladolid",
+    "sd-eibar": "Eibar",
+    "sd-huesca": "Huesca",
+    "sporting-gijon": "Sporting Gijón",
+    "ud-almeria": "UD Almería",
+    "ud-levante": "Levante UD",
+    "villarreal": "Villarreal CF"
+  },
+  "goals": {
+    "schoch": "esp-primera-division.csv",
+    "sha256": "7da2f12a6abba4aacfe22ebb37754736b437ee323399d2f08af9ef24e8d99c20"
+  },
+  "seasons": [
+    {
+      "schoch": "spanien_la-liga-2000-2001.json",
+      "sha256": "518e23a44374db890d1d3c47559451c667f9349f5c4cd785765cfd36d2498b2b",
+      "year": 2000,
+      "events": 15
+    },
+    {
+      "schoch": "spanien_la-liga-2001-2002.json",
+      "sha256": "0b5ed7330c0eb638e5bee796def76e11ef1455b59d95a1b92a33c88b7b4dd421",
+      "year": 2001,
+      "events": 27
+    },
+    {
+      "schoch": "spanien_la-liga-2002-2003.json",
+      "sha256": "e4bc11257a3736450fc993ef49057c2c1251aa8e150be23792feaf2bdc6982e2",
+      "year": 2002,
+      "events": 15
+    },
+    {
+      "schoch": "spanien_la-liga-2003-2004.json",
+      "sha256": "b1aa905808607b087dec7942781705463cb83de88e670c9fe390737d132d910d",
+      "year": 2003,
+      "events": 91
+    },
+    {
+      "schoch": "spanien_la-liga-2004-2005.json",
+      "sha256": "f3fb4b79696f7b2afc2d8ad58fbd8e488fbbb4239d1454bdfe8f948aee964719",
+      "year": 2004,
+      "events": 67
+    },
+    {
+      "schoch": "spanien_la-liga-2005-2006.json",
+      "sha256": "cb16797754abf7bf0fd99cb32b7319835482c01456ed34f7ea1f824f8f8e71eb",
+      "year": 2005,
+      "events": 78
+    },
+    {
+      "schoch": "spanien_la-liga-2006-2007.json",
+      "sha256": "57f18ffa2313bfc264253663734930110b325cb2ee6ed4eb0971d268be7621bf",
+      "year": 2006,
+      "events": 89
+    },
+    {
+      "schoch": "spanien_la-liga-2007-2008.json",
+      "sha256": "57d8201047ffa9468f94f2099549c1aae8014ffbfba26fc9992eb0db66d07136",
+      "year": 2007,
+      "events": 93
+    },
+    {
+      "schoch": "spanien_la-liga-2008-2009.json",
+      "sha256": "318eefe375e13d7fc61a91287182e9fbc827e977d55cc652a5cf5b4cd5cdb3e6",
+      "year": 2008,
+      "events": 93
+    },
+    {
+      "schoch": "spanien_la-liga-2009-2010.json",
+      "sha256": "4d7ef769469370072b75bcda78b4575af0a64765571a030143d75520c957e3ff",
+      "year": 2009,
+      "events": 71
+    },
+    {
+      "schoch": "spanien_la-liga-2010-2011.json",
+      "sha256": "6c04701702ac87350565f3f834a7b79590e93cb5e34db7fa53dea9dc16ff9bbb",
+      "year": 2010,
+      "events": 96
+    },
+    {
+      "schoch": "spanien_la-liga-2011-2012.json",
+      "sha256": "a1db5f255c67b69e3241cb68feba976c77ea64535285770708cf6091f4329ea1",
+      "year": 2011,
+      "events": 92
+    },
+    {
+      "schoch": "spanien_la-liga-2012-2013.json",
+      "sha256": "0fdda2a5eefaaad8919dbde2ec4b4766649064d3decea11763709a63dca31a3f",
+      "year": 2012,
+      "events": 104
+    },
+    {
+      "schoch": "spanien_la-liga-2013-2014.json",
+      "sha256": "3d50fc7011923c3b5068fc6868ee8e0adbb207519c1d8505f497f5cb951dab3f",
+      "year": 2013,
+      "events": 115
+    },
+    {
+      "schoch": "spanien_la-liga-2014-2015.json",
+      "sha256": "232089b18f13561a8c2cadf9e8f69a12eaf895fa307cfe293efdb658c7829622",
+      "year": 2014,
+      "events": 110
+    },
+    {
+      "schoch": "spanien_la-liga-2015-2016.json",
+      "sha256": "437cd85b54facaa1c95d2f888146b4c7c44f9be6aca13810f8a7ce6e0dbea40e",
+      "year": 2015,
+      "events": 97
+    },
+    {
+      "schoch": "spanien_la-liga-2016-2017.json",
+      "sha256": "3954121fe7e1e1322e342119638be42e37931f6cd9e784c4c4be874e9c13eb65",
+      "year": 2016,
+      "events": 121
+    },
+    {
+      "schoch": "spanien_la-liga-2017-2018.json",
+      "sha256": "3f38ae92eead902b2626aee5fc93898312bc191f7e72019d59f265dc4517955d",
+      "year": 2017,
+      "events": 113
+    },
+    {
+      "schoch": "spanien_la-liga-2018-2019.json",
+      "sha256": "8d3703f96fafb5931f011ba74e1781d32c539b7612273a37f4b812a8b6d29b88",
+      "year": 2018,
+      "events": 130
+    },
+    {
+      "schoch": "spanien_la-liga-2019-2020.json",
+      "sha256": "5eb0bf2a3efbfd9d33adfd6511e4e3c51ae0bfa58c74f687615106f5a793f253",
+      "year": 2019,
+      "events": 149
+    },
+    {
+      "schoch": "spanien_la-liga-2020-2021.json",
+      "sha256": "12ef4aeec8a6220eaed4c24edb10b3f6cf07a42a1e16fc03e2ea09f158d59715",
+      "year": 2020,
+      "events": 141
+    },
+    {
+      "schoch": "spanien_la-liga-2021-2022.json",
+      "sha256": "1ab680d3afd94074f824bd8de718d5059863dbde84bca998d984ba51722f23d6",
+      "year": 2021,
+      "events": 133
+    },
+    {
+      "schoch": "spanien_la-liga-2022-2023.json",
+      "sha256": "bd62e29d503b1e715df413202565156ef4b827bd9f50c6c62d64014db03b1d15",
+      "year": 2022,
+      "events": 115
+    },
+    {
+      "schoch": "spanien_la-liga-2023-2024.json",
+      "sha256": "683050777f3534178b66b746ce5f03362eda0174f04a4110e625630bdae1f48a",
+      "year": 2023,
+      "events": 107
+    },
+    {
+      "schoch": "spanien_la-liga-2024-2025.json",
+      "sha256": "8b7b0be0ff2a91581b15db06e18f50d90b70cb8df27079af80d78467f9bb1aa8",
+      "year": 2024,
+      "events": 130
+    }
+  ]
+}

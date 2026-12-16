@@ -1,0 +1,157 @@
+"""Acceptance tests for E4 (T02), E5 (P06-P08), E7 (V01, V03, V04), and E8 (V05)."""
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+from pipeline.annotation import (
+    BlindAnnotationStore,
+    check_media_permission,
+    compute_inter_annotator_agreement,
+    validate_ml_splits,
+)
+from pipeline.release import build_public_release, run_p0_gate, simulate_source_revocation
+from pipeline.wc2018_shootouts import extract_wc2018_shootouts
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data/raw"
+REAL_DB = ROOT / "data/open-penalty.sqlite"
+
+
+class AnnotationAndMLSplitTests(unittest.TestCase):
+    """Offline tests for V01, V03, V04, and V05."""
+
+    def test_V01_media_permissions_enforced_per_operation(self):
+        yt_link = check_media_permission("yt:lO36Q8Uj2bE", "consultar_enlace")
+        self.assertTrue(yt_link["allowed"])
+        for forbidden in ("descargar_copia", "procesar_cv", "entrenar_modelo", "mostrar_capturas", "redistribuir_video"):
+            res = check_media_permission("yt:lO36Q8Uj2bE", forbidden)
+            self.assertFalse(res["allowed"], f"{forbidden} debía estar denegada en YouTube")
+
+        cc_dl = check_media_permission("commons:74624622", "descargar_copia")
+        self.assertTrue(cc_dl["allowed"])
+        cc_train = check_media_permission("commons:74624622", "entrenar_modelo")
+        self.assertFalse(cc_train["allowed"])  # pendiente -> bloqueada
+
+        unknown = check_media_permission("unregistered:clip", "consultar_enlace")
+        self.assertFalse(unknown["allowed"])
+
+    def test_V03_double_blind_isolation_and_single_observation_label(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = BlindAnnotationStore(Path(tmp) / "blind.json")
+            store.save_draft("case_1", "rev_A", {"ball_side": "left", "keeper_main_action": "right"})
+
+            # Annotator B cannot see A's draft while open
+            view_b = store.get_view_for_annotator("case_1", "rev_B")
+            self.assertFalse(view_b["peer_drafts_visible"])
+            self.assertIsNone(view_b["own_draft"])
+            self.assertNotIn("drafts", view_b)
+
+            # Closing with only one annotator marks single_observation_only (never double)
+            closed_single = store.close_case("case_1")
+            self.assertEqual(closed_single["review_tier"], "single_observation_only")
+
+            # Case 2 with two independent annotators -> double_reviewed
+            store.save_draft("case_2", "rev_A", {"ball_side": "left"})
+            store.save_draft("case_2", "rev_B", {"ball_side": "left"})
+            closed_double = store.close_case("case_2", adjudication={"ball_side": "left"})
+            self.assertEqual(closed_double["review_tier"], "double_reviewed")
+
+    def test_V04_cohen_kappa_matrix_and_abstentions(self):
+        pairs = [
+            ("left", "left"),
+            ("left", "left"),
+            ("right", "right"),
+            ("right", "right"),
+            ("center", "center"),
+            ("left", "right"),
+            ("not_visible", "left"),
+            ("occluded", "occluded"),
+        ]
+        res = compute_inter_annotator_agreement(pairs)
+        self.assertEqual(res["total_pairs"], 8)
+        self.assertEqual(res["observable_pairs"], 6)
+        self.assertEqual(res["abstention_pairs"], 2)
+        self.assertEqual(res["abstention_rate_pct"], 25.0)
+        self.assertAlmostEqual(res["raw_agreement_pct"], 83.33)
+        self.assertIsNotNone(res["cohen_kappa"])
+        self.assertGreater(res["cohen_kappa"], 0.7)
+
+        # Single dominant class -> kappa gracefully None (no ZeroDivisionError)
+        deg = compute_inter_annotator_agreement([("left", "left"), ("left", "left")])
+        self.assertEqual(deg["raw_agreement_pct"], 100.0)
+        self.assertIsNone(deg["cohen_kappa"])
+
+    def test_V05_ml_split_rejects_same_match_or_camera_leakage(self):
+        leaking = [
+            {"fixture_id": "M1", "execution_id": "E1", "broadcast_id": "B1", "split": "train"},
+            {"fixture_id": "M1", "execution_id": "E1", "broadcast_id": "B1", "split": "test"},
+        ]
+        res_bad = validate_ml_splits(leaking)
+        self.assertFalse(res_bad["valid"])
+        self.assertIn("M1", res_bad["fixture_leaks"])
+
+        clean_splits = [
+            {"fixture_id": "M1", "execution_id": "E1", "broadcast_id": "B1", "split": "train"},
+            {"fixture_id": "M1", "execution_id": "E2", "broadcast_id": "B1", "split": "train"},
+            {"fixture_id": "M2", "execution_id": "E3", "broadcast_id": "B2", "split": "test"},
+        ]
+        self.assertTrue(validate_ml_splits(clean_splits)["valid"])
+
+
+@unittest.skipUnless((RAW / "e.zip").exists() and REAL_DB.exists(), "Requiere caché local y SQLite")
+class WorldCupAndReleaseIntegrationTests(unittest.TestCase):
+    """Real data integration tests for T02, P06, P07, and P08."""
+
+    def test_T02_world_cup_2018_four_shootouts_39_kicks_26_goals(self):
+        data = extract_wc2018_shootouts(RAW)
+        self.assertEqual(data["shootouts_count"], 4)
+        self.assertEqual(data["total_kicks"], 39)
+        self.assertEqual(data["total_goals"], 26)
+        counts = sorted(s["kicks_count"] for s in data["shootouts"])
+        self.assertEqual(counts, [9, 10, 10, 10])
+
+        # Verify Croatia-Denmark order: Eriksen precedes Badelj (T02)
+        cro_den = next(s for s in data["shootouts"] if s["match_id"] == 2058005)
+        self.assertEqual(cro_den["first_team"], "Denmark")
+        self.assertEqual(cro_den["kicks"][0]["taker"], "C. Eriksen")
+        self.assertEqual(cro_den["kicks"][1]["taker"], "M. Badelj")
+        self.assertEqual(cro_den["winner"], "Croatia")
+
+        # Verify every kick has a resolved keeper (including Uribe & Mario Fernandes via lineup)
+        self.assertTrue(all(k["keeper_id"] is not None for k in data["kicks"]))
+        # Zero duplicate event_keys
+        keys = [k["event_key"] for k in data["kicks"]]
+        self.assertEqual(len(keys), len(set(keys)))
+
+    def test_P06_P07_P08_public_zip_gate_and_revocation_drill(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            rel = build_public_release(REAL_DB, RAW, t / "site", t / "public.zip", root=ROOT)
+            self.assertTrue(rel["p0_gate"]["passed"])
+            self.assertEqual(rel["league_records"], 541)
+            self.assertEqual(rel["wc2018_shootout_kicks"], 39)
+            self.assertEqual(rel["excluded_by_rights"], 2279)
+
+            # ZIP must exclude internal annotator and demo data
+            with zipfile.ZipFile(t / "public.zip") as zf:
+                names = set(zf.namelist())
+            self.assertIn("index.html", names)
+            self.assertIn("data/attempts.csv", names)
+            self.assertIn("data/shootouts_wc2018.csv", names)
+            self.assertNotIn("annotator.html", names)
+            self.assertFalse(any("demo" in n for n in names))
+
+            # P06 gate must fail if a required file is removed
+            (t / "site/data/data_dictionary.csv").unlink()
+            failed_gate = run_p0_gate(t / "site")
+            self.assertFalse(failed_gate["passed"])
+
+            # P07 revocation drill removes dependent records cleanly
+            drill = simulate_source_revocation(REAL_DB, RAW, root=ROOT)
+            self.assertTrue(drill["dependent_records_removed"])
+            self.assertTrue(drill["revoked_version_restore_blocked"])
+
+
+if __name__ == "__main__":
+    unittest.main()

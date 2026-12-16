@@ -1,0 +1,78 @@
+id,prioridad,depende_de,tarea,entregable,prueba,criterio_de_cierre,estado_inicial
+OP-00.01,P0,,"Inventariar entorno, archivos y permisos",Informe de arranque,I01,Explicar cada diferencia con el corte,pendiente
+OP-00.02,P0,OP-00.01,Congelar corte y copias de recuperación,Manifiesto y copia local,I02,Restauración probada sin cambiar el original,pendiente
+OP-00.03,P0,OP-00.02,Separar pruebas mínimas e integración real,Fixtures y registro de pruebas omitidas,I03,Pruebas mínimas sin red,pendiente
+OP-00.04,P0,OP-00.02,Comparar contenido lógico entre construcciones,Informe por clave y columna,I04,Detecta sustitución de fila con igual recuento,pendiente
+OP-00.05,P0,OP-00.02,Inventariar usos por versión y artefacto,Registro de derechos y costes,P01,Permisos pendientes bloquean su publicación,pendiente
+OP-00.06,P0,OP-00.03 OP-00.04,Añadir construcción candidata y promoción controlada,Comandos y prueba de retorno,I05,Fallo deja intacta la última versión,pendiente
+OP-00.07,P0,OP-00.06,Validar las cinco ligas y todo el histórico juntos,Test integral combinado,I06,2820 claves únicas sobre el corte inicial,pendiente
+OP-01.01,P0,OP-00.01,Revisar fuentes de alineaciones sin coste,Matriz de fuentes y campos,K01,Separar consulta de redistribución,pendiente
+OP-01.02,P0,OP-00.03,Definir reloj por periodo y precisión,Contrato temporal y pruebas,K02,Orden correcto en añadido y descanso,pendiente
+OP-01.03,P0,OP-01.02,Separar participación y rol efectivo,Intervalos de actividad,K03,Sustituciones y expulsiones coherentes,pendiente
+OP-01.04,P0,OP-01.03,Resolver cambios en el minuto de lanzamiento,Candidatos y abstención,K04,No se inventa el orden,pendiente
+OP-01.05,P0,OP-01.03,Reconocer portero de emergencia,Evidencia de rol,K05,Amadou no queda descartado por catálogo,pendiente
+OP-01.06,P0,OP-01.04 OP-01.05,Contrastar alineación con evento defensivo,Resolución con evidencias,K06,Un gol con evento defensivo sigue siendo gol,pendiente
+OP-01.07,P0,OP-01.06 OP-00.07,Reprocesar a ciegas 113 tiros de España,Informe comparativo congelado,K07,Cada discrepancia tiene causa o revisión,pendiente
+OP-01.08,P0,OP-01.01 OP-00.05,Congelar muestra de 20 partidos de 2018/19,Listado y estratos,K08,Incluye partidos múltiples y no goles,pendiente
+OP-01.09,P0,OP-01.08,Auditar disponibilidad y términos en la muestra,Matriz de 20 partidos por fuente,K01,Decisión de uso por campo,pendiente
+OP-01.10,P0,OP-01.07 OP-01.09,Procesar dos penaltis de Girona ante Madrid,Dos fichas reproducibles,K09,Resolución o motivo de abstención para cada tiro,pendiente
+OP-01.11,P0,OP-01.10,Comparar métodos y registrar coste humano,Informe de evaluación,K10,Separar acierto de cobertura,pendiente
+OP-01.12,P1,OP-01.11,Procesar temporada 2018/19 si hay evidencia,112 partidos y 130 decisiones sobre el corte,K10,No hay candidato sin estado,pendiente
+OP-01.13,P1,OP-01.11,Contrastar 2024/25 como segunda muestra,Informe de disponibilidad reciente,K08,Documentar límite del archivo de goles,pendiente
+OP-02.01,P0,OP-00.04,Definir entidad y clave estable para cada objeto,Diccionario y mapa de claves heredadas,D01,IDs sobreviven al reordenar una fuente,pendiente
+OP-02.02,P0,OP-02.01,"Resolver equipos, ediciones y calendario",Catálogo con alias temporales,D02,Calendarios solapados conciliados por partido,pendiente
+OP-02.03,P0,OP-02.01,Compartir personas entre roles y fuentes,"Personas, alias, redirecciones",D03,Se preservan OP y homónimos,pendiente
+OP-02.04,P0,OP-02.01 OP-00.05,Persistir evidencia y decisiones por campo,Esquema y migración aditiva,D04,Se puede explicar y retirar un valor,pendiente
+OP-02.05,P0,OP-02.02 OP-02.03 OP-02.04,"Separar ocasión, ejecución y validez",Tablas y vistas paralelas,D05,Repetición no duplica el cómputo,pendiente
+OP-02.06,P0,OP-02.05,"Migrar historial, resoluciones y créditos",Comparación v1 frente a v2,I06,Toda diferencia queda justificada,pendiente
+OP-02.07,P0,OP-02.06 OP-01.07,Conectar resoluciones de portero con persona e intento,Vista de porteros y cola,K07,Consultar evidencia desde una persona,pendiente
+OP-02.08,P0,OP-02.04,Crear cola persistente con motivos múltiples,Informe de pendientes únicos,D06,No sumar avisos como tiros,pendiente
+OP-02.09,P1,OP-02.08,Revisar 32 desenlaces y caso Contra,Decisiones por evento y campo,D07,No propagar una corrección de nombre al resultado,pendiente
+OP-02.10,P1,OP-02.08,Revisar 83 perfiles solo contextuales,Lista de revisiones con estado,D03,Cada perfil conserva su ID o redirección,pendiente
+OP-02.11,P1,OP-02.08,Auditar temporadas antiguas y negativos,Muestra reproducible y cobertura,D08,El resultado vacío no acredita ausencia,pendiente
+OP-02.12,P0,OP-02.06,Asegurar migración reversible y vistas compatibles,Prueba de actualización y vuelta atrás,I05,Se conservan decisiones manuales,pendiente
+OP-03.01,P0,OP-02.04,Definir diccionario de métricas y cohortes,Contrato estadístico,M01,Auditar cada numerador y denominador,pendiente
+OP-03.02,P0,OP-03.01,"Especificar filtrado, orden y nulos",Fixtures compartidas,M02,Los mismos filtros devuelven las mismas claves,pendiente
+OP-03.03,P0,OP-03.01,Validar convención de lado por fuente,Tabla de transformaciones y excepciones,M03,Sin evidencia se conserva el lado del proveedor,pendiente
+OP-03.04,P0,OP-00.05 OP-03.02,Generar paquete estático de demostración,Manifiesto y particiones locales,P02,La demo no necesita red ni secretos,pendiente
+OP-03.05,P0,OP-03.04,Implementar navegación y buscador,"Inicio y búsqueda por rol, alias y año",U01,Distingue homónimos y recuerda filtros,pendiente
+OP-03.06,P0,OP-03.05,Implementar explorador y filtros,Tabla y URL compartible,U02,Cambiar y restaurar filtros reproduce el conjunto,pendiente
+OP-03.07,P0,OP-03.06 OP-03.03,Crear portería accesible y alternativa tabular,Mapa por nivel de precisión,M04,Cada celda permite inspeccionar su muestra,pendiente
+OP-03.08,P0,OP-03.06 OP-02.07,Diseñar ficha de intento con evidencias,Detalle y enlaces por versión,U03,Se explica la resolución del portero,pendiente
+OP-03.09,P0,OP-03.08,"Crear partidos, clubes y temporadas",Cronología y cobertura,U04,Se distinguen negativos y no revisados,pendiente
+OP-03.10,P0,OP-03.07 OP-03.08,Crear ficha de lanzador,Historial y distribuciones,M05,No contabilizar pases como fallos,pendiente
+OP-03.11,P0,OP-03.07 OP-03.08,Crear ficha de portero,Método y acciones separadas,M06,Movimiento desconocido no aparece como centro,pendiente
+OP-03.12,P1,OP-03.10 OP-03.11,Comparar dos personas,Duelo real y marginales,M07,No fabricar enfrentamientos,pendiente
+OP-03.13,P0,OP-03.06,Descargar la selección completa,CSV y metadatos de filtro,P03,Igualdad de IDs en todas las páginas,pendiente
+OP-03.14,P0,OP-03.09 OP-03.10 OP-03.11 OP-03.13,"Validar móvil, teclado, comprensión y velocidad",Informe de uso,U05,Registrar medición real o pendiente,pendiente
+OP-04.01,P0,OP-02.05,"Implementar turnos, orden y marcador de tanda",Máquina de estados comprobada,T01,No se infiere orden por número de fila,pendiente
+OP-04.02,P0,OP-04.01 OP-00.05,Conciliar cuatro tandas de 2018,Colección de ensayo separada,T02,39 tiros y 26 goles de control o diferencias explicadas,pendiente
+OP-04.03,P0,OP-04.01 OP-03.09,Integrar tanda en el partido,Navegación por turno,T03,Repeticiones y muerte súbita correctas,pendiente
+OP-04.04,P0,OP-02.08 OP-03.08,Generar propuesta de corrección,Formulario y fichero local,R01,Sin publicación automática,pendiente
+OP-04.05,P0,OP-04.04,"Resolver, aplicar y reabrir decisiones",Historial y comparador de impacto,R02,Cambio reproducible y reversible,pendiente
+OP-04.06,P0,OP-04.05,Validar canal público autorizado,Flujo piloto de aportación,R01,Sin canal dejar F07 pendiente,pendiente
+OP-05.01,P0,OP-00.05 OP-02.04,Generar proyección pública por permisos,Reglas de inclusión y exclusión,P01,El agregado excluye evidencia restringida,pendiente
+OP-05.02,P0,OP-05.01 OP-03.13,Construir colección versionada y diccionario,Paquete con hashes y créditos,P04,Descarga reproducible sin cuenta,pendiente
+OP-05.03,P0,OP-05.02,"Preparar metodología, privacidad y cambios",Páginas de transparencia,P05,Se entiende cobertura y vía de rectificación,pendiente
+OP-05.04,P0,OP-05.03 OP-03.14 OP-04.03 OP-04.06 OP-02.12,Validar candidato de publicación,Acta de aceptación P0,P06,Ningún bloqueo de licencia o calidad abierto para ese alcance,pendiente
+OP-05.05,P0,OP-05.04,Ensayar retirada y reversión,Simulación documentada,P07,Se recupera una versión íntegra,pendiente
+OP-05.06,P0,OP-05.05,Entregar paquete local y evaluar despliegue autorizado,ZIP y lista de condiciones,P08,Publicación externa solo si se autoriza y cuesta 0 €,pendiente
+OP-06.01,P1,OP-02.06 OP-01.11,Extender porteros al resto de España,Lotes con cobertura y coste por año,K10,Cada edición tiene límites explícitos,pendiente
+OP-06.02,P1,OP-02.06 OP-00.05,Actualizar temporadas españolas recientes,Manifiestos nuevos y comparación,D08,No crear partidos futuros jugados,pendiente
+OP-06.03,P1,OP-06.02,Medir mantenimiento durante cuatro jornadas,Registro de demora y revisiones,O01,Fecha real de actualización por liga,pendiente
+OP-06.04,P1,OP-02.06 OP-00.05,Pilotar Liga F,Colección y calidad diferenciadas,D02,Categoría y fuente explícitas,pendiente
+OP-06.05,P1,OP-04.02,Ampliar tandas históricas femeninas,Ensayo de 76 tiros del corte,T02,Licencias y orden comprobados,pendiente
+OP-06.06,P1,OP-02.06 OP-00.05,Probar otra liga histórica y después más regiones,Adaptador y benchmark por campaña,O02,Ganancia neta después de duplicados,pendiente
+OP-06.07,P1,OP-05.05 OP-06.03,"Formalizar mantenimiento, copias y alertas",Procedimiento de incidencias,O01,Fallo no sustituye datos correctos,pendiente
+OP-07.01,P1,OP-00.05,Auditar permisos y visibilidad de dos clips,Registro audiovisual,V01,Sin permisos no se procesa,pendiente
+OP-07.02,P1,OP-07.01,Versionar manual y calibrar anotadores,Manual y diez a veinte casos si hay material,V02,Debe admitir abstenciones,pendiente
+OP-07.03,P1,OP-07.02 OP-02.04,Crear anotador local,Interfaz y decisiones versionadas,V03,No se induce la respuesta del segundo revisor,pendiente
+OP-07.04,P1,OP-07.03,Medir acuerdo en muestra nueva,Matriz y visibilidad por clase,V04,Separar anotación única de doble,pendiente
+OP-07.05,P1,OP-07.04 OP-03.11,Mostrar movimiento y pares observados,Mapa y matriz conjunta,M07,Solo datos comparables y permitidos,pendiente
+OP-08.01,P2,OP-07.04,Separar partidos de evaluación y entrenamiento,Manifiesto de particiones,V05,Cero fugas entre repeticiones,pendiente
+OP-08.02,P2,OP-08.01,Probar sugerencias sobre clips autorizados,Piloto de seguimiento y abstención,V06,Medir ganancia frente a humano,pendiente
+OP-08.03,P2,OP-08.02,Localizar acciones en partidos completos,Evaluación por partido,V06,No duplicar replays,pendiente
+OP-08.04,P1,OP-05.02,Ofrecer Parquet si hay demanda,Exportación alternativa,P03,Mismas claves y tipos compatibles,pendiente
+OP-08.05,P1,OP-05.02,Evaluar API frente a archivos estáticos,Contrato de lectura y decisión de coste,O03,Paginación reproducible o alternativa estática,pendiente
+OP-08.06,P2,OP-07.05 OP-06.03,Investigar patrones y calibración,Informe estadístico y límites,M08,Sin filtración temporal ni promesas predictivas,pendiente
+OP-08.07,P2,OP-06.07,Evaluar almacenamiento y concurrencia,Mediciones y decisión de arquitectura,O04,Sin migración sin necesidad medida,pendiente
