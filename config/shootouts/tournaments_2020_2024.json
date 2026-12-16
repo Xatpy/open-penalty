@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.0",
+  "license": "Public historical match facts curated by Open Penalty with CC BY-SA 4.0 Wikipedia / official UEFA & FIFA references",
+  "budget_eur": 0,
+  "shootouts": [
+    {
+      "shootout_id": "euro2020:r16:fra-sui",
+      "competition": "UEFA Euro 2020",
+      "season": "2020/21",
+      "stage": "Octavos de final",
+      "local_date": "2021-06-28",
+      "home": "Francia",
+      "away": "Suiza",
+      "score_aet": "3-3",
+      "match_label": "Francia 3–3 Suiza (t.p.)",
+      "first_team": "Suiza",
+      "keepers": { "Francia": "Hugo Lloris", "Suiza": "Yann Sommer" },
+      "reference_url": "https://en.wikipedia.org/wiki/UEFA_Euro_2020_knockout_stage#France_vs_Switzerland",
+      "kicks_by_team": {
+        "Suiza": [
+          { "taker": "Mario Gavranović", "outcome": "goal" },
+          { "taker": "Fabian Schär", "outcome": "goal" },
+          { "taker": "Manuel Akanji", "outcome": "goal" },
+          { "taker": "Rubén Vargas", "outcome": "goal" },
+          { "taker": "Admir Mehmedi", "outcome": "goal" }
+        ],
+        "Francia": [
+          { "taker": "Paul Pogba", "outcome": "goal" },
+          { "taker": "Olivier Giroud", "outcome": "goal" },
+          { "taker": "Marcus Thuram", "outcome": "goal" },
+          { "taker": "Presnel Kimpembe", "outcome": "goal" },
+          { "taker": "Kylian Mbappé", "outcome": "save_confirmed", "note": "Parada de Yann Sommer." }
+        ]
+      }
+    },
+    {
+      "shootout_id": "euro2020:qf:sui-esp",
+      "competition": "UEFA Euro 2020",
+      "season": "2020/21",
+      "stage": "Cuartos de final",
+      "local_date": "2021-07-02",
+      "home": "Suiza",
+      "away": "España",
+      "score_aet": "1-1",
+      "match_label": "Suiza 1–1 España (t.p.)",
+      "first_team": "España",
+      "keepers": { "Suiza": "Yann Sommer", "España": "Unai Simón" },
+      "reference_url": "https://en.wikipedia.org/wiki/UEFA_Euro_2020_knockout_stage#Switzerland_vs_Spain",
+      "kicks_by_team": {
+        "España": [
+          { "taker": "Sergio Busquets", "outcome": "woodwork", "note": "Al poste." },
+          { "taker": "Dani Olmo", "outcome": "goal" },
+          { "taker": "Rodri", "outcome": "save_confirmed", "note": "Parada de Yann Sommer." },
+          { "taker": "Gerard Moreno", "outcome": "goal" },
+          { "taker": "Mikel Oyarzabal", "outcome": "goal" }
+        ],
+        "Suiza": [
+          { "taker": "Mario Gavranović", "outcome": "goal" },
+          { "taker": "Fabian Schär", "outcome": "save_confirmed", "note": "Parada de Unai Simón." },
+          { "taker": "Manuel Akanji", "outcome": "save_confirmed", "note": "Parada de Unai Simón." },
+          { "taker": "Rubén Vargas", "outcome": "off_target", "note": "Disparo por encima del larguero." }
+        ]
+      }
+    },
+    {
+      "shootout_id": "euro2020:sf:ita-esp",
+      "competition": "UEFA Euro 2020",
+      "season": "2020/21",
+      "stage": "Semifinal",
+      "local_date": "2021-07-06",
+      "home": "Italia",
+      "away": "España",
+      "score_aet": "1-1",
+      "match_label": "Italia 1–1 España (t.p.)",
+      "first_team": "Italia",
+      "keepers": { "Italia": "Gianluigi Donnarumma", "España": "Unai Simón" },
+      "reference_url": "https://en.wikipedia.org/wiki/UEFA_Euro_2020_knockout_stage#Italy_vs_Spain",
+      "kicks_by_team": {
+        "Italia": [
+          { "taker": "Manuel Locatelli", "outcome": "save_confirmed", "note": "Parada de Unai Simón." },
+          { "taker": "Andrea Belotti", "outcome": "goal" },
+          { "taker": "Leonardo Bonucci", "outcome": "goal" },
+          { "taker": "Federico Bernardeschi", "outcome": "goal" },
+          { "taker": "Jorginho", "outcome": "goal" }
+        ],
+        "España": [
+          { "taker": "Dani Olmo", "outcome": "off_target", "note": "Disparo por encima del larguero." },
+          { "taker": "Gerard Moreno", "outcome": "goal" },
+          { "taker": "Thiago Alcântara", "outcome": "goal" },
+          { "taker": "Álvaro Morata", "outcome": "save_confirmed", "note": "Parada de Gianluigi Donnarumma." }
+        ]
+      }
+    },
+    {
+      "shootout_id": "euro2020:final:ita-eng",
+      "competition": "UEFA Euro 2020",
+      "season": "2020/21",
+      "stage": "Final",
+      "local_date": "2021-07-11",
+      "home": "Italia",
+      "away": "Inglaterra",
+      "score_aet": "1-1",
+      "match_label": "Italia 1–1 Inglaterra (t.p.)",
+      "first_team": "Italia",
+      "keepers": { "Italia": "Gianluigi Donnarumma", "Inglaterra": "Jordan Pickford" },
+      "reference_url": "https://en.wikipedia.org/wiki/UEFA_Euro_2020_final",
+      "kicks_by_team": {
+        "Italia": [
+          { "taker": "Domenico Berardi", "outcome": "goal" },
+          { "taker": "Andrea Belotti", "outcome": "save_confirmed", "note": "Parada de Jordan Pickford." },
+          { "taker": "Leonardo Bonucci", "outcome": "goal" },
+          { "taker": "Federico Bernardeschi", "outcome": "goal" },
+          { "taker": "Jorginho", "outcome": "save_confirmed", "note": "Parada de Jordan Pickford." }
+        ],
+        "Inglaterra": [
+          { "taker": "Harry Kane", "outcome": "goal" },
+          { "taker": "Harry Maguire", "outcome": "goal" },
+          { "taker": "Marcus Rashford", "outcome": "woodwork", "note": "Al poste izquierdo." },
+          { "taker": "Jadon Sancho", "outcome": "save_confirmed", "note": "Parada de Gianluigi Donnarumma." },
+          { "taker": "Bukayo Saka", "outcome": "save_confirmed", "note": "Parada de Gianluigi Donnarumma." }
+        ]
+      }
+    },
+    {
+      "shootout_id": "wc2022:r16:jpn-cro",
+      "competition": "Mundial 2022",
+      "season": "2022",
+      "stage": "Octavos de final",
+      "local_date": "2022-12-05",
+      "home": "Japón",
+      "away": "Croacia",
+      "score_aet": "1-1",
+      "match_label": "Japón 1–1 Croacia (t.p.)",
+      "first_team": "Japón",
+      "keepers": { "Japón": "Shūichi Gonda", "Croacia": "Dominik Livaković" },
+      "reference_url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_knockout_stage#Japan_vs_Croatia",
+      "kicks_by_team": {
+        "Japón": [
+          { "taker": "Takumi Minamino", "outcome": "save_confirmed", "note": "Parada de Dominik Livaković." },
+          { "taker": "Kaoru Mitoma", "outcome": "save_confirmed", "note": "Parada de Dominik Livaković." },
+          { "taker": "Takuma Asano", "outcome": "goal" },
+          { "taker": "Maya Yoshida", "outcome": "save_confirmed", "note": "Parada de Dominik Livaković." }
+        ],
+        "Croacia": [
+          { "taker": "Nikola Vlašić", "outcome": "goal" },
+          { "taker": "Marcelo Brozović", "outcome": "goal" },
+          { "taker": "Marko Livaja", "outcome": "woodwork", "note": "Al poste." },
+          { "taker": "Mario Pašalić", "outcome": "goal" }
+        ]
+      }
+    },
+    {
+      "shootout_id": "wc2022:r16:mar-esp",
+      "competition": "Mundial 2022",
+      "season": "2022",
+      "stage": "Octavos de final",
+      "local_date": "2022-12-06",
+      "home": "Marruecos",
+      "away": "España",
+      "score_aet": "0-0",
+      "match_label": "Marruecos 0–0 España (t.p.)",
+      "first_team": "Marruecos",
+      "keepers": { "Marruecos": "Yassine Bounou", "España": "Unai Simón" },
+      "reference_url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_knockout_stage#Morocco_vs_Spain",
+      "kicks_by_team": {
+        "Marruecos": [
+          { "taker": "Abdelhamid Sabiri", "outcome": "goal" },
+          { "taker": "Hakim Ziyech", "outcome": "goal" },
+          { "taker": "Badr Benoun", "outcome": "save_confirmed", "note": "Parada de Unai Simón." },
+          { "taker": "Achraf Hakimi", "outcome": "goal", "note": "A lo Panenka." }
+        ],
+        "España": [
+          { "taker": "Pablo Sarabia", "outcome": "woodwork", "note": "Al poste." },
+          { "taker": "Carlos Soler", "outcome": "save_confirmed", "note": "Parada de Yassine Bounou." },
+          { "taker": "Sergio Busquets", "outcome": "save_confirmed", "note": "Parada de Yassine Bounou." }
+        ]
+      }
+    },
+    {
+      "shootout_id": "wc2022:qf:cro-bra",
+      "competition": "Mundial 2022",
+      "season": "2022",
+      "stage": "Cuartos de final",
+      "local_date": "2022-12-09",
+      "home": "Croacia",
+      "away": "Brasil",
+      "score_aet": "1-1",
+      "match_label": "Croacia 1–1 Brasil (t.p.)",
+      "first_team": "Croacia",
+      "keepers": { "Croacia": "Dominik Livaković", "Brasil": "Alisson" },
+      "reference_url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_knockout_stage#Croatia_vs_Brazil",
+      "kicks_by_team": {
+        "Croacia": [
+          { "taker": "Nikola Vlašić", "outcome": "goal" },
+          { "taker": "Lovro Majer", "outcome": "goal" },
+          { "taker": "Luka Modrić", "outcome": "goal" },
+          { "taker": "Mislav Oršić", "outcome": "goal" }
+        ],
+        "Brasil": [
+          { "taker": "Rodrygo", "outcome": "save_confirmed", "note": "Parada de Dominik Livaković." },
+          { "taker": "Casemiro", "outcome": "goal" },
+          { "taker": "Pedro", "outcome": "goal" },
+          { "taker": "Marquinhos", "outcome": "woodwork", "note": "A la base del poste izquierdo." }
+        ]
+      }
+    },
+    {
+      "shootout_id": "wc2022:qf:ned-arg",
+      "competition": "Mundial 2022",
+      "season": "2022",
+      "stage": "Cuartos de final",
+      "local_date": "2022-12-09",
+      "home": "Países Bajos",
+      "away": "Argentina",
+      "score_aet": "2-2",
+      "match_label": "Países Bajos 2–2 Argentina (t.p.)",
+      "first_team": "Países Bajos",
+      "keepers": { "Países Bajos": "Andries Noppert", "Argentina": "Emiliano Martínez" },
+      "reference_url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_knockout_stage#Netherlands_vs_Argentina",
+      "kicks_by_team": {
+        "Países Bajos": [
+          { "taker": "Virgil van Dijk", "outcome": "save_confirmed", "note": "Parada de Emiliano Martínez." },
+          { "taker": "Steven Berghuis", "outcome": "save_confirmed", "note": "Parada de Emiliano Martínez." },
+          { "taker": "Teun Koopmeiners", "outcome": "goal" },
+          { "taker": "Wout Weghorst", "outcome": "goal" },
+          { "taker": "Luuk de Jong", "outcome": "goal" }
+        ],
+        "Argentina": [
+          { "taker": "Lionel Messi", "outcome": "goal" },
+          { "taker": "Leandro Paredes", "outcome": "goal" },
+          { "taker": "Gonzalo Montiel", "outcome": "goal" },
+          { "taker": "Enzo Fernández", "outcome": "off_target", "note": "Disparo desviado fuera." },
+          { "taker": "Lautaro Martínez", "outcome": "goal" }
+        ]
+      }
+    },
+    {
+      "shootout_id": "wc2022:final:arg-fra",
+      "competition": "Mundial 2022",
+      "season": "2022",
+      "stage": "Final",
+      "local_date": "2022-12-18",
+      "home": "Argentina",
+      "away": "Francia",
+      "score_aet": "3-3",
+      "match_label": "Argentina 3–3 Francia (t.p.)",
+      "first_team": "Francia",
+      "keepers": { "Argentina": "Emiliano Martínez", "Francia": "Hugo Lloris" },
+      "reference_url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final",
+      "kicks_by_team": {
+        "Francia": [
+          { "taker": "Kylian Mbappé", "outcome": "goal" },
+          { "taker": "Kingsley Coman", "outcome": "save_confirmed", "note": "Parada de Emiliano Martínez." },
+          { "taker": "Aurélien Tchouaméni", "outcome": "off_target", "note": "Disparo desviado fuera a la izquierda." },
+          { "taker": "Randal Kolo Muani", "outcome": "goal" }
+        ],
+        "Argentina": [
+          { "taker": "Lionel Messi", "outcome": "goal" },
+          { "taker": "Paulo Dybala", "outcome": "goal" },
+          { "taker": "Leandro Paredes", "outcome": "goal" },
+          { "taker": "Gonzalo Montiel", "outcome": "goal" }
+        ]
+      }
+    },
+    {
+      "shootout_id": "euro2024:r16:por-svn",
+      "competition": "UEFA Euro 2024",
+      "season": "2024",
+      "stage": "Octavos de final",
+      "local_date": "2024-07-01",
+      "home": "Portugal",
+      "away": "Eslovenia",
+      "score_aet": "0-0",
+      "match_label": "Portugal 0–0 Eslovenia (t.p.)",
+      "first_team": "Eslovenia",
+      "keepers": { "Portugal": "Diogo Costa", "Eslovenia": "Jan Oblak" },
+      "reference_url": "https://en.wikipedia.org/wiki/UEFA_Euro_2024_knockout_stage#Portugal_vs_Slovenia",
+      "kicks_by_team": {
+        "Eslovenia": [
+          { "taker": "Josip Iličić", "outcome": "save_confirmed", "note": "Parada de Diogo Costa." },
+          { "taker": "Jure Balkovec", "outcome": "save_confirmed", "note": "Parada de Diogo Costa." },
+          { "taker": "Benjamin Verbič", "outcome": "save_confirmed", "note": "Parada de Diogo Costa (3 de 3)." }
+        ],
+        "Portugal": [
+          { "taker": "Cristiano Ronaldo", "outcome": "goal" },
+          { "taker": "Bruno Fernandes", "outcome": "goal" },
+          { "taker": "Bernardo Silva", "outcome": "goal" }
+        ]
+      }
+    },
+    {
+      "shootout_id": "euro2024:qf:por-fra",
+      "competition": "UEFA Euro 2024",
+      "season": "2024",
+      "stage": "Cuartos de final",
+      "local_date": "2024-07-05",
+      "home": "Portugal",
+      "away": "Francia",
+      "score_aet": "0-0",
+      "match_label": "Portugal 0–0 Francia (t.p.)",
+      "first_team": "Francia",
+      "keepers": { "Portugal": "Diogo Costa", "Francia": "Mike Maignan" },
+      "reference_url": "https://en.wikipedia.org/wiki/UEFA_Euro_2024_knockout_stage#Portugal_vs_France",
+      "kicks_by_team": {
+        "Francia": [
+          { "taker": "Ousmane Dembélé", "outcome": "goal" },
+          { "taker": "Youssouf Fofana", "outcome": "goal" },
+          { "taker": "Jules Koundé", "outcome": "goal" },
+          { "taker": "Bradley Barcola", "outcome": "goal" },
+          { "taker": "Théo Hernandez", "outcome": "goal" }
+        ],
+        "Portugal": [
+          { "taker": "Cristiano Ronaldo", "outcome": "goal" },
+          { "taker": "Bernardo Silva", "outcome": "goal" },
+          { "taker": "João Félix", "outcome": "woodwork", "note": "Al poste izquierdo." },
+          { "taker": "Nuno Mendes", "outcome": "goal" }
+        ]
+      }
+    },
+    {
+      "shootout_id": "euro2024:qf:eng-sui",
+      "competition": "UEFA Euro 2024",
+      "season": "2024",
+      "stage": "Cuartos de final",
+      "local_date": "2024-07-06",
+      "home": "Inglaterra",
+      "away": "Suiza",
+      "score_aet": "1-1",
+      "match_label": "Inglaterra 1–1 Suiza (t.p.)",
+      "first_team": "Inglaterra",
+      "keepers": { "Inglaterra": "Jordan Pickford", "Suiza": "Yann Sommer" },
+      "reference_url": "https://en.wikipedia.org/wiki/UEFA_Euro_2024_knockout_stage#England_vs_Switzerland",
+      "kicks_by_team": {
+        "Inglaterra": [
+          { "taker": "Cole Palmer", "outcome": "goal" },
+          { "taker": "Jude Bellingham", "outcome": "goal" },
+          { "taker": "Bukayo Saka", "outcome": "goal" },
+          { "taker": "Ivan Toney", "outcome": "goal" },
+          { "taker": "Trent Alexander-Arnold", "outcome": "goal" }
+        ],
+        "Suiza": [
+          { "taker": "Manuel Akanji", "outcome": "save_confirmed", "note": "Parada de Jordan Pickford." },
+          { "taker": "Fabian Schär", "outcome": "goal" },
+          { "taker": "Xherdan Shaqiri", "outcome": "goal" },
+          { "taker": "Zeki Amdouni", "outcome": "goal" }
+        ]
+      }
+    }
+  ]
+}

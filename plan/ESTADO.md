@@ -196,3 +196,17 @@ Corte de traspaso del 15/12/2026. Añadir una sección por sesión y conservar d
   - **CI automatizado (`.github/workflows/ci.yml`):** Workflow de GitHub Actions que ejecuta `node --check web/app.js`, validación de `sources_rights.json` (`budget_eur=0`) y `python3 -m unittest discover -s tests -v` en cada push/PR a `main`.
 - **Pruebas ejecutadas:** `python3 -m unittest` → **51/51 pruebas superadas** (`OK`), `python3 -m pipeline.release --drill-revocation` → P0 `6/6` OK, retirada P07 OK, `data/open-penalty.sqlite` intacta (`53cb19c0b0cba0361e560c2b74c6fb36ece5d70d9380048ed0c6f1cd148c803f`).
 - **Coste acumulado:** 0 €.
+
+## Sesión 8 · 2026-12-16 · Ampliación de tandas internacionales (Mundial 2018 + Euro 2020 + Mundial 2022 + Euro 2024: 16 tandas, 142 tiros) y despliegue público
+
+- **Fecha y versión de partida:** 2026-12-16 · Partiendo de Sesión 7 (`bdc6947`, `data/open-penalty.sqlite` v1 intacta SHA-256 `53cb19c0b0cba0361e560c2b74c6fb36ece5d70d9380048ed0c6f1cd148c803f`).
+- **Objetivo y tareas completadas:**
+  - **Colección verificada de 12 nuevas tandas internacionales ([config/shootouts/tournaments_2020_2024.json](file:///Users/jaime/workspace/open-penalty/config/shootouts/tournaments_2020_2024.json)):**
+    - **UEFA Euro 2020 (4 tandas):** Francia–Suiza (4–5), Suiza–España (1–3), Italia–España (4–2), Italia–Inglaterra (3–2).
+    - **Mundial 2022 (5 tandas):** Japón–Croacia (1–3), Marruecos–España (3–0), Croacia–Brasil (4–2), Países Bajos–Argentina (3–4), Argentina–Francia (4–2).
+    - **UEFA Euro 2024 (3 tandas):** Portugal–Eslovenia (3–0, Diogo Costa 3/3 paradas), Portugal–Francia (3–5), Inglaterra–Suiza (5–3).
+  - **Validador y exportador unificado ([pipeline/tournaments_shootouts.py](file:///Users/jaime/workspace/open-penalty/pipeline/tournaments_shootouts.py)):** Combina las 4 tandas CC BY 4.0 del Mundial 2018 (`39` tiros, `26` goles) con las 12 tandas curadas (`103` tiros, `69` goles) → **16 tandas, 142 tiros, 95 goles (66,9 % conversión), 8/16 (50 %) victorias del primer lanzador**, todas validadas turno a turno con `evaluate_shootout` (reglas IFAB).
+  - **Integración pública P0 y derechos:** Registrado `config/shootouts/tournaments_2020_2024.json` en `config/rights/sources_rights.json` (`open_penalty_human_decisions`, `0 €`) e integrado `shootouts_all.json` + `shootouts_all.csv` en `web/data/demo/`, `dist/public-site-v1/` y `dist/open-penalty-public-v1.zip` (manteniendo `shootouts_wc2018.*` y el ensayo de retirada P07).
+  - **Web `#tandas` mejorada (`web/index.html`, `web/app.js`):** Selector por torneo, 4 KPIs agregados (tandas, conversión con Wilson 95 %, paradas/madera/fuera, victorias de quien lanza primero), visor paso a paso con teclado ←/→, enlace a referencia documental y descarga CSV de los 142 tiros.
+- **Pruebas ejecutadas:** `python3 -m unittest` → **52/52 pruebas superadas** (`OK`, incluyendo nueva `test_T04`), `node --check web/app.js` OK, `python3 -m pipeline.release --drill-revocation` P0 `6/6` OK, retirada P07 OK, `data/open-penalty.sqlite` intacta.
+- **Coste acumulado:** 0 €.

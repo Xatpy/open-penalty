@@ -211,7 +211,8 @@
         "config/history/england_keepers_2022_23.csv",
         "config/history/england_keepers_2023_24.csv",
         "config/history/england_keepers_2024_25.csv",
-        "config/history/outcome_decisions.csv"
+        "config/history/outcome_decisions.csv",
+        "config/shootouts/tournaments_2020_2024.json"
       ],
       "titular": "Open Penalty (elaboración propia con enlaces a referencias públicas)",
       "url": "local://config/history/",

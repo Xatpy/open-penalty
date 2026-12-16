@@ -446,6 +446,8 @@ def main():
     args = parser.parse_args()
     out = args.out or (ROOT / ("web/data/demo" if args.mode == "demo-local" else "dist/public-v1"))
     m = export_bundle(args.db, out, mode=args.mode, root=ROOT)
+    from .tournaments_shootouts import export_all_shootouts
+    so_summary = export_all_shootouts(out, raw_dir=ROOT / "data/raw")
     print(json.dumps({
         "mode": m["mode"],
         "out": str(out),
@@ -453,6 +455,8 @@ def main():
         "records_excluded_by_rights": m["records_excluded_by_rights"],
         "people_count": m["people_count"],
         "editions_count": m["editions_count"],
+        "shootouts_count": so_summary["shootouts_count"],
+        "shootout_kicks": so_summary["total_kicks"],
     }, indent=2, ensure_ascii=False))
 
 

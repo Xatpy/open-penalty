@@ -11,6 +11,7 @@ from pipeline.annotation import (
     validate_ml_splits,
 )
 from pipeline.release import build_public_release, run_p0_gate, simulate_source_revocation
+from pipeline.tournaments_shootouts import build_all_shootouts, build_curated_shootouts
 from pipeline.wc2018_shootouts import extract_wc2018_shootouts
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -98,6 +99,36 @@ class AnnotationAndMLSplitTests(unittest.TestCase):
         ]
         self.assertTrue(validate_ml_splits(clean_splits)["valid"])
 
+    def test_T04_curated_shootouts_euro2020_wc2022_euro2024_ifab_validated(self):
+        cur = build_curated_shootouts(ROOT / "config/shootouts/tournaments_2020_2024.json")
+        self.assertEqual(cur["shootouts_count"], 12)
+        self.assertEqual(cur["total_kicks"], 103)
+        self.assertEqual(cur["total_goals"], 69)
+        keys = [k["event_key"] for k in cur["kicks"]]
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertTrue(all(k["keeper"] for k in cur["kicks"]))
+
+        # Verify Euro 2020 final, WC 2022 final, and Euro 2024 Diogo Costa 3/3 saves
+        by_id = {s["shootout_id"]: s for s in cur["shootouts"]}
+        e20_fin = by_id["euro2020:final:ita-eng"]
+        self.assertEqual(e20_fin["winner"], "Italia")
+        self.assertEqual(e20_fin["kicks"][0]["taker"], "Domenico Berardi")
+        self.assertEqual(e20_fin["kicks"][-1]["taker"], "Bukayo Saka")
+        self.assertEqual(e20_fin["kicks"][-1]["outcome"], "save_confirmed")
+
+        wc22_fin = by_id["wc2022:final:arg-fra"]
+        self.assertEqual(wc22_fin["first_team"], "Francia")
+        self.assertEqual(wc22_fin["winner"], "Argentina")
+        self.assertEqual(wc22_fin["kicks"][-1]["taker"], "Gonzalo Montiel")
+        self.assertEqual(wc22_fin["decided_at_turn"], 8)
+
+        e24_por_svn = by_id["euro2024:r16:por-svn"]
+        self.assertEqual(e24_por_svn["first_team"], "Eslovenia")
+        self.assertEqual(e24_por_svn["winner"], "Portugal")
+        self.assertEqual(e24_por_svn["decided_at_turn"], 6)
+        svn_outcomes = [k["outcome"] for k in e24_por_svn["kicks"] if k["team"] == "Eslovenia"]
+        self.assertEqual(svn_outcomes, ["save_confirmed", "save_confirmed", "save_confirmed"])
+
 
 @unittest.skipUnless((RAW / "e.zip").exists() and REAL_DB.exists(), "Requiere caché local y SQLite")
 class WorldCupAndReleaseIntegrationTests(unittest.TestCase):
@@ -131,6 +162,8 @@ class WorldCupAndReleaseIntegrationTests(unittest.TestCase):
             self.assertTrue(rel["p0_gate"]["passed"])
             self.assertEqual(rel["league_records"], 541)
             self.assertEqual(rel["wc2018_shootout_kicks"], 39)
+            self.assertEqual(rel["all_shootouts_count"], 16)
+            self.assertEqual(rel["all_shootout_kicks"], 142)
             self.assertEqual(rel["excluded_by_rights"], 2992)
 
             # ZIP must exclude internal annotator and demo data
@@ -139,6 +172,8 @@ class WorldCupAndReleaseIntegrationTests(unittest.TestCase):
             self.assertIn("index.html", names)
             self.assertIn("data/attempts.csv", names)
             self.assertIn("data/shootouts_wc2018.csv", names)
+            self.assertIn("data/shootouts_all.csv", names)
+            self.assertIn("data/shootouts_all.json", names)
             self.assertNotIn("annotator.html", names)
             self.assertFalse(any("demo" in n for n in names))
 

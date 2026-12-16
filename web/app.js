@@ -316,20 +316,21 @@ async function viewInicio() {
   const isPublic = m.mode === "public-release";
   const main = document.getElementById("main-content");
   const leadScope = isPublic
-    ? "Proyección pública abierta (<strong>CC BY 4.0</strong>): <strong>541 penaltis</strong> de las cinco grandes ligas europeas 2017/18 más las <strong>4 tandas (39 tiros)</strong> del Mundial 2018."
-    : "Cobertura histórica verificada: <strong>LaLiga (2000/01–2024/25)</strong> y <strong>Premier League (2017/18–2024/25)</strong> más Bundesliga, Serie A y Ligue 1 2017/18 (<strong>100 % de porteros en 8 temporadas paralelas 2017/18–2024/25 en LaLiga y Premier</strong>).";
+    ? "Proyección pública abierta: <strong>541 penaltis</strong> de las cinco grandes ligas europeas 2017/18 (CC BY 4.0) más <strong>16 tandas (142 tiros)</strong> de Mundial 2018, Euro 2020, Mundial 2022 y Euro 2024."
+    : "Cobertura histórica verificada: <strong>LaLiga (2000/01–2024/25)</strong> y <strong>Premier League (2017/18–2024/25)</strong> más Bundesliga, Serie A y Ligue 1 2017/18 y <strong>16 tandas internacionales (2018–2024)</strong>.";
   const keeperSub = isPublic
     ? "100 % en las 5 ligas europeas 2017/18"
     : "1.018 LaLiga + 793 Premier (2017–25) + 348 Big-5";
   const featuredCard = isPublic
     ? `
       <section class="card">
-        <h2>Casos verificables destacados · 2017/18</h2>
-        <p>Explora casos límite reales con evidencia evento a evento: el doble penalti ante <strong>Fernando Pacheco</strong> tras entrar en el 63' (Alavés 0–1 Atlético, 29/04/2018), el portero de emergencia <strong>Ibrahim Amadou</strong> (Strasbourg–Lille) y las <strong>4 tandas del Mundial 2018</strong>:</p>
+        <h2>Casos verificables destacados · 2017–2024</h2>
+        <p>Explora casos reales con evidencia evento a evento: el doble penalti ante <strong>Fernando Pacheco</strong> tras entrar en el 63' (Alavés–Atlético), el portero de emergencia <strong>Ibrahim Amadou</strong>, la comparativa <strong>LaLiga vs Premier 2017–25</strong> y las <strong>16 tandas de Mundial y Eurocopa (2018–2024)</strong>:</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="#intento/wy%3A247586643">Parada Pacheco (71')</a>
-          <a class="btn btn-primary" href="#intento/wy%3A178487325">Portero emergencia (82')</a>
-          <a class="btn" href="#tandas">Tandas Mundial 2018</a>
+          <a class="btn btn-primary" href="#tandas">16 Tandas (2018–2024)</a>
+          <a class="btn btn-primary" href="#rankings">LaLiga vs Premier</a>
+          <a class="btn" href="#intento/wy%3A247586643">Parada Pacheco (71')</a>
+          <a class="btn" href="#intento/wy%3A178487325">Portero emergencia (82')</a>
         </div>
       </section>
       <section class="card">
@@ -1140,29 +1141,82 @@ async function viewTandas(params) {
   const main = document.getElementById("main-content");
   if (!state.shootouts) {
     try {
-      state.shootouts = await fetchJson(`${DATA_ROOT}/shootouts_wc2018.json`);
+      state.shootouts = await fetchJson(`${DATA_ROOT}/shootouts_all.json`);
     } catch {
-      main.innerHTML = `<div class="alert">Colección de tandas del Mundial 2018 no disponible en este paquete.</div>`;
-      return;
+      try {
+        state.shootouts = await fetchJson(`${DATA_ROOT}/shootouts_wc2018.json`);
+      } catch {
+        main.innerHTML = `<div class="alert">Colección de tandas no disponible en este paquete.</div>`;
+        return;
+      }
     }
   }
-  const list = state.shootouts.shootouts || [];
+  const allList = state.shootouts.shootouts || [];
+  const compParam = params.get("comp") || "";
+  const comps = [...new Set(allList.map((x) => x.competition || "Mundial 2018"))];
+  const list = compParam ? allList.filter((x) => (x.competition || "Mundial 2018") === compParam) : allList;
   const selectedId = params.get("id") || list[0]?.shootout_id;
   const s = list.find((x) => x.shootout_id === selectedId) || list[0];
   const turnNum = Math.max(1, Math.min(s.kicks.length, Number(params.get("turn") || 1)));
   const kick = s.kicks[turnNum - 1];
 
+  const filteredKicks = list.flatMap((x) => x.kicks || []);
+  const totK = filteredKicks.length;
+  const totG = filteredKicks.filter((k) => k.outcome === "goal").length;
+  const totSaves = filteredKicks.filter((k) => k.outcome === "save_confirmed" || k.outcome === "save_inferred").length;
+  const totWood = filteredKicks.filter((k) => k.outcome === "woodwork").length;
+  const totOff = filteredKicks.filter((k) => k.outcome === "off_target").length;
+  const firstWins = list.filter((x) => x.winner === x.first_team).length;
+  const wConv = wilson(totG, totK);
+  const csvPath = state.shootouts.collection === "international_tournaments_2018_2024"
+    ? `${DATA_ROOT}/shootouts_all.csv`
+    : `${DATA_ROOT}/shootouts_wc2018.csv`;
+  const compQs = compParam ? `comp=${encodeURIComponent(compParam)}&` : "";
+
   main.innerHTML = `
-    <h1>Tandas de penaltis · Mundial 2018</h1>
+    <h1>Tandas de penaltis · Grandes torneos (2018–2024)</h1>
     <p class="lead">
-      Colección separada CC BY 4.0 (${state.shootouts.shootouts_count} tandas · ${state.shootouts.total_kicks} tiros · ${state.shootouts.total_goals} goles).
-      Secuencia verificada turno a turno con reglas IFAB (se mantiene separada de la conversión en tiempo reglamentario).
+      Colección separada verificada turno a turno con la máquina de estados IFAB (<strong>${allList.length} tandas · ${state.shootouts.total_kicks} tiros · ${state.shootouts.total_goals} goles</strong> en Mundial 2018, Euro 2020, Mundial 2022 y Euro 2024).
+      Se mantiene siempre separada de los penaltis en tiempo reglamentario.
     </p>
+
+    <div class="btn-row" style="margin-bottom:0.85rem;">
+      <a class="btn btn-sm ${!compParam ? "btn-primary" : ""}" href="#tandas">Todos los torneos (${allList.length})</a>
+      ${comps.map((c) => {
+        const cnt = allList.filter((x) => (x.competition || "Mundial 2018") === c).length;
+        return `<a class="btn btn-sm ${compParam === c ? "btn-primary" : ""}" href="#tandas?comp=${encodeURIComponent(c)}">${esc(c)} (${cnt})</a>`;
+      }).join("")}
+      <a class="btn btn-sm" href="${csvPath}" download style="margin-left:auto;">Descargar CSV (${state.shootouts.total_kicks} tiros)</a>
+    </div>
+
+    <div class="grid grid-4" style="margin-bottom:1rem;">
+      <div class="kpi">
+        <div class="kpi-label">Tandas en selección</div>
+        <div class="kpi-value">${list.length}</div>
+        <div class="kpi-sub">${totK} tiros totales</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Conversión en tanda</div>
+        <div class="kpi-value">${wConv ? `${wConv.pct}%` : "—"}</div>
+        <div class="kpi-sub">${totG}/${totK} · IC 95 % ${wConv ? `[${wConv.low}–${wConv.high}%]` : "—"}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Paradas / Madera / Fuera</div>
+        <div class="kpi-value">${totSaves} / ${totWood} / ${totOff}</div>
+        <div class="kpi-sub">Sobre ${totK - totG} fallos en tanda</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Gana quien lanza 1º</div>
+        <div class="kpi-value">${firstWins}/${list.length}</div>
+        <div class="kpi-sub">${list.length ? `${Math.round((100 * firstWins) / list.length)}%` : "—"} en esta muestra</div>
+      </div>
+    </div>
 
     <div class="tabs" role="tablist">
       ${list.map((item) => `
         <a class="tab-btn ${item.shootout_id === s.shootout_id ? "active" : ""}"
-           href="#tandas?id=${encodeURIComponent(item.shootout_id)}&turn=1">
+           href="#tandas?${compQs}id=${encodeURIComponent(item.shootout_id)}&turn=1">
+          <span class="muted" style="font-size:0.76rem;">${esc(item.competition || "Mundial 2018")}</span> ·
           ${esc(item.home)} vs ${esc(item.away)} (${item.final_shootout_score[item.home]}–${item.final_shootout_score[item.away]})
         </a>
       `).join("")}
@@ -1173,19 +1227,20 @@ async function viewTandas(params) {
         <div class="btn-row" style="justify-content:space-between;margin-bottom:0.5rem;">
           <h2 style="margin:0;">Turno ${kick.global_turn} de ${s.kicks.length} · Ronda ${kick.series_round}</h2>
           <div class="btn-row">
-            <a class="btn btn-sm" id="tanda-prev" href="#tandas?id=${encodeURIComponent(s.shootout_id)}&turn=${Math.max(1, turnNum - 1)}" ${turnNum === 1 ? 'aria-disabled="true"' : ""}>← Anterior</a>
-            <a class="btn btn-sm" id="tanda-next" href="#tandas?id=${encodeURIComponent(s.shootout_id)}&turn=${Math.min(s.kicks.length, turnNum + 1)}" ${turnNum === s.kicks.length ? 'aria-disabled="true"' : ""}>Siguiente →</a>
+            <a class="btn btn-sm" id="tanda-prev" href="#tandas?${compQs}id=${encodeURIComponent(s.shootout_id)}&turn=${Math.max(1, turnNum - 1)}" ${turnNum === 1 ? 'aria-disabled="true"' : ""}>← Anterior</a>
+            <a class="btn btn-sm" id="tanda-next" href="#tandas?${compQs}id=${encodeURIComponent(s.shootout_id)}&turn=${Math.min(s.kicks.length, turnNum + 1)}" ${turnNum === s.kicks.length ? 'aria-disabled="true"' : ""}>Siguiente →</a>
           </div>
         </div>
-        <p class="muted" style="font-size:0.84rem;margin-top:0;">Atajo de teclado: flechas <strong>←</strong> y <strong>→</strong> para recorrer la tanda. Empieza lanzando: <strong>${esc(s.first_team)}</strong> · Ganador: <strong>${esc(s.winner)}</strong>.</p>
+        <p class="muted" style="font-size:0.84rem;margin-top:0;">Atajo de teclado: flechas <strong>←</strong> y <strong>→</strong>. Empieza lanzando: <strong>${esc(s.first_team)}</strong> · Ganador: <strong>${esc(s.winner)}</strong>.</p>
         <table>
           <tbody>
-            <tr><th>Partido</th><td>${esc(s.match_label)} · <span class="mono">${esc(s.local_date)}</span></td></tr>
+            <tr><th>Torneo y fase</th><td><strong>${esc(s.competition || "Mundial 2018")}</strong> · ${esc(s.stage || "Eliminatoria")} · <span class="mono">${esc(s.local_date)}</span></td></tr>
+            <tr><th>Partido</th><td>${esc(s.match_label)} ${s.reference_url ? `· <a href="${esc(s.reference_url)}" target="_blank" rel="noopener noreferrer">Referencia ↗</a>` : ""}</td></tr>
             <tr><th>Lanzador</th><td><strong>${esc(kick.taker)}</strong> (${esc(kick.team)}, tiro #${kick.team_ordinal} de su equipo)</td></tr>
             <tr><th>Portero</th><td><strong>${esc(kick.keeper || "Desconocido")}</strong> (${esc(kick.defending_team)}) · <span class="mono">${esc(kick.keeper_method)}</span></td></tr>
             <tr><th>Marcador tanda</th><td>Antes: <span class="mono">${esc(kick.score_before)}</span> → Después: <strong class="mono">${esc(kick.score_after)}</strong> ${kick.decided_here ? `<span class="badge badge-info">Decide la tanda</span>` : ""}</td></tr>
-            <tr><th>Desenlace</th><td>${outcomeBadge(kick.outcome)} · Pie: ${kick.foot ? (kick.foot === "left" ? "Izquierdo" : "Derecho") : "—"}</td></tr>
-            <tr><th>Zona reportada</th><td>${SIDE_ES[displaySide(kick.provider_side, state.perspective)] || kick.provider_side} · Altura: ${HEIGHT_ES[kick.height] || kick.height} · Destino: ${esc(kick.target)}</td></tr>
+            <tr><th>Desenlace</th><td>${outcomeBadge(kick.outcome)}${kick.note ? ` · <span class="muted">${esc(kick.note)}</span>` : ""}${kick.foot ? ` · Pie: ${kick.foot === "left" ? "Izquierdo" : "Derecho"}` : ""}</td></tr>
+            <tr><th>Zona reportada</th><td>${kick.provider_side ? `${SIDE_ES[displaySide(kick.provider_side, state.perspective)] || kick.provider_side} · Altura: ${HEIGHT_ES[kick.height] || kick.height} · Destino: ${esc(kick.target || "—")}` : `<span class="muted">Sin datos de zona (disponible en Mundial 2018 CC BY 4.0)</span>`}</td></tr>
           </tbody>
         </table>
       </section>
@@ -1195,23 +1250,23 @@ async function viewTandas(params) {
 
     <section class="card">
       <div class="btn-row" style="justify-content:space-between;margin-bottom:0.5rem;">
-        <h2 style="margin:0;">Cronología completa · ${esc(s.home)} vs ${esc(s.away)}</h2>
-        <a class="btn btn-sm" href="${DATA_ROOT}/shootouts_wc2018.csv" download>Descargar 39 tiros CSV</a>
+        <h2 style="margin:0;">Cronología completa · ${esc(s.home)} vs ${esc(s.away)} (${esc(s.competition || "Mundial 2018")})</h2>
+        <a class="btn btn-sm" href="${csvPath}" download>Descargar CSV</a>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Turno</th><th>Ronda</th><th>Equipo</th><th>Lanzador</th><th>Portero</th><th>Antes → Después</th><th>Resultado</th><th>Zona</th></tr></thead>
+          <thead><tr><th>Turno</th><th>Ronda</th><th>Equipo</th><th>Lanzador</th><th>Portero</th><th>Antes → Después</th><th>Resultado</th><th>Detalle / Zona</th></tr></thead>
           <tbody>
             ${s.kicks.map((k) => `
               <tr style="${k.global_turn === turnNum ? "background:var(--accent-soft);font-weight:600;" : ""}">
-                <td><a href="#tandas?id=${encodeURIComponent(s.shootout_id)}&turn=${k.global_turn}">#${k.global_turn}</a></td>
+                <td><a href="#tandas?${compQs}id=${encodeURIComponent(s.shootout_id)}&turn=${k.global_turn}">#${k.global_turn}</a></td>
                 <td>${k.series_round}${k.sudden_death ? " (MS)" : ""}</td>
                 <td>${esc(k.team)}</td>
                 <td>${esc(k.taker)}</td>
-                <td>${esc(k.keeper || "—")} <span class="muted">(${esc(k.keeper_method)})</span></td>
+                <td>${esc(k.keeper || "—")}</td>
                 <td class="mono">${esc(k.score_before)} → ${esc(k.score_after)}</td>
                 <td>${outcomeBadge(k.outcome)} ${k.decided_here ? `<span class="badge badge-info">Fin</span>` : ""}</td>
-                <td>${SIDE_ES[displaySide(k.provider_side, state.perspective)] || k.provider_side} · ${HEIGHT_ES[k.height] || k.height}</td>
+                <td>${k.provider_side ? `${SIDE_ES[displaySide(k.provider_side, state.perspective)] || k.provider_side} · ${HEIGHT_ES[k.height] || k.height}` : (k.note ? `<span class="muted">${esc(k.note)}</span>` : `<span class="muted">—</span>`)}</td>
               </tr>
             `).join("")}
           </tbody>

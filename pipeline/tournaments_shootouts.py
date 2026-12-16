@@ -1,0 +1,229 @@
+"""Unified tournament shootout builder & IFAB validator (WC 2018 + Euro 2020 + WC 2022 + Euro 2024, E4)."""
+import json
+from pathlib import Path
+
+from .metrics import export_filtered_csv
+from .shootouts import ShootoutExecution, ShootoutTurn, evaluate_shootout
+from .wc2018_shootouts import extract_wc2018_shootouts
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_RAW = ROOT / "data/raw"
+DEFAULT_CURATED = ROOT / "config/shootouts/tournaments_2020_2024.json"
+
+ALL_SHOOTOUT_CSV_COLS = [
+    "shootout_id", "competition", "season", "stage", "local_date", "match_label",
+    "global_turn", "series_round", "sudden_death", "team_ordinal", "team",
+    "defending_team", "taker", "keeper", "keeper_method",
+    "outcome", "score_before", "score_after", "decided_here",
+    "foot", "provider_side", "height", "target", "event_key", "reference_url", "note",
+]
+
+
+def build_curated_shootouts(curated_path: Path = DEFAULT_CURATED) -> dict:
+    """Validate and expand curated tournament shootouts (Euro 2020, WC 2022, Euro 2024) through IFAB state machine."""
+    raw_cfg = json.loads(curated_path.read_text(encoding="utf-8"))
+    shootouts_out = []
+    flat_kicks = []
+
+    for spec in raw_cfg["shootouts"]:
+        home, away = spec["home"], spec["away"]
+        first_team = spec["first_team"]
+        second_team = away if first_team == home else home
+        kicks_first = spec["kicks_by_team"][first_team]
+        kicks_second = spec["kicks_by_team"][second_team]
+        keepers = spec["keepers"]
+
+        # Interleave alternating IFAB turns starting strictly from first_team
+        turns: list[ShootoutTurn] = []
+        turn_meta: list[dict] = []
+        global_turn = 0
+        max_rounds = max(len(kicks_first), len(kicks_second))
+        for rnd_idx in range(max_rounds):
+            for team_name, team_kicks in ((first_team, kicks_first), (second_team, kicks_second)):
+                if rnd_idx >= len(team_kicks):
+                    continue
+                global_turn += 1
+                k = team_kicks[rnd_idx]
+                def_team = away if team_name == home else home
+                keeper_name = keepers[def_team]
+                turns.append(
+                    ShootoutTurn(
+                        team=team_name,
+                        team_ordinal=rnd_idx + 1,
+                        global_turn=global_turn,
+                        executions=[
+                            ShootoutExecution(
+                                ordinal=1,
+                                taker=k["taker"],
+                                keeper=keeper_name,
+                                outcome=k["outcome"],
+                                is_valid=True,
+                            )
+                        ],
+                    )
+                )
+                turn_meta.append({
+                    "team": team_name,
+                    "defending_team": def_team,
+                    "taker": k["taker"],
+                    "keeper": keeper_name,
+                    "outcome": k["outcome"],
+                    "note": k.get("note", ""),
+                })
+
+        ev = evaluate_shootout(home, away, turns, initial_series=5, order_known=True)
+        if ev["status"] != "completed":
+            raise ValueError(f"Shootout {spec['shootout_id']} did not finish cleanly: {ev['status']}")
+
+        enriched_kicks = []
+        for tl, meta in zip(ev["timeline"], turn_meta):
+            ek = f"so:{spec['shootout_id']}:{tl['global_turn']}"
+            row = {
+                "shootout_id": spec["shootout_id"],
+                "competition": spec["competition"],
+                "season": spec["season"],
+                "stage": spec["stage"],
+                "local_date": spec["local_date"],
+                "match_label": spec["match_label"],
+                "global_turn": tl["global_turn"],
+                "series_round": tl["series_round"],
+                "sudden_death": tl["sudden_death"],
+                "team_ordinal": tl["team_ordinal"],
+                "team": meta["team"],
+                "defending_team": meta["defending_team"],
+                "taker": meta["taker"],
+                "keeper": meta["keeper"],
+                "keeper_method": "documented_lineup",
+                "outcome": meta["outcome"],
+                "score_before": f"{tl['score_before'][home]}-{tl['score_before'][away]}",
+                "score_after": f"{tl['score_after'][home]}-{tl['score_after'][away]}",
+                "decided_here": tl["decided_here"],
+                "foot": None,
+                "provider_side": None,
+                "height": None,
+                "target": None,
+                "event_key": ek,
+                "reference_url": spec["reference_url"],
+                "note": meta["note"],
+            }
+            enriched_kicks.append(row)
+            flat_kicks.append(row)
+
+        shootouts_out.append({
+            "shootout_id": spec["shootout_id"],
+            "competition": spec["competition"],
+            "season": spec["season"],
+            "stage": spec["stage"],
+            "local_date": spec["local_date"],
+            "match_label": spec["match_label"],
+            "home": home,
+            "away": away,
+            "first_team": first_team,
+            "winner": ev["winner"],
+            "final_shootout_score": ev["scores"],
+            "decided_at_turn": ev["decided_at_turn"],
+            "kicks_count": len(enriched_kicks),
+            "goals_count": sum(1 for k in enriched_kicks if k["outcome"] == "goal"),
+            "reference_url": spec["reference_url"],
+            "kicks": enriched_kicks,
+        })
+
+    return {
+        "shootouts_count": len(shootouts_out),
+        "total_kicks": len(flat_kicks),
+        "total_goals": sum(1 for k in flat_kicks if k["outcome"] == "goal"),
+        "shootouts": shootouts_out,
+        "kicks": flat_kicks,
+    }
+
+
+def build_all_shootouts(
+    raw_dir: Path = DEFAULT_RAW,
+    curated_path: Path = DEFAULT_CURATED,
+    include_wc2018: bool = True,
+) -> dict:
+    """Combine verified WC 2018 Wyscout shootouts + curated Euro 2020, WC 2022, and Euro 2024 shootouts."""
+    all_shootouts = []
+    all_kicks = []
+
+    if include_wc2018 and (raw_dir / "e.zip").exists() and (raw_dir / "matches.zip").exists():
+        wc18 = extract_wc2018_shootouts(raw_dir)
+        for s in wc18["shootouts"]:
+            kicks_norm = []
+            for k in s["kicks"]:
+                kn = {
+                    **k,
+                    "competition": "Mundial 2018",
+                    "season": "2018",
+                    "stage": "Fase eliminatoria",
+                    "reference_url": "https://doi.org/10.6084/m9.figshare.7770599.v1",
+                    "note": "",
+                }
+                kicks_norm.append(kn)
+                all_kicks.append(kn)
+            all_shootouts.append({
+                "shootout_id": s["shootout_id"],
+                "competition": "Mundial 2018",
+                "season": "2018",
+                "stage": "Fase eliminatoria",
+                "local_date": s["local_date"],
+                "match_label": s["match_label"],
+                "home": s["home"],
+                "away": s["away"],
+                "first_team": s["first_team"],
+                "winner": s["winner"],
+                "final_shootout_score": s["final_shootout_score"],
+                "decided_at_turn": s["decided_at_turn"],
+                "kicks_count": s["kicks_count"],
+                "goals_count": s["goals_count"],
+                "reference_url": "https://doi.org/10.6084/m9.figshare.7770599.v1",
+                "kicks": kicks_norm,
+            })
+
+    if curated_path.exists():
+        cur = build_curated_shootouts(curated_path)
+        all_shootouts.extend(cur["shootouts"])
+        all_kicks.extend(cur["kicks"])
+
+    all_shootouts.sort(key=lambda s: (s["local_date"], s["shootout_id"]))
+    competitions = sorted({s["competition"] for s in all_shootouts})
+    first_wins = sum(1 for s in all_shootouts if s["winner"] == s["first_team"])
+
+    return {
+        "collection": "international_tournaments_2018_2024",
+        "competitions": competitions,
+        "shootouts_count": len(all_shootouts),
+        "total_kicks": len(all_kicks),
+        "total_goals": sum(1 for k in all_kicks if k["outcome"] == "goal"),
+        "first_kicker_wins": first_wins,
+        "shootouts": all_shootouts,
+        "kicks": all_kicks,
+    }
+
+
+def export_all_shootouts(
+    out_dir: Path,
+    raw_dir: Path = DEFAULT_RAW,
+    curated_path: Path = DEFAULT_CURATED,
+    include_wc2018: bool = True,
+) -> dict:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    data = build_all_shootouts(raw_dir=raw_dir, curated_path=curated_path, include_wc2018=include_wc2018)
+    (out_dir / "shootouts_all.json").write_text(
+        json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    (out_dir / "shootouts_all.csv").write_text(
+        export_filtered_csv(data["kicks"], ALL_SHOOTOUT_CSV_COLS, spreadsheet_safe=True),
+        encoding="utf-8",
+    )
+    return {
+        "competitions": data["competitions"],
+        "shootouts_count": data["shootouts_count"],
+        "total_kicks": data["total_kicks"],
+        "total_goals": data["total_goals"],
+        "first_kicker_wins": data["first_kicker_wins"],
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(export_all_shootouts(ROOT / "data/reports/e4"), indent=2, ensure_ascii=False))
