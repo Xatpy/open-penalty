@@ -467,31 +467,48 @@ def export_e1_artifacts(out_dir: Path, db_path: Path = DEFAULT_DB, raw_dir: Path
             encoding="utf-8",
         )
 
-    # 5. Full LaLiga 2018/19 (112 matches, 130 penalties) resolution & evaluation (OP-01.12)
-    full_csv = ROOT / "config/history/keepers_2018_19.csv"
-    full_resolutions = []
-    full_eval = None
-    full_matches_count = 0
-    full_keepers_count = 0
-    if full_csv.exists():
-        with full_csv.open(encoding="utf-8", newline="") as f:
+    # 5. Full LaLiga 2018/19 through 2024/25 verified seasons resolution & evaluation (OP-01.12+)
+    verified_seasons_spec = [
+        ("2018/19", "spanien_la-liga-2018-2019.json", "keepers_2018_19.csv"),
+        ("2019/20", "spanien_la-liga-2019-2020.json", "keepers_2019_20.csv"),
+        ("2020/21", "spanien_la-liga-2020-2021.json", "keepers_2020_21.csv"),
+        ("2021/22", "spanien_la-liga-2021-2022.json", "keepers_2021_22.csv"),
+        ("2022/23", "spanien_la-liga-2022-2023.json", "keepers_2022_23.csv"),
+        ("2023/24", "spanien_la-liga-2023-2024.json", "keepers_2023_24.csv"),
+        ("2024/25", "spanien_la-liga-2024-2025.json", "keepers_2024_25.csv"),
+    ]
+    seasons_summary: dict[str, dict] = {}
+    full_2018_summary = {
+        "matches": 0,
+        "penalties": 0,
+        "distinct_keepers": 0,
+        "evaluation": None,
+    }
+    for season_label, schoch_fn, csv_name in verified_seasons_spec:
+        season_csv = ROOT / "config/history" / csv_name
+        schoch_path = raw_dir / schoch_fn
+        if not (season_csv.exists() and schoch_path.exists()):
+            continue
+        games_season = games_2018 if season_label == "2018/19" else json.loads(schoch_path.read_text(encoding="utf-8"))
+        with season_csv.open(encoding="utf-8", newline="") as f:
             doc_rows = list(csv.DictReader(f))
-        by_game_full: dict[int, list[dict]] = {}
+        by_game_s: dict[int, list[dict]] = {}
         for dr in doc_rows:
-            by_game_full.setdefault(int(dr["game_idx"]), []).append(dr)
-        full_matches_count = len(by_game_full)
-        full_keepers_count = len({dr["keeper_person_id"] for dr in doc_rows})
+            by_game_s.setdefault(int(dr["game_idx"]), []).append(dr)
 
-        eval_batch_full = []
-        for gidx, rows_for_game in sorted(by_game_full.items()):
-            game = games_2018[gidx]
-            starters_map_full: dict[str, list[Participation]] = {}
-            urls_full = []
-            expected_by_key_full = {}
+        s_resolutions = []
+        s_eval_batch = []
+        for gidx, rows_for_game in sorted(by_game_s.items()):
+            game = games_season[gidx]
+            starters_map_s: dict[str, list[Participation]] = {}
+            urls_s = []
+            expected_by_key_s = {}
             for dr in rows_for_game:
                 side = dr["defending_side"]
-                if side not in starters_map_full:
-                    starters_map_full[side] = [
+                # When the effective keeper entered as a documented sub/red-card replacement,
+                # record them as the active GK participation verified for that interval.
+                if side not in starters_map_s:
+                    starters_map_s[side] = [
                         Participation(
                             player_id=dr["keeper_person_id"],
                             role="GK",
@@ -499,37 +516,66 @@ def export_e1_artifacts(out_dir: Path, db_path: Path = DEFAULT_DB, raw_dir: Path
                             name=dr["keeper_name"],
                         )
                     ]
-                if dr["starter_evidence_url"] not in urls_full:
-                    urls_full.append(dr["starter_evidence_url"])
-                expected_by_key_full[dr["event_key"]] = dr
+                if dr["starter_evidence_url"] not in urls_s:
+                    urls_s.append(dr["starter_evidence_url"])
+                expected_by_key_s[dr["event_key"]] = dr
 
-            cards_full = resolve_schoch_match_penalties(
-                "2018/19", gidx, game, starters_map_full, substitutions_complete=True, source_urls=urls_full
+            cards_s = resolve_schoch_match_penalties(
+                season_label, gidx, game, starters_map_s, substitutions_complete=True, source_urls=urls_s
             )
-            for c in cards_full:
-                dr = expected_by_key_full[c["event_key"]]
+            for c in cards_s:
+                dr = expected_by_key_s[c["event_key"]]
                 c["keeper_name"] = dr["keeper_name"]
                 c["wyscout_id"] = int(dr["wyscout_id"]) if dr["wyscout_id"] else None
                 c["evidence_type"] = dr["evidence_type"]
                 c["notes"] = dr["notes"]
-                full_resolutions.append(c)
-                eval_batch_full.append({
+                s_resolutions.append(c)
+                s_eval_batch.append({
                     "predicted_keeper": c["keeper_id"],
                     "status": c["status"],
                     "reference_keeper": dr["keeper_person_id"],
                     "source": dr["evidence_type"],
                 })
 
-        full_eval = evaluate_keeper_batch(eval_batch_full)
-        (out_dir / "season_2018_19_full_resolutions.json").write_text(
+        s_eval = evaluate_keeper_batch(s_eval_batch)
+        s_info = {
+            "matches": len(by_game_s),
+            "penalties": len(s_resolutions),
+            "distinct_keepers": len({dr["keeper_person_id"] for dr in doc_rows}),
+            "sub_gk_cases": sum(1 for dr in doc_rows if dr["evidence_type"].endswith("+sub_gk")),
+            "evaluation": s_eval,
+        }
+        seasons_summary[season_label] = s_info
+        if season_label == "2018/19":
+            full_2018_summary = {
+                "matches": s_info["matches"],
+                "penalties": s_info["penalties"],
+                "distinct_keepers": s_info["distinct_keepers"],
+                "evaluation": s_eval,
+            }
+            (out_dir / "season_2018_19_full_resolutions.json").write_text(
+                json.dumps(
+                    {
+                        "note": "Resolución completa de LaLiga 2018/19 (112 partidos, 130 penaltis, 33 porteros) combinando titular documentado/verificado y continuidad completa de sustituciones/rojas de Schoch (OP-01.12).",
+                        **full_2018_summary,
+                        "resolutions": s_resolutions,
+                    },
+                    indent=2,
+                    ensure_ascii=False,
+                ) + "\n",
+                encoding="utf-8",
+            )
+
+    if seasons_summary:
+        (out_dir / "seasons_2018_2025_summary.json").write_text(
             json.dumps(
                 {
-                    "note": "Resolución completa de LaLiga 2018/19 (112 partidos, 130 penaltis, 33 porteros) combinando titular documentado/verificado y continuidad completa de sustituciones/rojas de Schoch (OP-01.12).",
-                    "matches": full_matches_count,
-                    "penalties": len(full_resolutions),
-                    "distinct_keepers": full_keepers_count,
-                    "evaluation": full_eval,
-                    "resolutions": full_resolutions,
+                    "note": "Resumen verificado de porteros en LaLiga 2018/19–2024/25 (7 temporadas completas, 737 partidos, 905 penaltis, incluyendo 6 casos verificados de portero suplente tras lesión o expulsión).",
+                    "total_seasons": len(seasons_summary),
+                    "total_matches": sum(x["matches"] for x in seasons_summary.values()),
+                    "total_penalties": sum(x["penalties"] for x in seasons_summary.values()),
+                    "total_sub_gk_cases": sum(x["sub_gk_cases"] for x in seasons_summary.values()),
+                    "seasons": seasons_summary,
                 },
                 indent=2,
                 ensure_ascii=False,
@@ -545,12 +591,8 @@ def export_e1_artifacts(out_dir: Path, db_path: Path = DEFAULT_DB, raw_dir: Path
             "strata": sample_2018["strata_counts"],
             "evaluation": sample_eval,
         },
-        "season_2018_19_full": {
-            "matches": full_matches_count,
-            "penalties": len(full_resolutions),
-            "distinct_keepers": full_keepers_count,
-            "evaluation": full_eval,
-        },
+        "season_2018_19_full": full_2018_summary,
+        "seasons_2018_2025": seasons_summary,
         "girona_real_madrid": [
             {"event_key": c["event_key"], "clock": c["clock"], "keeper_id": c["keeper_id"], "status": c["status"]}
             for c in girona_cards

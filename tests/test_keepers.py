@@ -278,16 +278,20 @@ class KeeperRealDataIntegrationTests(unittest.TestCase):
             self.assertEqual(summary["control_2017_18"], {"total": 113, "discrepancies": 0})
             self.assertEqual(summary["sample_2018_19"]["matches"], 20)
             self.assertEqual(len(summary["girona_real_madrid"]), 2)
-            # OP-01.12: Full LaLiga 2018/19 coverage (112 matches, 130 penalties, 33 keepers, 100% resolved)
-            full = summary["season_2018_19_full"]
-            self.assertEqual(full["matches"], 112)
-            self.assertEqual(full["penalties"], 130)
-            self.assertEqual(full["distinct_keepers"], 33)
-            self.assertEqual(full["evaluation"]["assigned"], 130)
-            self.assertEqual(full["evaluation"]["abstained"], 0)
-            self.assertEqual(full["evaluation"]["coverage_pct"], 100.0)
-            self.assertEqual(full["evaluation"]["correct"], 130)
-            self.assertEqual(full["evaluation"]["incorrect"], 0)
+            # OP-01.12+: Full LaLiga 2018/19 through 2024/25 coverage (7 seasons, 737 matches, 905 penalties, 100% resolved)
+            all_s = summary["seasons_2018_2025"]
+            self.assertEqual(
+                sorted(all_s.keys()),
+                ["2018/19", "2019/20", "2020/21", "2021/22", "2022/23", "2023/24", "2024/25"],
+            )
+            self.assertEqual(sum(x["matches"] for x in all_s.values()), 737)
+            self.assertEqual(sum(x["penalties"] for x in all_s.values()), 905)
+            self.assertEqual(sum(x["sub_gk_cases"] for x in all_s.values()), 6)
+            for s_label, info in all_s.items():
+                ev = info["evaluation"]
+                self.assertEqual(ev["coverage_pct"], 100.0, f"{s_label} coverage != 100%")
+                self.assertEqual(ev["abstained"], 0, f"{s_label} had abstentions")
+                self.assertEqual(ev["incorrect"], 0, f"{s_label} had errors")
 
 
 if __name__ == "__main__":

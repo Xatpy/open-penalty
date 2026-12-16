@@ -193,10 +193,12 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
     people_roles: dict[str, set[str]] = {}
 
     def _add_person(pid: str, name: str, wy_id: int | None, role_tag: str):
-        existing = db.execute("SELECT person_id, primary_role FROM v2_people WHERE person_id=?", (pid,)).fetchone()
+        existing = db.execute("SELECT person_id, primary_role, wyscout_id FROM v2_people WHERE person_id=?", (pid,)).fetchone()
         if existing is None:
             db.execute("INSERT INTO v2_people VALUES (?,?,?,?)", (pid, name, wy_id, role_tag))
             people_roles[pid] = set()
+        elif wy_id is not None and existing[2] is None:
+            db.execute("UPDATE v2_people SET wyscout_id=? WHERE person_id=?", (wy_id, pid))
         if wy_id is not None:
             wy_person_to_v2[wy_id] = pid
             db.execute("INSERT OR IGNORE INTO v2_person_external_ids VALUES (?,?,?)", ("wyscout", str(wy_id), pid))
@@ -233,20 +235,17 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
         pid = f"wy:player:{wy_id}"
         _add_person(pid, name, wy_id, "unknown")
 
-    # Load verified 2018/19 keeper resolutions (full season if present, else 20-match sample)
-    verified_keepers_by_key: dict[str, dict] = {}
-    full_k_path = root / "config/history/keepers_2018_19.csv"
-    sample_k_path = root / "config/history/keepers_2018_19_sample.csv"
-    active_k_path = full_k_path if full_k_path.exists() else sample_k_path
-    active_k_source_id = (
-        "config/history/keepers_2018_19.csv"
-        if active_k_path == full_k_path
-        else "config/history/keepers_2018_19_sample.csv"
-    )
-    if active_k_path.exists():
-        with active_k_path.open(encoding="utf-8", newline="") as f:
+    # Load all verified historical keeper season CSVs (full season files take precedence over *_sample.csv)
+    verified_keepers_by_key: dict[str, tuple[dict, str]] = {}
+    history_dir = root / "config/history"
+    season_csvs = sorted(p for p in history_dir.glob("keepers_20*.csv") if not p.name.endswith("_sample.csv"))
+    sample_csvs = sorted(history_dir.glob("keepers_20*_sample.csv"))
+    covered_prefixes = {p.stem for p in season_csvs}
+    for csv_path in season_csvs + [p for p in sample_csvs if p.stem.removesuffix("_sample") not in covered_prefixes]:
+        rel_source_id = f"config/history/{csv_path.name}"
+        with csv_path.open(encoding="utf-8", newline="") as f:
             for row in csv.DictReader(f):
-                verified_keepers_by_key[row["event_key"]] = row
+                verified_keepers_by_key[row["event_key"]] = (row, rel_source_id)
 
     # 5. Awards, Executions, Legacy Keys, Field Observations & Review Queue (OP-02.04 to OP-02.08)
     obs_counter = 0
@@ -320,10 +319,14 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
             keeper_status = "corroborated_event" if wy_kmethod == "lineup+event" else "inferred_intervals"
             _grant_role(keeper_pid, "emergency_keeper" if keeper_role == "emergency_gk" else "keeper")
         elif event_key in verified_keepers_by_key:
-            sk = verified_keepers_by_key[event_key]
+            sk, _ = verified_keepers_by_key[event_key]
             keeper_pid = sk["keeper_person_id"]
             keeper_role = "gk"
-            keeper_method = "documented_starter+schoch_subs"
+            keeper_method = (
+                "documented_sub+schoch_subs"
+                if sk.get("evidence_type") == "bdfutbol_match_report+sub_gk"
+                else "documented_starter+schoch_subs"
+            )
             keeper_status = "inferred_intervals"
             _grant_role(keeper_pid, "keeper")
 
@@ -358,9 +361,9 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
             if provider_side:
                 _add_obs(exec_id, "ball_zone", "e.zip", provider_side, provider_side, "provider_tag", perspective="provider_unvalidated")
         elif event_key in verified_keepers_by_key:
-            sk = verified_keepers_by_key[event_key]
-            _add_obs(exec_id, "keeper", active_k_source_id,
-                     sk["keeper_name"], keeper_pid, "documented_starter+schoch_subs", url=sk["starter_evidence_url"])
+            sk, k_source_id = verified_keepers_by_key[event_key]
+            _add_obs(exec_id, "keeper", k_source_id,
+                     sk["keeper_name"], keeper_pid, keeper_method, url=sk["starter_evidence_url"])
 
         # Review items (multiple reasons per event, never duplicating tickets, D06)
         if id_basis == "disputed":

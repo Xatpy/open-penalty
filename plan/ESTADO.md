@@ -125,6 +125,35 @@ Corte de traspaso del 15/12/2026. Añadir una sección por sesión y conservar d
   - `shasum -a 256 data/open-penalty.sqlite` -> `53cb19c0b0cba0361e560c2b74c6fb36ece5d70d9380048ed0c6f1cd148c803f` (sin cambios).
 - **Coste acumulado:** 0 €.
 - **Próximos pasos recomendados:**
-  1. Escalar porteros a la siguiente temporada prioritaria de LaLiga (p. ej. 2019/20 o 2024/25 a partir de la muestra congelada en `data/reports/e1/sample_2024_25_20matches.json`).
+  1. Escalar porteros a la siguiente temporada prioritaria de LaLiga (p. ej. 2019/20 o 2024/25 a partir de la muestra congelada en `data/reports/e1/sample_2024_25_20matches.json`). -> **Completado en Sesión 5 (`2019/20`–`2024/25` al 100 %).**
   2. Incorporar Liga F / tandas femeninas (`OP-06.04`–`OP-06.05`) con fuentes abiertas verificadas a 0 €.
   3. Cuando el promotor lo decida, cursar las consultas preparadas de licencia/procedencia para desbloquear redistribución abierta de temporadas adicionales o movimiento de portero.
+
+## Sesión 5 · 2026-12-16 · Cobertura completa de porteros en LaLiga 2019/20–2024/25 (775 penaltis, 625 partidos, 6 casos reales de portero suplente) y unificación D03
+
+- **Fecha y versión de partida:** 2026-12-16 · Partiendo de Sesión 4 (`462a4ca`, `data/open-penalty.sqlite` intacta SHA-256 `53cb19c0b0cba0361e560c2b74c6fb36ece5d70d9380048ed0c6f1cd148c803f`).
+- **Alcance verificado hasta la fecha:**
+  - En `data/open-penalty.sqlite` (y en el repositorio `schochastics/football-data` en GitHub), las temporadas disponibles desde 2019 son las **6 temporadas completas `2019/20` a `2024/25`** (**775 penaltis en 625 partidos**). Las temporadas `2025/26` (380 partidos) y `2026/27` en curso (162 partidos hasta el 16/12/2026) no existen todavía en `schochastics/football-data` ni en Wyscout Open Data, por lo que requerirían una nueva fuente abierta de eventos con licencia compatible a 0 € antes de incorporarse a la base.
+- **Objetivo y tareas completadas:**
+  - **Mapeo y verificación partido a partido (625/625 partidos, 0 errores):** Conciliados los 625 partidos con penalti de `2019/20`–`2024/25` contra actas documentales BDFutbol (`0` desajustes de fecha ni marcador) y cruzados con las líneas temporales completas de sustituciones y rojas de Schoch.
+  - **Detección automática de 17 alertas y 6 penaltis reales defendidos por portero suplente (`documented_sub+schoch_subs`):**
+    1. `es:2019/20:19:16` (Eibar–Valladolid `90+2'`): **Samu Pérez** tras sustitución de Caro (`65'`).
+    2. `es:2020/21:225:12` (Osasuna–Alavés `75'`): **Sergio Herrera** tras roja a Rubén Martínez (`8'`).
+    3. `es:2021/22:372:2` (Sevilla–Rayo `19'`): **Stole Dimitrievski** tras roja a Luca Zidane (`16'`) y cambio en el `19'` antes del tiro.
+    4. `es:2023/24:198:11` (Real Sociedad–Alavés `76'`): **Unai Marrero** tras roja a Remiro (`36'`).
+    5. `es:2023/24:286:2` (RC Celta–Atlético `29'`): **Vicente Guaita** tras roja a Iván Villar (`25'`).
+    6. `es:2024/25:203:5` (Valencia–Alavés `70'`): **Jesús Owono** tras sustitución de Sivera (`54'`).
+  - **Unificación real D03 (lanzador + portero):** **Marko Dmitrović** unificado en su ID persistente original `OP00425` (`primary_role='both'`, `wyscout_id=140046`: 2 penaltis lanzados en 2020/21 + >25 defendidos en 2017/18–2024/25), eliminando el duplicado temporal `OP00519`.
+  - **Catálogo y CSVs versionados:** Ampliado `config/history/keepers.csv` a **95 porteros persistentes** (`OP00425` + `OP00516`–`OP00610`) y creados `keepers_2019_20.csv` (149), `keepers_2020_21.csv` (141), `keepers_2021_22.csv` (133), `keepers_2022_23.csv` (115), `keepers_2023_24.csv` (107) y `keepers_2024_25.csv` (130), registrados en `config/rights/sources_rights.json`.
+  - **Integración E1/E2/Web/Release:** `pipeline/canonical.py` carga automáticamente todas las temporadas `keepers_20*.csv` con retirada independiente por temporada (`v2_laliga_with_keeper` pasa de `243` a **`1.018`** = **100 % de las 8 temporadas consecutivas de LaLiga `2017/18`–`2024/25`**); `pipeline/keeper_pilot.py` valida las 7 temporadas históricas (`737` partidos, `905/905` penaltis, `0` abstenciones) en `data/reports/e1/seasons_2018_2025_summary.json`; `web/data/demo/` indexa `915` personas; `dist/public-site-v1/` mantiene la exclusión estricta P0 (`541` registros CC BY 4.0 + `39` tandas Mundial 2018, `2.279` excluidos) y se republica en `gh-pages`.
+- **Pruebas ejecutadas:**
+  - `python3 -m pipeline.keeper_pilot` → `7/7` temporadas `2018/19`–`2024/25` al `100,0 %` (`905/905`, `0` errores, `6` casos de portero suplente).
+  - `python3 -m pipeline.export_static --mode demo-local` → `2.820` registros, `915` personas, `29` ediciones.
+  - `python3 -m pipeline.release --drill-revocation` → `p0_gate.passed=true` (`6/6`), retirada P07 OK, ZIP `113.540` bytes (`29e0208242c79170421bb7f9a20f0cbb464a872917f0c588c8bdfa7d24182c8a`).
+  - `python3 -m unittest -v` → **51/51 pruebas superadas** (`OK`).
+  - `shasum -a 256 data/open-penalty.sqlite` → `53cb19c0b0cba0361e560c2b74c6fb36ece5d70d9380048ed0c6f1cd148c803f` (sin cambios).
+- **Coste acumulado:** 0 €.
+- **Próximos pasos posibles:**
+  1. Escalar porteros hacia atrás en LaLiga (`2016/17` hacia `2007/08`, donde Schoch tiene sustituciones/rojas completas 380/380) con el mismo método verificado.
+  2. Investigar fuente abierta con licencia redistribuible a 0 € para incorporar eventos de `2025/26` y `2026/27` en curso.
+  3. Incorporar Liga F / tandas femeninas (`OP-06.04`–`OP-06.05`).

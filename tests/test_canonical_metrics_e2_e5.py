@@ -239,7 +239,17 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
                 self.assertTrue(parity["parity_ok"])
                 self.assertEqual(parity["v2_attempts_view"], (2820, 2820))
                 self.assertEqual(parity["v2_fixtures"], 10946)
-                self.assertEqual(parity["v2_laliga_with_keeper"], 243)  # 113 (2017/18) + 130 (100% of 2018/19)
+                self.assertEqual(parity["v2_laliga_with_keeper"], 1018)  # 113 (2017/18) + 905 (100% of 2018/19-2024/25)
+
+                # D03: Marko Dmitrovic unified under single persistent ID OP00425 as both taker and keeper
+                dmitrovic = db.execute(
+                    "SELECT primary_role, wyscout_id FROM v2_people WHERE person_id='OP00425'"
+                ).fetchone()
+                self.assertEqual(dmitrovic, ("both", 140046))
+                dm_taker = db.execute("SELECT count(*) FROM v2_attempts_view WHERE taker_person_id='OP00425'").fetchone()[0]
+                dm_keeper = db.execute("SELECT count(*) FROM v2_attempts_view WHERE keeper_person_id='OP00425'").fetchone()[0]
+                self.assertEqual(dm_taker, 2)
+                self.assertGreaterEqual(dm_keeper, 25)
 
                 # D06: review items never duplicate on repeated runs, and distinct events < total issues
                 self.assertGreater(parity["v2_review_items"], parity["v2_review_distinct_events"])
@@ -256,13 +266,15 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
                 ).fetchone()
                 self.assertEqual(contra, (None, "disputed"))
 
-                # D04: Withdrawing 2018/19 full season source cleanly degrades all 130 keepers back to 113
-                w = withdraw_source(db, "config/history/keepers_2018_19.csv")
-                self.assertEqual(w["keepers_degraded"], 130)
+                # D04: Withdrawing 2024/25 and 2018/19 sources cleanly degrades their keepers independently
+                w24 = withdraw_source(db, "config/history/keepers_2024_25.csv")
+                self.assertEqual(w24["keepers_degraded"], 130)
+                w18 = withdraw_source(db, "config/history/keepers_2018_19.csv")
+                self.assertEqual(w18["keepers_degraded"], 130)
                 after = db.execute(
                     "SELECT count(keeper_person_id) FROM v2_attempts_view WHERE competition='LaLiga'"
                 ).fetchone()[0]
-                self.assertEqual(after, 113)
+                self.assertEqual(after, 1018 - 260)
 
                 # OP-02.12: Full rollback leaves v1 100% unchanged
                 drop_canonical_v2(db)

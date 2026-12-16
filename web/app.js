@@ -315,10 +315,10 @@ async function viewInicio() {
   const main = document.getElementById("main-content");
   const leadScope = isPublic
     ? "Proyección pública abierta (<strong>CC BY 4.0</strong>): <strong>541 penaltis</strong> de las cinco grandes ligas europeas 2017/18 más las <strong>4 tandas (39 tiros)</strong> del Mundial 2018."
-    : "Especialidad inicial: <strong>Primera División española (2000/01–2024/25)</strong> más las cinco grandes ligas europeas 2017/18 (incluyendo 100 % de porteros en LaLiga 2017/18 y 2018/19).";
+    : "Especialidad inicial: <strong>Primera División española (2000/01–2024/25)</strong> más las cinco grandes ligas europeas 2017/18 (<strong>100 % de porteros en las 8 temporadas 2017/18–2024/25</strong>).";
   const keeperSub = isPublic
     ? "100 % en las 5 ligas europeas 2017/18"
-    : "541 en 2017/18 + 130 completos en 2018/19";
+    : "541 en 2017/18 + 905 completos (2018/19–2024/25)";
   const featuredCard = isPublic
     ? `
       <section class="card">
@@ -355,10 +355,11 @@ async function viewInicio() {
         <h2>Accesos rápidos verificables</h2>
         <div class="btn-row">
           <a class="btn" href="#explorar?comp=LaLiga&season=2017%2F18">LaLiga 2017/18 (113 con zona)</a>
-          <a class="btn" href="#explorar?comp=LaLiga&season=2018%2F19">LaLiga 2018/19 (130/130 porteros)</a>
+          <a class="btn" href="#explorar?comp=LaLiga&season=2024%2F25">LaLiga 2024/25 (130/130 porteros)</a>
           <a class="btn" href="#persona/OP00129">Lionel Messi (OP00129)</a>
           <a class="btn" href="#persona/OP00175">Cristiano Ronaldo (OP00175)</a>
           <a class="btn" href="#persona/OP00535">Jan Oblak (OP00535)</a>
+          <a class="btn" href="#persona/OP00425">Marko Dmitrović (lanzador y portero)</a>
           <a class="btn" href="#duelo">Comparar cara a cara</a>
         </div>
       </section>`;
