@@ -1,0 +1,89 @@
+{
+  "competition": "Premier League",
+  "teams": {
+    "afc-bournemouth": "AFC Bournemouth",
+    "fc-arsenal": "Arsenal",
+    "aston-villa": "Aston Villa",
+    "fc-brentford": "Brentford",
+    "brighton-hove-albion": "Brighton & Hove Albion",
+    "fc-burnley": "Burnley",
+    "cardiff-city": "Cardiff City",
+    "fc-chelsea": "Chelsea",
+    "crystal-palace": "Crystal Palace",
+    "fc-everton": "Everton",
+    "fc-fulham": "Fulham",
+    "huddersfield-town": "Huddersfield Town",
+    "ipswich-town": "Ipswich Town",
+    "leeds-united": "Leeds United",
+    "leicester-city": "Leicester City",
+    "fc-liverpool": "Liverpool",
+    "luton-town": "Luton Town",
+    "manchester-city": "Manchester City",
+    "manchester-united": "Manchester United",
+    "newcastle-united": "Newcastle United",
+    "norwich-city": "Norwich City",
+    "nottingham-forest": "Nottingham Forest",
+    "sheffield-united-fc": "Sheffield United",
+    "fc-southampton": "Southampton",
+    "tottenham-hotspur": "Tottenham Hotspur",
+    "fc-watford": "Watford",
+    "west-bromwich-albion": "West Bromwich Albion",
+    "west-ham-united": "West Ham United",
+    "wolverhampton-wanderers": "Wolverhampton Wanderers"
+  },
+  "goals": {
+    "schoch": "eng-premier-league.csv",
+    "sha256": "ee0c3b3f03b7b09396f48e0eaa60838931da66317bc486a021ecdc33d09d0da4"
+  },
+  "seasons": [
+    {
+      "schoch": "england_premier-league-2018-2019.json",
+      "sha256": "30ae72b3e622d8028443eedb6a621789202ac5edcc626a0ad8eaea7a8ffad757",
+      "year": 2018,
+      "events": 103,
+      "keepers_csv": "config/history/england_keepers_2018_19.csv"
+    },
+    {
+      "schoch": "england_premier-league-2019-2020.json",
+      "sha256": "ae8ae84de94ac33ef8d1c2e1d1a7fc0eddd9870611c98f73fd5261a9b50cb807",
+      "year": 2019,
+      "events": 92,
+      "keepers_csv": "config/history/england_keepers_2019_20.csv"
+    },
+    {
+      "schoch": "england_premier-league-2020-2021.json",
+      "sha256": "cc9f126b2e188bc7f4b6ad64ba62892c2d89f61fd11832465e10d8d713771610",
+      "year": 2020,
+      "events": 126,
+      "keepers_csv": "config/history/england_keepers_2020_21.csv"
+    },
+    {
+      "schoch": "england_premier-league-2021-2022.json",
+      "sha256": "e1cdfbad2a442c189f3ac379e7dd833dd1cc6578a60176f71ce56ee49c22702f",
+      "year": 2021,
+      "events": 103,
+      "keepers_csv": "config/history/england_keepers_2021_22.csv"
+    },
+    {
+      "schoch": "england_premier-league-2022-2023.json",
+      "sha256": "b049dbc03f2ac17e6fe28a67f5e634de0f8fff1e2a3c7ed23ad5cef708191b61",
+      "year": 2022,
+      "events": 99,
+      "keepers_csv": "config/history/england_keepers_2022_23.csv"
+    },
+    {
+      "schoch": "england_premier-league-2023-2024.json",
+      "sha256": "8675d98cf3d2e920887ca00fe7058bdf265b1ffd74436e836e0b371e4465ea67",
+      "year": 2023,
+      "events": 107,
+      "keepers_csv": "config/history/england_keepers_2023_24.csv"
+    },
+    {
+      "schoch": "england_premier-league-2024-2025.json",
+      "sha256": "7034bc9a18f4ab25532700d31a300c28982890df833fd20dd50d50f55e06b137",
+      "year": 2024,
+      "events": 83,
+      "keepers_csv": "config/history/england_keepers_2024_25.csv"
+    }
+  ]
+}

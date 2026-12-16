@@ -131,7 +131,7 @@ class WorldCupAndReleaseIntegrationTests(unittest.TestCase):
             self.assertTrue(rel["p0_gate"]["passed"])
             self.assertEqual(rel["league_records"], 541)
             self.assertEqual(rel["wc2018_shootout_kicks"], 39)
-            self.assertEqual(rel["excluded_by_rights"], 2279)
+            self.assertEqual(rel["excluded_by_rights"], 2992)
 
             # ZIP must exclude internal annotator and demo data
             with zipfile.ZipFile(t / "public.zip") as zf:

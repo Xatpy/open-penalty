@@ -293,6 +293,21 @@ class KeeperRealDataIntegrationTests(unittest.TestCase):
                 self.assertEqual(ev["abstained"], 0, f"{s_label} had abstentions")
                 self.assertEqual(ev["incorrect"], 0, f"{s_label} had errors")
 
+            # Premier League 2018/19 through 2024/25 coverage (7 seasons, 621 matches, 713 penalties, 7 sub-GK cases)
+            all_pl = summary["premier_2018_2025"]
+            self.assertEqual(
+                sorted(all_pl.keys()),
+                ["2018/19", "2019/20", "2020/21", "2021/22", "2022/23", "2023/24", "2024/25"],
+            )
+            self.assertEqual(sum(x["matches"] for x in all_pl.values()), 621)
+            self.assertEqual(sum(x["penalties"] for x in all_pl.values()), 713)
+            self.assertEqual(sum(x["sub_gk_cases"] for x in all_pl.values()), 7)
+            for s_label, info in all_pl.items():
+                ev = info["evaluation"]
+                self.assertEqual(ev["coverage_pct"], 100.0, f"PL {s_label} coverage != 100%")
+                self.assertEqual(ev["abstained"], 0, f"PL {s_label} had abstentions")
+                self.assertEqual(ev["incorrect"], 0, f"PL {s_label} had errors")
+
 
 if __name__ == "__main__":
     unittest.main()

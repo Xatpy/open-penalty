@@ -7,6 +7,7 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
+from .history import inspect_score
 from .keepers import MatchClock
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -455,6 +456,121 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
         if kmethod == "lineup":
             _add_review(exec_id, "medium", "keeper", "keeper_lineup_only")
 
+    # 5c. Additive Premier League 2018/19-2024/25 historical expansion (when local Schoch raw cache & configs exist)
+    eng_cfg_path = root / "config/history/england.json"
+    raw_dir = root / "data/raw"
+    if eng_cfg_path.exists():
+        eng_cfg = json.loads(eng_cfg_path.read_text(encoding="utf-8"))
+        eng_teams = eng_cfg["teams"]
+        for slug, en_name in sorted(eng_teams.items()):
+            tid = _ensure_team("Inglaterra", en_name)
+            db.execute(
+                "INSERT OR IGNORE INTO v2_team_aliases VALUES (?,?,?,?,?)",
+                ("schoch_en", slug, tid, "2018/19", "2024/25"),
+            )
+            db.execute(
+                "INSERT OR IGNORE INTO v2_team_aliases VALUES (?,?,?,?,?)",
+                ("premier_name", en_name, tid, "2018/19", "2024/25"),
+            )
+
+        eng_people_path = root / "config/history/england_people.csv"
+        if eng_people_path.exists():
+            with eng_people_path.open(encoding="utf-8", newline="") as f:
+                for row in csv.DictReader(f):
+                    wy_id = int(row["wyscout_id"]) if row["wyscout_id"] else None
+                    pid = wy_person_to_v2.get(wy_id, row["person_id"]) if wy_id else row["person_id"]
+                    _add_person(pid, row["display_name"], wy_id, row["primary_role"])
+                    if row["primary_role"] in ("taker", "both"):
+                        _grant_role(pid, "taker")
+                    if row["primary_role"] in ("GK", "keeper", "both"):
+                        _grant_role(pid, "keeper")
+
+        for spec in eng_cfg["seasons"]:
+            schoch_fn = spec["schoch"]
+            schoch_path = raw_dir / schoch_fn
+            kcsv_rel = spec["keepers_csv"]
+            kcsv_path = root / kcsv_rel
+            if not (schoch_path.exists() and kcsv_path.exists()):
+                continue
+            year = spec["year"]
+            season = f"{year}/{(year + 1) % 100:02d}"
+            ed_id = _ensure_edition("Premier League", season, 380)
+
+            k_by_key: dict[str, dict] = {}
+            with kcsv_path.open(encoding="utf-8", newline="") as f:
+                for row in csv.DictReader(f):
+                    k_by_key[row["event_key"]] = row
+
+            games = json.loads(schoch_path.read_text(encoding="utf-8"))
+            for gidx, game in enumerate(games):
+                home_name = eng_teams[game["home"]]
+                away_name = eng_teams[game["away"]]
+                htid = teams_by_name[("Inglaterra", home_name)]
+                atid = teams_by_name[("Inglaterra", away_name)]
+                ldate = game["date"]
+                hg, ag = int(game["GH"]), int(game["GA"])
+                incs = game["incident"]["incidents"]
+                complete = inspect_score(incs, (hg, ag))
+
+                fid = _stable_id("fix", ed_id, ldate, htid, atid)
+                db.execute(
+                    "INSERT INTO v2_fixtures VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                    (fid, ed_id, ldate, htid, atid, hg, ag, "played", int(bool(incs)), int(complete), None),
+                )
+                db.execute(
+                    "INSERT INTO v2_fixture_sources VALUES (?,?,?)",
+                    (fid, "schoch_en", f"{season}:{gidx}"),
+                )
+
+                for inc_idx, inc in enumerate(incs):
+                    if inc.get("incident_type") != "Penalty Awarded":
+                        continue
+                    event_key = f"en:{season}:{gidx}:{inc_idx}"
+                    krow = k_by_key[event_key]
+                    att_side = inc["team"]
+                    att_tid = htid if att_side == "home" else atid
+                    def_tid = atid if att_side == "home" else htid
+                    raw_clock = inc["minute"]
+                    clk = MatchClock.from_label(raw_clock)
+                    award_id = _stable_id("awd", fid, att_tid, clk.period, clk.raw_label, inc_idx)
+                    exec_id = _stable_id("exe", award_id, 1)
+
+                    if "home_score" in inc:
+                        outcome, out_method = "goal_inferred", "score_event"
+                    elif complete:
+                        outcome, out_method = "not_scored_inferred", "score_balance"
+                    else:
+                        outcome, out_method = "unknown", "unknown"
+
+                    taker_pid = krow["taker_person_id"]
+                    keeper_pid = krow["keeper_person_id"]
+                    _grant_role(taker_pid, "taker")
+                    _grant_role(keeper_pid, "keeper")
+                    kmethod_en = (
+                        "documented_sub+schoch_subs"
+                        if krow.get("evidence_type") == "bdfutbol_match_report+sub_gk"
+                        else "documented_starter+schoch_subs"
+                    )
+
+                    db.execute(
+                        "INSERT INTO v2_awards VALUES (?,?,?,?,?,?,?,?,?,?)",
+                        (award_id, fid, att_tid, def_tid, "open_play", clk.period, clk.raw_label,
+                         clk.base_minute, clk.added_minute, "executed"),
+                    )
+                    db.execute(
+                        "INSERT INTO v2_executions VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        (
+                            exec_id, award_id, 1, event_key, taker_pid, inc["player_name"], "bdfutbol_squad",
+                            keeper_pid, "gk", kmethod_en, "inferred_intervals",
+                            None, None, None, None, None, None,
+                            "direct_shot", 1, None, outcome, out_method,
+                        ),
+                    )
+                    db.execute("INSERT INTO v2_legacy_keys VALUES (?,?,?)", (event_key, exec_id, "schoch_en"))
+                    _add_obs(exec_id, "outcome", schoch_fn, outcome, outcome, out_method)
+                    _add_obs(exec_id, "taker", kcsv_rel, inc["player_name"], taker_pid, "bdfutbol_squad", url=krow["starter_evidence_url"])
+                    _add_obs(exec_id, "keeper", kcsv_rel, krow["keeper_name"], keeper_pid, kmethod_en, url=krow["starter_evidence_url"])
+
     db.commit()
     return verify_v1_v2_parity(db)
 
@@ -494,17 +610,26 @@ def verify_v1_v2_parity(db: sqlite3.Connection) -> dict:
     v2_es_keepers = db.execute(
         "SELECT count(keeper_person_id) FROM v2_attempts_view WHERE competition='LaLiga'"
     ).fetchone()[0]
+    v2_premier = db.execute(
+        "SELECT count(*) FROM v2_attempts_view WHERE competition='Premier League'"
+    ).fetchone()[0]
+    v2_premier_keepers = db.execute(
+        "SELECT count(keeper_person_id) FROM v2_attempts_view WHERE competition='Premier League'"
+    ).fetchone()[0]
     v2_fixtures = db.execute("SELECT count(*) FROM v2_fixtures").fetchone()[0]
     v2_people = db.execute("SELECT count(*) FROM v2_people").fetchone()[0]
     v2_reviews_total = db.execute("SELECT count(*) FROM v2_review_items").fetchone()[0]
     v2_reviews_events = db.execute("SELECT count(DISTINCT execution_id) FROM v2_review_items").fetchone()[0]
 
-    # Exact event_key set equality between v1 all_records and v2_attempts_view
+    # Exact v1 preservation: all 2,820 v1 all_records exist 1-to-1 in v2; extra rows are strictly additive v2 expansions (en:*)
     missing_in_v2 = db.execute(
         "SELECT count(*) FROM all_records WHERE event_key NOT IN (SELECT event_key FROM v2_attempts_view)"
     ).fetchone()[0]
     extra_in_v2 = db.execute(
         "SELECT count(*) FROM v2_attempts_view WHERE event_key NOT IN (SELECT event_key FROM all_records)"
+    ).fetchone()[0]
+    additive_en = db.execute(
+        "SELECT count(*) FROM v2_attempts_view WHERE event_key LIKE 'en:%'"
     ).fetchone()[0]
 
     integrity = db.execute("PRAGMA integrity_check").fetchall()
@@ -512,10 +637,11 @@ def verify_v1_v2_parity(db: sqlite3.Connection) -> dict:
 
     return {
         "parity_ok": (
-            v1_all == v2_all
+            v2_all[0] == v2_all[1]
+            and v1_all[0] + additive_en == v2_all[0]
             and v1_es == v2_es
             and missing_in_v2 == 0
-            and extra_in_v2 == 0
+            and extra_in_v2 == additive_en
             and integrity == [("ok",)]
             and len(fk) == 0
         ),
@@ -524,6 +650,9 @@ def verify_v1_v2_parity(db: sqlite3.Connection) -> dict:
         "v1_laliga": v1_es,
         "v2_laliga": v2_es,
         "v2_laliga_with_keeper": v2_es_keepers,
+        "v2_premier_total": v2_premier,
+        "v2_premier_with_keeper": v2_premier_keepers,
+        "v2_additive_premier": additive_en,
         "v2_fixtures": v2_fixtures,
         "v2_people": v2_people,
         "v2_review_items": v2_reviews_total,

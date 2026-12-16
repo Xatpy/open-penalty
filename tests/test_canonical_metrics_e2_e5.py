@@ -237,9 +237,19 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
             with closing(sqlite3.connect(cand)) as db:
                 parity = build_canonical_v2(db, ROOT)
                 self.assertTrue(parity["parity_ok"])
-                self.assertEqual(parity["v2_attempts_view"], (2820, 2820))
-                self.assertEqual(parity["v2_fixtures"], 10946)
+                self.assertEqual(parity["v1_all_records"], (2820, 2820))
+                self.assertEqual(parity["v2_attempts_view"], (3533, 3533))  # 2820 v1 + 713 Premier 2018/19-2024/25
+                self.assertEqual(parity["missing_in_v2"], 0)
+                self.assertEqual(parity["v2_fixtures"], 13606)  # 10946 v1 + 2660 Premier 2018/19-2024/25
                 self.assertEqual(parity["v2_laliga_with_keeper"], 1018)  # 113 (2017/18) + 905 (100% of 2018/19-2024/25)
+                self.assertEqual(parity["v2_premier_total"], 793)  # 80 (2017/18) + 713 (2018/19-2024/25)
+                self.assertEqual(parity["v2_premier_with_keeper"], 793)
+
+                # Cross-league unification: Cristiano Ronaldo OP00175 appears in BOTH LaLiga and Premier League
+                cr7_comps = {
+                    r[0] for r in db.execute("SELECT DISTINCT competition FROM v2_attempts_view WHERE taker_person_id='OP00175'")
+                }
+                self.assertEqual(cr7_comps, {"LaLiga", "Premier League"})
 
                 # D03: Marko Dmitrovic unified under single persistent ID OP00425 as both taker and keeper
                 dmitrovic = db.execute(
@@ -266,15 +276,21 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
                 ).fetchone()
                 self.assertEqual(contra, (None, "disputed"))
 
-                # D04: Withdrawing 2024/25 and 2018/19 sources cleanly degrades their keepers independently
+                # D04: Withdrawing 2024/25 LaLiga, 2018/19 LaLiga, and 2024/25 Premier sources cleanly degrades keepers
                 w24 = withdraw_source(db, "config/history/keepers_2024_25.csv")
                 self.assertEqual(w24["keepers_degraded"], 130)
                 w18 = withdraw_source(db, "config/history/keepers_2018_19.csv")
                 self.assertEqual(w18["keepers_degraded"], 130)
+                wpl24 = withdraw_source(db, "config/history/england_keepers_2024_25.csv")
+                self.assertEqual(wpl24["keepers_degraded"], 83)
                 after = db.execute(
                     "SELECT count(keeper_person_id) FROM v2_attempts_view WHERE competition='LaLiga'"
                 ).fetchone()[0]
                 self.assertEqual(after, 1018 - 260)
+                after_pl = db.execute(
+                    "SELECT count(keeper_person_id) FROM v2_attempts_view WHERE competition='Premier League'"
+                ).fetchone()[0]
+                self.assertEqual(after_pl, 793 - 83)
 
                 # OP-02.12: Full rollback leaves v1 100% unchanged
                 drop_canonical_v2(db)
@@ -300,7 +316,7 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
             pub_dir = t / "public_out"
             manifest = export_bundle(cand, pub_dir, mode="public-release", root=ROOT)
             self.assertEqual(manifest["records_exported"], 541)
-            self.assertEqual(manifest["records_excluded_by_rights"], 2279)
+            self.assertEqual(manifest["records_excluded_by_rights"], 2992)
 
             # P02: Sentinel must NOT appear in ANY file inside public_out
             for p in pub_dir.rglob("*"):

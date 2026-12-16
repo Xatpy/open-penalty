@@ -157,3 +157,27 @@ Corte de traspaso del 15/12/2026. Añadir una sección por sesión y conservar d
   1. Escalar porteros hacia atrás en LaLiga (`2016/17` hacia `2007/08`, donde Schoch tiene sustituciones/rojas completas 380/380) con el mismo método verificado.
   2. Investigar fuente abierta con licencia redistribuible a 0 € para incorporar eventos de `2025/26` y `2026/27` en curso.
   3. Incorporar Liga F / tandas femeninas (`OP-06.04`–`OP-06.05`).
+
+## Sesión 6 · 2026-12-16 · Expansión paralela Premier League 2018/19–2024/25 al 100 % (713 penaltis, 621 partidos, 7 casos de portero suplente)
+
+- **Fecha y versión de partida:** 2026-12-16 · Partiendo de Sesión 5 (`d6300d5`, `data/open-penalty.sqlite` v1 intacta SHA-256 `53cb19c0b0cba0361e560c2b74c6fb36ece5d70d9380048ed0c6f1cd148c803f`).
+- **Objetivo y tareas completadas:**
+  - **Cobertura paralela 2017/18–2024/25 (LaLiga vs Premier League):** Descargadas en `data/raw/` (ignorada en Git) las 7 temporadas de **Premier League 2018/19–2024/25** + `eng-premier-league.csv` de `schochastics/football-data` (commit `6ba5e7e`, 380/380 partidos con sustituciones completas en todas las campañas, **2.660 partidos** y **713 penaltis en 621 partidos**).
+  - **Resolución determinista de desenlaces (`0` incógnitas):** `history.inspect_score` resuelve el **100 % (713/713)** de los desenlaces (`581` `goal_inferred` por `score_event` [81,5 % conversión; máximo 89,7 % en 2023/24] y `132` `not_scored_inferred` por `score_balance`).
+  - **Verificación partido a partido en actas BDFutbol (`621/621`, `0` errores):** Conciliados los 621 partidos con penalti sin un solo desajuste de fecha ni marcador, validando el 100 % de los lanzadores (`713/713`, 149 lanzadores distintos, `0` faltantes, `0` ambiguos) y el 100 % de los porteros (`713/713`, 81 porteros distintos, `0` colisiones en los 606 partidos sin alerta), detectando **7 casos reales de penalti defendido por portero suplente** (`documented_sub+schoch_subs`):
+    1. `en:2020/21:0:5` (Aston Villa–Chelsea `52'`): **Kepa Arrizabalaga** por Mendy (`46'`).
+    2. `en:2022/23:262:2` (Newcastle–Aston Villa `45+6'`): **Robin Olsen** por Emiliano Martínez (`35'`).
+    3. `en:2022/23:264:10` (West Ham–Bournemouth `90+2'`): **Mark Travers** por Neto (`46'`).
+    4. `en:2022/23:370:1` (West Ham–Man City `36'` Haaland): **Alphonse Areola** por Fabiański (`29'`).
+    5. `en:2023/24:174:18` (Sheffield Utd–West Ham `90+13'`): **Łukasz Fabiański** por Areola (`90+12'`).
+    6. `en:2023/24:96:12` (Newcastle–West Ham `77'` Isak): **Łukasz Fabiański** por Areola (`46'`, tras defender Areola el primer penalti en el `6'`).
+    7. `en:2024/25:5:15` (Man Utd–Aston Villa `87'`): **Robin Olsen** tras roja a Emiliano Martínez (`45+1'`).
+  - **Unificación entre ligas (`config/history/england_people.csv`, 230 personas):** Vinculadas sin falsos homónimos **75 personas compartidas** entre LaLiga/Big-5 2017/18 y Premier League 2018/19–2024/25 (p. ej. Cristiano Ronaldo `OP00175`, Sergio Agüero `OP00205`, Alexander Isak `OP00430`, Alphonse Areola `OP00553`, Vicente Guaita `OP00601`, Neto `OP00527`, Mohamed Salah `wy:player:120353`, Ederson `wy:player:71654`, De Gea `wy:player:7910`, Pickford `wy:player:10131`, Kepa `wy:player:3397`), más IDs persistentes `en:bdf:<id>` para nuevos debutantes Premier.
+  - **Integración aditiva E2/Web/Derechos sin alterar v1:** Creados `config/history/england.json`, `config/history/england_people.csv` y `config/history/england_keepers_2018_19.csv`..`2024_25.csv`, registrados en `config/rights/sources_rights.json`. El modelo canónico v2 alcanza **3.533 registros únicos** (`2.820` v1 en paridad 1-a-1 + `713` Premier 2018/19–2024/25), **13.606 partidos**, **1.069 personas**, **1.018/1.018 porteros en LaLiga 2017–25** y **793/793 porteros en Premier League 2017–25** (total **2.159** ejecuciones con portero en `demo-local`). La proyección pública `public-release` sigue estrictamente en CC BY 4.0 (`541` liga + `39` tandas Mundial 2018, excluyendo automáticamente `2.992` filas Schoch).
+- **Pruebas ejecutadas:**
+  - `python3 -m pipeline.keeper_pilot` → `7/7` LaLiga (`905/905`, 100 %) + `7/7` Premier League (`713/713`, 100 %, `7` suplentes) en `data/reports/e1/premier_2018_2025_summary.json`.
+  - `python3 -m pipeline.export_static --mode demo-local` → `3.533` registros, `1.069` personas, `36` ediciones.
+  - `python3 -m pipeline.release --drill-revocation` → `p0_gate.passed=true` (`6/6`), `2.992` excluidos por derechos, retirada P07 OK.
+  - `python3 -m unittest` → **51/51 pruebas superadas** (`OK`).
+  - `shasum -a 256 data/open-penalty.sqlite` → `53cb19c0b0cba0361e560c2b74c6fb36ece5d70d9380048ed0c6f1cd148c803f` (sin cambios).
+- **Coste acumulado:** 0 €.

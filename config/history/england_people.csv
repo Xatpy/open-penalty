@@ -1,0 +1,231 @@
+person_id,display_name,bdf_player_id,wyscout_id,primary_role
+OP00173,Juan Mata,4157,,taker
+OP00175,Cristiano Ronaldo,12429,3322,taker
+OP00205,Sergio Agüero,2507,8325,taker
+OP00284,Rodrigo Moreno,200434,70129,taker
+OP00291,Ivan Cavaleiro,18181,,taker
+OP00319,Pablo Sarabia,200435,4015,taker
+OP00430,Alexander Isak,26262,,taker
+OP00450,Eden Hazard,95685,25707,taker
+OP00465,Marco Asensio,16806,,taker
+OP00467,Justin Kluivert,78945,,taker
+OP00483,İlkay Gündoğan,93028,14808,taker
+OP00489,Raphinha,70294,,taker
+OP00505,Fábio Silva,25571,,taker
+OP00509,Julián Álvarez,404677,,taker
+OP00527,Neto,97835,20922,GK
+OP00553,Alphonse Areola,82490,25418,GK
+OP00554,Álvaro Fernández,21334,,GK
+OP00566,Filip Jörgensen,43154,,GK
+OP00568,Ivo Grbić,19830,,GK
+OP00575,Joel Robles,12501,4320,GK
+OP00586,Mathew Ryan,20027,61390,GK
+OP00589,Paulo Gazzaniga,95715,8992,GK
+OP00590,Pepe Reina,1504,7949,GK
+OP00593,Roberto Jiménez,2349,3719,GK
+OP00599,Sergio Rico,401012,3458,GK
+OP00601,Vicente Guaita,8475,3267,GK
+en:bdf:101804,Ayoze Pérez,101804,,taker
+en:bdf:1064004,Verbruggen,1064004,,GK
+en:bdf:1078715,Amdouni,1078715,,taker
+en:bdf:11154,Brereton,11154,,taker
+en:bdf:17477,Evanilson,17477,,taker
+en:bdf:18148,Raúl Jiménez,18148,,taker
+en:bdf:18712,Sánchez,18712,,GK
+en:bdf:18715,Walton,18715,,GK
+en:bdf:19802,Delap,19802,,taker
+en:bdf:19814,Watkins,19814,,taker
+en:bdf:20258,Douglas Luiz,20258,,taker
+en:bdf:20299,Cunha,20299,,taker
+en:bdf:20316,Flekken,20316,,GK
+en:bdf:20398,Murić,20398,,GK
+en:bdf:20413,Sels,20413,,GK
+en:bdf:20427,Mendy,20427,,GK
+en:bdf:20473,Maddison,20473,,taker
+en:bdf:20490,Ralls,20490,,taker
+en:bdf:20494,Reid,20494,,taker
+en:bdf:20510,Gibbs-White,20510,,taker
+en:bdf:20697,Olsen,20697,,GK
+en:bdf:21144,Ødegaard,21144,,taker
+en:bdf:21809,Travers,21809,,GK
+en:bdf:22680,Saka,22680,,taker
+en:bdf:22887,Paquetá,22887,,taker
+en:bdf:23121,Rodri,23121,,taker
+en:bdf:23941,Kelleher,23941,,GK
+en:bdf:24925,Fábio Vieira,24925,,taker
+en:bdf:24952,Palmer,24952,,taker
+en:bdf:25002,Iheanacho,25002,,taker
+en:bdf:25014,Bamford,25014,,taker
+en:bdf:25021,Dele Alli,25021,,taker
+en:bdf:25026,Mitrović,25026,,taker
+en:bdf:25042,Wilson,25042,,taker
+en:bdf:25057,Kenedy,25057,,taker
+en:bdf:25061,Antonio,25061,,taker
+en:bdf:25080,Toney,25080,,taker
+en:bdf:25112,Rashford,25112,,taker
+en:bdf:25130,Gray,25130,,taker
+en:bdf:25148,Henderson,25148,,GK
+en:bdf:25186,Bowen,25186,,taker
+en:bdf:25223,McBurnie,25223,,taker
+en:bdf:25229,Gunn,25229,,GK
+en:bdf:25249,Maja,25249,,taker
+en:bdf:25260,Calvert-Lewin,25260,,taker
+en:bdf:25271,Rice,25271,,taker
+en:bdf:25280,Lookman,25280,,taker
+en:bdf:25323,Ramsdale,25323,,GK
+en:bdf:25338,Richarlison,25338,,taker
+en:bdf:25361,Willock,25361,,taker
+en:bdf:25403,Gordon,25403,,taker
+en:bdf:25596,McGovern,25596,,GK
+en:bdf:25601,Lundstram,25601,,taker
+en:bdf:25603,Norwood,25603,,taker
+en:bdf:25776,Martinelli,25776,,taker
+en:bdf:25784,Trossard,25784,,taker
+en:bdf:25796,Wesley,25796,,taker
+en:bdf:25907,Beto,25907,,taker
+en:bdf:26042,Schär,26042,,taker
+en:bdf:26045,Joelinton,26045,,taker
+en:bdf:26205,Havertz,26205,,taker
+en:bdf:26218,Larsen,26218,,taker
+en:bdf:26676,Darwin Núñez,26676,,taker
+en:bdf:26703,Madueke,26703,,taker
+en:bdf:27671,Haaland,27671,,taker
+en:bdf:27706,João Pedro,27706,,taker
+en:bdf:27760,Berge,27760,,taker
+en:bdf:28018,Sarr,28018,,taker
+en:bdf:28098,Mateta,28098,,taker
+en:bdf:28160,El Ghazi,28160,,taker
+en:bdf:28202,Tielemans,28202,,taker
+en:bdf:28345,Mbeumo,28345,,taker
+en:bdf:28411,Mac Allister,28411,,taker
+en:bdf:28696,Rodák,28696,,GK
+en:bdf:28702,Eze,28702,,taker
+en:bdf:28704,Meslier,28704,,GK
+en:bdf:28726,Foderingham,28726,,GK
+en:bdf:29460,Hwang,29460,,taker
+en:bdf:29493,Ortega,29493,,GK
+en:bdf:29665,Trafford,29665,,GK
+en:bdf:29862,Ndiaye,29862,,taker
+en:bdf:301758,Camarasa,301758,,taker
+en:bdf:40780,Raya,40780,,GK
+en:bdf:40823,Olise,40823,,taker
+en:bdf:40843,Tel,40843,,taker
+en:bdf:41151,Archer,41151,,taker
+en:bdf:41307,McAtee,41307,,taker
+en:bdf:44183,Iversen,44183,,GK
+en:bdf:44187,Turner,44187,,GK
+en:bdf:44204,Johnson,44204,,taker
+en:bdf:44226,Bazunu,44226,,GK
+en:bdf:44772,Enzo Fernández,44772,,taker
+en:bdf:45078,Hermansen,45078,,GK
+en:bdf:46896,O'Riley,46896,,taker
+en:bdf:53773,Kaminski,53773,,GK
+en:bdf:56437,Petrović,56437,,GK
+en:bdf:58545,Morris,58545,,taker
+en:bdf:70056,Matheus Pereira,70056,,taker
+en:bdf:70059,Rui Patrício,70059,,GK
+en:bdf:70091,José Sá,70091,,GK
+en:bdf:70095,Rúben Neves,70095,,taker
+en:bdf:78029,Onana,78029,,GK
+en:bdf:79414,Mount,79414,,taker
+en:bdf:82262,Cornet,82262,,taker
+en:bdf:82281,Kamara,82281,,taker
+en:bdf:82468,Maupay,82468,,taker
+en:bdf:82489,Benrahma,82489,,taker
+en:bdf:83075,Vlachodimos,83075,,GK
+en:bdf:84000,Solanke,84000,,taker
+en:bdf:84023,Andreas Pereira,84023,,taker
+en:bdf:84025,Lingard,84025,,taker
+en:bdf:84032,Dibu Martínez,84032,,GK
+en:bdf:84077,Mahrez,84077,,taker
+en:bdf:84080,Barnes,84080,,taker
+en:bdf:84084,Ings,84084,,taker
+en:bdf:84090,Heaton,84090,,GK
+en:bdf:84109,Woodman,84109,,GK
+en:bdf:84151,Palmer,84151,,GK
+en:bdf:84402,Édouard,84402,,taker
+en:bdf:8464,Pukki,8464,,taker
+en:bdf:86027,Vicario,86027,,GK
+en:bdf:8641,Deulofeu,8641,,taker
+en:bdf:90706,Klich,90706,,taker
+en:bdf:90994,Bruno Fernandes,90994,,taker
+en:bdf:91020,Eriksen,91020,,taker
+en:bdf:91027,Zaha,91027,,taker
+en:bdf:91036,Armstrong,91036,,taker
+en:bdf:91064,Grealish,91064,,taker
+en:bdf:92327,Bachmann,92327,,GK
+en:bdf:93180,Arnautović,93180,,taker
+en:bdf:93218,Sigurðsson,93218,,taker
+en:bdf:93244,Son,93244,,taker
+en:bdf:93435,De Bruyne,93435,,taker
+en:bdf:94372,Milner,94372,,taker
+en:bdf:94398,Bettinelli,94398,,GK
+en:bdf:94421,Etheridge,94421,,GK
+en:bdf:94529,Carson,94529,,GK
+en:bdf:95002,Randolph,95002,,GK
+en:bdf:95213,Welbeck,95213,,taker
+en:bdf:95255,Wood,95255,,taker
+en:bdf:95263,Ward,95263,,GK
+en:bdf:95385,Van Aanholt,95385,,taker
+en:bdf:95394,Ritchie,95394,,taker
+en:bdf:95458,Krul,95458,,GK
+en:bdf:95622,Pogba,95622,,taker
+en:bdf:95656,Sharp,95656,,taker
+en:bdf:95659,Ward-Prowse,95659,,taker
+en:bdf:95711,Townsend,95711,,taker
+en:bdf:95730,Boruc,95730,,GK
+en:bdf:95854,Mendez-Laing,95854,,taker
+en:bdf:95985,Steele,95985,,GK
+en:bdf:96290,Button,96290,,GK
+en:bdf:97809,Pereyra,97809,,taker
+en:bdf:98984,Johnstone,98984,,GK
+wy:player:10131,Jordan Pickford,90806,10131,GK
+wy:player:104851,Martin Dúbravka,28333,104851,GK
+wy:player:105333,Willian,91008,105333,taker
+wy:player:11066,Raheem Sterling,95636,11066,taker
+wy:player:120353,Mohamed Salah,91005,120353,taker
+wy:player:12242,Nick Pope,25224,12242,GK
+wy:player:127537,Luka Milivojević,25289,127537,taker
+wy:player:12829,Jamie Vardy,84072,12829,taker
+wy:player:134513,Anthony Martial,82279,134513,taker
+wy:player:14768,Bernd Leno,93332,14768,GK
+wy:player:14847,Ralf Fährmann,92952,14847,GK
+wy:player:15526,Pascal Groß,93013,15526,taker
+wy:player:15808,Roberto Firmino,93284,15808,taker
+wy:player:207143,Fabinho,16332,207143,taker
+wy:player:21315,Jorginho,90936,21315,taker
+wy:player:214220,Alisson,27185,214220,GK
+wy:player:247671,Nicolas Pépé,28038,247671,taker
+wy:player:25381,Hugo Lloris,95728,25381,GK
+wy:player:25413,Alexandre Lacazette,82250,25413,taker
+wy:player:25571,Jordan Ayew,82630,25571,taker
+wy:player:25572,André Ayew,82322,25572,taker
+wy:player:25867,Pierre-Emerick Aubameyang,98023,25867,taker
+wy:player:3397,Kepa Arrizabalaga,19970,3397,GK
+wy:player:340386,Gabriel Jesus,25286,340386,taker
+wy:player:3915,Keylor Navas,8651,3915,GK
+wy:player:41174,Manuel Lanzini,25013,41174,taker
+wy:player:56038,Jonas Lössl,82518,56038,GK
+wy:player:61941,Fraser Forster,84005,61941,GK
+wy:player:62389,Aaron Mooy,25332,62389,taker
+wy:player:71654,Ederson,70066,71654,GK
+wy:player:7847,Łukasz Fabiański,95126,7847,GK
+wy:player:7905,Romelu Lukaku,95570,7905,taker
+wy:player:7910,David de Gea,12499,7910,GK
+wy:player:8066,Ben Hamer,84069,8066,GK
+wy:player:8094,Jack Butland,91033,8094,GK
+wy:player:8301,Joe Hart,94937,8301,GK
+wy:player:8358,Ben Foster,94860,8358,GK
+wy:player:8416,Glenn Murray,91046,8416,taker
+wy:player:8425,Wayne Hennessey,95300,8425,GK
+wy:player:8480,Kasper Schmeichel,95035,8480,GK
+wy:player:8561,Mark Noble,94735,8561,taker
+wy:player:8580,Alex McCarthy,95710,8580,GK
+wy:player:8717,Harry Kane,95664,8717,taker
+wy:player:8726,Asmir Begović,95257,8726,GK
+wy:player:8826,Karl Darlow,25025,8826,GK
+wy:player:8903,Troy Deeney,25016,8903,taker
+wy:player:8953,Charlie Austin,84091,8953,taker
+wy:player:8958,Jay Rodriguez,95661,8958,taker
+wy:player:8959,Junior Stanislas,95249,8959,taker
+wy:player:9637,Joshua King,93343,9637,taker
