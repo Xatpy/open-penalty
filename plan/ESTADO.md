@@ -220,3 +220,13 @@ Corte de traspaso del 15/12/2026. Añadir una sección por sesión y conservar d
 - Pruebas sin caché, 42 superadas y 18 integraciones omitidas. Tras reconstruir, 60 de 60 superadas sin omisiones. Chrome cargó nueve rutas tras restaurar. La ejecución alojada de Actions y el despliegue remoto no se realizaron en esta sesión.
 - SHA-256 reproducido de SQLite `53cb19c0b0cba0361e560c2b74c6fb36ece5d70d9380048ed0c6f1cd148c803f`. ZIP `67ea91e12bfb6497d5bc87c51fa827f93e0234b281fd0a24e4db2752644d5e69`.
 - Coste de servicios de la sesión 0 €. [Operación y retirada](../docs/manuals/FASE_A.md) · [Decisiones pendientes de licencia](../LICENCIAS.md).
+
+## Sesión 10 · 2026-12-17 · Commit de Fase A y tandas de la Euro 2016 (Wyscout CC BY 4.0)
+
+- **Fecha y versión de partida:** 2026-12-17 · Fase A estaba preparada sin commit. Antes de modificar nada se superaron 60 de 60 pruebas sin omisiones y las nueve rutas web. Se consolidó en `55b56d1`.
+- **Tandas de la Euro 2016:** `pipeline/wc2018_shootouts.py` pasa a extraer cualquier torneo del archivo Wyscout mediante `extract_wyscout_shootouts(prefix)`. La salida del Mundial 2018 es idéntica byte a byte. Se añaden tres tandas de la Euro 2016 con 37 tiros y 28 goles, validadas con la máquina IFAB: Suiza–Polonia 4–5, Polonia–Portugal 3–5 y Alemania–Italia 6–5 con 18 tiros. Las secuencias, lanzadores y fallos coinciden con el registro histórico.
+- **Colección unificada:** 19 tandas, 179 tiros y 123 goles entre Euro 2016 y Euro 2024. La puerta P0, las pruebas `T05` y Fase A, el README y los textos web se actualizaron a estas cifras. La fuente y la licencia ya estaban registradas por `e.zip` y `matches.zip`.
+- **Pruebas:** `scripts/check_tests.py` 61/61 sin omisiones, `scripts/check_web.py` nueve rutas OK y `pipeline.release --drill-revocation` con P0 superada y retirada P07 comprobada. ZIP de 151.173 bytes, SHA-256 `a4f0629e0aaa377074acaa4eb165785e3edaa9da316f7164e392409313861b9d`.
+- **Sin publicar:** no se hizo push a `main` ni a `gh-pages`. Queda pendiente de confirmación del promotor.
+- **Siguiente paso disponible a 0 €:** colección separada de penaltis en juego de torneos Wyscout CC BY 4.0, con 29 del Mundial 2018 (22 goles) y 12 de la Euro 2016 (8 goles).
+- **Coste:** 0 €.

@@ -1,4 +1,4 @@
-"""World Cup 2018 penalty shootouts extraction, IFAB state verification, and export (E4: OP-04.02, OP-04.03 / T02)."""
+"""Wyscout Open Data shootouts (World Cup 2018, Euro 2016): extraction, IFAB state verification, export (E4: OP-04.02, OP-04.03 / T02)."""
 import csv
 import json
 from pathlib import Path
@@ -11,6 +11,12 @@ from .sources import archive_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RAW = ROOT / "data/raw"
+
+# prefix -> (archive member suffix, provider competition, season, collection, public label)
+WYSCOUT_TOURNAMENTS = {
+    "wc2018": ("World_Cup", "World Cup", "2018", "world_cup_2018_shootouts", "Mundial 2018"),
+    "euro2016": ("European_Championship", "European Championship", "2016", "euro_2016_shootouts", "UEFA Euro 2016"),
+}
 
 
 def _load_zones(raw_dir: Path) -> dict[int, tuple[str, str, str]]:
@@ -29,14 +35,20 @@ def _load_zones(raw_dir: Path) -> dict[int, tuple[str, str, str]]:
 
 def extract_wc2018_shootouts(raw_dir: Path = DEFAULT_RAW) -> dict:
     """Extract and verify the 4 World Cup 2018 penalty shootouts strictly from CC BY 4.0 Wyscout files (T02)."""
+    return extract_wyscout_shootouts("wc2018", raw_dir)
+
+
+def extract_wyscout_shootouts(prefix: str, raw_dir: Path = DEFAULT_RAW) -> dict:
+    """Extract and verify every shootout of one Wyscout tournament archive (CC BY 4.0)."""
+    archive, competition, season, collection, _ = WYSCOUT_TOURNAMENTS[prefix]
     players = {p["wyId"]: p for p in json.loads((raw_dir / "players.json").read_text(encoding="utf-8"))}
-    wc_matches = {m["wyId"]: m for m in archive_rows(raw_dir / "matches.zip", "matches_World_Cup.json")}
+    wc_matches = {m["wyId"]: m for m in archive_rows(raw_dir / "matches.zip", f"matches_{archive}.json")}
     zones = _load_zones(raw_dir)
 
     # Collect shootout shots (matchPeriod == 'P', subEventId == 35) with immediately following event
     by_match: dict[int, list[tuple[dict, dict | None]]] = {}
     pending = None
-    for row in archive_rows(raw_dir / "e.zip", "events_World_Cup.json"):
+    for row in archive_rows(raw_dir / "e.zip", f"events_{archive}.json"):
         if pending is not None:
             by_match.setdefault(pending["matchId"], []).append((pending, row))
             pending = None
@@ -141,7 +153,7 @@ def extract_wc2018_shootouts(raw_dir: Path = DEFAULT_RAW) -> dict:
                 )
             )
             kicks_detail.append({
-                "shootout_id": f"wc2018:{mid}",
+                "shootout_id": f"{prefix}:{mid}",
                 "event_key": f"wy:{shot['id']}",
                 "wyscout_event_id": shot["id"],
                 "match_id": mid,
@@ -181,11 +193,11 @@ def extract_wc2018_shootouts(raw_dir: Path = DEFAULT_RAW) -> dict:
             flat_kicks.append(kick)
 
         shootouts.append({
-            "shootout_id": f"wc2018:{mid}",
+            "shootout_id": f"{prefix}:{mid}",
             "match_id": mid,
             "local_date": m["dateutc"][:10],
-            "competition": "World Cup",
-            "season": "2018",
+            "competition": competition,
+            "season": season,
             "match_label": label_clean,
             "home": home_name,
             "away": away_name,
@@ -200,7 +212,7 @@ def extract_wc2018_shootouts(raw_dir: Path = DEFAULT_RAW) -> dict:
         })
 
     return {
-        "collection": "world_cup_2018_shootouts",
+        "collection": collection,
         "license": "CC-BY-4.0",
         "shootouts_count": len(shootouts),
         "total_kicks": len(flat_kicks),

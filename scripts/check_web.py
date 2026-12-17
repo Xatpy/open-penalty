@@ -15,7 +15,7 @@ ROUTES = {
     "inicio": "Archivo abierto",
     "explorar?comp=LaLiga&season=2017%2F18": "Explorador de lanzamientos",
     "rankings?tab=porteros": "Top porteros",
-    "tandas": "Turno 1 de 9",
+    "tandas": "Turno 1 de 10",
     "tandas?id=wc2018%3A2058004&turn=2": "Turno 2",
     "persona/OP00129": "Messi",
     "intento/wy%3A247586643": "Movimiento portero",

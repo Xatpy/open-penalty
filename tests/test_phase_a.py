@@ -105,9 +105,9 @@ class Distribution(unittest.TestCase):
                 restore_release(archive, site, "bad")
             with (site / "data/shootouts_all.csv").open() as stream:
                 rows = list(csv.DictReader(stream))
-            self.assertEqual(len({r["event_key"] for r in rows}), 142)
+            self.assertEqual(len({r["event_key"] for r in rows}), 179)
             self.assertTrue(all(r["shootout_id"] for r in rows))
-            self.assertEqual(len({r["shootout_id"] for r in rows}), 16)
+            self.assertEqual(len({r["shootout_id"] for r in rows}), 19)
             old = digest(site / "release_checksums.json")
             with patch("pipeline.release.run_p0_gate", return_value={"passed": False}):
                 with self.assertRaises(ValueError):

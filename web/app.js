@@ -317,8 +317,8 @@ async function viewInicio() {
   const isPublic = m.mode === "public-release";
   const main = document.getElementById("main-content");
   const leadScope = isPublic
-    ? "Proyección pública abierta: <strong>541 penaltis</strong> de las cinco grandes ligas europeas 2017/18 (CC BY 4.0) más <strong>16 tandas (142 tiros)</strong> de Mundial 2018, Euro 2020, Mundial 2022 y Euro 2024."
-    : "Histórico de trabajo con resultados documentados e inferidos: <strong>LaLiga (2000/01–2024/25)</strong> y <strong>Premier League (2017/18–2024/25)</strong> más Bundesliga, Serie A y Ligue 1 2017/18 y <strong>16 tandas internacionales (2018–2024)</strong>.";
+    ? "Proyección pública abierta: <strong>541 penaltis</strong> de las cinco grandes ligas europeas 2017/18 (CC BY 4.0) más <strong>19 tandas (179 tiros)</strong> de Euro 2016, Mundial 2018, Euro 2020, Mundial 2022 y Euro 2024."
+    : "Histórico de trabajo con resultados documentados e inferidos: <strong>LaLiga (2000/01–2024/25)</strong> y <strong>Premier League (2017/18–2024/25)</strong> más Bundesliga, Serie A y Ligue 1 2017/18 y <strong>19 tandas internacionales (2016–2024)</strong>.";
   const keeperSub = isPublic
     ? "100 % en las 5 ligas europeas 2017/18"
     : "1.018 LaLiga + 793 Premier (2017–25) + 348 Big-5";
@@ -326,7 +326,7 @@ async function viewInicio() {
     ? `
       <section class="card">
         <h2>Casos verificables destacados · 2017–2024</h2>
-        <p>Explora casos reales con evidencia evento a evento: el doble penalti ante <strong>Fernando Pacheco</strong> tras entrar en el 63' (Alavés–Atlético), el portero de emergencia <strong>Ibrahim Amadou</strong>, la comparativa <strong>LaLiga vs Premier 2017–25</strong> y las <strong>16 tandas de Mundial y Eurocopa (2018–2024)</strong>:</p>
+        <p>Explora casos reales con evidencia evento a evento: el doble penalti ante <strong>Fernando Pacheco</strong> tras entrar en el 63' (Alavés–Atlético), el portero de emergencia <strong>Ibrahim Amadou</strong>, la comparativa <strong>LaLiga vs Premier 2017–25</strong> y las <strong>19 tandas de Mundial y Eurocopa (2016–2024)</strong>:</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="#tandas">16 Tandas (2018–2024)</a>
           <a class="btn btn-primary" href="#rankings">LaLiga vs Premier</a>
@@ -1177,7 +1177,7 @@ async function viewTandas(params) {
   main.innerHTML = `
     <h1>Tandas de penaltis · Grandes torneos (2018–2024)</h1>
     <p class="lead">
-      Colección separada verificada turno a turno con la máquina de estados IFAB (<strong>${allList.length} tandas · ${state.shootouts.total_kicks} tiros · ${state.shootouts.total_goals} goles</strong> en Mundial 2018, Euro 2020, Mundial 2022 y Euro 2024).
+      Colección separada verificada turno a turno con la máquina de estados IFAB (<strong>${allList.length} tandas · ${state.shootouts.total_kicks} tiros · ${state.shootouts.total_goals} goles</strong> en Euro 2016, Mundial 2018, Euro 2020, Mundial 2022 y Euro 2024).
       Se mantiene siempre separada de los penaltis en tiempo reglamentario.
     </p>
 
@@ -1241,7 +1241,7 @@ async function viewTandas(params) {
             <tr><th>Portero</th><td><strong>${esc(kick.keeper || "Desconocido")}</strong> (${esc(kick.defending_team)}) · <span class="mono">${esc(kick.keeper_method)}</span></td></tr>
             <tr><th>Marcador tanda</th><td>Antes: <span class="mono">${esc(kick.score_before)}</span> → Después: <strong class="mono">${esc(kick.score_after)}</strong> ${kick.decided_here ? `<span class="badge badge-info">Decide la tanda</span>` : ""}</td></tr>
             <tr><th>Desenlace</th><td>${outcomeBadge(kick.outcome)}${kick.note ? ` · <span class="muted">${esc(kick.note)}</span>` : ""}${kick.foot ? ` · Pie: ${kick.foot === "left" ? "Izquierdo" : "Derecho"}` : ""}</td></tr>
-            <tr><th>Zona reportada</th><td>${kick.provider_side ? `${SIDE_ES[displaySide(kick.provider_side, state.perspective)] || kick.provider_side} · Altura: ${HEIGHT_ES[kick.height] || kick.height} · Destino: ${esc(kick.target || "—")}` : `<span class="muted">Sin datos de zona (disponible en Mundial 2018 CC BY 4.0)</span>`}</td></tr>
+            <tr><th>Zona reportada</th><td>${kick.provider_side ? `${SIDE_ES[displaySide(kick.provider_side, state.perspective)] || kick.provider_side} · Altura: ${HEIGHT_ES[kick.height] || kick.height} · Destino: ${esc(kick.target || "—")}` : `<span class="muted">Sin datos de zona (disponible en Euro 2016 y Mundial 2018 CC BY 4.0)</span>`}</td></tr>
           </tbody>
         </table>
       </section>

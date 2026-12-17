@@ -12,7 +12,7 @@ from pipeline.annotation import (
 )
 from pipeline.release import build_public_release, run_p0_gate, simulate_source_revocation
 from pipeline.tournaments_shootouts import build_all_shootouts, build_curated_shootouts
-from pipeline.wc2018_shootouts import extract_wc2018_shootouts
+from pipeline.wc2018_shootouts import extract_wc2018_shootouts, extract_wyscout_shootouts
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw"
@@ -99,6 +99,27 @@ class AnnotationAndMLSplitTests(unittest.TestCase):
         ]
         self.assertTrue(validate_ml_splits(clean_splits)["valid"])
 
+    @unittest.skipUnless((RAW / "e.zip").exists(), "requiere eventos Wyscout")
+    def test_T05_euro2016_wyscout_shootouts_ifab_validated(self):
+        e16 = extract_wyscout_shootouts("euro2016", RAW)
+        self.assertEqual((e16["shootouts_count"], e16["total_kicks"], e16["total_goals"]), (3, 37, 28))
+        by_label = {s["match_label"].split(",")[0]: s for s in e16["shootouts"]}
+        sui_pol = by_label["Switzerland - Poland"]
+        self.assertEqual((sui_pol["first_team"], sui_pol["winner"]), ("Switzerland", "Poland"))
+        self.assertEqual((sui_pol["kicks"][2]["taker"], sui_pol["kicks"][2]["outcome"]), ("G. Xhaka", "off_target"))
+        pol_por = by_label["Poland - Portugal"]
+        self.assertEqual(pol_por["winner"], "Portugal")
+        self.assertEqual((pol_por["kicks"][7]["taker"], pol_por["kicks"][7]["keeper"]), ("J. Błaszczykowski", "Rui Patrício"))
+        ger_ita = by_label["Germany - Italy"]
+        self.assertEqual((ger_ita["first_team"], ger_ita["winner"], ger_ita["kicks_count"]), ("Italy", "Germany", 18))
+        self.assertEqual(ger_ita["final_shootout_score"], {"Germany": 6, "Italy": 5})
+        self.assertEqual([k["taker"] for k in ger_ita["kicks"][-2:]], ["M. Darmian", "J. Hector"])
+        self.assertTrue(all(k["event_key"].startswith("wy:") and k["shootout_id"].startswith("euro2016:")
+                            for k in e16["kicks"]))
+        combined = build_all_shootouts(RAW)
+        self.assertEqual((combined["shootouts_count"], combined["total_kicks"], combined["total_goals"]), (19, 179, 123))
+        self.assertIn("UEFA Euro 2016", combined["competitions"])
+
     def test_T04_curated_shootouts_euro2020_wc2022_euro2024_ifab_validated(self):
         cur = build_curated_shootouts(ROOT / "config/shootouts/tournaments_2020_2024.json")
         self.assertEqual(cur["shootouts_count"], 12)
@@ -162,8 +183,8 @@ class WorldCupAndReleaseIntegrationTests(unittest.TestCase):
             self.assertTrue(rel["p0_gate"]["passed"])
             self.assertEqual(rel["league_records"], 541)
             self.assertEqual(rel["wc2018_shootout_kicks"], 39)
-            self.assertEqual(rel["all_shootouts_count"], 16)
-            self.assertEqual(rel["all_shootout_kicks"], 142)
+            self.assertEqual(rel["all_shootouts_count"], 19)
+            self.assertEqual(rel["all_shootout_kicks"], 179)
             self.assertEqual(rel["excluded_by_rights"], 2992)
 
             # ZIP must exclude internal annotator and demo data

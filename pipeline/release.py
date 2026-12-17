@@ -27,7 +27,7 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
 - **Presupuesto y acceso:** 0 € · Consulta y descarga abiertas sin registro ni claves de API.
 - **Alcance de esta versión pública:**
   - **Cinco grandes ligas europeas 2017/18:** {data_manifest['records_exported']} lanzamientos en 1.826 partidos (Bundesliga, LaLiga, Ligue 1, Premier League, Serie A).
-  - **Tandas de penaltis de grandes torneos internacionales (2018–2024):** {all_so_summary['total_kicks']} lanzamientos ({all_so_summary['total_goals']} goles) en {all_so_summary['shootouts_count']} tandas verificadas turno a turno ({', '.join(all_so_summary['competitions'])}).
+  - **Tandas de penaltis de grandes torneos internacionales (2016–2024):** {all_so_summary['total_kicks']} lanzamientos ({all_so_summary['total_goals']} goles) en {all_so_summary['shootouts_count']} tandas verificadas turno a turno ({', '.join(all_so_summary['competitions'])}).
   - **Agregados históricos numéricos permitidos:** evolución temporada a temporada 2017/18–2024/25 en LaLiga y Premier League (sin filas restringidas).
   - **Exclusiones explícitas:** {data_manifest['records_excluded_by_rights']} registros históricos de trabajo se mantienen excluidos de esta entrega pública mientras la procedencia de contenidos individuales de David Schoch (`ODC-By 1.0`) siga pendiente de confirmación.
 - **Limitaciones conocidas:**
@@ -43,7 +43,7 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
 - **Budget & access:** 0 EUR · Free consultation and download without registration or API keys.
 - **Scope of this public release:**
   - **European Big-5 Leagues 2017/18:** {data_manifest['records_exported']} penalty attempts across 1,826 matches (Bundesliga, LaLiga, Ligue 1, Premier League, Serie A).
-  - **International Tournament Penalty Shootouts (2018–2024):** {all_so_summary['total_kicks']} kicks ({all_so_summary['total_goals']} goals) across {all_so_summary['shootouts_count']} shootouts checked by the local rules engine ({', '.join(all_so_summary['competitions'])}).
+  - **International Tournament Penalty Shootouts (2016–2024):** {all_so_summary['total_kicks']} kicks ({all_so_summary['total_goals']} goals) across {all_so_summary['shootouts_count']} shootouts checked by the local rules engine ({', '.join(all_so_summary['competitions'])}).
   - **Explicit exclusions:** {data_manifest['records_excluded_by_rights']} historical working records remain excluded from this public bundle while upstream provenance permissions are pending.
 - **Known limitations:** 0 goalkeeper dive-direction observations (`keeper_direction`); provider shot zones remain labeled as provider zones pending independent visual orientation validation.
 - **Run locally:** unzip and run `python3 -m http.server 8080`, then open `http://localhost:8080/`.
@@ -53,7 +53,7 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
 
 ## {EXPORT_VERSION}
 - Distribución pública autocontenida y verificada con puerta de calidad P0.
-- Proyección pública filtrada estrictamente por `config/rights/sources_rights.json`: {data_manifest['records_exported']} lanzamientos de liga CC BY 4.0 + {all_so_summary['total_kicks']} tiros en {all_so_summary['shootouts_count']} tandas internacionales (Mundial 2018, Euro 2020, Mundial 2022 y Euro 2024).
+- Proyección pública filtrada estrictamente por `config/rights/sources_rights.json`: {data_manifest['records_exported']} lanzamientos de liga CC BY 4.0 + {all_so_summary['total_kicks']} tiros en {all_so_summary['shootouts_count']} tandas internacionales (Euro 2016, Mundial 2018, Euro 2020, Mundial 2022 y Euro 2024).
 - Aplicación web estática accesible con buscador, explorador, rankings y comparativa LaLiga vs Premier, portería interactiva, fichas, cara a cara, tandas paso a paso, propuestas vía GitHub Issues y descargas CSV seguras contra inyección de fórmulas.
 """
     (site_dir / "README.es.md").write_text(readme_es, encoding="utf-8")
@@ -234,7 +234,7 @@ def check_collections(site_dir, manifest, meta):
                       "data/shootouts_wc2018.csv", "data/shootouts_all.csv"}
     expected_files.update(f"data/editions/{name.lower().replace(' ', '-')}_2017-18.json" for name in expected)
     if (expected_files != meta["files"].keys() or len(manifest["editions"]) != 5
-            or meta["all_shootout_kicks"] != 142 or meta["all_shootouts_count"] != 16
+            or meta["all_shootout_kicks"] != 179 or meta["all_shootouts_count"] != 19
             or meta["wc2018_shootout_kicks"] != 39 or meta["mode"] != "public-release"):
         return False
     if any(meta["files"].get("data/" + name) != info for name, info in manifest["files"].items()):
@@ -250,7 +250,7 @@ def check_collections(site_dir, manifest, meta):
     if (len(partitions) != 541 or any(r.keys() != FIELD_SOURCES.keys() | {"evidence"} for r in partitions)
             or {r["event_key"] for r in partitions} != {r["event_key"] for r in attempts}):
         return False
-    for name, count, groups, goals in (("shootouts_wc2018", 39, 4, 26), ("shootouts_all", 142, 16, 95)):
+    for name, count, groups, goals in (("shootouts_wc2018", 39, 4, 26), ("shootouts_all", 179, 19, 123)):
         kicks = records(name + ".csv")
         obj = json.loads((data / (name + ".json")).read_text())
         if (len(kicks) != count or len({r["event_key"] for r in kicks}) != count

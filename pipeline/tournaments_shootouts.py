@@ -1,10 +1,10 @@
-"""Unified tournament shootout builder & IFAB validator (WC 2018 + Euro 2020 + WC 2022 + Euro 2024, E4)."""
+"""Unified tournament shootout builder & IFAB validator (Euro 2016 + WC 2018 + Euro 2020 + WC 2022 + Euro 2024, E4)."""
 import json
 from pathlib import Path
 
 from .metrics import export_filtered_csv
 from .shootouts import ShootoutExecution, ShootoutTurn, evaluate_shootout
-from .wc2018_shootouts import extract_wc2018_shootouts
+from .wc2018_shootouts import WYSCOUT_TOURNAMENTS, extract_wyscout_shootouts
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RAW = ROOT / "data/raw"
@@ -144,19 +144,19 @@ def build_all_shootouts(
     curated_path: Path = DEFAULT_CURATED,
     include_wc2018: bool = True,
 ) -> dict:
-    """Combine verified WC 2018 Wyscout shootouts + curated Euro 2020, WC 2022, and Euro 2024 shootouts."""
+    """Combine verified Wyscout shootouts (Euro 2016, WC 2018) + curated Euro 2020, WC 2022, and Euro 2024 shootouts."""
     all_shootouts = []
     all_kicks = []
 
-    if include_wc2018:
-        wc18 = extract_wc2018_shootouts(raw_dir)
-        for s in wc18["shootouts"]:
+    for prefix in (WYSCOUT_TOURNAMENTS if include_wc2018 else ()):
+        label, season = WYSCOUT_TOURNAMENTS[prefix][4], WYSCOUT_TOURNAMENTS[prefix][2]
+        for s in extract_wyscout_shootouts(prefix, raw_dir)["shootouts"]:
             kicks_norm = []
             for k in s["kicks"]:
                 kn = {
                     **k,
-                    "competition": "Mundial 2018",
-                    "season": "2018",
+                    "competition": label,
+                    "season": season,
                     "stage": "Fase eliminatoria",
                     "reference_url": "https://doi.org/10.6084/m9.figshare.7770599.v1",
                     "note": "",
@@ -165,8 +165,8 @@ def build_all_shootouts(
                 all_kicks.append(kn)
             all_shootouts.append({
                 "shootout_id": s["shootout_id"],
-                "competition": "Mundial 2018",
-                "season": "2018",
+                "competition": label,
+                "season": season,
                 "stage": "Fase eliminatoria",
                 "local_date": s["local_date"],
                 "match_label": s["match_label"],
@@ -199,7 +199,7 @@ def build_all_shootouts(
     first_wins = sum(1 for s in all_shootouts if s["winner"] == s["first_team"])
 
     return {
-        "collection": "international_tournaments_2018_2024",
+        "collection": "international_tournaments_2016_2024",
         "competitions": competitions,
         "shootouts_count": len(all_shootouts),
         "total_kicks": len(all_kicks),
