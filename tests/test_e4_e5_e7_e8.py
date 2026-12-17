@@ -120,6 +120,25 @@ class AnnotationAndMLSplitTests(unittest.TestCase):
         self.assertEqual((combined["shootouts_count"], combined["total_kicks"], combined["total_goals"]), (19, 179, 123))
         self.assertIn("UEFA Euro 2016", combined["competitions"])
 
+    @unittest.skipUnless((RAW / "e.zip").exists(), "requiere eventos Wyscout")
+    def test_T06_tournament_in_match_penalties(self):
+        from pipeline.tournament_penalties import build_tournament_penalties
+        data = build_tournament_penalties(RAW)
+        self.assertEqual((data["total_kicks"], data["total_goals"]), (41, 30))
+        self.assertEqual(data["by_competition"]["Mundial 2018"], {"kicks": 29, "goals": 22})
+        self.assertEqual(data["by_competition"]["UEFA Euro 2016"], {"kicks": 12, "goals": 8})
+        kicks = data["kicks"]
+        self.assertTrue(all(k["period"] != "P" and k["keeper"] for k in kicks))
+        shootout_keys = {k["event_key"] for k in build_all_shootouts(RAW, curated_path=None)["kicks"]}
+        self.assertFalse(shootout_keys & {k["event_key"] for k in kicks})
+        by = {(k["taker"], k["local_date"]): k for k in kicks}
+        modric = by[("L. Modrić", "2018-07-01")]  # Extra time, saved by Schmeichel
+        self.assertEqual((modric["period"], modric["clock"], modric["keeper"], modric["outcome"]),
+                         ("E2", "116'", "K. Schmeichel", "save_inferred"))
+        self.assertEqual(by[("L. Messi", "2018-06-16")]["keeper"], "H. Halldórsson")
+        self.assertEqual(by[("Cristiano Ronaldo", "2016-06-18")]["outcome"], "woodwork")
+        self.assertEqual(by[("B. Ruiz", "2018-06-27")]["clock"], "90+3'")
+
     def test_T04_curated_shootouts_euro2020_wc2022_euro2024_ifab_validated(self):
         cur = build_curated_shootouts(ROOT / "config/shootouts/tournaments_2020_2024.json")
         self.assertEqual(cur["shootouts_count"], 12)

@@ -434,14 +434,18 @@ def main():
             t = Path(tmp)
             result = build_public_release(args.db, out_site_dir=t / "site", out_zip_path=t / "candidate.zip")
             m = json.loads((t / "site/data/manifest.json").read_text())
-            so_summary = {"shootouts_count": result["all_shootouts_count"], "total_kicks": result["all_shootout_kicks"]}
+            so_summary = {"shootouts_count": result["all_shootouts_count"], "total_kicks": result["all_shootout_kicks"],
+                          "tournament_penalties": result["tournament_penalty_kicks"]}
             _promote(t / "site/data", out)
     else:
         from .tournaments_shootouts import export_all_shootouts
+        from .tournament_penalties import export_tournament_penalties
         if out.resolve().is_relative_to((ROOT / "dist").resolve()):
             parser.error("La demostración local debe quedar fuera de dist/")
         m = export_bundle(args.db, out, mode=args.mode, root=ROOT)
         so_summary = export_all_shootouts(out, raw_dir=ROOT / "data/raw")
+        tp_summary = export_tournament_penalties(out, raw_dir=ROOT / "data/raw")
+        so_summary["tournament_penalties"] = tp_summary["total_kicks"]
     print(json.dumps({
         "mode": m["mode"],
         "out": str(out),
@@ -451,6 +455,7 @@ def main():
         "editions_count": m["editions_count"],
         "shootouts_count": so_summary["shootouts_count"],
         "shootout_kicks": so_summary["total_kicks"],
+        "tournament_penalties": so_summary["tournament_penalties"],
     }, indent=2, ensure_ascii=False))
 
 

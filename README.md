@@ -14,10 +14,11 @@ Los enlaces apuntan al último despliegue. Comprueba su versión en el [manifies
 | Premier League 2017/18–2024/25 | 793 | 80 de 2017/18 |
 | Bundesliga, Ligue 1 y Serie A 2017/18 | 348 | 348 |
 | Tandas de Euro 2016, 2020 y 2024 y Mundial 2018 y 2022 | 179 | 179 |
+| Penaltis en juego de Euro 2016 y Mundial 2018 | 41 | 41 |
 
 La web ofrece también agregados de temporada, incluida la comparativa entre LaLiga y Premier League. Los perfiles públicos de liga tienen como máximo ocho lanzamientos por jugador. La zona del balón se conoce en 541 registros de liga y su orientación está pendiente de validación visual. Hay cero observaciones de estirada. No se deduce el movimiento del portero del destino del balón.
 
-El modelo de trabajo reúne 3.533 registros de liga y 13.606 partidos. Incluye inferencias, una repetición anulada y un pase indirecto. La conversión excluye pases, anulaciones y resultados desconocidos. La descarga de liga contiene 541 tiros y 393 goles. Las 19 tandas tienen 123 goles en 179 tiros y su propio denominador.
+El modelo de trabajo reúne 3.533 registros de liga y 13.606 partidos. Incluye inferencias, una repetición anulada y un pase indirecto. La conversión excluye pases, anulaciones y resultados desconocidos. La descarga de liga contiene 541 tiros y 393 goles. Las 19 tandas tienen 123 goles en 179 tiros y su propio denominador. Los 41 penaltis en juego de torneos tienen 30 goles, se concilian con el marcador de cada partido y forman otra colección.
 
 ## Reconstrucción a 0 €
 

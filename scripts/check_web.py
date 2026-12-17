@@ -17,6 +17,7 @@ ROUTES = {
     "rankings?tab=porteros": "Top porteros",
     "tandas": "Turno 1 de 10",
     "tandas?id=wc2018%3A2058004&turn=2": "Turno 2",
+    "torneos?comp=Mundial%202018&fase=eliminatoria": "Penaltis en juego",
     "persona/OP00129": "Messi",
     "intento/wy%3A247586643": "Movimiento portero",
     "duelo": "Comparador cara a cara",
