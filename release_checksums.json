@@ -7,6 +7,7 @@
   "wc2018_shootout_kicks": 39,
   "all_shootouts_count": 19,
   "all_shootout_kicks": 179,
+  "tournament_penalty_kicks": 41,
   "policy_sha256": "d188c286ccf88564e09249255032251d5b2ad816a1dfb5412543465c0a501eaf",
   "dependencies": {
     "league": [
@@ -27,23 +28,23 @@
       "config/shootouts/tournaments_2020_2024.json"
     ]
   },
-  "files_count": 22,
+  "files_count": 24,
   "files": {
     "CHANGES.md": {
-      "sha256": "d3093cf696387932c4a8254b2f04e79b2cfa113a10cd775cacd700d1db052c8d",
-      "bytes": 618
+      "sha256": "2e21ce64612e1d7cacfa09f384dcab109236cca1d70b922336962100b5b7490a",
+      "bytes": 675
     },
     "README.en.md": {
-      "sha256": "a4ba8bf4b5961bbe5280cf9f80a6c1eb6cfebf4aeb4d995bd46104b3495e2421",
-      "bytes": 1078
+      "sha256": "b1bdbda96f9913b1b6d2d1fae4e3c66cc6c4cfdb9b52ec0bca5e4e5cedbb3305",
+      "bytes": 1214
     },
     "README.es.md": {
-      "sha256": "636364e4e1f5072574f970482f6db74e65c2a033802afaa30528ec56899af566",
-      "bytes": 1825
+      "sha256": "c1072decab3f0843c40ad37218cdabb4c2f9815051adc1e6d7b72ef3144b72e7",
+      "bytes": 1977
     },
     "app.js": {
-      "sha256": "0957c71549bdeff6cf390f97b2e237a00515fd4ef65636cf982e8264d394b6a2",
-      "bytes": 73687
+      "sha256": "3677bb5f252d0b902e9cb0236104de55003ab2f85b916109b340739a00b46812",
+      "bytes": 79460
     },
     "data/CREDITS_AND_LICENSES.md": {
       "sha256": "04776d9e4ec39e17bb71a1df746acc424dacbb58d6d209dfe1b1563f4afc142d",
@@ -86,8 +87,8 @@
       "bytes": 187423
     },
     "data/manifest.json": {
-      "sha256": "3a6f5ce09040f052f7deac3944e4668d1c4d806aad9227c066beab6a23f862c1",
-      "bytes": 20050
+      "sha256": "35f1643e6422dc1187487359e849cd1739b9376b63b2f24973c886f2e212bffe",
+      "bytes": 20463
     },
     "data/people_index.json": {
       "sha256": "c29ee70e621c6fcf144362534f500801df2488ad332a49fec58c59ef3942192f",
@@ -109,9 +110,17 @@
       "sha256": "72a49a87118a2c7726f8f9bc0c04326726e6bf2a405b7d0c3596a7b4646f89a9",
       "bytes": 78531
     },
+    "data/tournament_penalties.csv": {
+      "sha256": "8d43e6cdf744c59d434599dc4d54a2ec08c8b2a17de3674460f514ae3aca2ef5",
+      "bytes": 11763
+    },
+    "data/tournament_penalties.json": {
+      "sha256": "442e55cbda4a7ba0b6d9632fd2f6e245fa6dc7c14cd54b06f76706ba6008da38",
+      "bytes": 37574
+    },
     "index.html": {
-      "sha256": "46cb16429f7a65d6b7687e155e0fe8a5127f622d4b706948344c4ca6d8637d1a",
-      "bytes": 2037
+      "sha256": "7dfabf180378e6e98f5f58960dd62a9c085ac5f9456a9162f74a7050bd54d04a",
+      "bytes": 2095
     },
     "styles.css": {
       "sha256": "37818e93fbf605119819dd0ad650a33c1d920eb8639a15a95b21c6e7f9ec07dc",

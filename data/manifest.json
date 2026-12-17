@@ -846,6 +846,14 @@
     "shootouts_wc2018.json": {
       "sha256": "72a49a87118a2c7726f8f9bc0c04326726e6bf2a405b7d0c3596a7b4646f89a9",
       "bytes": 78531
+    },
+    "tournament_penalties.csv": {
+      "sha256": "8d43e6cdf744c59d434599dc4d54a2ec08c8b2a17de3674460f514ae3aca2ef5",
+      "bytes": 11763
+    },
+    "tournament_penalties.json": {
+      "sha256": "442e55cbda4a7ba0b6d9632fd2f6e245fa6dc7c14cd54b06f76706ba6008da38",
+      "bytes": 37574
     }
   },
   "shootout_sources": {
@@ -858,5 +866,11 @@
     "curated": [
       "config/shootouts/tournaments_2020_2024.json"
     ]
-  }
+  },
+  "tournament_penalty_sources": [
+    "e.zip",
+    "matches.zip",
+    "tags2name.csv",
+    "players.json#sport_v1"
+  ]
 }

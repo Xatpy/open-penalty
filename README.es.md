@@ -4,6 +4,7 @@
 - **Alcance de esta versión pública:**
   - **Cinco grandes ligas europeas 2017/18:** 541 lanzamientos en 1.826 partidos (Bundesliga, LaLiga, Ligue 1, Premier League, Serie A).
   - **Tandas de penaltis de grandes torneos internacionales (2016–2024):** 179 lanzamientos (123 goles) en 19 tandas verificadas turno a turno (Mundial 2018, Mundial 2022, UEFA Euro 2016, UEFA Euro 2020, UEFA Euro 2024).
+  - **Penaltis en juego de torneos internacionales:** 41 lanzamientos (30 goles) en UEFA Euro 2016, Mundial 2018, en colección separada de las tandas.
   - **Agregados históricos numéricos permitidos:** evolución temporada a temporada 2017/18–2024/25 en LaLiga y Premier League (sin filas restringidas).
   - **Exclusiones explícitas:** 2992 registros históricos de trabajo se mantienen excluidos de esta entrega pública mientras la procedencia de contenidos individuales de David Schoch (`ODC-By 1.0`) siga pendiente de confirmación.
 - **Limitaciones conocidas:**

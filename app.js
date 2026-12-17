@@ -6,6 +6,7 @@ const state = {
   people: [],
   coverage: [],
   shootouts: null,
+  tournamentPenalties: null,
   editionCache: new Map(),
   allLoaded: null,
   perspective: "taker", // 'taker' | 'keeper'
@@ -317,7 +318,7 @@ async function viewInicio() {
   const isPublic = m.mode === "public-release";
   const main = document.getElementById("main-content");
   const leadScope = isPublic
-    ? "Proyección pública abierta: <strong>541 penaltis</strong> de las cinco grandes ligas europeas 2017/18 (CC BY 4.0) más <strong>19 tandas (179 tiros)</strong> de Euro 2016, Mundial 2018, Euro 2020, Mundial 2022 y Euro 2024."
+    ? "Proyección pública abierta: <strong>541 penaltis</strong> de las cinco grandes ligas europeas 2017/18 (CC BY 4.0) más <strong>19 tandas (179 tiros)</strong> de Euro 2016, Mundial 2018, Euro 2020, Mundial 2022 y Euro 2024, y <strong>41 penaltis en juego</strong> de la Euro 2016 y el Mundial 2018."
     : "Histórico de trabajo con resultados documentados e inferidos: <strong>LaLiga (2000/01–2024/25)</strong> y <strong>Premier League (2017/18–2024/25)</strong> más Bundesliga, Serie A y Ligue 1 2017/18 y <strong>19 tandas internacionales (2016–2024)</strong>.";
   const keeperSub = isPublic
     ? "100 % en las 5 ligas europeas 2017/18"
@@ -1138,6 +1139,113 @@ async function viewRankings(params) {
   }
 }
 
+async function viewTorneos(params) {
+  const main = document.getElementById("main-content");
+  if (!state.tournamentPenalties) {
+    try {
+      state.tournamentPenalties = await fetchJson(`${DATA_ROOT}/tournament_penalties.json`);
+    } catch {
+      main.innerHTML = `<div class="alert">Colección de penaltis en juego de torneos no disponible en este paquete.</div>`;
+      return;
+    }
+  }
+  const data = state.tournamentPenalties;
+  const all = data.kicks || [];
+  const comp = params.get("comp") || "";
+  const phase = params.get("fase") || "";
+  const rows = all.filter((k) =>
+    (!comp || k.competition === comp) &&
+    (!phase || (phase === "grupos" ? k.stage.startsWith("Fase de grupos") : k.stage === "Fase eliminatoria"))
+  );
+  const goals = rows.filter((k) => k.outcome === "goal").length;
+  const saves = rows.filter((k) => k.outcome === "save_confirmed" || k.outcome === "save_inferred").length;
+  const wood = rows.filter((k) => k.outcome === "woodwork").length;
+  const off = rows.filter((k) => k.outcome === "off_target").length;
+  const byEvent = rows.filter((k) => k.keeper_method === "lineup+event").length;
+  const w = wilson(goals, rows.length);
+  const qs = (c, f) => {
+    const p = new URLSearchParams();
+    if (c) p.set("comp", c);
+    if (f) p.set("fase", f);
+    const s = p.toString();
+    return `#torneos${s ? "?" + s : ""}`;
+  };
+  const btn = (href, active, label) => `<a class="btn btn-sm ${active ? "btn-primary" : ""}" href="${href}">${esc(label)}</a>`;
+
+  main.innerHTML = `
+    <h1>Penaltis en juego · Euro 2016 y Mundial 2018</h1>
+    <p class="lead">
+      Colección separada de las tandas: <strong>${data.total_kicks} penaltis · ${data.total_goals} goles</strong> durante el tiempo reglamentario y la prórroga,
+      extraídos de Wyscout Open Data (CC BY 4.0). Los goles de cada partido se concilian con el marcador oficial del archivo de partidos.
+      Las paradas son <em>inferidas</em> por el evento del portero que sigue al tiro.
+    </p>
+
+    <div class="btn-row" style="margin-bottom:0.5rem;">
+      ${btn(qs("", phase), !comp, `Todos (${all.length})`)}
+      ${(data.competitions || []).map((c) => btn(qs(c, phase), comp === c, `${c} (${all.filter((k) => k.competition === c).length})`)).join("")}
+      <a class="btn btn-sm" href="${DATA_ROOT}/tournament_penalties.csv" download style="margin-left:auto;">Descargar CSV (${data.total_kicks} penaltis)</a>
+    </div>
+    <div class="btn-row" style="margin-bottom:0.85rem;">
+      ${btn(qs(comp, ""), !phase, "Todas las fases")}
+      ${btn(qs(comp, "grupos"), phase === "grupos", "Fase de grupos")}
+      ${btn(qs(comp, "eliminatoria"), phase === "eliminatoria", "Fase eliminatoria")}
+      <a class="btn btn-sm" href="#tandas">Ver tandas →</a>
+    </div>
+
+    <div class="grid grid-4" style="margin-bottom:1rem;">
+      <div class="kpi">
+        <div class="kpi-label">Penaltis en selección</div>
+        <div class="kpi-value">${rows.length}</div>
+        <div class="kpi-sub">${new Set(rows.map((k) => k.match_id)).size} partidos</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Conversión en juego</div>
+        <div class="kpi-value">${w ? `${w.pct}%` : "—"}</div>
+        <div class="kpi-sub">${goals}/${rows.length} · IC 95 % ${w ? `[${w.low}–${w.high}%]` : "—"}${rows.length && rows.length < 10 ? " · muestra pequeña" : ""}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Paradas / Madera / Fuera</div>
+        <div class="kpi-value">${saves} / ${wood} / ${off}</div>
+        <div class="kpi-sub">Sobre ${rows.length - goals} fallos</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Portero confirmado por evento</div>
+        <div class="kpi-value">${byEvent}/${rows.length}</div>
+        <div class="kpi-sub">Resto: portero activo según alineación</div>
+      </div>
+    </div>
+
+    ${renderGoalMap(rows, { title: "Zonas reportadas por el proveedor" })}
+
+    <section class="card" style="margin-top:1rem;">
+      <h2 style="margin-top:0;">Lanzamientos</h2>
+      ${rows.length ? `
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Fecha</th><th>Torneo y fase</th><th>Partido</th><th>Reloj</th><th>Lanzador</th><th>Portero</th><th>Resultado</th><th>Zona</th></tr>
+          </thead>
+          <tbody>
+            ${rows.map((k) => `
+              <tr>
+                <td class="mono">${esc(k.local_date)}</td>
+                <td>${esc(k.competition)} <span class="muted">${esc(k.stage)}</span></td>
+                <td>${esc(k.match_label)}</td>
+                <td class="mono">${esc(k.period)} ${esc(k.clock)}</td>
+                <td>${esc(k.taker)} <span class="muted">(${esc(k.team)})</span></td>
+                <td>${esc(k.keeper)} <span class="muted" title="${esc(k.keeper_method)}">${k.keeper_method === "lineup+event" ? "· evento" : "· alineación"}</span></td>
+                <td>${outcomeBadge(k.outcome)}</td>
+                <td>${k.provider_side ? `${SIDE_ES[displaySide(k.provider_side, state.perspective)] || k.provider_side}${k.height ? " · " + (HEIGHT_ES[k.height] || k.height) : ""}` : `<span class="muted">—</span>`}</td>
+              </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>` : `<div class="alert alert-info">Sin penaltis para los filtros actuales.</div>`}
+      <p class="muted" style="margin-top:0.5rem;">Fuente: Pappalardo &amp; Massucco (2019), Wyscout Open Data · <a href="https://doi.org/10.6084/m9.figshare.7770599.v1">CC BY 4.0</a>.</p>
+    </section>
+  `;
+  bindPerspectiveButtons();
+}
+
 async function viewTandas(params) {
   const main = document.getElementById("main-content");
   if (!state.shootouts) {
@@ -1169,13 +1277,13 @@ async function viewTandas(params) {
   const totOff = filteredKicks.filter((k) => k.outcome === "off_target").length;
   const firstWins = list.filter((x) => x.winner === x.first_team).length;
   const wConv = wilson(totG, totK);
-  const csvPath = state.shootouts.collection === "international_tournaments_2018_2024"
+  const csvPath = String(state.shootouts.collection || "").startsWith("international_tournaments")
     ? `${DATA_ROOT}/shootouts_all.csv`
     : `${DATA_ROOT}/shootouts_wc2018.csv`;
   const compQs = compParam ? `comp=${encodeURIComponent(compParam)}&` : "";
 
   main.innerHTML = `
-    <h1>Tandas de penaltis · Grandes torneos (2018–2024)</h1>
+    <h1>Tandas de penaltis · Grandes torneos (2016–2024)</h1>
     <p class="lead">
       Colección separada verificada turno a turno con la máquina de estados IFAB (<strong>${allList.length} tandas · ${state.shootouts.total_kicks} tiros · ${state.shootouts.total_goals} goles</strong> en Euro 2016, Mundial 2018, Euro 2020, Mundial 2022 y Euro 2024).
       Se mantiene siempre separada de los penaltis en tiempo reglamentario.
@@ -1362,6 +1470,7 @@ async function router() {
     if (route === "explorar") await viewExplorar(params);
     else if (route === "rankings") await viewRankings(params);
     else if (route === "tandas") await viewTandas(params);
+    else if (route === "torneos") await viewTorneos(params);
     else if (route === "persona") await viewPersona(arg, params);
     else if (route === "duelo") await viewDuelo(params);
     else if (route === "partido") await viewPartido(arg);
