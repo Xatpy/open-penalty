@@ -141,6 +141,7 @@ def extract_wc2018_shootouts(raw_dir: Path = DEFAULT_RAW) -> dict:
                 )
             )
             kicks_detail.append({
+                "shootout_id": f"wc2018:{mid}",
                 "event_key": f"wy:{shot['id']}",
                 "wyscout_event_id": shot["id"],
                 "match_id": mid,
@@ -212,7 +213,7 @@ def extract_wc2018_shootouts(raw_dir: Path = DEFAULT_RAW) -> dict:
 def export_wc2018_shootouts(out_dirs: list[Path], raw_dir: Path = DEFAULT_RAW) -> dict:
     data = extract_wc2018_shootouts(raw_dir)
     csv_cols = [
-        "event_key", "match_id", "local_date", "home", "away", "global_turn", "series_round",
+        "shootout_id", "event_key", "match_id", "local_date", "home", "away", "global_turn", "series_round",
         "sudden_death", "team", "defending_team", "team_ordinal", "score_before", "score_after",
         "decided_here", "taker_id", "taker", "keeper_id", "keeper", "keeper_method", "foot",
         "provider_side", "height", "target", "outcome", "source_license",

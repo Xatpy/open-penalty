@@ -1,22 +1,22 @@
 """Static partitioned export for local demo and rights-filtered public release (E3/E5: OP-03.04, OP-05.01, OP-05.02 / P01-P04)."""
 import argparse
 import csv
-import hashlib
 import json
 import sqlite3
 import tempfile
-from collections import Counter, defaultdict
+from collections import defaultdict
 from contextlib import closing
 from pathlib import Path
 
 from .canonical import build_canonical_v2
 from .metrics import compute_metrics, export_filtered_csv
-from .rights import artifact_map, evaluate_publication, load_registry
+from .rights import EVENTS, SPORT, allowed, artifact_map, load_registry
+from .public import FIELD_SOURCES, public_attempts
 from .sources import digest
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "data/open-penalty.sqlite"
-EXPORT_VERSION = "2026.12.16-v1"
+EXPORT_VERSION = "2026.12.16-v2"
 
 PUBLIC_ATTEMPT_COLUMNS = [
     "execution_id", "event_key", "competition", "season", "local_date",
@@ -79,15 +79,6 @@ def _ensure_v2_connection(db_path: Path, tmp_dir: Path, root: Path) -> sqlite3.C
     return conn
 
 
-def _is_row_public_authorized(row: dict, obs_sources: list[str], registry_path: Path) -> bool:
-    """Allow a row in public-release ONLY if its core sources are explicitly authorized for reexport (P01, P02)."""
-    if not obs_sources:
-        return False
-    # Check primary outcome source is permitted for mostrar_filas + reexportar
-    eval_res = evaluate_publication(obs_sources, required_ops=("mostrar_filas", "reexportar"), registry_path=registry_path)
-    return eval_res["publishable"]
-
-
 def export_bundle(
     db_path: Path,
     out_dir: Path,
@@ -101,6 +92,9 @@ def export_bundle(
     reg_path = registry_path or (root / "config/rights/sources_rights.json")
     registry = load_registry(reg_path)
 
+    mapping = artifact_map(registry)
+    if mode == "public-release" and out_dir.exists() and any(out_dir.iterdir()):
+        raise FileExistsError("La exportación pública requiere una carpeta vacía")
     out_dir.mkdir(parents=True, exist_ok=True)
     parts_dir = out_dir / "editions"
     parts_dir.mkdir(parents=True, exist_ok=True)
@@ -138,41 +132,14 @@ def export_bundle(
                 ORDER BY f.local_date, f.fixture_id
             """)]
 
-            people_roles_map: dict[str, list[str]] = defaultdict(list)
-            for pr in db.execute("SELECT person_id, role FROM v2_person_roles ORDER BY person_id, role"):
-                people_roles_map[pr["person_id"]].append(pr["role"])
-
             # Filter rows according to mode (strict positive allowlist for public-release, P01/P02)
             selected_rows = []
-            excluded_by_rights = 0
-            for r in all_rows:
-                eid = r["execution_id"]
-                obs_list = obs_by_exec.get(eid, [])
-                if mode == "public-release":
-                    # Only include executions whose outcome and keeper/zone provenance comes exclusively from reexportable sources
-                    # Specifically, check outcome source (and keeper source if present)
-                    core_sources = [
-                        o["source_id"] for o in obs_list
-                        if o["field_name"] in ("outcome", "keeper", "ball_zone")
-                    ]
-                    if not _is_row_public_authorized(r, core_sources, reg_path):
-                        excluded_by_rights += 1
-                        continue
-                    # Strip internal/raw Schoch names or non-public review notes in public release
-                    public_row = {col: r.get(col) for col in PUBLIC_ATTEMPT_COLUMNS}
-                    public_row["evidence"] = [
-                        {
-                            "field": o["field_name"],
-                            "source_id": o["source_id"],
-                            "method": o["method"],
-                            "perspective": o["perspective"],
-                            "url": o["evidence_url"],
-                        }
-                        for o in obs_list
-                        if evaluate_publication([o["source_id"]], ("mostrar_filas", "reexportar"), reg_path)["publishable"]
-                    ]
-                    selected_rows.append(public_row)
-                else:
+            if mode == "public-release":
+                selected_rows = public_attempts(db, obs_by_exec, mapping, PUBLIC_ATTEMPT_COLUMNS)
+            else:
+                for r in all_rows:
+                    eid = r["execution_id"]
+                    obs_list = obs_by_exec.get(eid, [])
                     demo_row = dict(r)
                     demo_row["evidence"] = [
                         {
@@ -188,6 +155,8 @@ def export_bundle(
                     demo_row["reviews"] = reviews_by_exec.get(eid, [])
                     selected_rows.append(demo_row)
 
+            excluded_by_rights = len(all_rows) - len(selected_rows)
+
             # Filter fixtures to match selected editions (no leaking restricted fixtures in public-release)
             allowed_editions = {(r["competition"], r["season"]) for r in selected_rows}
             selected_fixtures = [
@@ -198,14 +167,17 @@ def export_bundle(
 
             # Build strictly numeric season-level aggregates for editions where mostrar_agregados is permitted (zero row/PII strings, P01/P02 safe)
             agg_by_ed: dict[tuple[str, str], dict] = {}
+            blocked_editions = set()
             for r in all_rows:
                 eid = r["execution_id"]
                 obs_list = obs_by_exec.get(eid, [])
                 out_sources = [o["source_id"] for o in obs_list if o["field_name"] == "outcome"]
-                if not out_sources:
-                    continue
                 if mode == "public-release":
-                    if not evaluate_publication(out_sources, ("mostrar_agregados",), reg_path)["publishable"]:
+                    deps = [o["source_id"] for o in obs_list if o["field_name"] in ("outcome", "keeper", "ball_zone")]
+                    if r["season"] == "2017/18":
+                        deps.extend(EVENTS)
+                    if not out_sources or not allowed(mapping, deps, ("mostrar_agregados",)):
+                        blocked_editions.add((r["competition"], r["season"]))
                         continue
                 if r.get("is_valid") == 0 or r.get("outcome") in ("pass", "annulled_retake"):
                     continue
@@ -240,6 +212,8 @@ def export_bundle(
                     a["with_keeper"] += 1
             historical_aggregates = []
             for a in sorted(agg_by_ed.values(), key=lambda x: (x["competition"], x["season"])):
+                if (a["competition"], a["season"]) in blocked_editions:
+                    continue
                 n = a["direct_valid"]
                 a["conversion_pct"] = round(100.0 * a["goals"] / n, 1) if n else None
                 historical_aggregates.append(a)
@@ -403,9 +377,15 @@ def export_bundle(
     credits_lines.append("")
     for src in registry["sources"]:
         ops = src["operaciones"]
-        if mode == "public-release" and not (ops["mostrar_filas"] == "permitida" and ops["reexportar"] == "permitida"):
-            continue
+        if mode == "public-release" and not allowed(mapping, src["artefactos"]):
+            if "players.json" in src["artefactos"] and allowed(mapping, [SPORT]):
+                credits_lines.append("- Jugadores, proyección deportiva mínima (ID, nombre corto y rol derivado).")
+            elif ops["mostrar_agregados"] == "permitida":
+                credits_lines.append("- Solo agregados de temporada, sin registros individuales.")
+            else:
+                continue
         credits_lines.append(f"- **{src['titular']}** (`{src['id']}`, versión `{src['version']}`): {src['atribucion']} · URL: {src['url']}")
+    credits_lines.append("Cambios sobre [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): selección, normalización, cruces, correcciones e inferencias. Las demás fuentes conservan sus condiciones.")
     credits_path = out_dir / "CREDITS_AND_LICENSES.md"
     credits_path.write_text("\n".join(credits_lines) + "\n", encoding="utf-8")
 
@@ -423,6 +403,7 @@ def export_bundle(
         "editions_count": len(edition_files),
         "overall_metrics": overall_metrics,
         "historical_aggregates": historical_aggregates,
+        "public_field_sources": FIELD_SOURCES if mode == "public-release" else {},
         "editions": edition_files,
         "files": {
             "people_index.json": {"sha256": digest(people_path), "bytes": people_path.stat().st_size},
@@ -445,9 +426,22 @@ def main():
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
     out = args.out or (ROOT / ("web/data/demo" if args.mode == "demo-local" else "dist/public-v1"))
-    m = export_bundle(args.db, out, mode=args.mode, root=ROOT)
-    from .tournaments_shootouts import export_all_shootouts
-    so_summary = export_all_shootouts(out, raw_dir=ROOT / "data/raw")
+    if args.mode == "public-release":
+        # Use the same gate as the full site, including both shootout collections.
+        from .release import build_public_release, _promote
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+            t = Path(tmp)
+            result = build_public_release(args.db, out_site_dir=t / "site", out_zip_path=t / "candidate.zip")
+            m = json.loads((t / "site/data/manifest.json").read_text())
+            so_summary = {"shootouts_count": result["all_shootouts_count"], "total_kicks": result["all_shootout_kicks"]}
+            _promote(t / "site/data", out)
+    else:
+        from .tournaments_shootouts import export_all_shootouts
+        if out.resolve().is_relative_to((ROOT / "dist").resolve()):
+            parser.error("La demostración local debe quedar fuera de dist/")
+        m = export_bundle(args.db, out, mode=args.mode, root=ROOT)
+        so_summary = export_all_shootouts(out, raw_dir=ROOT / "data/raw")
     print(json.dumps({
         "mode": m["mode"],
         "out": str(out),

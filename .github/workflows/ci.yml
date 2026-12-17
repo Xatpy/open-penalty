@@ -1,0 +1,48 @@
+name: Open Penalty CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-lint:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check static frontend JS syntax
+        run: node --check web/app.js
+
+      - name: Check rights and run offline unit tests
+        run: |
+          python3 -m pipeline.rights --verify-only
+          python3 -m unittest discover -s tests -v
+      - name: Rebuild all verified inputs and validate the snapshot
+        run: |
+          python3 -m pipeline fetch
+          python3 -m pipeline build --offline
+          python3 -m pipeline validate
+          python3 -m pipeline.export_static --mode demo-local
+      - name: Require all integration tests and exercise revocation
+        run: |
+          python3 scripts/check_tests.py
+          python3 -m pipeline.release --drill-revocation
+          python3 scripts/check_web.py

@@ -53,6 +53,9 @@ def drop_canonical_v2(db: sqlite3.Connection) -> None:
 
 def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
     """Populate additive v2_* canonical tables from v1 tables + versioned keeper configs (idempotent)."""
+    from .preflight import prepare_all, keeper_documents, verify_snapshot_inputs
+    prepare_all(root)
+    verify_snapshot_inputs(db, root)
     drop_canonical_v2(db)
     db.executescript(SCHEMA_V2.read_text(encoding="utf-8"))
 
@@ -239,14 +242,15 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
     # Load all verified historical keeper season CSVs (full season files take precedence over *_sample.csv)
     verified_keepers_by_key: dict[str, tuple[dict, str]] = {}
     history_dir = root / "config/history"
-    season_csvs = sorted(p for p in history_dir.glob("keepers_20*.csv") if not p.name.endswith("_sample.csv"))
-    sample_csvs = sorted(history_dir.glob("keepers_20*_sample.csv"))
-    covered_prefixes = {p.stem for p in season_csvs}
-    for csv_path in season_csvs + [p for p in sample_csvs if p.stem.removesuffix("_sample") not in covered_prefixes]:
-        rel_source_id = f"config/history/{csv_path.name}"
-        with csv_path.open(encoding="utf-8", newline="") as f:
-            for row in csv.DictReader(f):
-                verified_keepers_by_key[row["event_key"]] = (row, rel_source_id)
+    for spec in spain_cfg["seasons"]:
+        year = spec["year"]
+        if year < 2018:
+            continue
+        season = f"{year}/{(year+1)%100:02d}"
+        csv_path = history_dir / f"keepers_{season.replace('/', '_')}.csv"
+        games = json.loads((root / "data/raw" / spec["schoch"]).read_text())
+        for row in keeper_documents(games, csv_path, "es", season):
+            verified_keepers_by_key[row["event_key"]] = (row, csv_path.relative_to(root).as_posix())
 
     # Load verified field-level outcome decisions (save_confirmed / woodwork / off_target / annulled_retake)
     outcome_decisions_by_key: dict[str, dict] = {}
@@ -381,7 +385,10 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
         if od_es is not None and not attempt_id:
             _add_obs(exec_id, "outcome", "config/history/outcome_decisions.csv",
                      od_es["decided_value"], outcome, "documented_outcome", url=od_es["evidence_url"])
-        _add_obs(exec_id, "taker", id_url or source_file, raw_name, person_id, id_basis or "unknown", url=id_url)
+        if attempt_id:
+            _add_obs(exec_id, "taker", "e.zip", wy_taker_id, person_id, "wyscout")
+        else:
+            _add_obs(exec_id, "taker", source_file, raw_name, person_id, id_basis or "unknown", url=id_url)
         if wy_keeper_id is not None:
             _add_obs(exec_id, "keeper", "matches.zip", wy_keeper_id, keeper_pid, keeper_method)
             if provider_side:
@@ -515,18 +522,15 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
             schoch_path = raw_dir / schoch_fn
             kcsv_rel = spec["keepers_csv"]
             kcsv_path = root / kcsv_rel
-            if not (schoch_path.exists() and kcsv_path.exists()):
-                continue
             year = spec["year"]
             season = f"{year}/{(year + 1) % 100:02d}"
             ed_id = _ensure_edition("Premier League", season, 380)
 
-            k_by_key: dict[str, dict] = {}
-            with kcsv_path.open(encoding="utf-8", newline="") as f:
-                for row in csv.DictReader(f):
-                    k_by_key[row["event_key"]] = row
-
             games = json.loads(schoch_path.read_text(encoding="utf-8"))
+            rows = keeper_documents(games, kcsv_path, "en", season)
+            if len(games) != 380 or len(rows) != spec["events"]:
+                raise ValueError(f"Cobertura Premier League incompleta: {season}")
+            k_by_key = {row["event_key"]: row for row in rows}
             for gidx, game in enumerate(games):
                 home_name = eng_teams[game["home"]]
                 away_name = eng_teams[game["away"]]
@@ -613,8 +617,11 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
                     _add_obs(exec_id, "taker", kcsv_rel, inc["player_name"], taker_pid, "bdfutbol_squad", url=krow["starter_evidence_url"])
                     _add_obs(exec_id, "keeper", kcsv_rel, krow["keeper_name"], keeper_pid, kmethod_en, url=krow["starter_evidence_url"])
 
+    parity = verify_v1_v2_parity(db)
+    if not parity["parity_ok"] or parity["v2_fixtures"] != 13606 or parity["v2_additive_premier"] != 713:
+        raise ValueError(f"Modelo incompleto: {parity}")
     db.commit()
-    return verify_v1_v2_parity(db)
+    return parity
 
 
 def withdraw_source(db: sqlite3.Connection, source_id: str) -> dict:

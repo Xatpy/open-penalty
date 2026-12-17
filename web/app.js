@@ -245,6 +245,7 @@ function renderGoalMap(rows, { title = "Zonas de lanzamiento reportadas", cellFi
           <button type="button" class="btn btn-sm" data-toggle-perspective="keeper" ${state.perspective === "keeper" ? 'aria-pressed="true"' : ""}>Vista portero</button>
         </div>
       </div>
+      ${withZone.length > 0 && withZone.length < 10 ? '<p class="alert alert-info">Muestra pequeña. Estos tiros describen el historial disponible y no permiten establecer una preferencia fiable.</p>' : ''}
       ${withZone.length === 0 ? `<div class="alert alert-info">Sin observaciones de zona en esta selección (0/${valid.length}).</div>` : `
         <div class="goal-frame-wrap">
           <div class="goal-out-strip">
@@ -317,7 +318,7 @@ async function viewInicio() {
   const main = document.getElementById("main-content");
   const leadScope = isPublic
     ? "Proyección pública abierta: <strong>541 penaltis</strong> de las cinco grandes ligas europeas 2017/18 (CC BY 4.0) más <strong>16 tandas (142 tiros)</strong> de Mundial 2018, Euro 2020, Mundial 2022 y Euro 2024."
-    : "Cobertura histórica verificada: <strong>LaLiga (2000/01–2024/25)</strong> y <strong>Premier League (2017/18–2024/25)</strong> más Bundesliga, Serie A y Ligue 1 2017/18 y <strong>16 tandas internacionales (2018–2024)</strong>.";
+    : "Histórico de trabajo con resultados documentados e inferidos: <strong>LaLiga (2000/01–2024/25)</strong> y <strong>Premier League (2017/18–2024/25)</strong> más Bundesliga, Serie A y Ligue 1 2017/18 y <strong>16 tandas internacionales (2018–2024)</strong>.";
   const keeperSub = isPublic
     ? "100 % en las 5 ligas europeas 2017/18"
     : "1.018 LaLiga + 793 Premier (2017–25) + 348 Big-5";
@@ -618,7 +619,7 @@ async function viewPersona(personId, params) {
         <div class="kpi"><div class="kpi-label">Tiros directos válidos</div><div class="kpi-value">${stats.valid}</div><div class="kpi-sub">${stats.passes ? `${stats.passes} pase indirecto excluido · ` : ""}${stats.unknown} desconocido(s)</div></div>
         <div class="kpi"><div class="kpi-label">Goles registrados</div><div class="kpi-value">${stats.goals}</div><div class="kpi-sub">Conversión: ${stats.conv ? `${stats.conv.pct}% (IC95 ${stats.conv.low}–${stats.conv.high}%)` : "Sin datos"}</div></div>
         <div class="kpi"><div class="kpi-label">Con zona reportada</div><div class="kpi-value">${stats.withZone}/${stats.valid}</div><div class="kpi-sub">Solo 2017/18 dispone de zonas</div></div>
-        <div class="kpi"><div class="kpi-label">Con portero identificado</div><div class="kpi-value">${stats.withKeeper}/${stats.valid}</div><div class="kpi-sub">2017/18 + piloto 2018/19</div></div>
+        <div class="kpi"><div class="kpi-label">Con portero identificado</div><div class="kpi-value">${stats.withKeeper}/${stats.valid}</div><div class="kpi-sub">Cobertura documental según temporada</div></div>
       </div>
     `}
 
@@ -983,7 +984,7 @@ async function viewRankings(params) {
       Estadísticas calculadas con denominadores explícitos e intervalos de confianza de Wilson al 95 %.
       ${state.manifest.mode === "public-release"
         ? "En la edición pública se muestran agregados históricos numéricos permitidos (2017/18–2024/25) y rankings individuales sobre los 541 tiros CC BY 4.0."
-        : "Edición local completa: 3.533 registros verificados con 8 temporadas paralelas (2017/18–2024/25) en LaLiga y Premier League."}
+        : "Edición local completa: 3.533 registros de trabajo con 8 temporadas paralelas (2017/18–2024/25) en LaLiga y Premier League."}
     </p>
 
     <div class="tabs" role="tablist">
@@ -1010,7 +1011,7 @@ async function viewRankings(params) {
         <h2>Evolución temporada a temporada · LaLiga vs Premier League (2017/18–2024/25)</h2>
         <p class="muted" style="font-size:0.86rem;margin-top:0;">
           Barras verdes: <strong>LaLiga</strong> · Barras azules: <strong>Premier League</strong>. Incluye solo agregados numéricos (sin filas restringidas).
-          Desglose parada/madera/fuera verificado al 100 % en las 8 campañas de Premier League y en LaLiga 2017/18, 2023/24 y 2024/25.
+          El desglose incluye paradas inferidas. La identificación del portero mide cobertura documental. La precisión independiente de 2018–2025 sigue pendiente.
         </p>
         <div class="table-wrap">
           <table>
@@ -1070,9 +1071,9 @@ async function viewRankings(params) {
         </form>
 
         ${tab === "porteros" ? `
-          <h2>Top porteros por % de paradas acreditadas (n ≥ ${minN})</h2>
+          <h2>Top porteros por % de paradas confirmadas o inferidas (n ≥ ${minN})</h2>
           <p class="muted" style="font-size:0.86rem;margin-top:0;">
-            Las paradas acreditadas incluyen únicamente <code>save_confirmed</code> y <code>save_inferred</code>.
+            Se suman paradas confirmadas e inferidas. Con menos de 10 tiros, el orden puede cambiar mucho con un solo resultado.
             Si un portero tiene fallos aún marcados como <code>not_scored_inferred</code> (columna <em>Sin desglose</em>, p. ej. LaLiga 2018–2023), nunca se suman como parada.
           </p>
           <div class="table-wrap">

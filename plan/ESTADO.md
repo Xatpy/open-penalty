@@ -210,3 +210,13 @@ Corte de traspaso del 15/12/2026. Añadir una sección por sesión y conservar d
   - **Web `#tandas` mejorada (`web/index.html`, `web/app.js`):** Selector por torneo, 4 KPIs agregados (tandas, conversión con Wilson 95 %, paradas/madera/fuera, victorias de quien lanza primero), visor paso a paso con teclado ←/→, enlace a referencia documental y descarga CSV de los 142 tiros.
 - **Pruebas ejecutadas:** `python3 -m unittest` → **52/52 pruebas superadas** (`OK`, incluyendo nueva `test_T04`), `node --check web/app.js` OK, `python3 -m pipeline.release --drill-revocation` P0 `6/6` OK, retirada P07 OK, `data/open-penalty.sqlite` intacta.
 - **Coste acumulado:** 0 €.
+
+## Sesión 9 · Fase A · Consolidación técnica
+
+- Reconstrucción comprobada desde una carpeta sin caché previa. Se descargaron y verificaron 42 fuentes y se auditaron 21 CSV históricos con 3.410 filas de configuración. V1 mantiene 2.820 registros y v2 materializa 3.533 registros en 13.606 partidos.
+- Corrección de las afirmaciones de las sesiones anteriores sobre porteros. Los 905 registros de LaLiga y 713 de Premier League entre 2018/19 y 2024/25 miden cobertura documental. El informe de precisión independiente queda sin valor hasta incorporar referencias separadas.
+- La proyección pública usa nombres cortos y reloj del evento. Conserva los vínculos OP, 541 tiros de liga y 142 turnos de 16 tandas con identificador. Se excluyen 2.992 registros históricos individuales.
+- La publicación y la restauración comprueban política vigente, integridad, estructura y cobertura. El ensayo retiró el sitio y bloqueó restaurar con permisos revocados. Se probó además una cuarentena y recuperación permitida en una copia limpia.
+- Pruebas sin caché, 42 superadas y 18 integraciones omitidas. Tras reconstruir, 60 de 60 superadas sin omisiones. Chrome cargó nueve rutas tras restaurar. La ejecución alojada de Actions y el despliegue remoto no se realizaron en esta sesión.
+- SHA-256 reproducido de SQLite `53cb19c0b0cba0361e560c2b74c6fb36ece5d70d9380048ed0c6f1cd148c803f`. ZIP `67ea91e12bfb6497d5bc87c51fa827f93e0234b281fd0a24e4db2752644d5e69`.
+- Coste de servicios de la sesión 0 €. [Operación y retirada](../docs/manuals/FASE_A.md) · [Decisiones pendientes de licencia](../LICENCIAS.md).

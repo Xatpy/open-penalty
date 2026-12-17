@@ -131,8 +131,10 @@ def inventory(root: Path = ROOT, db_path: Path = DEFAULT_DB, raw_dir: Path = DEF
     for cfg_path in config_files:
         cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
         expected_raw[cfg["schoch"]] = cfg["sha256"]
-    if history_cfg.exists():
-        hcfg = json.loads(history_cfg.read_text(encoding="utf-8"))
+    for history_path in (history_cfg, root / "config/history/england.json"):
+        if not history_path.exists():
+            continue
+        hcfg = json.loads(history_path.read_text(encoding="utf-8"))
         expected_raw[hcfg["goals"]["schoch"]] = hcfg["goals"]["sha256"]
         for s in hcfg["seasons"]:
             expected_raw[s["schoch"]] = s["sha256"]

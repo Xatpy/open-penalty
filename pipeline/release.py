@@ -1,5 +1,7 @@
 """Public release packager, P0 acceptance gate, and source revocation/rollback drill (E5: OP-05.03 to OP-05.06 / P05-P08)."""
 import argparse
+import csv
+from collections import Counter
 import json
 import shutil
 import tempfile
@@ -7,9 +9,11 @@ import zipfile
 from pathlib import Path
 
 from .export_static import EXPORT_VERSION, export_bundle
-from .rights import load_registry
+from .rights import CURATED, EVENTS, LEAGUE, load_registry, require_release_policy
+from .preflight import prepare_all
+from .public import FIELD_SOURCES
 from .sources import digest
-from .tournaments_shootouts import export_all_shootouts
+from .tournaments_shootouts import ALL_SHOOTOUT_CSV_COLS, export_all_shootouts
 from .wc2018_shootouts import export_wc2018_shootouts
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,7 +22,7 @@ DEFAULT_RAW = ROOT / "data/raw"
 
 
 def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: dict, all_so_summary: dict) -> None:
-    readme_es = f"""# Open Penalty · Distribución Pública Autorizada ({EXPORT_VERSION})
+    readme_es = f"""# Open Penalty · Distribución pública ({EXPORT_VERSION})
 
 - **Presupuesto y acceso:** 0 € · Consulta y descarga abiertas sin registro ni claves de API.
 - **Alcance de esta versión pública:**
@@ -34,12 +38,12 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
 - **Privacidad y rectificación:** únicamente incluye hechos deportivos mínimos (sin fechas de nacimiento ni retratos). Para proponer una corrección con referencia verificable, utiliza GitHub Issues o el generador JSON local en la ficha de cualquier lanzamiento.
 - **Créditos y licencias:** consultar `data/CREDITS_AND_LICENSES.md` y `data/data_dictionary.csv`.
 """
-    readme_en = f"""# Open Penalty · Authorized Public Release ({EXPORT_VERSION})
+    readme_en = f"""# Open Penalty · Public Release ({EXPORT_VERSION})
 
 - **Budget & access:** 0 EUR · Free consultation and download without registration or API keys.
 - **Scope of this public release:**
   - **European Big-5 Leagues 2017/18:** {data_manifest['records_exported']} penalty attempts across 1,826 matches (Bundesliga, LaLiga, Ligue 1, Premier League, Serie A).
-  - **International Tournament Penalty Shootouts (2018–2024):** {all_so_summary['total_kicks']} kicks ({all_so_summary['total_goals']} goals) across {all_so_summary['shootouts_count']} IFAB-verified shootouts ({', '.join(all_so_summary['competitions'])}).
+  - **International Tournament Penalty Shootouts (2018–2024):** {all_so_summary['total_kicks']} kicks ({all_so_summary['total_goals']} goals) across {all_so_summary['shootouts_count']} shootouts checked by the local rules engine ({', '.join(all_so_summary['competitions'])}).
   - **Explicit exclusions:** {data_manifest['records_excluded_by_rights']} historical working records remain excluded from this public bundle while upstream provenance permissions are pending.
 - **Known limitations:** 0 goalkeeper dive-direction observations (`keeper_direction`); provider shot zones remain labeled as provider zones pending independent visual orientation validation.
 - **Run locally:** unzip and run `python3 -m http.server 8080`, then open `http://localhost:8080/`.
@@ -50,14 +54,14 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
 ## {EXPORT_VERSION}
 - Distribución pública autocontenida y verificada con puerta de calidad P0.
 - Proyección pública filtrada estrictamente por `config/rights/sources_rights.json`: {data_manifest['records_exported']} lanzamientos de liga CC BY 4.0 + {all_so_summary['total_kicks']} tiros en {all_so_summary['shootouts_count']} tandas internacionales (Mundial 2018, Euro 2020, Mundial 2022 y Euro 2024).
-- Aplicación web estática accesible (< 50 KB gzip primera pantalla) con buscador, explorador, rankings y comparativa LaLiga vs Premier, portería interactiva, fichas, cara a cara, tandas paso a paso, propuestas vía GitHub Issues y descargas CSV seguras contra inyección de fórmulas.
+- Aplicación web estática accesible con buscador, explorador, rankings y comparativa LaLiga vs Premier, portería interactiva, fichas, cara a cara, tandas paso a paso, propuestas vía GitHub Issues y descargas CSV seguras contra inyección de fórmulas.
 """
     (site_dir / "README.es.md").write_text(readme_es, encoding="utf-8")
     (site_dir / "README.en.md").write_text(readme_en, encoding="utf-8")
     (site_dir / "CHANGES.md").write_text(changes_md, encoding="utf-8")
 
 
-def build_public_release(
+def _build_candidate(
     db_path: Path = DEFAULT_DB,
     raw_dir: Path = DEFAULT_RAW,
     out_site_dir: Path = ROOT / "dist/public-site-v1",
@@ -66,41 +70,20 @@ def build_public_release(
     registry_path: Path | None = None,
 ) -> dict:
     """Build a self-contained static public site + reproducible ZIP archive (OP-05.03, OP-05.06 / P08)."""
-    if out_site_dir.exists():
-        shutil.rmtree(out_site_dir)
-    out_site_dir.mkdir(parents=True, exist_ok=True)
+    reg_path = registry_path or root / "config/rights/sources_rights.json"
+    policy_hash = digest(reg_path)
+    require_release_policy(load_registry(reg_path))
+    prepare_all(root, raw=raw_dir)
+    out_site_dir.mkdir(parents=True)
     data_dir = out_site_dir / "data"
+    data_manifest = export_bundle(db_path, data_dir, mode="public-release", root=root, registry_path=reg_path)
+    wc_summary = export_wc2018_shootouts([data_dir], raw_dir=raw_dir)
+    all_so_summary = export_all_shootouts(data_dir, raw_dir=raw_dir, curated_path=root / CURATED)
 
-    # 1. Export strictly rights-filtered public bundle
-    data_manifest = export_bundle(db_path, data_dir, mode="public-release", root=root, registry_path=registry_path)
-
-    # 2. Export World Cup 2018 shootouts (CC BY 4.0) if raw e.zip is permitted in registry
-    reg_path = registry_path or (root / "config/rights/sources_rights.json")
-    reg = load_registry(reg_path)
-    e_zip_allowed = any(
-        "e.zip" in s["artefactos"]
-        and s["operaciones"]["mostrar_filas"] == "permitida"
-        and s["operaciones"]["reexportar"] == "permitida"
-        for s in reg["sources"]
-    )
-    if e_zip_allowed and (raw_dir / "e.zip").exists():
-        wc_summary = export_wc2018_shootouts([data_dir], raw_dir=raw_dir)
-    else:
-        wc_summary = {"shootouts_count": 0, "total_kicks": 0, "total_goals": 0, "summary": []}
-
-    curated_so_allowed = any(
-        "config/shootouts/tournaments_2020_2024.json" in s["artefactos"]
-        and s["operaciones"]["mostrar_filas"] == "permitida"
-        and s["operaciones"]["reexportar"] == "permitida"
-        for s in reg["sources"]
-    )
-    curated_path = root / "config/shootouts/tournaments_2020_2024.json"
-    all_so_summary = export_all_shootouts(
-        data_dir,
-        raw_dir=raw_dir,
-        curated_path=curated_path if curated_so_allowed else Path("/nonexistent"),
-        include_wc2018=e_zip_allowed,
-    )
+    for path in sorted(data_dir.glob("shootouts_*")):
+        data_manifest["files"][path.name] = {"sha256": digest(path), "bytes": path.stat().st_size}
+    data_manifest["shootout_sources"] = {"wc2018": EVENTS, "curated": [CURATED]}
+    (data_dir / "manifest.json").write_text(json.dumps(data_manifest, indent=2, ensure_ascii=False) + "\n")
 
     # 3. Copy static web shell configured to read "./data" (never "./data/demo")
     html_src = (root / "web/index.html").read_text(encoding="utf-8")
@@ -130,6 +113,8 @@ def build_public_release(
         "wc2018_shootout_kicks": wc_summary["total_kicks"],
         "all_shootouts_count": all_so_summary["shootouts_count"],
         "all_shootout_kicks": all_so_summary["total_kicks"],
+        "policy_sha256": policy_hash,
+        "dependencies": {"league": LEAGUE, "wc2018": EVENTS, "curated": [CURATED]},
         "files_count": len(file_hashes),
         "files": file_hashes,
     }
@@ -137,6 +122,9 @@ def build_public_release(
         json.dumps(release_meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
+    gate = run_p0_gate(out_site_dir, registry_path=reg_path)
+    if not gate["passed"]:
+        raise ValueError(f"Publicación rechazada: {gate}")
     # 6. Create deterministic ZIP archive
     out_zip_path.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out_zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
@@ -146,7 +134,7 @@ def build_public_release(
                 zi.compress_type = zipfile.ZIP_DEFLATED
                 zf.writestr(zi, p.read_bytes())
 
-    gate = run_p0_gate(out_site_dir, min_league_records=1 if e_zip_allowed else 0)
+
     return {
         "site_dir": str(out_site_dir),
         "zip_path": str(out_zip_path),
@@ -161,12 +149,15 @@ def build_public_release(
     }
 
 
-def run_p0_gate(site_dir: Path, sentinel: str | None = None, min_league_records: int = 541) -> dict:
+def run_p0_gate(site_dir: Path, sentinel: str | None = None, min_league_records: int = 541, registry_path: Path | None = None) -> dict:
     """Execute P0 publication acceptance gate (OP-05.04 / P06)."""
     checks = []
     required_files = [
         "index.html", "styles.css", "app.js", "README.es.md", "README.en.md", "CHANGES.md",
         "release_checksums.json", "data/manifest.json", "data/attempts.csv",
+        "data/coverage.json", "data/people_index.json",
+        "data/shootouts_all.csv", "data/shootouts_all.json",
+        "data/shootouts_wc2018.csv", "data/shootouts_wc2018.json",
         "data/coverage.csv", "data/data_dictionary.csv", "data/CREDITS_AND_LICENSES.md",
     ]
     missing = [f for f in required_files if not (site_dir / f).exists()]
@@ -188,12 +179,20 @@ def run_p0_gate(site_dir: Path, sentinel: str | None = None, min_league_records:
         "ok": data_manifest.get("records_exported", 0) >= min_league_records,
         "detail": f"{data_manifest.get('records_exported')} >= {min_league_records}",
     })
-    # SHA-256 verification of all files
-    bad_hashes = [
-        rel for rel, info in rel_meta["files"].items()
-        if not (site_dir / rel).exists() or digest(site_dir / rel) != info["sha256"]
-    ]
-    checks.append({"check": "all_sha256_valid", "ok": not bad_hashes, "detail": bad_hashes})
+    reg_path = registry_path or ROOT / "config/rights/sources_rights.json"
+    require_release_policy(load_registry(reg_path))
+    checks.append({"check": "current_policy", "ok": rel_meta.get("policy_sha256") == digest(reg_path)
+                   and data_manifest.get("public_field_sources") == FIELD_SOURCES})
+    actual = {p.relative_to(site_dir).as_posix(): p for p in site_dir.rglob("*") if p.is_file()}
+    actual.pop("release_checksums.json")
+    files = rel_meta["files"]
+    valid = actual.keys() == files.keys() and all(
+        not p.is_symlink() and digest(p) == files[k]["sha256"] and p.stat().st_size == files[k]["bytes"]
+        for k, p in actual.items())
+    checks.append({"check": "all_sha256_valid", "ok": valid})
+    if not valid:
+        return {"passed": False, "checks": checks}
+    checks.append({"check": "release_contract", "ok": check_collections(site_dir, data_manifest, rel_meta)})
     # Web shell points to "./data", never "./data/demo"
     index_txt = (site_dir / "index.html").read_text(encoding="utf-8")
     checks.append({"check": "no_demo_data_pointer", "ok": 'OPEN_PENALTY_DATA_ROOT = "./data"' in index_txt})
@@ -209,64 +208,205 @@ def run_p0_gate(site_dir: Path, sentinel: str | None = None, min_league_records:
     return {"passed": all(c["ok"] for c in checks), "checks": checks}
 
 
-def simulate_source_revocation(
-    db_path: Path = DEFAULT_DB,
-    raw_dir: Path = DEFAULT_RAW,
-    revoked_source_id: str = "pappalardo_massucco_events_v1",
-    root: Path = ROOT,
-) -> dict:
-    """Drill source revocation and verify that dependent records disappear and revoked releases are blocked (OP-05.05 / P07)."""
+def check_collections(site_dir, manifest, meta):
+    data = site_dir / "data"
+    def records(name):
+        with (data / name).open(encoding="utf-8", newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    attempts = records("attempts.csv")
+    expected = {"LaLiga": 113, "Premier League": 80, "Serie A": 126, "Ligue 1": 129, "Bundesliga": 93}
+    if (len(attempts) != 541 or manifest["records_exported"] != 541 or meta["league_records"] != 541
+            or manifest["records_excluded_by_rights"] != 2992
+            or Counter(r["competition"] for r in attempts) != expected
+            or sum(r["outcome"] == "goal" for r in attempts) != 393
+            or len({r["event_key"] for r in attempts}) != 541
+            or any(r["season"] != "2017/18" or not r["event_key"].startswith("wy:") for r in attempts)):
+        return False
+    comparison = {(a["competition"], a["season"]) for a in manifest["historical_aggregates"]}
+    if any((comp, f"{year}/{(year+1)%100:02d}") not in comparison
+           for comp in ("LaLiga", "Premier League") for year in range(2017, 2025)):
+        return False
+    expected_files = {"index.html", "styles.css", "app.js", "README.es.md", "README.en.md", "CHANGES.md",
+                      "data/manifest.json", "data/people_index.json", "data/coverage.csv", "data/coverage.json",
+                      "data/attempts.csv", "data/CREDITS_AND_LICENSES.md", "data/data_dictionary.csv",
+                      "data/shootouts_wc2018.json", "data/shootouts_all.json",
+                      "data/shootouts_wc2018.csv", "data/shootouts_all.csv"}
+    expected_files.update(f"data/editions/{name.lower().replace(' ', '-')}_2017-18.json" for name in expected)
+    if (expected_files != meta["files"].keys() or len(manifest["editions"]) != 5
+            or meta["all_shootout_kicks"] != 142 or meta["all_shootouts_count"] != 16
+            or meta["wc2018_shootout_kicks"] != 39 or meta["mode"] != "public-release"):
+        return False
+    if any(meta["files"].get("data/" + name) != info for name, info in manifest["files"].items()):
+        return False
+    partitions = []
+    for entry in manifest["editions"].values():
+        if "data/" + entry["path"] not in expected_files:
+            return False
+        path = data / entry["path"]
+        if digest(path) != entry["sha256"]:
+            return False
+        partitions.extend(json.loads(path.read_text()))
+    if (len(partitions) != 541 or any(r.keys() != FIELD_SOURCES.keys() | {"evidence"} for r in partitions)
+            or {r["event_key"] for r in partitions} != {r["event_key"] for r in attempts}):
+        return False
+    for name, count, groups, goals in (("shootouts_wc2018", 39, 4, 26), ("shootouts_all", 142, 16, 95)):
+        kicks = records(name + ".csv")
+        obj = json.loads((data / (name + ".json")).read_text())
+        if (len(kicks) != count or len({r["event_key"] for r in kicks}) != count
+                or len(obj["shootouts"]) != groups or sum(r["outcome"] == "goal" for r in kicks) != goals):
+            return False
+        permitted = set(ALL_SHOOTOUT_CSV_COLS) | {
+            "wyscout_event_id", "match_id", "home", "away", "event_sec", "taker_id", "keeper_id",
+            "keeper_direction", "source_license",
+        }
+        indexed = {k["event_key"]: k for k in obj["kicks"]}
+        if (len(indexed) != count or len(obj["kicks"]) != count
+                or any(k.keys() - permitted for k in obj["kicks"])
+                or any(indexed.get(k["event_key"]) != k or k["shootout_id"] != s["shootout_id"]
+                       for s in obj["shootouts"] for k in s["kicks"])):
+            return False
+        flat = [(k["shootout_id"], k["event_key"], int(k["global_turn"])) for k in kicks]
+        nested = [(s["shootout_id"], k["event_key"], i)
+                  for s in obj["shootouts"] for i, k in enumerate(s["kicks"], 1)]
+        if (sorted(flat) != sorted(nested) or any(not sid for sid, _, _ in flat)
+                or len({sid for sid, _, _ in flat}) != groups):
+            return False
+    return True
+
+
+def _promote(candidate, destination, archive=None, zip_path=None):
+    """Stage siblings on the destination filesystem. Roll back ordinary rename failures."""
+    if destination.is_symlink() or (destination.exists() and any(destination.iterdir())
+                                    and not (destination / "release_checksums.json").is_file()
+                                    and not (destination / "manifest.json").is_file()):
+        raise ValueError(f"El destino contiene archivos ajenos a la distribución: {destination}")
+    previous = candidate.parent / "previous"
+    if destination.exists():
+        destination.rename(previous)
+    try:
+        candidate.rename(destination)
+        if archive is not None:
+            archive.replace(zip_path)
+    except BaseException:
+        if destination.exists():
+            destination.rename(candidate)
+        if previous.exists():
+            previous.rename(destination)
+        raise
+
+
+def build_public_release(db_path=DEFAULT_DB, raw_dir=DEFAULT_RAW,
+                         out_site_dir=ROOT / "dist/public-site-v1",
+                         out_zip_path=ROOT / "dist/open-penalty-public-v1.zip",
+                         root=ROOT, registry_path=None):
+    out_site_dir.parent.mkdir(parents=True, exist_ok=True)
+    out_zip_path.parent.mkdir(parents=True, exist_ok=True)
+    if out_zip_path.resolve().is_relative_to(out_site_dir.resolve()):
+        raise ValueError("El ZIP debe quedar fuera del sitio")
+    with tempfile.TemporaryDirectory(dir=out_site_dir.parent) as tmp, tempfile.TemporaryDirectory(dir=out_zip_path.parent) as ztmp:
+        site, archive = Path(tmp) / "candidate", Path(ztmp) / "candidate.zip"
+        result = _build_candidate(db_path, raw_dir, site, archive, root, registry_path)
+        with zipfile.ZipFile(archive) as zf:
+            if zf.testzip() is not None:
+                raise ValueError("ZIP dañado")
+        _promote(site, out_site_dir, archive, out_zip_path)
+        return dict(result, site_dir=str(out_site_dir), zip_path=str(out_zip_path))
+
+
+def restore_release(archive, destination, expected_sha256, registry_path=None, zip_path=None):
+    """Require a previously trusted digest AND the current source policy."""
+    if digest(archive) != expected_sha256:
+        raise ValueError("Hash de restauración incorrecto")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent) as tmp, zipfile.ZipFile(archive) as zf:
+        candidate = Path(tmp) / "site"
+        candidate.mkdir()
+        for name in zf.namelist():
+            if Path(name).is_absolute() or ".." in Path(name).parts:
+                raise ValueError(name)
+            zf.extract(name, candidate)
+        if not run_p0_gate(candidate, registry_path=registry_path)["passed"]:
+            raise PermissionError("Restauración bloqueada por la política actual")
+        if zip_path is None:
+            _promote(candidate, destination)
+        else:
+            local_zip = Path(tmp) / "restored.zip"
+            shutil.copyfile(archive, local_zip)
+            _promote(candidate, destination, local_zip, zip_path)
+
+
+def quarantine_release(site, archive, quarantine_root):
+    """Move local deployables out of circulation. Keep a recoverable, hashed copy."""
+    if not (site / "release_checksums.json").is_file() or not archive.is_file():
+        raise FileNotFoundError("Se necesita una distribución local y su ZIP")
+    quarantine_root.mkdir(parents=True, exist_ok=True)
+    target = Path(tempfile.mkdtemp(prefix=digest(archive) + "-", dir=quarantine_root))
+    site.rename(target / "site")
+    try:
+        archive.rename(target / "release.zip")
+    except BaseException:
+        (target / "site").rename(site)
+        raise
+    return target
+
+
+def simulate_source_revocation(db_path=DEFAULT_DB, raw_dir=DEFAULT_RAW,
+                               revoked_source_id="pappalardo_massucco_events_v1", root=ROOT):
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp)
+        site, archive = t / "site", t / "release.zip"
+        original = build_public_release(db_path, raw_dir, site, archive, root)
         reg = load_registry(root / "config/rights/sources_rights.json")
-        # Build healthy release v1 first
-        r1 = build_public_release(db_path, raw_dir, t / "site_v1", t / "v1.zip", root=root)
-
-        # Revoke the target source in a temporary rights registry
-        revoked_reg = json.loads(json.dumps(reg))
-        found = False
-        for src in revoked_reg["sources"]:
-            if src["id"] == revoked_source_id:
-                found = True
-                src["operaciones"]["mostrar_filas"] = "denegada"
-                src["operaciones"]["reexportar"] = "denegada"
-        if not found:
-            raise KeyError(f"Fuente no encontrada: {revoked_source_id}")
-
-        rev_reg_path = t / "rights_revoked.json"
-        rev_reg_path.write_text(json.dumps(revoked_reg, indent=2), encoding="utf-8")
-
-        # Rebuild release v2 after revocation
-        r2 = build_public_release(db_path, raw_dir, t / "site_v2", t / "v2.zip", root=root, registry_path=rev_reg_path)
-
-        # Guard against restoring a version that contains a revoked source
-        revoked_versions = {r1["zip_sha256"]}
-        restore_blocked = r1["zip_sha256"] in revoked_versions
-
-        return {
-            "revoked_source_id": revoked_source_id,
-            "before_revocation": {
-                "league_records": r1["league_records"],
-                "wc2018_shootout_kicks": r1["wc2018_shootout_kicks"],
-                "p0_passed": r1["p0_gate"]["passed"],
-            },
-            "after_revocation": {
-                "league_records": r2["league_records"],
-                "wc2018_shootout_kicks": r2["wc2018_shootout_kicks"],
-                "p0_passed": r2["p0_gate"]["passed"],
-            },
-            "dependent_records_removed": r2["league_records"] == 0 and r2["wc2018_shootout_kicks"] == 0,
-            "revoked_version_restore_blocked": restore_blocked,
-        }
+        source = next(s for s in reg["sources"] if s["id"] == revoked_source_id)
+        source["operaciones"].update(mostrar_filas="denegada", reexportar="denegada", mostrar_agregados="denegada")
+        policy = t / "revoked.json"
+        policy.write_text(json.dumps(reg))
+        # Isolate withdrawn files before attempting either publication or rollback.
+        quarantined = quarantine_release(site, archive, t / "quarantined")
+        archive = quarantined / "release.zip"
+        try:
+            build_public_release(db_path, raw_dir, site, t / "blocked.zip", root, policy)
+        except PermissionError:
+            pass
+        else:
+            raise AssertionError("Publicación permitida tras retirada")
+        try:
+            restore_release(archive, site, original["zip_sha256"], policy)
+        except PermissionError:
+            pass
+        else:
+            raise AssertionError("Se restauró una versión retirada")
+        return {"revoked_source_id": revoked_source_id, "dependent_records_removed": not site.exists(),
+                "revoked_version_restore_blocked": not site.exists() and not (t / "blocked.zip").exists()}
 
 
 def main():
     parser = argparse.ArgumentParser(description="Construir distribución pública autorizada ZIP y validar puerta P0")
-    parser.add_argument("--drill-revocation", action="store_true", help="Ejecutar además el ensayo de retirada P07")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--drill-revocation", action="store_true", help="Ensayar retirada antes de promover")
+    action.add_argument("--quarantine", action="store_true", help="Retirar el sitio y ZIP locales")
+    action.add_argument("--restore", type=Path, help="Restaurar sitio desde un ZIP de confianza")
+    parser.add_argument("--sha256", help="Hash de confianza, necesario para restaurar")
     args = parser.parse_args()
+    site, archive = ROOT / "dist/public-site-v1", ROOT / "dist/open-penalty-public-v1.zip"
+    if args.quarantine:
+        target = quarantine_release(site, archive, ROOT / "data/backups/withdrawn")
+        data_only = ROOT / "dist/public-v1"
+        if (data_only / "manifest.json").is_file():
+            data_only.rename(target / "public-v1")
+        print(target)
+        return
+    if args.restore:
+        if not args.sha256:
+            parser.error("--restore requiere --sha256")
+        restore_release(args.restore, site, args.sha256, zip_path=archive)
+        print(site)
+        return
+    drill = simulate_source_revocation() if args.drill_revocation else None
     out = build_public_release()
-    if args.drill_revocation:
-        out["revocation_drill"] = simulate_source_revocation()
+    if drill:
+        out["revocation_drill"] = drill
     print(json.dumps(out, indent=2, ensure_ascii=False))
 
 

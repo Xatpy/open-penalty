@@ -1,0 +1,54 @@
+"""Noninteractive browser smoke tests over the actual release. No external server."""
+import functools
+import http.server
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+from pathlib import Path
+
+SITE = Path(sys.argv[1] if len(sys.argv) > 1 else "dist/public-site-v1").resolve()
+CHROME = os.environ.get("CHROME") or shutil.which("google-chrome") or shutil.which("chromium") or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+ROUTES = {
+    "inicio": "Archivo abierto",
+    "explorar?comp=LaLiga&season=2017%2F18": "Explorador de lanzamientos",
+    "rankings?tab=porteros": "Top porteros",
+    "tandas": "Turno 1 de 9",
+    "tandas?id=wc2018%3A2058004&turn=2": "Turno 2",
+    "persona/OP00129": "Messi",
+    "intento/wy%3A247586643": "Movimiento portero",
+    "duelo": "Comparador cara a cara",
+    "datos": "Datos abiertos, cobertura",
+}
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, fmt, *args):
+        pass
+
+    def send_error(self, code, message=None, explain=None):
+        if self.path != "/favicon.ico":
+            errors.append((self.path, code))
+        super().send_error(code, message, explain)
+
+
+errors = []
+if not (SITE / "release_checksums.json").is_file():
+    raise SystemExit("Falta la distribución pública")
+with http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=SITE)) as server:
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            for index, (route, marker) in enumerate(ROUTES.items()):
+                url = f"http://127.0.0.1:{server.server_port}/#{route}"
+                size = "390,844" if index % 2 else "1366,920"
+                run = subprocess.run([CHROME, "--headless", "--no-first-run", "--disable-background-networking",
+                                      f"--user-data-dir={tmp}", f"--window-size={size}", "--virtual-time-budget=5000",
+                                      "--dump-dom", url], capture_output=True, text=True, timeout=30)
+                if run.returncode or marker not in run.stdout or "Error al cargar" in run.stdout or errors:
+                    raise SystemExit(f"Error en {route}, falta {marker}, HTTP {errors}, {run.stderr[-300:]}")
+                print(f"OK {route} ({size})")
+    finally:
+        server.shutdown()

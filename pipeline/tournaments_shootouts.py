@@ -22,6 +22,8 @@ ALL_SHOOTOUT_CSV_COLS = [
 def build_curated_shootouts(curated_path: Path = DEFAULT_CURATED) -> dict:
     """Validate and expand curated tournament shootouts (Euro 2020, WC 2022, Euro 2024) through IFAB state machine."""
     raw_cfg = json.loads(curated_path.read_text(encoding="utf-8"))
+    if raw_cfg.get("budget_eur") != 0:
+        raise ValueError("Presupuesto inválido en tandas")
     shootouts_out = []
     flat_kicks = []
 
@@ -146,7 +148,7 @@ def build_all_shootouts(
     all_shootouts = []
     all_kicks = []
 
-    if include_wc2018 and (raw_dir / "e.zip").exists() and (raw_dir / "matches.zip").exists():
+    if include_wc2018:
         wc18 = extract_wc2018_shootouts(raw_dir)
         for s in wc18["shootouts"]:
             kicks_norm = []
@@ -180,11 +182,18 @@ def build_all_shootouts(
                 "kicks": kicks_norm,
             })
 
-    if curated_path.exists():
+    if curated_path is not None:
         cur = build_curated_shootouts(curated_path)
         all_shootouts.extend(cur["shootouts"])
         all_kicks.extend(cur["kicks"])
 
+    if (len({s["shootout_id"] for s in all_shootouts}) != len(all_shootouts)
+            or len({k["event_key"] for k in all_kicks}) != len(all_kicks)):
+        raise ValueError("Tandas o turnos duplicados")
+    for group in all_shootouts:
+        for i, kick in enumerate(group["kicks"], 1):
+            if not group["shootout_id"] or kick["shootout_id"] != group["shootout_id"] or kick["global_turn"] != i:
+                raise ValueError("Turno huérfano o desordenado")
     all_shootouts.sort(key=lambda s: (s["local_date"], s["shootout_id"]))
     competitions = sorted({s["competition"] for s in all_shootouts})
     first_wins = sum(1 for s in all_shootouts if s["winner"] == s["first_team"])

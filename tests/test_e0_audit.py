@@ -306,8 +306,8 @@ class RealIntegrationE0Tests(unittest.TestCase):
     def test_I01_real_environment_intact(self):
         inv = inventory(ROOT, REAL_DB, RAW)
         self.assertEqual(inv["cache"]["state"], "intact")
-        self.assertEqual(inv["cache"]["expected_count"], 34)
-        self.assertEqual(inv["cache"]["present_count"], 34)
+        self.assertEqual(inv["cache"]["expected_count"], 42)
+        self.assertEqual(inv["cache"]["present_count"], 42)
         self.assertTrue(inv["database"]["integrity_ok"])
         self.assertEqual(inv["database"]["foreign_key_errors"], 0)
         self.assertEqual(inv["database"]["all_records"], (2820, 2820))

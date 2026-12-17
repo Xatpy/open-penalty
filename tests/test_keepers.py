@@ -290,6 +290,8 @@ class KeeperRealDataIntegrationTests(unittest.TestCase):
             for s_label, info in all_s.items():
                 ev = info["evaluation"]
                 self.assertEqual(ev["coverage_pct"], 100.0, f"{s_label} coverage != 100%")
+                self.assertIsNone(ev["accuracy_on_evaluable_assigned_pct"])
+                self.assertEqual(ev["evaluable_total"], 0)
                 self.assertEqual(ev["abstained"], 0, f"{s_label} had abstentions")
                 self.assertEqual(ev["incorrect"], 0, f"{s_label} had errors")
 
@@ -305,6 +307,8 @@ class KeeperRealDataIntegrationTests(unittest.TestCase):
             for s_label, info in all_pl.items():
                 ev = info["evaluation"]
                 self.assertEqual(ev["coverage_pct"], 100.0, f"PL {s_label} coverage != 100%")
+                self.assertIsNone(ev["accuracy_on_evaluable_assigned_pct"])
+                self.assertEqual(ev["evaluable_total"], 0)
                 self.assertEqual(ev["abstained"], 0, f"PL {s_label} had abstentions")
                 self.assertEqual(ev["incorrect"], 0, f"PL {s_label} had errors")
 

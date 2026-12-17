@@ -1,11 +1,17 @@
 {
   "schema_version": "1.0",
   "budget_eur": 0,
-  "valid_statuses": ["permitida", "denegada", "pendiente"],
+  "valid_statuses": [
+    "permitida",
+    "denegada",
+    "pendiente"
+  ],
   "sources": [
     {
       "id": "pappalardo_massucco_events_v1",
-      "artefactos": ["e.zip"],
+      "artefactos": [
+        "e.zip"
+      ],
       "titular": "Luca Pappalardo, Emanuele Massucco (Wyscout Open Data académico)",
       "url": "https://doi.org/10.6084/m9.figshare.7770599.v1",
       "version": "v1",
@@ -34,7 +40,9 @@
     },
     {
       "id": "pappalardo_massucco_matches_v1",
-      "artefactos": ["matches.zip"],
+      "artefactos": [
+        "matches.zip"
+      ],
       "titular": "Luca Pappalardo, Emanuele Massucco",
       "url": "https://doi.org/10.6084/m9.figshare.7770422.v1",
       "version": "v1",
@@ -63,7 +71,9 @@
     },
     {
       "id": "pappalardo_massucco_players_v3",
-      "artefactos": ["players.json"],
+      "artefactos": [
+        "players.json"
+      ],
       "titular": "Luca Pappalardo, Emanuele Massucco",
       "url": "https://doi.org/10.6084/m9.figshare.7765196.v3",
       "version": "v3",
@@ -88,11 +98,24 @@
       },
       "caducidad": null,
       "responsable": "Open Penalty",
-      "conclusion": "Permitida para uso local; bloquear reexportación directa del JSON completo hasta aplicar minimización RGPD (sin fechas de nacimiento ni campos personales extra)."
+      "conclusion": "Permitida para uso local; bloquear reexportación directa del JSON completo hasta aplicar minimización RGPD (sin fechas de nacimiento ni campos personales extra).",
+      "proyecciones": {
+        "sport_v1": {
+          "campos": [
+            "wyId",
+            "shortName",
+            "role.code2"
+          ],
+          "mostrar_filas": "permitida",
+          "reexportar": "permitida"
+        }
+      }
     },
     {
       "id": "pappalardo_tags2name_v1",
-      "artefactos": ["tags2name.csv"],
+      "artefactos": [
+        "tags2name.csv"
+      ],
       "titular": "Luca Pappalardo",
       "url": "https://doi.org/10.6084/m9.figshare.11743818.v1",
       "version": "v1",
@@ -191,35 +214,18 @@
       "id": "open_penalty_human_decisions",
       "artefactos": [
         "config/history/takers.csv",
-        "config/history/aliases.csv",
-        "config/history/decisions.csv",
         "config/history/keepers.csv",
-        "config/history/keepers_2018_19_sample.csv",
-        "config/history/keepers_2018_19.csv",
-        "config/history/keepers_2019_20.csv",
-        "config/history/keepers_2020_21.csv",
-        "config/history/keepers_2021_22.csv",
-        "config/history/keepers_2022_23.csv",
-        "config/history/keepers_2023_24.csv",
-        "config/history/keepers_2024_25.csv",
         "config/history/england.json",
         "config/history/england_people.csv",
-        "config/history/england_keepers_2018_19.csv",
-        "config/history/england_keepers_2019_20.csv",
-        "config/history/england_keepers_2020_21.csv",
-        "config/history/england_keepers_2021_22.csv",
-        "config/history/england_keepers_2022_23.csv",
-        "config/history/england_keepers_2023_24.csv",
-        "config/history/england_keepers_2024_25.csv",
-        "config/history/outcome_decisions.csv",
-        "config/shootouts/tournaments_2020_2024.json"
+        "config/identity_links",
+        "config/pilot_adjudications"
       ],
       "titular": "Open Penalty (elaboración propia con enlaces a referencias públicas)",
-      "url": "local://config/history/",
+      "url": "https://github.com/Xatpy/open-penalty/tree/main/config",
       "version": "2026-12-15",
       "fecha_consulta": "2026-12-15",
       "huella_condiciones": "Reglas propias de resolución de identidades y enlaces documentales",
-      "alcance": "Catálogo OP de personas, alias y decisiones por evento",
+      "alcance": "Identificadores OP, enlaces mínimos de identidad y correcciones propias de la temporada piloto",
       "acceso_gratuito": true,
       "coste_eur": 0,
       "atribucion": "Open Penalty",
@@ -239,6 +245,85 @@
       "caducidad": null,
       "responsable": "Open Penalty",
       "conclusion": "Elaboración propia; al publicar mantener únicamente hechos deportivos y enlaces autorizados."
+    },
+    {
+      "id": "historical_documentary_evidence",
+      "artefactos": [
+        "config/history/aliases.csv",
+        "config/history/decisions.csv",
+        "config/history/keepers_2018_19_sample.csv",
+        "config/history/keepers_2018_19.csv",
+        "config/history/keepers_2019_20.csv",
+        "config/history/keepers_2020_21.csv",
+        "config/history/keepers_2021_22.csv",
+        "config/history/keepers_2022_23.csv",
+        "config/history/keepers_2023_24.csv",
+        "config/history/keepers_2024_25.csv",
+        "config/history/england_keepers_2018_19.csv",
+        "config/history/england_keepers_2019_20.csv",
+        "config/history/england_keepers_2020_21.csv",
+        "config/history/england_keepers_2021_22.csv",
+        "config/history/england_keepers_2022_23.csv",
+        "config/history/england_keepers_2023_24.csv",
+        "config/history/england_keepers_2024_25.csv",
+        "config/history/outcome_decisions.csv"
+      ],
+      "titular": "Referencias documentales históricas",
+      "url": "https://www.bdfutbol.com/",
+      "version": "2026-12-15",
+      "fecha_consulta": "2026-12-15",
+      "huella_condiciones": "Política interna conservadora. Revisión de fuentes originales pendiente.",
+      "alcance": "Incidencias y decisiones por evento. Solo agregados numéricos.",
+      "acceso_gratuito": true,
+      "coste_eur": 0,
+      "atribucion": "BDFutbol, LaLiga, FPL vía vaastav, actas y prensa. Ver referencias en la auditoría local.",
+      "modificaciones": "Permitidas",
+      "compartir_igual": false,
+      "operaciones": {
+        "descargar": "permitida",
+        "guardar": "permitida",
+        "analizar": "permitida",
+        "mostrar_agregados": "permitida",
+        "mostrar_filas": "pendiente",
+        "reexportar": "pendiente",
+        "uso_comercial": "pendiente",
+        "video": "denegada",
+        "entrenamiento": "pendiente"
+      },
+      "caducidad": null,
+      "responsable": "Open Penalty",
+      "conclusion": "Bloquear filas y evidencias históricas fuera del entorno de trabajo."
+    },
+    {
+      "id": "curated_shootout_facts",
+      "artefactos": [
+        "config/shootouts/tournaments_2020_2024.json"
+      ],
+      "titular": "Open Penalty (elaboración propia con enlaces a referencias públicas)",
+      "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2020_knockout_stage",
+      "version": "2026-12-15",
+      "fecha_consulta": "2026-12-15",
+      "huella_condiciones": "Selección manual de hechos deportivos. Conservar enlaces y separar material ajeno.",
+      "alcance": "Hechos y secuencias de tandas documentadas. Referencia por partido.",
+      "acceso_gratuito": true,
+      "coste_eur": 0,
+      "atribucion": "Open Penalty. Referencias de Wikipedia por partido en reference_url. Textos de terceros excluidos.",
+      "modificaciones": "Permitidas",
+      "compartir_igual": false,
+      "operaciones": {
+        "descargar": "permitida",
+        "guardar": "permitida",
+        "analizar": "permitida",
+        "mostrar_agregados": "permitida",
+        "mostrar_filas": "permitida",
+        "reexportar": "permitida",
+        "uso_comercial": "pendiente",
+        "video": "denegada",
+        "entrenamiento": "pendiente"
+      },
+      "caducidad": null,
+      "responsable": "Open Penalty",
+      "conclusion": "Solo campos de la colección curada, sin texto externo."
     }
   ]
 }
