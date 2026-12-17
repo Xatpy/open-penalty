@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.16-v1",
+  "version": "2026.12.16-v2",
   "mode": "public-release",
   "budget_eur": 0,
   "records_exported": 541,
@@ -598,6 +598,162 @@
       "conversion_pct": 70.6
     }
   ],
+  "public_field_sources": {
+    "event_key": [
+      "e.zip"
+    ],
+    "period": [
+      "e.zip"
+    ],
+    "clock": [
+      "e.zip"
+    ],
+    "base_minute": [
+      "e.zip"
+    ],
+    "added_minute": [
+      "e.zip"
+    ],
+    "ordinal": [
+      "e.zip"
+    ],
+    "context": [
+      "e.zip"
+    ],
+    "execution_type": [
+      "e.zip"
+    ],
+    "is_valid": [
+      "e.zip"
+    ],
+    "exclusion_reason": [
+      "e.zip"
+    ],
+    "keeper_direction": [
+      "e.zip"
+    ],
+    "competition": [
+      "matches.zip"
+    ],
+    "season": [
+      "matches.zip"
+    ],
+    "local_date": [
+      "matches.zip"
+    ],
+    "home": [
+      "matches.zip"
+    ],
+    "away": [
+      "matches.zip"
+    ],
+    "home_goals": [
+      "matches.zip"
+    ],
+    "away_goals": [
+      "matches.zip"
+    ],
+    "team": [
+      "e.zip",
+      "matches.zip"
+    ],
+    "defending_team": [
+      "e.zip",
+      "matches.zip"
+    ],
+    "provider_side": [
+      "e.zip",
+      "tags2name.csv"
+    ],
+    "height": [
+      "e.zip",
+      "tags2name.csv"
+    ],
+    "target": [
+      "e.zip",
+      "tags2name.csv"
+    ],
+    "foot": [
+      "e.zip",
+      "config/pilot_adjudications"
+    ],
+    "execution_id": [
+      "e.zip",
+      "config/identity_links"
+    ],
+    "taker_person_id": [
+      "e.zip",
+      "matches.zip",
+      "tags2name.csv",
+      "players.json#sport_v1",
+      "config/identity_links",
+      "config/pilot_adjudications"
+    ],
+    "taker": [
+      "e.zip",
+      "matches.zip",
+      "tags2name.csv",
+      "players.json#sport_v1",
+      "config/identity_links",
+      "config/pilot_adjudications"
+    ],
+    "keeper_person_id": [
+      "e.zip",
+      "matches.zip",
+      "tags2name.csv",
+      "players.json#sport_v1",
+      "config/identity_links",
+      "config/pilot_adjudications"
+    ],
+    "keeper": [
+      "e.zip",
+      "matches.zip",
+      "tags2name.csv",
+      "players.json#sport_v1",
+      "config/identity_links",
+      "config/pilot_adjudications"
+    ],
+    "keeper_role": [
+      "e.zip",
+      "matches.zip",
+      "tags2name.csv",
+      "players.json#sport_v1",
+      "config/identity_links",
+      "config/pilot_adjudications"
+    ],
+    "keeper_method": [
+      "e.zip",
+      "matches.zip",
+      "tags2name.csv",
+      "players.json#sport_v1",
+      "config/identity_links",
+      "config/pilot_adjudications"
+    ],
+    "keeper_status": [
+      "e.zip",
+      "matches.zip",
+      "tags2name.csv",
+      "players.json#sport_v1",
+      "config/identity_links",
+      "config/pilot_adjudications"
+    ],
+    "outcome": [
+      "e.zip",
+      "matches.zip",
+      "tags2name.csv",
+      "players.json#sport_v1",
+      "config/identity_links",
+      "config/pilot_adjudications"
+    ],
+    "outcome_method": [
+      "e.zip",
+      "matches.zip",
+      "tags2name.csv",
+      "players.json#sport_v1",
+      "config/identity_links",
+      "config/pilot_adjudications"
+    ]
+  },
   "editions": {
     "bundesliga_2017-18": {
       "path": "editions/bundesliga_2017-18.json",
@@ -606,8 +762,8 @@
       "records": 93,
       "with_keeper": 93,
       "with_zone": 93,
-      "sha256": "2f3e0ed7bc464fd8e63523e97e0f0f1f6a1a34eeef1bd21047fe7f0bf319d0f3",
-      "bytes": 108908
+      "sha256": "59c4936aa1a54f8bbfc3f33a65aba09d5e02eb784c8f7fba2720798dfcd99c21",
+      "bytes": 140186
     },
     "laliga_2017-18": {
       "path": "editions/laliga_2017-18.json",
@@ -616,8 +772,8 @@
       "records": 113,
       "with_keeper": 113,
       "with_zone": 113,
-      "sha256": "d2e15cb2800068c961c930709ee0214977c0c61745629237031a874c76211f18",
-      "bytes": 121178
+      "sha256": "358078bfb7e01de10a6daaf4949c6aad146ce1bce8911085872a1c709dcf9661",
+      "bytes": 167543
     },
     "ligue-1_2017-18": {
       "path": "editions/ligue-1_2017-18.json",
@@ -626,8 +782,8 @@
       "records": 129,
       "with_keeper": 129,
       "with_zone": 129,
-      "sha256": "debd991bed64803839ee51de173e8cbc9a0c0bcd851890269a696cb5f82110a4",
-      "bytes": 149120
+      "sha256": "e3bb9a79c8cfbc06b2645ad1d3731c8ebe2465d10f11c311b80914f2808b7ea3",
+      "bytes": 192517
     },
     "premier-league_2017-18": {
       "path": "editions/premier-league_2017-18.json",
@@ -636,8 +792,8 @@
       "records": 80,
       "with_keeper": 80,
       "with_zone": 80,
-      "sha256": "580c71d26e1de22b99cbf3e4882d8a6c339a0f4e1c171a58818aeba4602d6e79",
-      "bytes": 94343
+      "sha256": "910bf1e309e0bb1aa496216fd8c3438b0f59ee52d283504c3c3143b91424d254",
+      "bytes": 121030
     },
     "serie-a_2017-18": {
       "path": "editions/serie-a_2017-18.json",
@@ -646,14 +802,14 @@
       "records": 126,
       "with_keeper": 126,
       "with_zone": 126,
-      "sha256": "ab73b931c9b11287e72ec8827be55e67e541e68c35e98d2491918828a7e27d46",
-      "bytes": 145339
+      "sha256": "42a54e06f62e8dcb043181e7a28cff66f58e246c85340a059b032e96aa859e8f",
+      "bytes": 187423
     }
   },
   "files": {
     "people_index.json": {
-      "sha256": "17fbd869469b150632957c9c1bee00d6eb818590fc5fc69fcad480b85c378fe9",
-      "bytes": 71881
+      "sha256": "c29ee70e621c6fcf144362534f500801df2488ad332a49fec58c59ef3942192f",
+      "bytes": 71454
     },
     "coverage.json": {
       "sha256": "73a40e26aad9dbb8cfe461121e830babc43a58217f2f44c521c3f773679953ac",
@@ -664,16 +820,43 @@
       "bytes": 382
     },
     "attempts.csv": {
-      "sha256": "9fae00c683c8b8787619b320cc81d0e3110ff4a7c4111629524abeecb98c5565",
-      "bytes": 147796
+      "sha256": "21fccb5277ea7da2863174c1e2bbf60f1b93800e6043f93e7918cef249dc4763",
+      "bytes": 146542
     },
     "data_dictionary.csv": {
       "sha256": "ec33af946e64f83a859f2007e3376a7eec0d917e180fb0c20af968e7fd7be530",
       "bytes": 2839
     },
     "CREDITS_AND_LICENSES.md": {
-      "sha256": "48c22f6f5640e44885f482eb4df3b86073015a641ebf5d19bdce61c0b96be3a1",
-      "bytes": 1322
+      "sha256": "04776d9e4ec39e17bb71a1df746acc424dacbb58d6d209dfe1b1563f4afc142d",
+      "bytes": 2778
+    },
+    "shootouts_all.csv": {
+      "sha256": "4fbf8e11c3eba32c1f07854b382b33692f0073c0cd6a217a4732f76d2b50a1bc",
+      "bytes": 51975
+    },
+    "shootouts_all.json": {
+      "sha256": "15dfab6c76e6f19487f9adf0e79ad73f10da61efcf1c60fe017fa68e8a4cf449",
+      "bytes": 386861
+    },
+    "shootouts_wc2018.csv": {
+      "sha256": "82d5f5c79f6d539c6812f595f142a9f415bb6b44600f5a988b3435be478572cb",
+      "bytes": 7717
+    },
+    "shootouts_wc2018.json": {
+      "sha256": "72a49a87118a2c7726f8f9bc0c04326726e6bf2a405b7d0c3596a7b4646f89a9",
+      "bytes": 78531
     }
+  },
+  "shootout_sources": {
+    "wc2018": [
+      "e.zip",
+      "matches.zip",
+      "tags2name.csv",
+      "players.json#sport_v1"
+    ],
+    "curated": [
+      "config/shootouts/tournaments_2020_2024.json"
+    ]
   }
 }

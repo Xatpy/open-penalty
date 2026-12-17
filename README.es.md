@@ -1,9 +1,9 @@
-# Open Penalty · Distribución Pública Autorizada (2026.12.16-v1)
+# Open Penalty · Distribución pública (2026.12.16-v2)
 
 - **Presupuesto y acceso:** 0 € · Consulta y descarga abiertas sin registro ni claves de API.
 - **Alcance de esta versión pública:**
   - **Cinco grandes ligas europeas 2017/18:** 541 lanzamientos en 1.826 partidos (Bundesliga, LaLiga, Ligue 1, Premier League, Serie A).
-  - **Tandas de penaltis de grandes torneos internacionales (2018–2024):** 142 lanzamientos (95 goles) en 16 tandas verificadas turno a turno (Mundial 2018, Mundial 2022, UEFA Euro 2020, UEFA Euro 2024).
+  - **Tandas de penaltis de grandes torneos internacionales (2016–2024):** 179 lanzamientos (123 goles) en 19 tandas verificadas turno a turno (Mundial 2018, Mundial 2022, UEFA Euro 2016, UEFA Euro 2020, UEFA Euro 2024).
   - **Agregados históricos numéricos permitidos:** evolución temporada a temporada 2017/18–2024/25 en LaLiga y Premier League (sin filas restringidas).
   - **Exclusiones explícitas:** 2992 registros históricos de trabajo se mantienen excluidos de esta entrega pública mientras la procedencia de contenidos individuales de David Schoch (`ODC-By 1.0`) siga pendiente de confirmación.
 - **Limitaciones conocidas:**

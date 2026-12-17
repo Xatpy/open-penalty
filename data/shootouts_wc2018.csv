@@ -1,40 +1,40 @@
-event_key,match_id,local_date,home,away,global_turn,series_round,sudden_death,team,defending_team,team_ordinal,score_before,score_after,decided_here,taker_id,taker,keeper_id,keeper,keeper_method,foot,provider_side,height,target,outcome,source_license
-wy:280217501,2058004,2018-07-01,Spain,Russia,1,1,False,Spain,Russia,1,0-0,1-0,False,3353,Iniesta,101576,I. Akinfeev,lineup+event,right,center,center,goal,goal,CC-BY-4.0
-wy:280217279,2058004,2018-07-01,Spain,Russia,2,1,False,Russia,Spain,1,1-0,1-1,False,101707,F. Smolov,7910,David de Gea,lineup+event,right,left,low,goal,goal,CC-BY-4.0
-wy:280217503,2058004,2018-07-01,Spain,Russia,3,2,False,Spain,Russia,2,1-1,2-1,False,3341,Piqué,101576,I. Akinfeev,lineup+event,right,left,low,goal,goal,CC-BY-4.0
-wy:280217285,2058004,2018-07-01,Spain,Russia,4,2,False,Russia,Spain,2,2-1,2-2,False,101583,S. Ignashevich,7910,David de Gea,lineup+event,right,right,center,goal,goal,CC-BY-4.0
-wy:280217505,2058004,2018-07-01,Spain,Russia,5,3,False,Spain,Russia,3,2-2,2-2,False,3443,Koke,101576,I. Akinfeev,lineup+event,right,center,center,goal,save_inferred,CC-BY-4.0
-wy:280217292,2058004,2018-07-01,Spain,Russia,6,3,False,Russia,Spain,3,2-2,2-3,False,257800,A. Golovin,7910,David de Gea,lineup+event,right,center,low,goal,goal,CC-BY-4.0
-wy:280217507,2058004,2018-07-01,Spain,Russia,7,4,False,Spain,Russia,4,2-3,3-3,False,3306,Sergio Ramos,101576,I. Akinfeev,lineup+event,right,left,center,goal,goal,CC-BY-4.0
-wy:280217301,2058004,2018-07-01,Spain,Russia,8,4,False,Russia,Spain,4,3-3,3-4,False,4513,D. Cheryshev,7910,David de Gea,lineup+event,left,center,low,goal,goal,CC-BY-4.0
-wy:280217509,2058004,2018-07-01,Spain,Russia,9,5,False,Spain,Russia,5,3-4,3-4,True,3840,Iago Aspas,101576,I. Akinfeev,lineup+event,left,center,center,goal,save_inferred,CC-BY-4.0
-wy:261268680,2058005,2018-07-01,Croatia,Denmark,1,1,False,Denmark,Croatia,1,0-0,0-0,False,54,C. Eriksen,135747,D. Subašić,lineup+event,right,left,low,goal,save_inferred,CC-BY-4.0
-wy:261268841,2058005,2018-07-01,Croatia,Denmark,2,1,False,Croatia,Denmark,1,0-0,0-0,False,69400,M. Badelj,8480,K. Schmeichel,lineup+event,right,center,low,goal,save_inferred,CC-BY-4.0
-wy:261268682,2058005,2018-07-01,Croatia,Denmark,3,2,False,Denmark,Croatia,2,0-0,0-1,False,20433,S. Kjær,135747,D. Subašić,lineup+event,right,right,high,goal,goal,CC-BY-4.0
-wy:261268843,2058005,2018-07-01,Croatia,Denmark,4,2,False,Croatia,Denmark,2,0-1,1-1,False,69411,A. Kramarić,8480,K. Schmeichel,lineup+event,right,left,low,goal,goal,CC-BY-4.0
-wy:261268684,2058005,2018-07-01,Croatia,Denmark,5,3,False,Denmark,Croatia,3,1-1,1-2,False,56025,M. Krohn-Dehli,135747,D. Subašić,lineup+event,right,left,low,goal,goal,CC-BY-4.0
-wy:261268845,2058005,2018-07-01,Croatia,Denmark,6,3,False,Croatia,Denmark,3,1-2,2-2,False,8287,L. Modrić,8480,K. Schmeichel,lineup+event,right,center,low,goal,goal,CC-BY-4.0
-wy:261268686,2058005,2018-07-01,Croatia,Denmark,7,4,False,Denmark,Croatia,4,2-2,2-2,False,405,L. Schöne,135747,D. Subašić,lineup+event,right,left,center,goal,save_inferred,CC-BY-4.0
-wy:261268847,2058005,2018-07-01,Croatia,Denmark,8,4,False,Croatia,Denmark,4,2-2,2-2,False,69964,J. Pivarić,8480,K. Schmeichel,lineup+event,left,left,low,goal,save_inferred,CC-BY-4.0
-wy:261268688,2058005,2018-07-01,Croatia,Denmark,9,5,False,Denmark,Croatia,5,2-2,2-2,False,15080,N. Jørgensen,135747,D. Subašić,lineup+event,right,center,low,goal,save_inferred,CC-BY-4.0
-wy:261268849,2058005,2018-07-01,Croatia,Denmark,10,5,False,Croatia,Denmark,5,2-2,3-2,True,3476,I. Rakitić,8480,K. Schmeichel,lineup+event,right,left,low,goal,goal,CC-BY-4.0
-wy:261667396,2058009,2018-07-03,Colombia,England,1,1,False,Colombia,England,1,0-0,1-0,False,3450,R. Falcao,10131,J. Pickford,lineup+event,right,center,center,goal,goal,CC-BY-4.0
-wy:261667065,2058009,2018-07-03,Colombia,England,2,1,False,England,Colombia,1,1-0,1-1,False,8717,H. Kane,25662,D. Ospina,lineup+event,right,left,low,goal,goal,CC-BY-4.0
-wy:261667398,2058009,2018-07-03,Colombia,England,3,2,False,Colombia,England,2,1-1,2-1,False,20751,J. Cuadrado,10131,J. Pickford,lineup+event,right,left,center,goal,goal,CC-BY-4.0
-wy:261667076,2058009,2018-07-03,Colombia,England,4,2,False,England,Colombia,2,2-1,2-2,False,397178,M. Rashford,25662,D. Ospina,lineup+event,right,left,low,goal,goal,CC-BY-4.0
-wy:261667400,2058009,2018-07-03,Colombia,England,5,3,False,Colombia,England,3,2-2,3-2,False,20764,L. Muriel,10131,J. Pickford,lineup+event,right,right,low,goal,goal,CC-BY-4.0
-wy:261667086,2058009,2018-07-03,Colombia,England,6,3,False,England,Colombia,3,3-2,3-2,False,7964,J. Henderson,25662,D. Ospina,lineup+event,right,right,low,goal,save_inferred,CC-BY-4.0
-wy:261667402,2058009,2018-07-03,Colombia,England,7,4,False,Colombia,England,4,3-2,3-2,False,91502,A. Uribe,10131,J. Pickford,lineup,right,right,high,post,woodwork,CC-BY-4.0
-wy:261667087,2058009,2018-07-03,Colombia,England,8,4,False,England,Colombia,4,3-2,3-3,False,8945,K. Trippier,25662,D. Ospina,lineup+event,right,left,high,goal,goal,CC-BY-4.0
-wy:261667404,2058009,2018-07-03,Colombia,England,9,5,False,Colombia,England,5,3-3,3-3,False,37831,C. Bacca,10131,J. Pickford,lineup+event,right,center,center,goal,save_inferred,CC-BY-4.0
-wy:261667092,2058009,2018-07-03,Colombia,England,10,5,False,England,Colombia,5,3-3,3-4,True,210044,E. Dier,25662,D. Ospina,lineup+event,right,left,low,goal,goal,CC-BY-4.0
-wy:279012170,2058012,2018-07-07,Russia,Croatia,1,1,False,Russia,Croatia,1,0-0,0-0,False,101707,F. Smolov,135747,D. Subašić,lineup+event,right,left,center,goal,save_inferred,CC-BY-4.0
-wy:279012172,2058012,2018-07-07,Russia,Croatia,2,1,False,Croatia,Russia,1,0-0,0-1,False,69968,M. Brozović,101576,I. Akinfeev,lineup+event,right,right,high,goal,goal,CC-BY-4.0
-wy:279012174,2058012,2018-07-07,Russia,Croatia,3,2,False,Russia,Croatia,2,0-1,1-1,False,101590,A. Dzagoev,135747,D. Subašić,lineup+event,right,right,low,goal,goal,CC-BY-4.0
-wy:279012176,2058012,2018-07-07,Russia,Croatia,4,2,False,Croatia,Russia,2,1-1,1-1,False,69404,M. Kovačić,101576,I. Akinfeev,lineup+event,right,right,low,goal,save_inferred,CC-BY-4.0
-wy:279012178,2058012,2018-07-07,Russia,Croatia,5,3,False,Russia,Croatia,3,1-1,1-1,False,41123,Mário Fernandes,135747,D. Subašić,lineup,right,left,low,out,off_target,CC-BY-4.0
-wy:279012179,2058012,2018-07-07,Russia,Croatia,6,3,False,Croatia,Russia,3,1-1,1-2,False,8287,L. Modrić,101576,I. Akinfeev,lineup+event,right,left,low,goal,goal,CC-BY-4.0
-wy:279012181,2058012,2018-07-07,Russia,Croatia,7,4,False,Russia,Croatia,4,1-2,2-2,False,101583,S. Ignashevich,135747,D. Subašić,lineup+event,right,left,low,goal,goal,CC-BY-4.0
-wy:279012183,2058012,2018-07-07,Russia,Croatia,8,4,False,Croatia,Russia,4,2-2,2-3,False,69396,D. Vida,101576,I. Akinfeev,lineup+event,right,left,high,goal,goal,CC-BY-4.0
-wy:279012184,2058012,2018-07-07,Russia,Croatia,9,5,False,Russia,Croatia,5,2-3,3-3,False,220971,D. Kuzyaev,135747,D. Subašić,lineup+event,right,left,low,goal,goal,CC-BY-4.0
-wy:279012186,2058012,2018-07-07,Russia,Croatia,10,5,False,Croatia,Russia,5,3-3,3-4,True,3476,I. Rakitić,101576,I. Akinfeev,lineup+event,right,left,low,goal,goal,CC-BY-4.0
+shootout_id,event_key,match_id,local_date,home,away,global_turn,series_round,sudden_death,team,defending_team,team_ordinal,score_before,score_after,decided_here,taker_id,taker,keeper_id,keeper,keeper_method,foot,provider_side,height,target,outcome,source_license
+wc2018:2058004,wy:280217501,2058004,2018-07-01,Spain,Russia,1,1,False,Spain,Russia,1,0-0,1-0,False,3353,Iniesta,101576,I. Akinfeev,lineup+event,right,center,center,goal,goal,CC-BY-4.0
+wc2018:2058004,wy:280217279,2058004,2018-07-01,Spain,Russia,2,1,False,Russia,Spain,1,1-0,1-1,False,101707,F. Smolov,7910,David de Gea,lineup+event,right,left,low,goal,goal,CC-BY-4.0
+wc2018:2058004,wy:280217503,2058004,2018-07-01,Spain,Russia,3,2,False,Spain,Russia,2,1-1,2-1,False,3341,Piqué,101576,I. Akinfeev,lineup+event,right,left,low,goal,goal,CC-BY-4.0
+wc2018:2058004,wy:280217285,2058004,2018-07-01,Spain,Russia,4,2,False,Russia,Spain,2,2-1,2-2,False,101583,S. Ignashevich,7910,David de Gea,lineup+event,right,right,center,goal,goal,CC-BY-4.0
+wc2018:2058004,wy:280217505,2058004,2018-07-01,Spain,Russia,5,3,False,Spain,Russia,3,2-2,2-2,False,3443,Koke,101576,I. Akinfeev,lineup+event,right,center,center,goal,save_inferred,CC-BY-4.0
+wc2018:2058004,wy:280217292,2058004,2018-07-01,Spain,Russia,6,3,False,Russia,Spain,3,2-2,2-3,False,257800,A. Golovin,7910,David de Gea,lineup+event,right,center,low,goal,goal,CC-BY-4.0
+wc2018:2058004,wy:280217507,2058004,2018-07-01,Spain,Russia,7,4,False,Spain,Russia,4,2-3,3-3,False,3306,Sergio Ramos,101576,I. Akinfeev,lineup+event,right,left,center,goal,goal,CC-BY-4.0
+wc2018:2058004,wy:280217301,2058004,2018-07-01,Spain,Russia,8,4,False,Russia,Spain,4,3-3,3-4,False,4513,D. Cheryshev,7910,David de Gea,lineup+event,left,center,low,goal,goal,CC-BY-4.0
+wc2018:2058004,wy:280217509,2058004,2018-07-01,Spain,Russia,9,5,False,Spain,Russia,5,3-4,3-4,True,3840,Iago Aspas,101576,I. Akinfeev,lineup+event,left,center,center,goal,save_inferred,CC-BY-4.0
+wc2018:2058005,wy:261268680,2058005,2018-07-01,Croatia,Denmark,1,1,False,Denmark,Croatia,1,0-0,0-0,False,54,C. Eriksen,135747,D. Subašić,lineup+event,right,left,low,goal,save_inferred,CC-BY-4.0
+wc2018:2058005,wy:261268841,2058005,2018-07-01,Croatia,Denmark,2,1,False,Croatia,Denmark,1,0-0,0-0,False,69400,M. Badelj,8480,K. Schmeichel,lineup+event,right,center,low,goal,save_inferred,CC-BY-4.0
+wc2018:2058005,wy:261268682,2058005,2018-07-01,Croatia,Denmark,3,2,False,Denmark,Croatia,2,0-0,0-1,False,20433,S. Kjær,135747,D. Subašić,lineup+event,right,right,high,goal,goal,CC-BY-4.0
+wc2018:2058005,wy:261268843,2058005,2018-07-01,Croatia,Denmark,4,2,False,Croatia,Denmark,2,0-1,1-1,False,69411,A. Kramarić,8480,K. Schmeichel,lineup+event,right,left,low,goal,goal,CC-BY-4.0
+wc2018:2058005,wy:261268684,2058005,2018-07-01,Croatia,Denmark,5,3,False,Denmark,Croatia,3,1-1,1-2,False,56025,M. Krohn-Dehli,135747,D. Subašić,lineup+event,right,left,low,goal,goal,CC-BY-4.0
+wc2018:2058005,wy:261268845,2058005,2018-07-01,Croatia,Denmark,6,3,False,Croatia,Denmark,3,1-2,2-2,False,8287,L. Modrić,8480,K. Schmeichel,lineup+event,right,center,low,goal,goal,CC-BY-4.0
+wc2018:2058005,wy:261268686,2058005,2018-07-01,Croatia,Denmark,7,4,False,Denmark,Croatia,4,2-2,2-2,False,405,L. Schöne,135747,D. Subašić,lineup+event,right,left,center,goal,save_inferred,CC-BY-4.0
+wc2018:2058005,wy:261268847,2058005,2018-07-01,Croatia,Denmark,8,4,False,Croatia,Denmark,4,2-2,2-2,False,69964,J. Pivarić,8480,K. Schmeichel,lineup+event,left,left,low,goal,save_inferred,CC-BY-4.0
+wc2018:2058005,wy:261268688,2058005,2018-07-01,Croatia,Denmark,9,5,False,Denmark,Croatia,5,2-2,2-2,False,15080,N. Jørgensen,135747,D. Subašić,lineup+event,right,center,low,goal,save_inferred,CC-BY-4.0
+wc2018:2058005,wy:261268849,2058005,2018-07-01,Croatia,Denmark,10,5,False,Croatia,Denmark,5,2-2,3-2,True,3476,I. Rakitić,8480,K. Schmeichel,lineup+event,right,left,low,goal,goal,CC-BY-4.0
+wc2018:2058009,wy:261667396,2058009,2018-07-03,Colombia,England,1,1,False,Colombia,England,1,0-0,1-0,False,3450,R. Falcao,10131,J. Pickford,lineup+event,right,center,center,goal,goal,CC-BY-4.0
+wc2018:2058009,wy:261667065,2058009,2018-07-03,Colombia,England,2,1,False,England,Colombia,1,1-0,1-1,False,8717,H. Kane,25662,D. Ospina,lineup+event,right,left,low,goal,goal,CC-BY-4.0
+wc2018:2058009,wy:261667398,2058009,2018-07-03,Colombia,England,3,2,False,Colombia,England,2,1-1,2-1,False,20751,J. Cuadrado,10131,J. Pickford,lineup+event,right,left,center,goal,goal,CC-BY-4.0
+wc2018:2058009,wy:261667076,2058009,2018-07-03,Colombia,England,4,2,False,England,Colombia,2,2-1,2-2,False,397178,M. Rashford,25662,D. Ospina,lineup+event,right,left,low,goal,goal,CC-BY-4.0
+wc2018:2058009,wy:261667400,2058009,2018-07-03,Colombia,England,5,3,False,Colombia,England,3,2-2,3-2,False,20764,L. Muriel,10131,J. Pickford,lineup+event,right,right,low,goal,goal,CC-BY-4.0
+wc2018:2058009,wy:261667086,2058009,2018-07-03,Colombia,England,6,3,False,England,Colombia,3,3-2,3-2,False,7964,J. Henderson,25662,D. Ospina,lineup+event,right,right,low,goal,save_inferred,CC-BY-4.0
+wc2018:2058009,wy:261667402,2058009,2018-07-03,Colombia,England,7,4,False,Colombia,England,4,3-2,3-2,False,91502,A. Uribe,10131,J. Pickford,lineup,right,right,high,post,woodwork,CC-BY-4.0
+wc2018:2058009,wy:261667087,2058009,2018-07-03,Colombia,England,8,4,False,England,Colombia,4,3-2,3-3,False,8945,K. Trippier,25662,D. Ospina,lineup+event,right,left,high,goal,goal,CC-BY-4.0
+wc2018:2058009,wy:261667404,2058009,2018-07-03,Colombia,England,9,5,False,Colombia,England,5,3-3,3-3,False,37831,C. Bacca,10131,J. Pickford,lineup+event,right,center,center,goal,save_inferred,CC-BY-4.0
+wc2018:2058009,wy:261667092,2058009,2018-07-03,Colombia,England,10,5,False,England,Colombia,5,3-3,3-4,True,210044,E. Dier,25662,D. Ospina,lineup+event,right,left,low,goal,goal,CC-BY-4.0
+wc2018:2058012,wy:279012170,2058012,2018-07-07,Russia,Croatia,1,1,False,Russia,Croatia,1,0-0,0-0,False,101707,F. Smolov,135747,D. Subašić,lineup+event,right,left,center,goal,save_inferred,CC-BY-4.0
+wc2018:2058012,wy:279012172,2058012,2018-07-07,Russia,Croatia,2,1,False,Croatia,Russia,1,0-0,0-1,False,69968,M. Brozović,101576,I. Akinfeev,lineup+event,right,right,high,goal,goal,CC-BY-4.0
+wc2018:2058012,wy:279012174,2058012,2018-07-07,Russia,Croatia,3,2,False,Russia,Croatia,2,0-1,1-1,False,101590,A. Dzagoev,135747,D. Subašić,lineup+event,right,right,low,goal,goal,CC-BY-4.0
+wc2018:2058012,wy:279012176,2058012,2018-07-07,Russia,Croatia,4,2,False,Croatia,Russia,2,1-1,1-1,False,69404,M. Kovačić,101576,I. Akinfeev,lineup+event,right,right,low,goal,save_inferred,CC-BY-4.0
+wc2018:2058012,wy:279012178,2058012,2018-07-07,Russia,Croatia,5,3,False,Russia,Croatia,3,1-1,1-1,False,41123,Mário Fernandes,135747,D. Subašić,lineup,right,left,low,out,off_target,CC-BY-4.0
+wc2018:2058012,wy:279012179,2058012,2018-07-07,Russia,Croatia,6,3,False,Croatia,Russia,3,1-1,1-2,False,8287,L. Modrić,101576,I. Akinfeev,lineup+event,right,left,low,goal,goal,CC-BY-4.0
+wc2018:2058012,wy:279012181,2058012,2018-07-07,Russia,Croatia,7,4,False,Russia,Croatia,4,1-2,2-2,False,101583,S. Ignashevich,135747,D. Subašić,lineup+event,right,left,low,goal,goal,CC-BY-4.0
+wc2018:2058012,wy:279012183,2058012,2018-07-07,Russia,Croatia,8,4,False,Croatia,Russia,4,2-2,2-3,False,69396,D. Vida,101576,I. Akinfeev,lineup+event,right,left,high,goal,goal,CC-BY-4.0
+wc2018:2058012,wy:279012184,2058012,2018-07-07,Russia,Croatia,9,5,False,Russia,Croatia,5,2-3,3-3,False,220971,D. Kuzyaev,135747,D. Subašić,lineup+event,right,left,low,goal,goal,CC-BY-4.0
+wc2018:2058012,wy:279012186,2058012,2018-07-07,Russia,Croatia,10,5,False,Croatia,Russia,5,3-3,3-4,True,3476,I. Rakitić,101576,I. Akinfeev,lineup+event,right,left,low,goal,goal,CC-BY-4.0
