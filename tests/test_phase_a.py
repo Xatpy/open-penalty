@@ -35,7 +35,9 @@ class CleanCheckout(unittest.TestCase):
         mapping = artifact_map(load_registry())
         self.assertTrue(allowed(mapping, [SPORT]))
         self.assertFalse(allowed(mapping, ["players.json"]))
-        self.assertFalse(allowed(mapping, ["config/history/outcome_decisions.csv"]))
+        self.assertTrue(allowed(mapping, ["config/history/outcome_decisions.csv"]))  # decision 2026-12-18
+        self.assertFalse(allowed(mapping, ["config/history/outcome_decisions.csv"], ("uso_comercial",)))
+        self.assertFalse(allowed(mapping, ["unregistered.csv"]))
         self.assertFalse(allowed(mapping, []))
         mapping["players.json"]["proyecciones"]["sport_v1"]["campos"].append("birthDate")
         self.assertFalse(allowed(mapping, [SPORT]))

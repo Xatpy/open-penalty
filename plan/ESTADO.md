@@ -245,3 +245,11 @@ Corte de traspaso del 15/12/2026. Añadir una sección por sesión y conservar d
 - **Pruebas:** `scripts/check_tests.py` 64/64 sin omisiones, `scripts/check_web.py` 12 rutas OK, P0 superada con revocación comprobada. ZIP de 261.838 bytes.
 - **Coste:** 0 €. SQLite de producción sin cambios.
 - **Pendiente:** decisión del promotor sobre los registros de liga dependientes de Schoch; distinguir parada, palo o fuera en las tandas históricas; Copa África con otra fuente que marque el orden.
+
+## Sesión 11b · 2026-12-18 · Publicación completa de la liga histórica (decisión del promotor)
+
+- **Decisión del promotor:** publicar las filas derivadas de football-data de David Schoch bajo ODC-By 1.0 y también los campos de `historical_documentary_evidence` (porteros, clasificación documentada de fallos e identidades) como hechos con su enlace. Uso comercial sigue pendiente y la comunicación con terceros sigue pospuesta.
+- **Registro:** `mostrar_filas` y `reexportar` pasan a `permitida` en ambas fuentes, con la decisión anotada en `conclusion`.
+- **Proyección:** `pipeline/public.py::public_history_attempts` publica cada fila histórica solo si todas las fuentes de sus observaciones lo permiten y al menos una es la base Schoch. Evidencia por campo con fuente, método y URL; nunca `raw_value` ni nombres internos sin normalizar. La prueba P02 comprueba ahora los dos escenarios: con la política vigente salen 3.533 filas sin fuga del centinela; con Schoch en `pendiente` vuelven a salir 541 y desaparece la fila marcada.
+- **Contrato P0:** 3.533 filas (LaLiga 2.392, Premier 793, Serie A 126, Ligue 1 129, Bundesliga 93), 0 excluidas, 395 goles observados, 2.159 con portero, 36 ediciones, solo filas `wy:` en 2017/18 y toda fila histórica con evidencia de Schoch.
+- **Web pública:** textos de inicio, rankings y nota de cobertura y licencia adaptados al archivo completo; umbral de rankings 8 en ambos modos.

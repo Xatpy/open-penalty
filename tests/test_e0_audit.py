@@ -287,11 +287,20 @@ class SyntheticE0Tests(unittest.TestCase):
         # Open artifact allowed
         open_eval = evaluate_publication(["e.zip", "matches.zip", "tags2name.csv"])
         self.assertTrue(open_eval["publishable"])
-        # Mixed with pending/restricted artifacts blocked
+        # Mixed with pending/restricted artifacts blocked (Schoch rows allowed since 2026-12-18)
         mixed_eval = evaluate_publication(["e.zip", "players.json", "spanien_la-liga-2017-2018.json"])
         self.assertFalse(mixed_eval["publishable"])
         blocked_names = {b["artifact"] for b in mixed_eval["blocked"]}
-        self.assertEqual(blocked_names, {"players.json", "spanien_la-liga-2017-2018.json"})
+        self.assertEqual(blocked_names, {"players.json"})
+        with tempfile.TemporaryDirectory() as tmp:
+            reg_pending = load_registry()
+            for src in reg_pending["sources"]:
+                if src["id"] == "schoch_football_data_6ba5e7e":
+                    src["operaciones"]["mostrar_filas"] = "pendiente"
+            path = Path(tmp) / "pending.json"
+            path.write_text(json.dumps(reg_pending), encoding="utf-8")
+            pending_eval = evaluate_publication(["spanien_la-liga-2017-2018.json"], registry_path=path)
+            self.assertFalse(pending_eval["publishable"])
         # Unknown artifact blocked
         unknown_eval = evaluate_publication(["unregistered_source.csv"])
         self.assertFalse(unknown_eval["publishable"])

@@ -74,3 +74,35 @@ def public_attempts(db, observations, mapping, columns):
                                         method="manual", perspective=None, url=None))
         rows.append(row)
     return rows
+
+
+SCHOCH_ID = "schoch_football_data_6ba5e7e"
+
+
+def public_history_attempts(all_rows, observations, mapping, columns):
+    """Historical league rows (Schoch ODC-By base + documented keepers/outcomes), row by row.
+
+    A row is published only if every source behind its observations allows row display and
+    re-export, and at least one observation comes from the Schoch base that supplies the
+    fixture, clock and taker facts. Evidence keeps field, source, method and reference URL.
+    """
+    if set(columns) != FIELD_SOURCES.keys():
+        raise ValueError("Columna pública sin contrato de procedencia")
+    rows = []
+    for r in all_rows:
+        if r["event_key"].startswith("wy:"):
+            continue
+        obs = observations.get(r["execution_id"], [])
+        deps = sorted({o["source_id"] for o in obs})
+        if not obs or not any(mapping.get(d, {}).get("id") == SCHOCH_ID for d in deps):
+            continue
+        if not allowed(mapping, deps):
+            continue
+        row = {c: r[c] for c in columns}
+        row["evidence"] = [
+            dict(field=o["field_name"], source_id=o["source_id"], method=o["method"],
+                 perspective=o["perspective"], url=o["evidence_url"])
+            for o in obs
+        ]
+        rows.append(row)
+    return rows

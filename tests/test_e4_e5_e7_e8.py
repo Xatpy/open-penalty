@@ -259,11 +259,11 @@ class WorldCupAndReleaseIntegrationTests(unittest.TestCase):
             t = Path(tmp)
             rel = build_public_release(REAL_DB, RAW, t / "site", t / "public.zip", root=ROOT)
             self.assertTrue(rel["p0_gate"]["passed"])
-            self.assertEqual(rel["league_records"], 541)
+            self.assertEqual(rel["league_records"], 3533)
             self.assertEqual(rel["wc2018_shootout_kicks"], 39)
             self.assertEqual(rel["all_shootouts_count"], 108)
             self.assertEqual(rel["all_shootout_kicks"], 1054)
-            self.assertEqual(rel["excluded_by_rights"], 2992)
+            self.assertEqual(rel["excluded_by_rights"], 0)
 
             # ZIP must exclude internal annotator and demo data
             with zipfile.ZipFile(t / "public.zip") as zf:

@@ -48,9 +48,11 @@ class KeeperEngineUnitTests(unittest.TestCase):
         self.assertEqual(res_with_subs.keeper_id, "GK_A")
         self.assertEqual(res_with_subs.status, "inferred_intervals")
 
-        # Restricted / pending source stays blocked from open publication
+        # Schoch rows are publishable by the promoter decision of 2026-12-18; commercial use is not
         eval_res = evaluate_publication(["spanien_la-liga-2018-2019.json"])
-        self.assertFalse(eval_res["publishable"])
+        self.assertTrue(eval_res["publishable"])
+        commercial = evaluate_publication(["spanien_la-liga-2018-2019.json"], required_ops=("uso_comercial",))
+        self.assertFalse(commercial["publishable"])
 
     def test_K02_structured_clock_ordering_and_raw_preservation(self):
         c_45_3 = MatchClock.from_label("45+3'", period="1H")

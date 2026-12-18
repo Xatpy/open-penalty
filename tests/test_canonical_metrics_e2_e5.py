@@ -327,11 +327,28 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
                 )
                 db.commit()
 
+            # Current policy (2026-12-18): Schoch rows and documented keepers are publishable,
+            # but internal raw names never leave the working model.
             pub_dir = t / "public_out"
             manifest = export_bundle(cand, pub_dir, mode="public-release", root=ROOT)
+            self.assertEqual(manifest["records_exported"], 3533)
+            self.assertEqual(manifest["records_excluded_by_rights"], 0)
+            self.assertGreaterEqual(len(manifest.get("historical_aggregates", [])), 16)
+            for p in pub_dir.rglob("*"):
+                if p.is_file():
+                    self.assertNotIn(sentinel, p.read_text(encoding="utf-8", errors="replace"), f"Fuga en {p}")
+
+            # Revert Schoch to "pending": every dependent row disappears, aggregates stay.
+            reg = json.loads((ROOT / "config/rights/sources_rights.json").read_text(encoding="utf-8"))
+            for src in reg["sources"]:
+                if src["id"] == "schoch_football_data_6ba5e7e":
+                    src["operaciones"].update(mostrar_filas="pendiente", reexportar="pendiente")
+            restricted = t / "restricted.json"
+            restricted.write_text(json.dumps(reg, ensure_ascii=False), encoding="utf-8")
+            pub_dir = t / "public_restricted"
+            manifest = export_bundle(cand, pub_dir, mode="public-release", root=ROOT, registry_path=restricted)
             self.assertEqual(manifest["records_exported"], 541)
             self.assertEqual(manifest["records_excluded_by_rights"], 2992)
-            # Permitted numeric historical aggregates are present in public manifest without leaking any row strings
             self.assertGreaterEqual(len(manifest.get("historical_aggregates", [])), 16)
 
             # P02: Sentinel must NOT appear in ANY file inside public_out
@@ -339,6 +356,7 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
                 if p.is_file():
                     content = p.read_text(encoding="utf-8", errors="replace")
                     self.assertNotIn(sentinel, content, f"Fuga de dato restringido en {p}")
+                    self.assertNotIn("es:2018/19:362:2", content, f"Fila restringida en {p}")
 
             # P04: Every SHA-256 in manifest.json matches actual files on disk
             for rel, meta in manifest["files"].items():

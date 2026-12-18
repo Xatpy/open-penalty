@@ -187,12 +187,12 @@
       "titular": "David Schoch (schochastics/football-data)",
       "url": "https://github.com/schochastics/football-data/tree/6ba5e7e8f8657b6ccdeb0e89778765423f8d5aaf",
       "version": "6ba5e7e8f8657b6ccdeb0e89778765423f8d5aaf",
-      "fecha_consulta": "2026-12-15",
+      "fecha_consulta": "2026-12-18",
       "huella_condiciones": "ODC-By 1.0 en repositorio; apartados 2.4 y 4.2-4.3 distinguen derechos de base y contenidos individuales; procedencia previa no detallada por archivo",
       "alcance": "Calendarios, incidencias goals_time2 y tabla de goles esp-primera-division.csv",
       "acceso_gratuito": true,
       "coste_eur": 0,
-      "atribucion": "David Schoch, football-data (commit 6ba5e7e), ODC-By 1.0",
+      "atribucion": "David Schoch, football-data (commit 6ba5e7e), ODC-By 1.0 (https://opendatacommons.org/licenses/by/1-0/)",
       "modificaciones": "Permitidas sobre la base bajo ODC-By 1.0",
       "compartir_igual": false,
       "operaciones": {
@@ -200,15 +200,15 @@
         "guardar": "permitida",
         "analizar": "permitida",
         "mostrar_agregados": "permitida",
-        "mostrar_filas": "pendiente",
-        "reexportar": "pendiente",
+        "mostrar_filas": "permitida",
+        "reexportar": "permitida",
         "uso_comercial": "pendiente",
         "video": "denegada",
         "entrenamiento": "pendiente"
       },
       "caducidad": null,
       "responsable": "Open Penalty",
-      "conclusion": "Apta para trabajo local y análisis; antes de redistribuir filas masivamente confirmar procedencia de contenidos individuales y cursar cortesía al autor cuando el promotor lo autorice."
+      "conclusion": "Decisión del promotor (2026-12-18): publicar las filas derivadas bajo ODC-By 1.0 con atribución a David Schoch y enlace al commit fijado, asumiendo el riesgo de procedencia de los contenidos individuales. Uso comercial sigue pendiente. Comunicación con el autor pospuesta por el promotor."
     },
     {
       "id": "open_penalty_human_decisions",
@@ -271,12 +271,12 @@
       "titular": "Referencias documentales históricas",
       "url": "https://www.bdfutbol.com/",
       "version": "2026-12-15",
-      "fecha_consulta": "2026-12-15",
+      "fecha_consulta": "2026-12-18",
       "huella_condiciones": "Política interna conservadora. Revisión de fuentes originales pendiente.",
-      "alcance": "Incidencias y decisiones por evento. Solo agregados numéricos.",
+      "alcance": "Porteros por partido, clasificación documentada de fallos e identidades, con enlace de referencia por evento.",
       "acceso_gratuito": true,
       "coste_eur": 0,
-      "atribucion": "BDFutbol, LaLiga, FPL vía vaastav, actas y prensa. Ver referencias en la auditoría local.",
+      "atribucion": "BDFutbol, LaLiga, FPL vía vaastav, actas y prensa. Enlace por evento en el campo evidence.url de cada lanzamiento.",
       "modificaciones": "Permitidas",
       "compartir_igual": false,
       "operaciones": {
@@ -284,15 +284,15 @@
         "guardar": "permitida",
         "analizar": "permitida",
         "mostrar_agregados": "permitida",
-        "mostrar_filas": "pendiente",
-        "reexportar": "pendiente",
+        "mostrar_filas": "permitida",
+        "reexportar": "permitida",
         "uso_comercial": "pendiente",
         "video": "denegada",
         "entrenamiento": "pendiente"
       },
       "caducidad": null,
       "responsable": "Open Penalty",
-      "conclusion": "Bloquear filas y evidencias históricas fuera del entorno de trabajo."
+      "conclusion": "Decisión del promotor (2026-12-18): publicar como hechos deportivos con su URL de referencia, sin reproducir textos, tablas ni imágenes de las fuentes. Uso comercial sigue pendiente."
     },
     {
       "id": "curated_shootout_facts",

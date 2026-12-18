@@ -11,7 +11,7 @@ from pathlib import Path
 from .canonical import build_canonical_v2
 from .metrics import compute_metrics, export_filtered_csv
 from .rights import EVENTS, SPORT, allowed, artifact_map, load_registry
-from .public import FIELD_SOURCES, public_attempts
+from .public import FIELD_SOURCES, public_attempts, public_history_attempts
 from .sources import digest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -136,6 +136,9 @@ def export_bundle(
             selected_rows = []
             if mode == "public-release":
                 selected_rows = public_attempts(db, obs_by_exec, mapping, PUBLIC_ATTEMPT_COLUMNS)
+                selected_rows += public_history_attempts(all_rows, obs_by_exec, mapping, PUBLIC_ATTEMPT_COLUMNS)
+                order = {r["execution_id"]: i for i, r in enumerate(all_rows)}
+                selected_rows.sort(key=lambda r: order[r["execution_id"]])
             else:
                 for r in all_rows:
                     eid = r["execution_id"]
@@ -162,7 +165,6 @@ def export_bundle(
             selected_fixtures = [
                 f for f in fixtures_rows
                 if (f["competition"], f["season"]) in allowed_editions
-                and (mode == "demo-local" or f["season"] == "2017/18")
             ]
 
             # Build strictly numeric season-level aggregates for editions where mostrar_agregados is permitted (zero row/PII strings, P01/P02 safe)
