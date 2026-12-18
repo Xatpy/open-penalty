@@ -317,36 +317,9 @@ async function viewInicio() {
   const ov = m.overall_metrics;
   const isPublic = m.mode === "public-release";
   const main = document.getElementById("main-content");
-  const leadScope = isPublic
-    ? "Proyección pública abierta: <strong>541 penaltis</strong> de las cinco grandes ligas europeas 2017/18 (CC BY 4.0) más <strong>108 tandas (1.054 tiros)</strong> de Mundiales masculinos y femeninos, Eurocopas y Copas América (1976–2026), y <strong>41 penaltis en juego</strong> de la Euro 2016 y el Mundial 2018."
-    : "Histórico de trabajo con resultados documentados e inferidos: <strong>LaLiga (2000/01–2024/25)</strong> y <strong>Premier League (2017/18–2024/25)</strong> más Bundesliga, Serie A y Ligue 1 2017/18 y <strong>108 tandas internacionales (1976–2026)</strong>.";
-  const keeperSub = isPublic
-    ? "100 % en las 5 ligas europeas 2017/18"
-    : "1.018 LaLiga + 793 Premier (2017–25) + 348 Big-5";
-  const featuredCard = isPublic
-    ? `
-      <section class="card">
-        <h2>Casos verificables destacados · 2017–2024</h2>
-        <p>Explora casos reales con evidencia evento a evento: el doble penalti ante <strong>Fernando Pacheco</strong> tras entrar en el 63' (Alavés–Atlético), el portero de emergencia <strong>Ibrahim Amadou</strong>, la comparativa <strong>LaLiga vs Premier 2017–25</strong> y las <strong>108 tandas de Mundiales, Eurocopas y Copas América (1976–2026)</strong>:</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="#tandas">108 tandas (1976–2026)</a>
-          <a class="btn btn-primary" href="#rankings">LaLiga vs Premier</a>
-          <a class="btn" href="#intento/wy%3A247586643">Parada Pacheco (71')</a>
-          <a class="btn" href="#intento/wy%3A178487325">Portero emergencia (82')</a>
-        </div>
-      </section>
-      <section class="card">
-        <h2>Accesos rápidos verificables</h2>
-        <div class="btn-row">
-          <a class="btn" href="#explorar?comp=LaLiga&season=2017%2F18">LaLiga 2017/18 (113 tiros)</a>
-          <a class="btn" href="#persona/OP00129">Lionel Messi (OP00129)</a>
-          <a class="btn" href="#persona/OP00175">Cristiano Ronaldo (OP00175)</a>
-          <a class="btn" href="#persona/OP00535">Jan Oblak (OP00535)</a>
-          <a class="btn" href="#persona/OP00523">Fernando Pacheco (OP00523)</a>
-          <a class="btn" href="#duelo">Comparar cara a cara</a>
-        </div>
-      </section>`
-    : `
+  const leadScope = "Archivo público: <strong>3.533 penaltis de liga</strong> (LaLiga 2000/01–2024/25, Premier League 2017/18–2024/25 y Bundesliga, Serie A y Ligue 1 2017/18), <strong>108 tandas (1.054 tiros)</strong> de Mundiales masculinos y femeninos, Eurocopas y Copas América (1976–2026) y <strong>41 penaltis en juego</strong> de la Euro 2016 y el Mundial 2018.";
+  const keeperSub = "5 ligas 2017/18 y LaLiga y Premier 2018/19–2024/25 al 100 %";
+  const featuredCard = `
       <section class="card">
         <h2>Demostración destacada · LaLiga 2018/19 (100 % porteros)</h2>
         <p>Sigue los dos penaltis del <strong>Girona 1–4 Real Madrid (26/08/2018)</strong> desde el partido hasta la ficha de cada lanzador y del portero <strong>Yassine Bounou</strong>, con evidencia documental y continuidad de sustituciones:</p>
@@ -354,11 +327,15 @@ async function viewInicio() {
           <a class="btn btn-primary" href="#intento/es%3A2018%2F19%3A362%3A2">Penalti 1 · Ramos (39')</a>
           <a class="btn btn-primary" href="#intento/es%3A2018%2F19%3A362%3A3">Penalti 2 · Benzema (52')</a>
           <a class="btn" href="#persona/OP00517">Ficha Yassine Bounou</a>
+          <a class="btn" href="#intento/wy%3A247586643">Parada Pacheco (71')</a>
+          <a class="btn" href="#intento/wy%3A178487325">Portero emergencia (82')</a>
         </div>
       </section>
       <section class="card">
         <h2>Accesos rápidos verificables</h2>
         <div class="btn-row">
+          <a class="btn btn-primary" href="#tandas">108 tandas (1976–2026)</a>
+          <a class="btn btn-primary" href="#rankings">LaLiga vs Premier</a>
           <a class="btn" href="#explorar?comp=LaLiga&season=2024%2F25">LaLiga 2024/25 (130/130)</a>
           <a class="btn" href="#explorar?comp=Premier+League&season=2024%2F25">Premier 2024/25 (83/83)</a>
           <a class="btn" href="#persona/OP00129">Lionel Messi (OP00129)</a>
@@ -369,7 +346,7 @@ async function viewInicio() {
         </div>
       </section>`;
   const covNote = isPublic
-    ? `<strong>Nota de cobertura y licencia:</strong> Esta publicación abierta contiene exclusivamente registros redistribuibles bajo <strong>CC BY 4.0</strong> (Wyscout Open Data / Pappalardo &amp; Massucco 2019). Consulta atribución, hashes SHA-256 y descargas en <a href="#datos">Datos y metodología</a>.`
+    ? `<strong>Nota de cobertura y licencia:</strong> 2017/18 procede de Wyscout Open Data (<strong>CC BY 4.0</strong>); el histórico de LaLiga y Premier se basa en football-data de David Schoch (<strong>ODC-By 1.0</strong>) con porteros y desenlaces documentados y enlazados por Open Penalty. El archivo español es parcial en 2000/01–2002/03 y sesgado hacia goles en 2003/04; los resultados «inferidos» se deducen del marcador. Consulta atribución, hashes SHA-256 y descargas en <a href="#datos">Datos y metodología</a>.`
     : `<strong>Nota de cobertura:</strong> El archivo histórico español es parcial en 2000/01–2002/03 (837 partidos sin incidencias) y sesgado hacia goles en 2003/04. Consulta siempre los denominadores y la cobertura antes de comparar épocas en <a href="#datos">Datos y metodología</a>.`;
 
   main.innerHTML = `
@@ -774,19 +751,19 @@ async function viewIntento(eventKey) {
       <section class="card">
         <h2>Trazabilidad y evidencias</h2>
         ${(r.evidence && r.evidence.length) ? `
-          <table>
+          <div class="table-wrap"><table>
             <thead><tr><th>Campo</th><th>Fuente</th><th>Método</th><th>Referencia</th></tr></thead>
             <tbody>
               ${r.evidence.map((ev) => `
                 <tr>
                   <td class="mono">${esc(ev.field)}</td>
-                  <td class="mono">${esc(ev.source_id)}</td>
+                  <td class="mono" style="word-break:break-all;">${esc(ev.source_id)}</td>
                   <td>${esc(ev.method)}</td>
                   <td>${ev.url && ev.url.startsWith("https://") ? `<a href="${esc(ev.url)}" target="_blank" rel="noopener noreferrer">Enlace externo</a>` : `<span class="muted">—</span>`}</td>
                 </tr>
               `).join("")}
             </tbody>
-          </table>
+          </table></div>
         ` : `<p class="muted">Sin evidencias detalladas adjuntas.</p>`}
         ${(r.reviews && r.reviews.length) ? `
           <div class="alert" style="margin-top:0.75rem;margin-bottom:0;">
@@ -889,7 +866,7 @@ async function viewRankings(params) {
 
   const tab = params.get("tab") || "comparativa";
   const compFilter = params.get("comp") || "";
-  const minN = Math.max(1, Number(params.get("min") || (state.manifest.mode === "public-release" ? 3 : 8)));
+  const minN = Math.max(1, Number(params.get("min") || 8));
   const comps = [...new Set(all.map((r) => r.competition))].sort();
   const aggs = state.manifest.historical_aggregates || [];
 
@@ -984,7 +961,7 @@ async function viewRankings(params) {
     <p class="lead">
       Estadísticas calculadas con denominadores explícitos e intervalos de confianza de Wilson al 95 %.
       ${state.manifest.mode === "public-release"
-        ? "En la edición pública se muestran agregados históricos numéricos permitidos (2017/18–2024/25) y rankings individuales sobre los 541 tiros CC BY 4.0."
+        ? "Edición pública completa: 3.533 lanzamientos de liga con 8 temporadas paralelas (2017/18–2024/25) en LaLiga y Premier League."
         : "Edición local completa: 3.533 registros de trabajo con 8 temporadas paralelas (2017/18–2024/25) en LaLiga y Premier League."}
     </p>
 
