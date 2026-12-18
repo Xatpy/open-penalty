@@ -324,6 +324,37 @@
       "caducidad": null,
       "responsable": "Open Penalty",
       "conclusion": "Solo campos de la colección curada, sin texto externo."
+    },
+    {
+      "id": "curated_historical_shootout_lists",
+      "artefactos": [
+        "config/shootouts/historical_lists.json"
+      ],
+      "titular": "Open Penalty (elaboración propia a partir de listas documentales de Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_penalty_shoot-outs",
+      "version": "2026-12-18",
+      "fecha_consulta": "2026-12-18",
+      "huella_condiciones": "Revisiones fijadas por oldid en config/shootouts/historical_lists.json (sources). Wikipedia CC BY-SA 4.0. Solo hechos deportivos: lanzador, orden, convertido o no y portero; sin textos, imágenes ni tablas reproducidas.",
+      "alcance": "Tandas de Mundiales masculinos 1982-2026 y femeninos 1995-2023, Eurocopas 1976-2012 y Copas América 1993-2024, validadas con la máquina de estados IFAB y contrastadas con las 19 tandas ya publicadas (19/19 coinciden en orden y resultado).",
+      "acceso_gratuito": true,
+      "coste_eur": 0,
+      "atribucion": "Open Penalty. Referencia: colaboradores de Wikipedia, listas de tandas de penaltis (CC BY-SA 4.0), revisión fijada en reference_url.",
+      "modificaciones": "Permitidas",
+      "compartir_igual": true,
+      "operaciones": {
+        "descargar": "permitida",
+        "guardar": "permitida",
+        "analizar": "permitida",
+        "mostrar_agregados": "permitida",
+        "mostrar_filas": "permitida",
+        "reexportar": "permitida",
+        "uso_comercial": "pendiente",
+        "video": "denegada",
+        "entrenamiento": "pendiente"
+      },
+      "caducidad": null,
+      "responsable": "Open Penalty",
+      "conclusion": "Misma política que curated_shootout_facts. Se marca compartir igual por prudencia: la colección de tandas se acredita a Wikipedia y se ofrece también bajo CC BY-SA 4.0."
     }
   ]
 }

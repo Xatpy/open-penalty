@@ -1,4 +1,8 @@
-"""Unified tournament shootout builder & IFAB validator (Euro 2016 + WC 2018 + Euro 2020 + WC 2022 + Euro 2024, E4)."""
+"""Unified tournament shootout builder & IFAB validator (E4).
+
+Sources: Wyscout CC BY 4.0 (Euro 2016, WC 2018), curated Euro 2020 / WC 2022 / Euro 2024 and the
+curated historical lists (men's and women's World Cup, Euro, Copa America 1976-2026).
+"""
 import json
 from pathlib import Path
 
@@ -9,6 +13,7 @@ from .wc2018_shootouts import WYSCOUT_TOURNAMENTS, extract_wyscout_shootouts
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RAW = ROOT / "data/raw"
 DEFAULT_CURATED = ROOT / "config/shootouts/tournaments_2020_2024.json"
+DEFAULT_HISTORY = ROOT / "config/shootouts/historical_lists.json"
 
 ALL_SHOOTOUT_CSV_COLS = [
     "shootout_id", "competition", "season", "stage", "local_date", "match_label",
@@ -24,6 +29,7 @@ def build_curated_shootouts(curated_path: Path = DEFAULT_CURATED) -> dict:
     raw_cfg = json.loads(curated_path.read_text(encoding="utf-8"))
     if raw_cfg.get("budget_eur") != 0:
         raise ValueError("Presupuesto inválido en tandas")
+    keeper_method = raw_cfg.get("keeper_method", "documented_lineup")
     shootouts_out = []
     flat_kicks = []
 
@@ -95,7 +101,7 @@ def build_curated_shootouts(curated_path: Path = DEFAULT_CURATED) -> dict:
                 "defending_team": meta["defending_team"],
                 "taker": meta["taker"],
                 "keeper": meta["keeper"],
-                "keeper_method": "documented_lineup",
+                "keeper_method": keeper_method,
                 "outcome": meta["outcome"],
                 "score_before": f"{tl['score_before'][home]}-{tl['score_before'][away]}",
                 "score_after": f"{tl['score_after'][home]}-{tl['score_after'][away]}",
@@ -143,8 +149,9 @@ def build_all_shootouts(
     raw_dir: Path = DEFAULT_RAW,
     curated_path: Path = DEFAULT_CURATED,
     include_wc2018: bool = True,
+    history_path: Path | None = DEFAULT_HISTORY,
 ) -> dict:
-    """Combine verified Wyscout shootouts (Euro 2016, WC 2018) + curated Euro 2020, WC 2022, and Euro 2024 shootouts."""
+    """Combine Wyscout shootouts (Euro 2016, WC 2018), curated 2020-2024 and curated historical lists."""
     all_shootouts = []
     all_kicks = []
 
@@ -187,6 +194,16 @@ def build_all_shootouts(
         all_shootouts.extend(cur["shootouts"])
         all_kicks.extend(cur["kicks"])
 
+    if history_path is not None:
+        hist = build_curated_shootouts(history_path)
+
+        def fingerprints(groups):
+            return {(g["competition"], g["local_date"], tuple(k["outcome"] == "goal" for k in g["kicks"]))
+                    for g in groups}
+        if fingerprints(hist["shootouts"]) & fingerprints(all_shootouts):
+            raise ValueError("Misma tanda importada desde dos fuentes")
+        all_shootouts.extend(hist["shootouts"])
+        all_kicks.extend(hist["kicks"])
     if (len({s["shootout_id"] for s in all_shootouts}) != len(all_shootouts)
             or len({k["event_key"] for k in all_kicks}) != len(all_kicks)):
         raise ValueError("Tandas o turnos duplicados")
@@ -199,7 +216,7 @@ def build_all_shootouts(
     first_wins = sum(1 for s in all_shootouts if s["winner"] == s["first_team"])
 
     return {
-        "collection": "international_tournaments_2016_2024",
+        "collection": "international_tournaments_1976_2026",
         "competitions": competitions,
         "shootouts_count": len(all_shootouts),
         "total_kicks": len(all_kicks),
@@ -215,9 +232,11 @@ def export_all_shootouts(
     raw_dir: Path = DEFAULT_RAW,
     curated_path: Path = DEFAULT_CURATED,
     include_wc2018: bool = True,
+    history_path: Path | None = DEFAULT_HISTORY,
 ) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
-    data = build_all_shootouts(raw_dir=raw_dir, curated_path=curated_path, include_wc2018=include_wc2018)
+    data = build_all_shootouts(raw_dir=raw_dir, curated_path=curated_path, include_wc2018=include_wc2018,
+                               history_path=history_path)
     (out_dir / "shootouts_all.json").write_text(
         json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )

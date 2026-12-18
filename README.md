@@ -13,12 +13,12 @@ Los enlaces apuntan al último despliegue. Comprueba su versión en el [manifies
 | LaLiga 2000/01–2024/25, histórico parcial | 2.392 | 113 de 2017/18 |
 | Premier League 2017/18–2024/25 | 793 | 80 de 2017/18 |
 | Bundesliga, Ligue 1 y Serie A 2017/18 | 348 | 348 |
-| Tandas de Euro 2016, 2020 y 2024 y Mundial 2018 y 2022 | 179 | 179 |
+| Tandas de Mundiales masculinos 1982–2026 y femeninos 1995–2023, Eurocopas 1976–2024 y Copas América 1993–2024 | 1.054 | 1.054 |
 | Penaltis en juego de Euro 2016 y Mundial 2018 | 41 | 41 |
 
 La web ofrece también agregados de temporada, incluida la comparativa entre LaLiga y Premier League. Los perfiles públicos de liga tienen como máximo ocho lanzamientos por jugador. La zona del balón se conoce en 541 registros de liga y su orientación está pendiente de validación visual. Hay cero observaciones de estirada. No se deduce el movimiento del portero del destino del balón.
 
-El modelo de trabajo reúne 3.533 registros de liga y 13.606 partidos. Incluye inferencias, una repetición anulada y un pase indirecto. La conversión excluye pases, anulaciones y resultados desconocidos. La descarga de liga contiene 541 tiros y 393 goles. Las 19 tandas tienen 123 goles en 179 tiros y su propio denominador. Los 41 penaltis en juego de torneos tienen 30 goles, se concilian con el marcador de cada partido y forman otra colección.
+El modelo de trabajo reúne 3.533 registros de liga y 13.606 partidos. Incluye inferencias, una repetición anulada y un pase indirecto. La conversión excluye pases, anulaciones y resultados desconocidos. La descarga de liga contiene 541 tiros y 393 goles. Las 108 tandas tienen 770 goles en 1.054 tiros y su propio denominador. De ellas, 89 proceden de las listas de tandas de Wikipedia con revisión fijada (`scripts/import_wiki_shootout_lists.py`); en esas un fallo figura como `not_scored` porque la fuente no distingue parada, palo o fuera. Los 41 penaltis en juego de torneos tienen 30 goles, se concilian con el marcador de cada partido y forman otra colección.
 
 ## Reconstrucción a 0 €
 

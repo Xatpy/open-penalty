@@ -94,6 +94,7 @@ def evaluate_publication(artifacts: list[str], required_ops=("mostrar_filas", "r
 SPORT = "players.json#sport_v1"
 EVENTS = ("e.zip", "matches.zip", "tags2name.csv", SPORT)
 CURATED = "config/shootouts/tournaments_2020_2024.json"
+CURATED_HISTORY = "config/shootouts/historical_lists.json"
 LEAGUE = (*EVENTS, "config/identity_links", "config/pilot_adjudications")
 ROW_OPS = ("mostrar_filas", "reexportar")
 
@@ -123,7 +124,7 @@ def allowed(mapping, dependencies, operations=ROW_OPS):
 
 def require_release_policy(registry):
     mapping = artifact_map(registry)
-    for dependency in (*LEAGUE, CURATED):
+    for dependency in (*LEAGUE, CURATED, CURATED_HISTORY):
         if not allowed(mapping, [dependency]):
             raise PermissionError(f"Publicación bloqueada: {dependency}")
     for src in registry["sources"]:

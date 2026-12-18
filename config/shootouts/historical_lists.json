@@ -1,0 +1,5583 @@
+{
+ "schema_version": "1.0",
+ "license": "Hechos deportivos históricos curados por Open Penalty. Referencia documental: listas de tandas de Wikipedia (CC BY-SA 4.0), revisión fijada en reference_url.",
+ "budget_eur": 0,
+ "keeper_method": "documented_list",
+ "sources": [
+  {
+   "key": "wc",
+   "title": "List of FIFA World Cup penalty shoot-outs",
+   "revid": 1365176818,
+   "url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818"
+  },
+  {
+   "key": "euro",
+   "title": "List of UEFA European Championship penalty shoot-outs",
+   "revid": 1376891703,
+   "url": "https://en.wikipedia.org/w/index.php?title=List_of_UEFA_European_Championship_penalty_shoot-outs&oldid=1376891703"
+  },
+  {
+   "key": "wwc",
+   "title": "List of FIFA Women's World Cup penalty shoot-outs",
+   "revid": 1390982227,
+   "url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_Women%27s_World_Cup_penalty_shoot-outs&oldid=1390982227"
+  },
+  {
+   "key": "copa",
+   "title": "List of Copa América penalty shoot-outs",
+   "revid": 1385351347,
+   "url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347"
+  }
+ ],
+ "outcome_policy": "not_scored: la fuente no distingue parada, palo o fuera.",
+ "shootouts": [
+  {
+   "shootout_id": "wc1982:semifi:frg-fra",
+   "competition": "Mundial 1982",
+   "season": "1982",
+   "stage": "Semifinales",
+   "local_date": "1982-07-08",
+   "home": "Alemania Occidental",
+   "away": "Francia",
+   "score_aet": "3-3",
+   "match_label": "Alemania Occidental 3–3 Francia (t.p.)",
+   "first_team": "Francia",
+   "keepers": {
+    "Alemania Occidental": "Harald Schumacher",
+    "Francia": "Jean-Luc Ettori"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Alemania Occidental": [
+     {
+      "taker": "Manfred Kaltz",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Paul Breitner",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Uli Stielike",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Pierre Littbarski",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Karl-Heinz Rummenigge",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Horst Hrubesch",
+      "outcome": "goal"
+     }
+    ],
+    "Francia": [
+     {
+      "taker": "Alain Giresse",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Manuel Amoros",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Dominique Rocheteau",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Didier Six",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Michel Platini",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Maxime Bossis",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc1986:cuarto:bra-fra",
+   "competition": "Mundial 1986",
+   "season": "1986",
+   "stage": "Cuartos de final",
+   "local_date": "1986-06-21",
+   "home": "Brasil",
+   "away": "Francia",
+   "score_aet": "1-1",
+   "match_label": "Brasil 1–1 Francia (t.p.)",
+   "first_team": "Brasil",
+   "keepers": {
+    "Francia": "Joël Bats",
+    "Brasil": "Carlos Roberto Gallo"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Francia": [
+     {
+      "taker": "Yannick Stopyra",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Manuel Amoros",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Bruno Bellone",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Michel Platini",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Luis Fernández",
+      "outcome": "goal"
+     }
+    ],
+    "Brasil": [
+     {
+      "taker": "Sócrates",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Alemão",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Zico",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Branco",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Júlio César",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc1986:cuarto:frg-mex",
+   "competition": "Mundial 1986",
+   "season": "1986",
+   "stage": "Cuartos de final",
+   "local_date": "1986-06-21",
+   "home": "Alemania Occidental",
+   "away": "México",
+   "score_aet": "0-0",
+   "match_label": "Alemania Occidental 0–0 México (t.p.)",
+   "first_team": "Alemania Occidental",
+   "keepers": {
+    "Alemania Occidental": "Harald Schumacher",
+    "México": "Pablo Larios"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Alemania Occidental": [
+     {
+      "taker": "Klaus Allofs",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Andreas Brehme",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Lothar Matthäus",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Pierre Littbarski",
+      "outcome": "goal"
+     }
+    ],
+    "México": [
+     {
+      "taker": "Manuel Negrete Arias",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Fernando Quirarte",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Raúl Servín",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc1986:cuarto:spa-bel",
+   "competition": "Mundial 1986",
+   "season": "1986",
+   "stage": "Cuartos de final",
+   "local_date": "1986-06-22",
+   "home": "España",
+   "away": "Bélgica",
+   "score_aet": "1-1",
+   "match_label": "España 1–1 Bélgica (t.p.)",
+   "first_team": "España",
+   "keepers": {
+    "Bélgica": "Jean-Marie Pfaff",
+    "España": "Andoni Zubizarreta"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Bélgica": [
+     {
+      "taker": "Nico Claesen",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Enzo Scifo",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Hugo Broos",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Patrick Vervoort",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Leo Van der Elst",
+      "outcome": "goal"
+     }
+    ],
+    "España": [
+     {
+      "taker": "Juan Antonio Señor",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Eloy Olaya",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Chendo",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Emilio Butragueño",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Víctor Muñoz",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc1990:octavo:irl-rou",
+   "competition": "Mundial 1990",
+   "season": "1990",
+   "stage": "Octavos de final",
+   "local_date": "1990-06-25",
+   "home": "Irlanda",
+   "away": "Rumanía",
+   "score_aet": "0-0",
+   "match_label": "Irlanda 0–0 Rumanía (t.p.)",
+   "first_team": "Rumanía",
+   "keepers": {
+    "Irlanda": "Packie Bonner",
+    "Rumanía": "Silviu Lung"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Irlanda": [
+     {
+      "taker": "Kevin Sheedy",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ray Houghton",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Andy Townsend",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Tony Cascarino",
+      "outcome": "goal"
+     },
+     {
+      "taker": "David O'Leary",
+      "outcome": "goal"
+     }
+    ],
+    "Rumanía": [
+     {
+      "taker": "Gheorghe Hagi",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Dănuț Lupu",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Iosif Rotariu",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ioan Lupescu",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Daniel Timofte",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc1990:cuarto:arg-yug",
+   "competition": "Mundial 1990",
+   "season": "1990",
+   "stage": "Cuartos de final",
+   "local_date": "1990-06-30",
+   "home": "Argentina",
+   "away": "Yugoslavia",
+   "score_aet": "0-0",
+   "match_label": "Argentina 0–0 Yugoslavia (t.p.)",
+   "first_team": "Argentina",
+   "keepers": {
+    "Argentina": "Sergio Goycochea",
+    "Yugoslavia": "Tomislav Ivković"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Argentina": [
+     {
+      "taker": "José Serrizuela",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Jorge Burruchaga",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Diego Maradona",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Pedro Troglio",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Gustavo Dezotti",
+      "outcome": "goal"
+     }
+    ],
+    "Yugoslavia": [
+     {
+      "taker": "Dragan Stojković",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Robert Prosinečki",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Dejan Savićević",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Dragoljub Brnović",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Faruk Hadžibegić",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc1990:semifi:arg-ita",
+   "competition": "Mundial 1990",
+   "season": "1990",
+   "stage": "Semifinales",
+   "local_date": "1990-07-03",
+   "home": "Argentina",
+   "away": "Italia",
+   "score_aet": "1-1",
+   "match_label": "Argentina 1–1 Italia (t.p.)",
+   "first_team": "Italia",
+   "keepers": {
+    "Argentina": "Sergio Goycochea",
+    "Italia": "Walter Zenga"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Argentina": [
+     {
+      "taker": "José Serrizuela",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Jorge Burruchaga",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Julio Olarticoechea",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Diego Maradona",
+      "outcome": "goal"
+     }
+    ],
+    "Italia": [
+     {
+      "taker": "Franco Baresi",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Roberto Baggio",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Luigi De Agostini",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Roberto Donadoni",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Aldo Serena",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc1990:semifi:frg-eng",
+   "competition": "Mundial 1990",
+   "season": "1990",
+   "stage": "Semifinales",
+   "local_date": "1990-07-04",
+   "home": "Alemania Occidental",
+   "away": "Inglaterra",
+   "score_aet": "1-1",
+   "match_label": "Alemania Occidental 1–1 Inglaterra (t.p.)",
+   "first_team": "Inglaterra",
+   "keepers": {
+    "Alemania Occidental": "Bodo Illgner",
+    "Inglaterra": "Peter Shilton"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Alemania Occidental": [
+     {
+      "taker": "Andreas Brehme",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Lothar Matthäus",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Karl-Heinz Riedle",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Olaf Thon",
+      "outcome": "goal"
+     }
+    ],
+    "Inglaterra": [
+     {
+      "taker": "Gary Lineker",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Peter Beardsley",
+      "outcome": "goal"
+     },
+     {
+      "taker": "David Platt",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Stuart Pearce",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Chris Waddle",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc1994:octavo:mex-bul",
+   "competition": "Mundial 1994",
+   "season": "1994",
+   "stage": "Octavos de final",
+   "local_date": "1994-07-05",
+   "home": "México",
+   "away": "Bulgaria",
+   "score_aet": "1-1",
+   "match_label": "México 1–1 Bulgaria (t.p.)",
+   "first_team": "México",
+   "keepers": {
+    "Bulgaria": "Borislav Mihaylov",
+    "México": "Jorge Campos"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Bulgaria": [
+     {
+      "taker": "Krasimir Balakov",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Boncho Genchev",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Daniel Borimirov",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Yordan Letchkov",
+      "outcome": "goal"
+     }
+    ],
+    "México": [
+     {
+      "taker": "Alberto García Aspe",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Marcelino Bernal",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Jorge Rodríguez",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Claudio Suárez",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc1994:cuarto:rou-swe",
+   "competition": "Mundial 1994",
+   "season": "1994",
+   "stage": "Cuartos de final",
+   "local_date": "1994-07-10",
+   "home": "Rumanía",
+   "away": "Suecia",
+   "score_aet": "2-2",
+   "match_label": "Rumanía 2–2 Suecia (t.p.)",
+   "first_team": "Suecia",
+   "keepers": {
+    "Suecia": "Thomas Ravelli",
+    "Rumanía": "Florin Prunea"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Suecia": [
+     {
+      "taker": "Håkan Mild",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Kennet Andersson",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Tomas Brolin",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Klas Ingesson",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Roland Nilsson",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Henrik Larsson",
+      "outcome": "goal"
+     }
+    ],
+    "Rumanía": [
+     {
+      "taker": "Florin Răducioiu",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Gheorghe Hagi",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ioan Lupescu",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Dan Petrescu",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Ilie Dumitrescu",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Miodrag Belodedici",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc1994:final:bra-ita",
+   "competition": "Mundial 1994",
+   "season": "1994",
+   "stage": "Final",
+   "local_date": "1994-07-17",
+   "home": "Brasil",
+   "away": "Italia",
+   "score_aet": "0-0",
+   "match_label": "Brasil 0–0 Italia (t.p.)",
+   "first_team": "Italia",
+   "keepers": {
+    "Brasil": "Cláudio Taffarel",
+    "Italia": "Gianluca Pagliuca"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Brasil": [
+     {
+      "taker": "Márcio Santos",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Romário",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Branco",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Dunga",
+      "outcome": "goal"
+     }
+    ],
+    "Italia": [
+     {
+      "taker": "Franco Baresi",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Demetrio Albertini",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Alberigo Evani",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Daniele Massaro",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Roberto Baggio",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc1998:octavo:arg-eng",
+   "competition": "Mundial 1998",
+   "season": "1998",
+   "stage": "Octavos de final",
+   "local_date": "1998-06-30",
+   "home": "Argentina",
+   "away": "Inglaterra",
+   "score_aet": "2-2",
+   "match_label": "Argentina 2–2 Inglaterra (t.p.)",
+   "first_team": "Argentina",
+   "keepers": {
+    "Argentina": "Carlos Roa",
+    "Inglaterra": "David Seaman"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Argentina": [
+     {
+      "taker": "Sergio Berti",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Hernán Crespo",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Juan Sebastián Verón",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Marcelo Gallardo",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Roberto Ayala",
+      "outcome": "goal"
+     }
+    ],
+    "Inglaterra": [
+     {
+      "taker": "Alan Shearer",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Paul Ince",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Paul Merson",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Michael Owen",
+      "outcome": "goal"
+     },
+     {
+      "taker": "David Batty",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc1998:cuarto:ita-fra",
+   "competition": "Mundial 1998",
+   "season": "1998",
+   "stage": "Cuartos de final",
+   "local_date": "1998-07-03",
+   "home": "Italia",
+   "away": "Francia",
+   "score_aet": "0-0",
+   "match_label": "Italia 0–0 Francia (t.p.)",
+   "first_team": "Francia",
+   "keepers": {
+    "Francia": "Fabien Barthez",
+    "Italia": "Gianluca Pagliuca"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Francia": [
+     {
+      "taker": "Zinedine Zidane",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Bixente Lizarazu",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "David Trezeguet",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Thierry Henry",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Laurent Blanc",
+      "outcome": "goal"
+     }
+    ],
+    "Italia": [
+     {
+      "taker": "Roberto Baggio",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Demetrio Albertini",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Alessandro Costacurta",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Christian Vieri",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Luigi Di Biagio",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc1998:semifi:bra-ned",
+   "competition": "Mundial 1998",
+   "season": "1998",
+   "stage": "Semifinales",
+   "local_date": "1998-07-07",
+   "home": "Brasil",
+   "away": "Países Bajos",
+   "score_aet": "1-1",
+   "match_label": "Brasil 1–1 Países Bajos (t.p.)",
+   "first_team": "Brasil",
+   "keepers": {
+    "Brasil": "Cláudio Taffarel",
+    "Países Bajos": "Edwin van der Sar"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Brasil": [
+     {
+      "taker": "Ronaldo",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Rivaldo",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Emerson",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Dunga",
+      "outcome": "goal"
+     }
+    ],
+    "Países Bajos": [
+     {
+      "taker": "Frank de Boer",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Dennis Bergkamp",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Phillip Cocu",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Ronald de Boer",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc2002:octavo:spa-irl",
+   "competition": "Mundial 2002",
+   "season": "2002",
+   "stage": "Octavos de final",
+   "local_date": "2002-06-16",
+   "home": "España",
+   "away": "Irlanda",
+   "score_aet": "1-1",
+   "match_label": "España 1–1 Irlanda (t.p.)",
+   "first_team": "Irlanda",
+   "keepers": {
+    "España": "Iker Casillas",
+    "Irlanda": "Shay Given"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "España": [
+     {
+      "taker": "Fernando Hierro",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Rubén Baraja",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Juanfran",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Juan Carlos Valerón",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Gaizka Mendieta",
+      "outcome": "goal"
+     }
+    ],
+    "Irlanda": [
+     {
+      "taker": "Robbie Keane",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Matt Holland",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "David Connolly",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Kevin Kilbane",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Steve Finnan",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc2002:cuarto:spa-kor",
+   "competition": "Mundial 2002",
+   "season": "2002",
+   "stage": "Cuartos de final",
+   "local_date": "2002-06-22",
+   "home": "España",
+   "away": "Corea del Sur",
+   "score_aet": "0-0",
+   "match_label": "España 0–0 Corea del Sur (t.p.)",
+   "first_team": "Corea del Sur",
+   "keepers": {
+    "Corea del Sur": "Lee Woon-jae",
+    "España": "Iker Casillas"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Corea del Sur": [
+     {
+      "taker": "Hwang Sun-hong",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Park Ji-sung",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Seol Ki-hyeon",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ahn Jung-hwan",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Hong Myung-bo",
+      "outcome": "goal"
+     }
+    ],
+    "España": [
+     {
+      "taker": "Fernando Hierro",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Rubén Baraja",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Xavi",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Joaquín",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc2006:octavo:sui-ukr",
+   "competition": "Mundial 2006",
+   "season": "2006",
+   "stage": "Octavos de final",
+   "local_date": "2006-06-26",
+   "home": "Suiza",
+   "away": "Ucrania",
+   "score_aet": "0-0",
+   "match_label": "Suiza 0–0 Ucrania (t.p.)",
+   "first_team": "Ucrania",
+   "keepers": {
+    "Ucrania": "Oleksandr Shovkovskyi",
+    "Suiza": "Pascal Zuberbühler"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Ucrania": [
+     {
+      "taker": "Andriy Shevchenko",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Artem Milevskyi",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Serhii Rebrov",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Oleh Husyev",
+      "outcome": "goal"
+     }
+    ],
+    "Suiza": [
+     {
+      "taker": "Marco Streller",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Tranquillo Barnetta",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Ricardo Cabanas",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc2006:cuarto:ger-arg",
+   "competition": "Mundial 2006",
+   "season": "2006",
+   "stage": "Cuartos de final",
+   "local_date": "2006-06-30",
+   "home": "Alemania",
+   "away": "Argentina",
+   "score_aet": "1-1",
+   "match_label": "Alemania 1–1 Argentina (t.p.)",
+   "first_team": "Alemania",
+   "keepers": {
+    "Alemania": "Jens Lehmann",
+    "Argentina": "Leo Franco"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Alemania": [
+     {
+      "taker": "Oliver Neuville",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Michael Ballack",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Lukas Podolski",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Tim Borowski",
+      "outcome": "goal"
+     }
+    ],
+    "Argentina": [
+     {
+      "taker": "Julio Ricardo Cruz",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Roberto Ayala",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Maxi Rodríguez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Esteban Cambiasso",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc2006:cuarto:eng-por",
+   "competition": "Mundial 2006",
+   "season": "2006",
+   "stage": "Cuartos de final",
+   "local_date": "2006-07-01",
+   "home": "Inglaterra",
+   "away": "Portugal",
+   "score_aet": "0-0",
+   "match_label": "Inglaterra 0–0 Portugal (t.p.)",
+   "first_team": "Portugal",
+   "keepers": {
+    "Portugal": "Ricardo",
+    "Inglaterra": "Paul Robinson"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Portugal": [
+     {
+      "taker": "Simão Sabrosa",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Hugo Viana",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Petit",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Hélder Postiga",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Cristiano Ronaldo",
+      "outcome": "goal"
+     }
+    ],
+    "Inglaterra": [
+     {
+      "taker": "Frank Lampard",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Owen Hargreaves",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Steven Gerrard",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Jamie Carragher",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc2006:final:ita-fra",
+   "competition": "Mundial 2006",
+   "season": "2006",
+   "stage": "Final",
+   "local_date": "2006-07-09",
+   "home": "Italia",
+   "away": "Francia",
+   "score_aet": "1-1",
+   "match_label": "Italia 1–1 Francia (t.p.)",
+   "first_team": "Italia",
+   "keepers": {
+    "Italia": "Gianluigi Buffon",
+    "Francia": "Fabien Barthez"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Italia": [
+     {
+      "taker": "Andrea Pirlo",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Marco Materazzi",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Daniele De Rossi",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Alessandro Del Piero",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Fabio Grosso",
+      "outcome": "goal"
+     }
+    ],
+    "Francia": [
+     {
+      "taker": "Sylvain Wiltord",
+      "outcome": "goal"
+     },
+     {
+      "taker": "David Trezeguet",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Eric Abidal",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Willy Sagnol",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc2010:octavo:par-jpn",
+   "competition": "Mundial 2010",
+   "season": "2010",
+   "stage": "Octavos de final",
+   "local_date": "2010-06-29",
+   "home": "Paraguay",
+   "away": "Japón",
+   "score_aet": "0-0",
+   "match_label": "Paraguay 0–0 Japón (t.p.)",
+   "first_team": "Paraguay",
+   "keepers": {
+    "Paraguay": "Justo Villar",
+    "Japón": "Eiji Kawashima"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Paraguay": [
+     {
+      "taker": "Édgar Barreto",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Lucas Barrios",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Cristian Riveros",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Nelson Valdez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Óscar Cardozo",
+      "outcome": "goal"
+     }
+    ],
+    "Japón": [
+     {
+      "taker": "Yasuhito Endō",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Makoto Hasebe",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Yūichi Komano",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Keisuke Honda",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc2010:cuarto:uru-gha",
+   "competition": "Mundial 2010",
+   "season": "2010",
+   "stage": "Cuartos de final",
+   "local_date": "2010-07-02",
+   "home": "Uruguay",
+   "away": "Ghana",
+   "score_aet": "1-1",
+   "match_label": "Uruguay 1–1 Ghana (t.p.)",
+   "first_team": "Uruguay",
+   "keepers": {
+    "Uruguay": "Fernando Muslera",
+    "Ghana": "Richard Kingson"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Uruguay": [
+     {
+      "taker": "Diego Forlán",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Mauricio Victorino",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Andrés Scotti",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Maxi Pereira",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Sebastián Abreu",
+      "outcome": "goal"
+     }
+    ],
+    "Ghana": [
+     {
+      "taker": "Asamoah Gyan",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Stephen Appiah",
+      "outcome": "goal"
+     },
+     {
+      "taker": "John Mensah",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Dominic Adiyiah",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc2014:octavo:bra-chi",
+   "competition": "Mundial 2014",
+   "season": "2014",
+   "stage": "Octavos de final",
+   "local_date": "2014-06-28",
+   "home": "Brasil",
+   "away": "Chile",
+   "score_aet": "1-1",
+   "match_label": "Brasil 1–1 Chile (t.p.)",
+   "first_team": "Brasil",
+   "keepers": {
+    "Brasil": "Júlio César",
+    "Chile": "Claudio Bravo"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Brasil": [
+     {
+      "taker": "David Luiz",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Willian",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Marcelo",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Hulk",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Neymar",
+      "outcome": "goal"
+     }
+    ],
+    "Chile": [
+     {
+      "taker": "Mauricio Pinilla",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Alexis Sánchez",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Charles Aránguiz",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Marcelo Díaz",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Gonzalo Jara",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc2014:octavo:crc-gre",
+   "competition": "Mundial 2014",
+   "season": "2014",
+   "stage": "Octavos de final",
+   "local_date": "2014-06-29",
+   "home": "Costa Rica",
+   "away": "Grecia",
+   "score_aet": "1-1",
+   "match_label": "Costa Rica 1–1 Grecia (t.p.)",
+   "first_team": "Costa Rica",
+   "keepers": {
+    "Costa Rica": "Keylor Navas",
+    "Grecia": "Orestis Karnezis"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Costa Rica": [
+     {
+      "taker": "Celso Borges",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Bryan Ruiz",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Giancarlo González",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Joel Campbell",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Michael Umaña",
+      "outcome": "goal"
+     }
+    ],
+    "Grecia": [
+     {
+      "taker": "Kostas Mitroglou",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Lazaros Christodoulopoulos",
+      "outcome": "goal"
+     },
+     {
+      "taker": "José Holebas",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Theofanis Gekas",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc2014:cuarto:ned-crc",
+   "competition": "Mundial 2014",
+   "season": "2014",
+   "stage": "Cuartos de final",
+   "local_date": "2014-07-05",
+   "home": "Países Bajos",
+   "away": "Costa Rica",
+   "score_aet": "0-0",
+   "match_label": "Países Bajos 0–0 Costa Rica (t.p.)",
+   "first_team": "Costa Rica",
+   "keepers": {
+    "Países Bajos": "Tim Krul",
+    "Costa Rica": "Keylor Navas"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Países Bajos": [
+     {
+      "taker": "Robin van Persie",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Arjen Robben",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Wesley Sneijder",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Dirk Kuyt",
+      "outcome": "goal"
+     }
+    ],
+    "Costa Rica": [
+     {
+      "taker": "Celso Borges",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Bryan Ruiz",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Giancarlo González",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Christian Bolaños",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Michael Umaña",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc2014:semifi:ned-arg",
+   "competition": "Mundial 2014",
+   "season": "2014",
+   "stage": "Semifinales",
+   "local_date": "2014-07-09",
+   "home": "Países Bajos",
+   "away": "Argentina",
+   "score_aet": "0-0",
+   "match_label": "Países Bajos 0–0 Argentina (t.p.)",
+   "first_team": "Países Bajos",
+   "keepers": {
+    "Argentina": "Sergio Romero",
+    "Países Bajos": "Jasper Cillessen"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Argentina": [
+     {
+      "taker": "Lionel Messi",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ezequiel Garay",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Sergio Agüero",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Maxi Rodríguez",
+      "outcome": "goal"
+     }
+    ],
+    "Países Bajos": [
+     {
+      "taker": "Ron Vlaar",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Arjen Robben",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Wesley Sneijder",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Dirk Kuyt",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc2026:diecis:ger-par",
+   "competition": "Mundial 2026",
+   "season": "2026",
+   "stage": "Dieciseisavos de final",
+   "local_date": "2026-06-29",
+   "home": "Alemania",
+   "away": "Paraguay",
+   "score_aet": "1-1",
+   "match_label": "Alemania 1–1 Paraguay (t.p.)",
+   "first_team": "Alemania",
+   "keepers": {
+    "Paraguay": "Orlando Gill",
+    "Alemania": "Manuel Neuer"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Paraguay": [
+     {
+      "taker": "Maurício",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Gustavo Gómez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Matías Galarza",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Antonio Sanabria",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Fabián Balbuena",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "José Canale",
+      "outcome": "goal"
+     }
+    ],
+    "Alemania": [
+     {
+      "taker": "Kai Havertz",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Joshua Kimmich",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Jamal Musiala",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Nick Woltemade",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Nadiem Amiri",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Jonathan Tah",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc2026:diecis:ned-mar",
+   "competition": "Mundial 2026",
+   "season": "2026",
+   "stage": "Dieciseisavos de final",
+   "local_date": "2026-06-29",
+   "home": "Países Bajos",
+   "away": "Marruecos",
+   "score_aet": "1-1",
+   "match_label": "Países Bajos 1–1 Marruecos (t.p.)",
+   "first_team": "Países Bajos",
+   "keepers": {
+    "Marruecos": "Yassine Bounou",
+    "Países Bajos": "Bart Verbruggen"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Marruecos": [
+     {
+      "taker": "Neil El Aynaoui",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Soufiane Rahimi",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Chemsdine Talbi",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Achraf Hakimi",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Ismael Saibari",
+      "outcome": "goal"
+     }
+    ],
+    "Países Bajos": [
+     {
+      "taker": "Teun Koopmeiners",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Justin Kluivert",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Wout Weghorst",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Quinten Timber",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Crysencio Summerville",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc2026:diecis:aus-egy",
+   "competition": "Mundial 2026",
+   "season": "2026",
+   "stage": "Dieciseisavos de final",
+   "local_date": "2026-07-03",
+   "home": "Australia",
+   "away": "Egipto",
+   "score_aet": "1-1",
+   "match_label": "Australia 1–1 Egipto (t.p.)",
+   "first_team": "Australia",
+   "keepers": {
+    "Egipto": "Mostafa Shobeir",
+    "Australia": "Mathew Ryan"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Egipto": [
+     {
+      "taker": "Mahmoud Saber",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ramy Rabia",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Mohamed Salah",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Hossam Abdelmaguid",
+      "outcome": "goal"
+     }
+    ],
+    "Australia": [
+     {
+      "taker": "Harry Souttar",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Jackson Irvine",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Awer Mabil",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Lucas Herrington",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wc2026:octavo:sui-col",
+   "competition": "Mundial 2026",
+   "season": "2026",
+   "stage": "Octavos de final",
+   "local_date": "2026-07-07",
+   "home": "Suiza",
+   "away": "Colombia",
+   "score_aet": "0-0",
+   "match_label": "Suiza 0–0 Colombia (t.p.)",
+   "first_team": "Colombia",
+   "keepers": {
+    "Suiza": "Gregor Kobel",
+    "Colombia": "Camilo Vargas"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_World_Cup_penalty_shoot-outs&oldid=1365176818",
+   "kicks_by_team": {
+    "Suiza": [
+     {
+      "taker": "Granit Xhaka",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Zeki Amdouni",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Manuel Akanji",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Cedric Itten",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Rubén Vargas",
+      "outcome": "goal"
+     }
+    ],
+    "Colombia": [
+     {
+      "taker": "Juan Fernando Quintero",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Davinson Sánchez",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Jaminton Campaz",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Cucho Hernández",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Luis Díaz",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "euro1976:final:tch-frg",
+   "competition": "UEFA Euro 1976",
+   "season": "1976",
+   "stage": "Final",
+   "local_date": "1976-06-20",
+   "home": "Checoslovaquia",
+   "away": "Alemania Occidental",
+   "score_aet": "2-2",
+   "match_label": "Checoslovaquia 2–2 Alemania Occidental (t.p.)",
+   "first_team": "Checoslovaquia",
+   "keepers": {
+    "Checoslovaquia": "Ivo Viktor",
+    "Alemania Occidental": "Sepp Maier"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_UEFA_European_Championship_penalty_shoot-outs&oldid=1376891703",
+   "kicks_by_team": {
+    "Checoslovaquia": [
+     {
+      "taker": "Marián Masný",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Zdeněk Nehoda",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Anton Ondruš",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ladislav Jurkemik",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Antonín Panenka",
+      "outcome": "goal"
+     }
+    ],
+    "Alemania Occidental": [
+     {
+      "taker": "Rainer Bonhof",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Heinz Flohe",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Hannes Bongartz",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Uli Hoeneß",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "euro1980:tercer:tch-ita",
+   "competition": "UEFA Euro 1980",
+   "season": "1980",
+   "stage": "Tercer puesto",
+   "local_date": "1980-06-21",
+   "home": "Checoslovaquia",
+   "away": "Italia",
+   "score_aet": "1-1",
+   "match_label": "Checoslovaquia 1–1 Italia (t.p.)",
+   "first_team": "Italia",
+   "keepers": {
+    "Checoslovaquia": "Jaroslav Netolička",
+    "Italia": "Dino Zoff"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_UEFA_European_Championship_penalty_shoot-outs&oldid=1376891703",
+   "kicks_by_team": {
+    "Checoslovaquia": [
+     {
+      "taker": "Marián Masný",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Zdeněk Nehoda",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Anton Ondruš",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ladislav Jurkemik",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Antonín Panenka",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Koloman Gögh",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Miroslav Gajdůšek",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ján Kozák",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Jozef Barmoš",
+      "outcome": "goal"
+     }
+    ],
+    "Italia": [
+     {
+      "taker": "Franco Causio",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Alessandro Altobelli",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Giuseppe Baresi",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Antonio Cabrini",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Romeo Benetti",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Francesco Graziani",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Gaetano Scirea",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Marco Tardelli",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Fulvio Collovati",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "euro1984:semifi:den-esp",
+   "competition": "UEFA Euro 1984",
+   "season": "1984",
+   "stage": "Semifinales",
+   "local_date": "1984-06-24",
+   "home": "Dinamarca",
+   "away": "España",
+   "score_aet": "1-1",
+   "match_label": "Dinamarca 1–1 España (t.p.)",
+   "first_team": "Dinamarca",
+   "keepers": {
+    "España": "Luis Arconada",
+    "Dinamarca": "Ole Qvist"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_UEFA_European_Championship_penalty_shoot-outs&oldid=1376891703",
+   "kicks_by_team": {
+    "España": [
+     {
+      "taker": "Santillana",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Juan Antonio Señor",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Santiago Urquiaga",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Víctor Muñoz",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Manuel Sarabia",
+      "outcome": "goal"
+     }
+    ],
+    "Dinamarca": [
+     {
+      "taker": "Kenneth Brylle Larsen",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Jesper Olsen",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Michael Laudrup",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Søren Lerby",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Preben Elkjær",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "euro1992:semifi:ned-den",
+   "competition": "UEFA Euro 1992",
+   "season": "1992",
+   "stage": "Semifinales",
+   "local_date": "1992-06-22",
+   "home": "Países Bajos",
+   "away": "Dinamarca",
+   "score_aet": "2-2",
+   "match_label": "Países Bajos 2–2 Dinamarca (t.p.)",
+   "first_team": "Países Bajos",
+   "keepers": {
+    "Dinamarca": "Peter Schmeichel",
+    "Países Bajos": "Hans van Breukelen"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_UEFA_European_Championship_penalty_shoot-outs&oldid=1376891703",
+   "kicks_by_team": {
+    "Dinamarca": [
+     {
+      "taker": "Henrik Larsen",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Flemming Povlsen",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Lars Elstrup",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Kim Vilfort",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Kim Christofte",
+      "outcome": "goal"
+     }
+    ],
+    "Países Bajos": [
+     {
+      "taker": "Ronald Koeman",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Marco van Basten",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Dennis Bergkamp",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Frank Rijkaard",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Rob Witschge",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "euro1996:cuarto:esp-eng",
+   "competition": "UEFA Euro 1996",
+   "season": "1996",
+   "stage": "Cuartos de final",
+   "local_date": "1996-06-22",
+   "home": "España",
+   "away": "Inglaterra",
+   "score_aet": "0-0",
+   "match_label": "España 0–0 Inglaterra (t.p.)",
+   "first_team": "Inglaterra",
+   "keepers": {
+    "Inglaterra": "David Seaman",
+    "España": "Andoni Zubizarreta"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_UEFA_European_Championship_penalty_shoot-outs&oldid=1376891703",
+   "kicks_by_team": {
+    "Inglaterra": [
+     {
+      "taker": "Alan Shearer",
+      "outcome": "goal"
+     },
+     {
+      "taker": "David Platt",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Stuart Pearce",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Paul Gascoigne",
+      "outcome": "goal"
+     }
+    ],
+    "España": [
+     {
+      "taker": "Fernando Hierro",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Guillermo Amor",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Alberto Belsué",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Miguel Ángel Nadal",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "euro1996:cuarto:fra-ned",
+   "competition": "UEFA Euro 1996",
+   "season": "1996",
+   "stage": "Cuartos de final",
+   "local_date": "1996-06-22",
+   "home": "Francia",
+   "away": "Países Bajos",
+   "score_aet": "0-0",
+   "match_label": "Francia 0–0 Países Bajos (t.p.)",
+   "first_team": "Países Bajos",
+   "keepers": {
+    "Francia": "Bernard Lama",
+    "Países Bajos": "Edwin van der Sar"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_UEFA_European_Championship_penalty_shoot-outs&oldid=1376891703",
+   "kicks_by_team": {
+    "Francia": [
+     {
+      "taker": "Zinedine Zidane",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Youri Djorkaeff",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Bixente Lizarazu",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Vincent Guérin",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Laurent Blanc",
+      "outcome": "goal"
+     }
+    ],
+    "Países Bajos": [
+     {
+      "taker": "Johan de Kock",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ronald de Boer",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Patrick Kluivert",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Clarence Seedorf",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Danny Blind",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "euro1996:semifi:fra-cze",
+   "competition": "UEFA Euro 1996",
+   "season": "1996",
+   "stage": "Semifinales",
+   "local_date": "1996-06-26",
+   "home": "Francia",
+   "away": "Chequia",
+   "score_aet": "0-0",
+   "match_label": "Francia 0–0 Chequia (t.p.)",
+   "first_team": "Francia",
+   "keepers": {
+    "Chequia": "Petr Kouba",
+    "Francia": "Bernard Lama"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_UEFA_European_Championship_penalty_shoot-outs&oldid=1376891703",
+   "kicks_by_team": {
+    "Chequia": [
+     {
+      "taker": "Luboš Kubík",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Pavel Nedvěd",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Patrik Berger",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Karel Poborský",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Karel Rada",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Miroslav Kadlec",
+      "outcome": "goal"
+     }
+    ],
+    "Francia": [
+     {
+      "taker": "Zinedine Zidane",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Youri Djorkaeff",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Bixente Lizarazu",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Vincent Guérin",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Laurent Blanc",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Reynald Pedros",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "euro1996:semifi:ger-eng",
+   "competition": "UEFA Euro 1996",
+   "season": "1996",
+   "stage": "Semifinales",
+   "local_date": "1996-06-26",
+   "home": "Alemania",
+   "away": "Inglaterra",
+   "score_aet": "1-1",
+   "match_label": "Alemania 1–1 Inglaterra (t.p.)",
+   "first_team": "Inglaterra",
+   "keepers": {
+    "Alemania": "Andreas Köpke",
+    "Inglaterra": "David Seaman"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_UEFA_European_Championship_penalty_shoot-outs&oldid=1376891703",
+   "kicks_by_team": {
+    "Alemania": [
+     {
+      "taker": "Thomas Häßler",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Thomas Strunz",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Stefan Reuter",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Christian Ziege",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Stefan Kuntz",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Andreas Möller",
+      "outcome": "goal"
+     }
+    ],
+    "Inglaterra": [
+     {
+      "taker": "Alan Shearer",
+      "outcome": "goal"
+     },
+     {
+      "taker": "David Platt",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Stuart Pearce",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Paul Gascoigne",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Teddy Sheringham",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Gareth Southgate",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "euro2000:semifi:ita-ned",
+   "competition": "UEFA Euro 2000",
+   "season": "2000",
+   "stage": "Semifinales",
+   "local_date": "2000-06-29",
+   "home": "Italia",
+   "away": "Países Bajos",
+   "score_aet": "0-0",
+   "match_label": "Italia 0–0 Países Bajos (t.p.)",
+   "first_team": "Italia",
+   "keepers": {
+    "Italia": "Francesco Toldo",
+    "Países Bajos": "Edwin van der Sar"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_UEFA_European_Championship_penalty_shoot-outs&oldid=1376891703",
+   "kicks_by_team": {
+    "Italia": [
+     {
+      "taker": "Luigi Di Biagio",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Gianluca Pessotto",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Francesco Totti",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Paolo Maldini",
+      "outcome": "not_scored"
+     }
+    ],
+    "Países Bajos": [
+     {
+      "taker": "Frank de Boer",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Jaap Stam",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Patrick Kluivert",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Paul Bosvelt",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "euro2004:cuarto:por-eng",
+   "competition": "UEFA Euro 2004",
+   "season": "2004",
+   "stage": "Cuartos de final",
+   "local_date": "2004-06-24",
+   "home": "Portugal",
+   "away": "Inglaterra",
+   "score_aet": "2-2",
+   "match_label": "Portugal 2–2 Inglaterra (t.p.)",
+   "first_team": "Inglaterra",
+   "keepers": {
+    "Portugal": "Ricardo",
+    "Inglaterra": "David James"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_UEFA_European_Championship_penalty_shoot-outs&oldid=1376891703",
+   "kicks_by_team": {
+    "Portugal": [
+     {
+      "taker": "Deco",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Simão Sabrosa",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Rui Costa",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Cristiano Ronaldo",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Maniche",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Hélder Postiga",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ricardo",
+      "outcome": "goal"
+     }
+    ],
+    "Inglaterra": [
+     {
+      "taker": "David Beckham",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Michael Owen",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Frank Lampard",
+      "outcome": "goal"
+     },
+     {
+      "taker": "John Terry",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Owen Hargreaves",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ashley Cole",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Darius Vassell",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "euro2004:cuarto:swe-ned",
+   "competition": "UEFA Euro 2004",
+   "season": "2004",
+   "stage": "Cuartos de final",
+   "local_date": "2004-06-26",
+   "home": "Suecia",
+   "away": "Países Bajos",
+   "score_aet": "0-0",
+   "match_label": "Suecia 0–0 Países Bajos (t.p.)",
+   "first_team": "Suecia",
+   "keepers": {
+    "Países Bajos": "Edwin van der Sar",
+    "Suecia": "Andreas Isaksson"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_UEFA_European_Championship_penalty_shoot-outs&oldid=1376891703",
+   "kicks_by_team": {
+    "Países Bajos": [
+     {
+      "taker": "Ruud van Nistelrooy",
+      "outcome": "goal"
+     },
+     {
+      "taker": "John Heitinga",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Michael Reiziger",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Phillip Cocu",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Roy Makaay",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Arjen Robben",
+      "outcome": "goal"
+     }
+    ],
+    "Suecia": [
+     {
+      "taker": "Kim Källström",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Henrik Larsson",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Zlatan Ibrahimović",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Freddie Ljungberg",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Christian Wilhelmsson",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Olof Mellberg",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "euro2008:cuarto:cro-tur",
+   "competition": "UEFA Euro 2008",
+   "season": "2008",
+   "stage": "Cuartos de final",
+   "local_date": "2008-06-20",
+   "home": "Croacia",
+   "away": "Turquía",
+   "score_aet": "1-1",
+   "match_label": "Croacia 1–1 Turquía (t.p.)",
+   "first_team": "Croacia",
+   "keepers": {
+    "Turquía": "Rüştü Reçber",
+    "Croacia": "Stipe Pletikosa"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_UEFA_European_Championship_penalty_shoot-outs&oldid=1376891703",
+   "kicks_by_team": {
+    "Turquía": [
+     {
+      "taker": "Arda Turan",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Semih Şentürk",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Hamit Altıntop",
+      "outcome": "goal"
+     }
+    ],
+    "Croacia": [
+     {
+      "taker": "Luka Modrić",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Darijo Srna",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ivan Rakitić",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Mladen Petrić",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "euro2008:cuarto:esp-ita",
+   "competition": "UEFA Euro 2008",
+   "season": "2008",
+   "stage": "Cuartos de final",
+   "local_date": "2008-06-22",
+   "home": "España",
+   "away": "Italia",
+   "score_aet": "0-0",
+   "match_label": "España 0–0 Italia (t.p.)",
+   "first_team": "España",
+   "keepers": {
+    "España": "Iker Casillas",
+    "Italia": "Gianluigi Buffon"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_UEFA_European_Championship_penalty_shoot-outs&oldid=1376891703",
+   "kicks_by_team": {
+    "España": [
+     {
+      "taker": "David Villa",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Santi Cazorla",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Marcos Senna",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Dani Güiza",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Cesc Fàbregas",
+      "outcome": "goal"
+     }
+    ],
+    "Italia": [
+     {
+      "taker": "Fabio Grosso",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Daniele De Rossi",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Mauro Camoranesi",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Antonio Di Natale",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "euro2012:cuarto:eng-ita",
+   "competition": "UEFA Euro 2012",
+   "season": "2012",
+   "stage": "Cuartos de final",
+   "local_date": "2012-06-24",
+   "home": "Inglaterra",
+   "away": "Italia",
+   "score_aet": "0-0",
+   "match_label": "Inglaterra 0–0 Italia (t.p.)",
+   "first_team": "Italia",
+   "keepers": {
+    "Italia": "Gianluigi Buffon",
+    "Inglaterra": "Joe Hart"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_UEFA_European_Championship_penalty_shoot-outs&oldid=1376891703",
+   "kicks_by_team": {
+    "Italia": [
+     {
+      "taker": "Mario Balotelli",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Riccardo Montolivo",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Andrea Pirlo",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Antonio Nocerino",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Alessandro Diamanti",
+      "outcome": "goal"
+     }
+    ],
+    "Inglaterra": [
+     {
+      "taker": "Steven Gerrard",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Wayne Rooney",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ashley Young",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Ashley Cole",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "euro2012:semifi:por-esp",
+   "competition": "UEFA Euro 2012",
+   "season": "2012",
+   "stage": "Semifinales",
+   "local_date": "2012-06-27",
+   "home": "Portugal",
+   "away": "España",
+   "score_aet": "0-0",
+   "match_label": "Portugal 0–0 España (t.p.)",
+   "first_team": "España",
+   "keepers": {
+    "España": "Iker Casillas",
+    "Portugal": "Rui Patrício"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_UEFA_European_Championship_penalty_shoot-outs&oldid=1376891703",
+   "kicks_by_team": {
+    "España": [
+     {
+      "taker": "Xabi Alonso",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Andrés Iniesta",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Gerard Piqué",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Sergio Ramos",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Cesc Fàbregas",
+      "outcome": "goal"
+     }
+    ],
+    "Portugal": [
+     {
+      "taker": "João Moutinho",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Pepe",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Nani",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Bruno Alves",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wwc1995:cuarto:swe-chn",
+   "competition": "Mundial femenino 1995",
+   "season": "1995",
+   "stage": "Cuartos de final",
+   "local_date": "1995-06-13",
+   "home": "Suecia",
+   "away": "China",
+   "score_aet": "1-1",
+   "match_label": "Suecia 1–1 China (t.p.)",
+   "first_team": "China",
+   "keepers": {
+    "China": "Gao Hong",
+    "Suecia": "Elisabeth Leidinge"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_Women%27s_World_Cup_penalty_shoot-outs&oldid=1390982227",
+   "kicks_by_team": {
+    "China": [
+     {
+      "taker": "Sun Wen",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Xie Huilin",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Chen Yufeng",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Shui Qingxia",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Liu Ailing",
+      "outcome": "not_scored"
+     }
+    ],
+    "Suecia": [
+     {
+      "taker": "Malin Andersson",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Lena Videkull",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Anna Pohjanen",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Pia Sundhage",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Annika Nessvold",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wwc1999:tercer:bra-nor",
+   "competition": "Mundial femenino 1999",
+   "season": "1999",
+   "stage": "Tercer puesto",
+   "local_date": "1999-07-10",
+   "home": "Brasil",
+   "away": "Noruega",
+   "score_aet": "0-0",
+   "match_label": "Brasil 0–0 Noruega (t.p.)",
+   "first_team": "Noruega",
+   "keepers": {
+    "Brasil": "Maravilha",
+    "Noruega": "Bente Nordby"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_Women%27s_World_Cup_penalty_shoot-outs&oldid=1390982227",
+   "kicks_by_team": {
+    "Brasil": [
+     {
+      "taker": "Pretinha",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Cidinha",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Kátia",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Maycon",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Nenê",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Formiga",
+      "outcome": "goal"
+     }
+    ],
+    "Noruega": [
+     {
+      "taker": "Hege Riise",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Marianne Pettersen",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Silje Jørgensen",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Brit Sandaune",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Solveig Gulbrandsen",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ann Kristin Aarønes",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wwc1999:final:usa-chn",
+   "competition": "Mundial femenino 1999",
+   "season": "1999",
+   "stage": "Final",
+   "local_date": "1999-07-10",
+   "home": "Estados Unidos",
+   "away": "China",
+   "score_aet": "0-0",
+   "match_label": "Estados Unidos 0–0 China (t.p.)",
+   "first_team": "China",
+   "keepers": {
+    "Estados Unidos": "Briana Scurry",
+    "China": "Gao Hong"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_Women%27s_World_Cup_penalty_shoot-outs&oldid=1390982227",
+   "kicks_by_team": {
+    "Estados Unidos": [
+     {
+      "taker": "Carla Overbeck",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Joy Fawcett",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Kristine Lilly",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Mia Hamm",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Brandi Chastain",
+      "outcome": "goal"
+     }
+    ],
+    "China": [
+     {
+      "taker": "Xie Huilin",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Qiu Haiyan",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Liu Ying",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Zhang Ouying",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Sun Wen",
+      "outcome": "goal"
+     }
+    ]
+   },
+   "note": "La tabla fuente indica 2015-06-14; la final se jugó el 10/07/1999."
+  },
+  {
+   "shootout_id": "wwc2011:cuarto:eng-fra",
+   "competition": "Mundial femenino 2011",
+   "season": "2011",
+   "stage": "Cuartos de final",
+   "local_date": "2011-07-09",
+   "home": "Inglaterra",
+   "away": "Francia",
+   "score_aet": "1-1",
+   "match_label": "Inglaterra 1–1 Francia (t.p.)",
+   "first_team": "Francia",
+   "keepers": {
+    "Francia": "Céline Deville",
+    "Inglaterra": "Karen Bardsley"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_Women%27s_World_Cup_penalty_shoot-outs&oldid=1390982227",
+   "kicks_by_team": {
+    "Francia": [
+     {
+      "taker": "Camille Abily",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Élise Bussaglia",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Gaëtane Thiney",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Sonia Bompastor",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Eugénie Le Sommer",
+      "outcome": "goal"
+     }
+    ],
+    "Inglaterra": [
+     {
+      "taker": "Kelly Smith",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Karen Carney",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Casey Stoney",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Claire Rafferty",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Faye White",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wwc2011:cuarto:bra-usa",
+   "competition": "Mundial femenino 2011",
+   "season": "2011",
+   "stage": "Cuartos de final",
+   "local_date": "2011-07-10",
+   "home": "Brasil",
+   "away": "Estados Unidos",
+   "score_aet": "2-2",
+   "match_label": "Brasil 2–2 Estados Unidos (t.p.)",
+   "first_team": "Estados Unidos",
+   "keepers": {
+    "Estados Unidos": "Hope Solo",
+    "Brasil": "Andréia Suntaque"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_Women%27s_World_Cup_penalty_shoot-outs&oldid=1390982227",
+   "kicks_by_team": {
+    "Estados Unidos": [
+     {
+      "taker": "Shannon Boxx",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Carli Lloyd",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Abby Wambach",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Megan Rapinoe",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ali Krieger",
+      "outcome": "goal"
+     }
+    ],
+    "Brasil": [
+     {
+      "taker": "Cristiane",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Marta",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Daiane Rodrigues",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Francielle",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wwc2011:final:jpn-usa",
+   "competition": "Mundial femenino 2011",
+   "season": "2011",
+   "stage": "Final",
+   "local_date": "2011-07-17",
+   "home": "Japón",
+   "away": "Estados Unidos",
+   "score_aet": "2-2",
+   "match_label": "Japón 2–2 Estados Unidos (t.p.)",
+   "first_team": "Estados Unidos",
+   "keepers": {
+    "Japón": "Ayumi Kaihori",
+    "Estados Unidos": "Hope Solo"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_Women%27s_World_Cup_penalty_shoot-outs&oldid=1390982227",
+   "kicks_by_team": {
+    "Japón": [
+     {
+      "taker": "Aya Miyama",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Yūki Nagasato",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Mizuho Sakaguchi",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Saki Kumagai",
+      "outcome": "goal"
+     }
+    ],
+    "Estados Unidos": [
+     {
+      "taker": "Shannon Boxx",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Carli Lloyd",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Tobin Heath",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Abby Wambach",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wwc2015:cuarto:ger-fra",
+   "competition": "Mundial femenino 2015",
+   "season": "2015",
+   "stage": "Cuartos de final",
+   "local_date": "2015-06-26",
+   "home": "Alemania",
+   "away": "Francia",
+   "score_aet": "1-1",
+   "match_label": "Alemania 1–1 Francia (t.p.)",
+   "first_team": "Alemania",
+   "keepers": {
+    "Alemania": "Nadine Angerer",
+    "Francia": "Sarah Bouhaddi"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_Women%27s_World_Cup_penalty_shoot-outs&oldid=1390982227",
+   "kicks_by_team": {
+    "Alemania": [
+     {
+      "taker": "Melanie Behringer",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Simone Laudehr",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Babett Peter",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Dzsenifer Marozsán",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Célia Šašić",
+      "outcome": "goal"
+     }
+    ],
+    "Francia": [
+     {
+      "taker": "Gaëtane Thiney",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Camille Abily",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Louisa Nécib",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Wendie Renard",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Claire Lavogez",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wwc2019:octavo:nor-aus",
+   "competition": "Mundial femenino 2019",
+   "season": "2019",
+   "stage": "Octavos de final",
+   "local_date": "2019-06-22",
+   "home": "Noruega",
+   "away": "Australia",
+   "score_aet": "1-1",
+   "match_label": "Noruega 1–1 Australia (t.p.)",
+   "first_team": "Noruega",
+   "keepers": {
+    "Noruega": "Ingrid Hjelmseth",
+    "Australia": "Lydia Williams"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_Women%27s_World_Cup_penalty_shoot-outs&oldid=1390982227",
+   "kicks_by_team": {
+    "Noruega": [
+     {
+      "taker": "Caroline Graham Hansen",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Guro Reiten",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Maren Mjelde",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ingrid Syrstad Engen",
+      "outcome": "goal"
+     }
+    ],
+    "Australia": [
+     {
+      "taker": "Sam Kerr",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Emily Gielnik",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Steph Catley",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wwc2023:octavo:swe-usa",
+   "competition": "Mundial femenino 2023",
+   "season": "2023",
+   "stage": "Octavos de final",
+   "local_date": "2023-08-06",
+   "home": "Suecia",
+   "away": "Estados Unidos",
+   "score_aet": "0-0",
+   "match_label": "Suecia 0–0 Estados Unidos (t.p.)",
+   "first_team": "Estados Unidos",
+   "keepers": {
+    "Suecia": "Zećira Mušović",
+    "Estados Unidos": "Alyssa Naeher"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_Women%27s_World_Cup_penalty_shoot-outs&oldid=1390982227",
+   "kicks_by_team": {
+    "Suecia": [
+     {
+      "taker": "Fridolina Rolfö",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Elin Rubensson",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Nathalie Björn",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Rebecka Blomqvist",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Hanna Bennison",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Magdalena Eriksson",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Lina Hurtig",
+      "outcome": "goal"
+     }
+    ],
+    "Estados Unidos": [
+     {
+      "taker": "Andi Sullivan",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Lindsey Horan",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Kristie Mewis",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Megan Rapinoe",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Sophia Smith",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Alyssa Naeher",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Kelley O'Hara",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wwc2023:octavo:eng-nga",
+   "competition": "Mundial femenino 2023",
+   "season": "2023",
+   "stage": "Octavos de final",
+   "local_date": "2023-08-07",
+   "home": "Inglaterra",
+   "away": "Nigeria",
+   "score_aet": "0-0",
+   "match_label": "Inglaterra 0–0 Nigeria (t.p.)",
+   "first_team": "Inglaterra",
+   "keepers": {
+    "Inglaterra": "Mary Earps",
+    "Nigeria": "Chiamaka Nnadozie"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_Women%27s_World_Cup_penalty_shoot-outs&oldid=1390982227",
+   "kicks_by_team": {
+    "Inglaterra": [
+     {
+      "taker": "Georgia Stanway",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Bethany England",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Rachel Daly",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Alex Greenwood",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Chloe Kelly",
+      "outcome": "goal"
+     }
+    ],
+    "Nigeria": [
+     {
+      "taker": "Desire Oparanozie",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Michelle Alozie",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Rasheedat Ajibade",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Christy Ucheibe",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "wwc2023:cuarto:aus-fra",
+   "competition": "Mundial femenino 2023",
+   "season": "2023",
+   "stage": "Cuartos de final",
+   "local_date": "2023-08-12",
+   "home": "Australia",
+   "away": "Francia",
+   "score_aet": "0-0",
+   "match_label": "Australia 0–0 Francia (t.p.)",
+   "first_team": "Francia",
+   "keepers": {
+    "Australia": "Mackenzie Arnold",
+    "Francia": "Solène Durand"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_FIFA_Women%27s_World_Cup_penalty_shoot-outs&oldid=1390982227",
+   "kicks_by_team": {
+    "Australia": [
+     {
+      "taker": "Caitlin Foord",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Steph Catley",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Sam Kerr",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Mary Fowler",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Mackenzie Arnold",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Katrina Gorry",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Tameka Yallop",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ellie Carpenter",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Clare Hunt",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Cortnee Vine",
+      "outcome": "goal"
+     }
+    ],
+    "Francia": [
+     {
+      "taker": "Selma Bacha",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Kadidiatou Diani",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Wendie Renard",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Eugénie Le Sommer",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ève Périsset",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Grace Geyoro",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Sakina Karchaoui",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Maëlle Lakrar",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Kenza Dali",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Vicki Bècho",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa1993:cuarto:col-uru",
+   "competition": "Copa América 1993",
+   "season": "1993",
+   "stage": "Cuartos de final",
+   "local_date": "1993-06-26",
+   "home": "Colombia",
+   "away": "Uruguay",
+   "score_aet": "1-1",
+   "match_label": "Colombia 1–1 Uruguay (t.p.)",
+   "first_team": "Colombia",
+   "keepers": {
+    "Colombia": "Óscar Córdoba",
+    "Uruguay": "Robert Siboldi"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Colombia": [
+     {
+      "taker": "Faustino Asprilla",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Alexis Mendoza",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Carlos Valderrama",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Wilson Pérez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Adolfo Valencia",
+      "outcome": "goal"
+     }
+    ],
+    "Uruguay": [
+     {
+      "taker": "Walter Pelletti",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Marcelo Saralegui",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Eber Moas",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Robert Siboldi",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa1993:cuarto:arg-bra",
+   "competition": "Copa América 1993",
+   "season": "1993",
+   "stage": "Cuartos de final",
+   "local_date": "1993-06-27",
+   "home": "Argentina",
+   "away": "Brasil",
+   "score_aet": "1-1",
+   "match_label": "Argentina 1–1 Brasil (t.p.)",
+   "first_team": "Brasil",
+   "keepers": {
+    "Argentina": "Sergio Goycochea",
+    "Brasil": "Zetti"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Argentina": [
+     {
+      "taker": "Néstor Gorosito",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Diego Simeone",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Leonardo Rodríguez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Alberto Acosta",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ramón Medina Bello",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Jorge Borelli",
+      "outcome": "goal"
+     }
+    ],
+    "Brasil": [
+     {
+      "taker": "Zinho",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Cafu",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Müller",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Roberto Carlos",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Luís Carlos Quintanilha",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Marco Antônio Boiadeiro",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa1993:semifi:arg-col",
+   "competition": "Copa América 1993",
+   "season": "1993",
+   "stage": "Semifinales",
+   "local_date": "1993-07-01",
+   "home": "Argentina",
+   "away": "Colombia",
+   "score_aet": "0-0",
+   "match_label": "Argentina 0–0 Colombia (t.p.)",
+   "first_team": "Colombia",
+   "keepers": {
+    "Argentina": "Sergio Goycochea",
+    "Colombia": "Óscar Córdoba"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Argentina": [
+     {
+      "taker": "Néstor Gorosito",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Gabriel Batistuta",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Diego Simeone",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Leonardo Rodríguez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Alberto Acosta",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Jorge Borelli",
+      "outcome": "goal"
+     }
+    ],
+    "Colombia": [
+     {
+      "taker": "Freddy Rincón",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Faustino Asprilla",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Alexis Mendoza",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Wilson Pérez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Carlos Valderrama",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Víctor Aristizábal",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa1995:cuarto:col-par",
+   "competition": "Copa América 1995",
+   "season": "1995",
+   "stage": "Cuartos de final",
+   "local_date": "1995-07-16",
+   "home": "Colombia",
+   "away": "Paraguay",
+   "score_aet": "1-1",
+   "match_label": "Colombia 1–1 Paraguay (t.p.)",
+   "first_team": "Colombia",
+   "keepers": {
+    "Colombia": "René Higuita",
+    "Paraguay": "Jorge Battaglia"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Colombia": [
+     {
+      "taker": "Freddy Rincón",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Alexis Mendoza",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Níver Arboleda",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Wílmer Cabrera",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Faustino Asprilla",
+      "outcome": "goal"
+     }
+    ],
+    "Paraguay": [
+     {
+      "taker": "Juan Ramón Jara",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Roberto Acuña",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Adriano Samaniego",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Edgar Denis",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Carlos Gamarra",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa1995:cuarto:usa-mex",
+   "competition": "Copa América 1995",
+   "season": "1995",
+   "stage": "Cuartos de final",
+   "local_date": "1995-07-17",
+   "home": "Estados Unidos",
+   "away": "México",
+   "score_aet": "0-0",
+   "match_label": "Estados Unidos 0–0 México (t.p.)",
+   "first_team": "Estados Unidos",
+   "keepers": {
+    "Estados Unidos": "Brad Friedel",
+    "México": "Jorge Campos"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Estados Unidos": [
+     {
+      "taker": "Eric Wynalda",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Joe-Max Moore",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Paul Caligiuri",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Frank Klopas",
+      "outcome": "goal"
+     }
+    ],
+    "México": [
+     {
+      "taker": "Luis García Postigo",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Carlos Hermosillo",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Alberto Coyote",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa1995:cuarto:bra-arg",
+   "competition": "Copa América 1995",
+   "season": "1995",
+   "stage": "Cuartos de final",
+   "local_date": "1995-07-17",
+   "home": "Brasil",
+   "away": "Argentina",
+   "score_aet": "2-2",
+   "match_label": "Brasil 2–2 Argentina (t.p.)",
+   "first_team": "Brasil",
+   "keepers": {
+    "Brasil": "Cláudio Taffarel",
+    "Argentina": "Hernán Cristante"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Brasil": [
+     {
+      "taker": "Roberto Carlos",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Túlio Maravilha",
+      "outcome": "goal"
+     },
+     {
+      "taker": "André Cruz",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Dunga",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Edmundo",
+      "outcome": "goal"
+     }
+    ],
+    "Argentina": [
+     {
+      "taker": "Hugo Pérez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Alberto Acosta",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Diego Simeone",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Néstor Fabbri",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa1995:final:uru-bra",
+   "competition": "Copa América 1995",
+   "season": "1995",
+   "stage": "Final",
+   "local_date": "1995-07-23",
+   "home": "Uruguay",
+   "away": "Brasil",
+   "score_aet": "1-1",
+   "match_label": "Uruguay 1–1 Brasil (t.p.)",
+   "first_team": "Uruguay",
+   "keepers": {
+    "Uruguay": "Fernando Álvez",
+    "Brasil": "Cláudio Taffarel"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Uruguay": [
+     {
+      "taker": "Enzo Francescoli",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Pablo Bengoechea",
+      "outcome": "goal"
+     },
+     {
+      "taker": "José Herrera",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Álvaro Gutiérrez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Sergio Daniel Martínez",
+      "outcome": "goal"
+     }
+    ],
+    "Brasil": [
+     {
+      "taker": "Roberto Carlos",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Zinho",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Túlio Maravilha",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Dunga",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa1997:cuarto:mex-ecu",
+   "competition": "Copa América 1997",
+   "season": "1997",
+   "stage": "Cuartos de final",
+   "local_date": "1997-06-22",
+   "home": "México",
+   "away": "Ecuador",
+   "score_aet": "1-1",
+   "match_label": "México 1–1 Ecuador (t.p.)",
+   "first_team": "Ecuador",
+   "keepers": {
+    "México": "Adolfo Ríos",
+    "Ecuador": "Oswaldo Ibarra"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "México": [
+     {
+      "taker": "Luis Hernández",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Claudio Suárez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Cuauhtémoc Blanco",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Paulo Chávez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Germán Villa",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Joel Sánchez",
+      "outcome": "goal"
+     }
+    ],
+    "Ecuador": [
+     {
+      "taker": "Alberto Montaño",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Luis Capurro",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Ulises de la Cruz",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Ariel Graziani",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ángel Fernández",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Hidrobo Rosero",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa1999:cuarto:mex-per",
+   "competition": "Copa América 1999",
+   "season": "1999",
+   "stage": "Cuartos de final",
+   "local_date": "1999-07-10",
+   "home": "México",
+   "away": "Perú",
+   "score_aet": "3-3",
+   "match_label": "México 3–3 Perú (t.p.)",
+   "first_team": "México",
+   "keepers": {
+    "México": "Jorge Campos",
+    "Perú": "Óscar Ibáñez"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "México": [
+     {
+      "taker": "Claudio Suárez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Isaac Terrazas",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Rafael García",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Miguel Zepeda",
+      "outcome": "goal"
+     }
+    ],
+    "Perú": [
+     {
+      "taker": "Nolberto Solano",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Jorge Soto",
+      "outcome": "goal"
+     },
+     {
+      "taker": "José Soto",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Juan Reynoso",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa1999:cuarto:uru-par",
+   "competition": "Copa América 1999",
+   "season": "1999",
+   "stage": "Cuartos de final",
+   "local_date": "1999-07-10",
+   "home": "Uruguay",
+   "away": "Paraguay",
+   "score_aet": "1-1",
+   "match_label": "Uruguay 1–1 Paraguay (t.p.)",
+   "first_team": "Uruguay",
+   "keepers": {
+    "Uruguay": "Fabián Carini",
+    "Paraguay": "Ricardo Tavarelli"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Uruguay": [
+     {
+      "taker": "Andrés Fleurquin",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Gianni Guigou",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Diego Alonso",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Marcelo Zalayeta",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Federico Magallanes",
+      "outcome": "goal"
+     }
+    ],
+    "Paraguay": [
+     {
+      "taker": "Roberto Acuña",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Carlos Gamarra",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Julio César Enciso",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Miguel Ángel Benítez",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa1999:semifi:uru-chi",
+   "competition": "Copa América 1999",
+   "season": "1999",
+   "stage": "Semifinales",
+   "local_date": "1999-07-13",
+   "home": "Uruguay",
+   "away": "Chile",
+   "score_aet": "1-1",
+   "match_label": "Uruguay 1–1 Chile (t.p.)",
+   "first_team": "Uruguay",
+   "keepers": {
+    "Uruguay": "Fabián Carini",
+    "Chile": "Marcelo Ramírez"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Uruguay": [
+     {
+      "taker": "Martín del Campo",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Gianni Guigou",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Diego Alonso",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Marcelo Zalayeta",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Federico Magallanes",
+      "outcome": "goal"
+     }
+    ],
+    "Chile": [
+     {
+      "taker": "Jorge Francisco Vargas",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Mauricio Aros",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "David Pizarro",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Pedro Reyes",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2001:tercer:hon-uru",
+   "competition": "Copa América 2001",
+   "season": "2001",
+   "stage": "Tercer puesto",
+   "local_date": "2001-07-28",
+   "home": "Honduras",
+   "away": "Uruguay",
+   "score_aet": "2-2",
+   "match_label": "Honduras 2–2 Uruguay (t.p.)",
+   "first_team": "Uruguay",
+   "keepers": {
+    "Honduras": "Henry Enamorado",
+    "Uruguay": "Adrián Berbia"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Honduras": [
+     {
+      "taker": "Reynaldo Pineda",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Saul Martínez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ricky Denis García",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ninrod Medina",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Júnior Izaguirre",
+      "outcome": "goal"
+     }
+    ],
+    "Uruguay": [
+     {
+      "taker": "Gonzalo Sorondo",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Carlos Eduardo Gutiérrez",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Julio Pablo Rodríguez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Rodrigo Lemos",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Rubén Olivera",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2004:semifi:bra-uru",
+   "competition": "Copa América 2004",
+   "season": "2004",
+   "stage": "Semifinales",
+   "local_date": "2004-07-21",
+   "home": "Brasil",
+   "away": "Uruguay",
+   "score_aet": "1-1",
+   "match_label": "Brasil 1–1 Uruguay (t.p.)",
+   "first_team": "Brasil",
+   "keepers": {
+    "Brasil": "Júlio César",
+    "Uruguay": "Sebastián Viera"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Brasil": [
+     {
+      "taker": "Luisão",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Luís Fabiano",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Adriano",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Renato",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Alex",
+      "outcome": "goal"
+     }
+    ],
+    "Uruguay": [
+     {
+      "taker": "Darío Silva",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Sebastián Viera",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Omar Pouso",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Vicente Sánchez",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2004:final:bra-arg",
+   "competition": "Copa América 2004",
+   "season": "2004",
+   "stage": "Final",
+   "local_date": "2004-07-25",
+   "home": "Brasil",
+   "away": "Argentina",
+   "score_aet": "2-2",
+   "match_label": "Brasil 2–2 Argentina (t.p.)",
+   "first_team": "Argentina",
+   "keepers": {
+    "Brasil": "Júlio César",
+    "Argentina": "Roberto Abbondanzieri"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Brasil": [
+     {
+      "taker": "Adriano",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Edu",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Diego",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Juan",
+      "outcome": "goal"
+     }
+    ],
+    "Argentina": [
+     {
+      "taker": "Andrés D'Alessandro",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Gabriel Heinze",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Kily González",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Juan Pablo Sorín",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2007:semifi:bra-uru",
+   "competition": "Copa América 2007",
+   "season": "2007",
+   "stage": "Semifinales",
+   "local_date": "2007-07-10",
+   "home": "Brasil",
+   "away": "Uruguay",
+   "score_aet": "2-2",
+   "match_label": "Brasil 2–2 Uruguay (t.p.)",
+   "first_team": "Brasil",
+   "keepers": {
+    "Brasil": "Doni",
+    "Uruguay": "Fabián Carini"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Brasil": [
+     {
+      "taker": "Robinho",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Juan",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Gilberto Silva",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Afonso Alves",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Diego",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Fernando Menegazzo",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Gilberto",
+      "outcome": "goal"
+     }
+    ],
+    "Uruguay": [
+     {
+      "taker": "Diego Forlán",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Andrés Scotti",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ignacio María González",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Cristian Rodríguez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Sebastián Abreu",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Pablo Gabriel García",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Diego Lugano",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2011:cuarto:uru-arg",
+   "competition": "Copa América 2011",
+   "season": "2011",
+   "stage": "Cuartos de final",
+   "local_date": "2011-07-16",
+   "home": "Uruguay",
+   "away": "Argentina",
+   "score_aet": "1-1",
+   "match_label": "Uruguay 1–1 Argentina (t.p.)",
+   "first_team": "Argentina",
+   "keepers": {
+    "Uruguay": "Fernando Muslera",
+    "Argentina": "Sergio Romero"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Uruguay": [
+     {
+      "taker": "Diego Forlán",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Luis Suárez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Andrés Scotti",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Walter Gargano",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Martín Cáceres",
+      "outcome": "goal"
+     }
+    ],
+    "Argentina": [
+     {
+      "taker": "Lionel Messi",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Nicolás Burdisso",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Carlos Tevez",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Javier Pastore",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Gonzalo Higuaín",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2011:cuarto:par-bra",
+   "competition": "Copa América 2011",
+   "season": "2011",
+   "stage": "Cuartos de final",
+   "local_date": "2011-07-17",
+   "home": "Paraguay",
+   "away": "Brasil",
+   "score_aet": "0-0",
+   "match_label": "Paraguay 0–0 Brasil (t.p.)",
+   "first_team": "Brasil",
+   "keepers": {
+    "Paraguay": "Justo Villar",
+    "Brasil": "Júlio César"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Paraguay": [
+     {
+      "taker": "Édgar Barreto",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Marcelo Estigarribia",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Cristian Riveros",
+      "outcome": "goal"
+     }
+    ],
+    "Brasil": [
+     {
+      "taker": "Elano",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Thiago Silva",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "André Santos",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Fred",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2011:semifi:par-ven",
+   "competition": "Copa América 2011",
+   "season": "2011",
+   "stage": "Semifinales",
+   "local_date": "2011-07-20",
+   "home": "Paraguay",
+   "away": "Venezuela",
+   "score_aet": "0-0",
+   "match_label": "Paraguay 0–0 Venezuela (t.p.)",
+   "first_team": "Paraguay",
+   "keepers": {
+    "Paraguay": "Justo Villar",
+    "Venezuela": "Renny Vega"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Paraguay": [
+     {
+      "taker": "Néstor Ortigoza",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Lucas Barrios",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Cristian Riveros",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Osvaldo Martínez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Darío Verón",
+      "outcome": "goal"
+     }
+    ],
+    "Venezuela": [
+     {
+      "taker": "Giancarlo Maldonado",
+      "outcome": "goal"
+     },
+     {
+      "taker": "José Manuel Rey",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Franklin Lucena",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Miku",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2015:cuarto:arg-col",
+   "competition": "Copa América 2015",
+   "season": "2015",
+   "stage": "Cuartos de final",
+   "local_date": "2015-06-26",
+   "home": "Argentina",
+   "away": "Colombia",
+   "score_aet": "0-0",
+   "match_label": "Argentina 0–0 Colombia (t.p.)",
+   "first_team": "Colombia",
+   "keepers": {
+    "Argentina": "Sergio Romero",
+    "Colombia": "David Ospina"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Argentina": [
+     {
+      "taker": "Lionel Messi",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ezequiel Garay",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Éver Banega",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ezequiel Lavezzi",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Lucas Biglia",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Marcos Rojo",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Carlos Tevez",
+      "outcome": "goal"
+     }
+    ],
+    "Colombia": [
+     {
+      "taker": "James Rodríguez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Radamel Falcao",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Juan Cuadrado",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Luis Muriel",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Edwin Cardona",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Juan Camilo Zúñiga",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Jeison Murillo",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2015:cuarto:par-bra",
+   "competition": "Copa América 2015",
+   "season": "2015",
+   "stage": "Cuartos de final",
+   "local_date": "2015-06-27",
+   "home": "Paraguay",
+   "away": "Brasil",
+   "score_aet": "1-1",
+   "match_label": "Paraguay 1–1 Brasil (t.p.)",
+   "first_team": "Brasil",
+   "keepers": {
+    "Paraguay": "Justo Villar",
+    "Brasil": "Jefferson"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Paraguay": [
+     {
+      "taker": "Osvaldo Martínez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Víctor Cáceres",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Raúl Bobadilla",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Roque Santa Cruz",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Derlis González",
+      "outcome": "goal"
+     }
+    ],
+    "Brasil": [
+     {
+      "taker": "Fernandinho",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Éverton Ribeiro",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Miranda",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Douglas Costa",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Philippe Coutinho",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2015:final:chi-arg",
+   "competition": "Copa América 2015",
+   "season": "2015",
+   "stage": "Final",
+   "local_date": "2015-07-04",
+   "home": "Chile",
+   "away": "Argentina",
+   "score_aet": "0-0",
+   "match_label": "Chile 0–0 Argentina (t.p.)",
+   "first_team": "Chile",
+   "keepers": {
+    "Chile": "Claudio Bravo",
+    "Argentina": "Sergio Romero"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Chile": [
+     {
+      "taker": "Matías Fernández",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Arturo Vidal",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Charles Aránguiz",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Alexis Sánchez",
+      "outcome": "goal"
+     }
+    ],
+    "Argentina": [
+     {
+      "taker": "Lionel Messi",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Gonzalo Higuaín",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Éver Banega",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2016:cuarto:col-per",
+   "competition": "Copa América Centenario 2016",
+   "season": "2016",
+   "stage": "Cuartos de final",
+   "local_date": "2016-06-17",
+   "home": "Colombia",
+   "away": "Perú",
+   "score_aet": "0-0",
+   "match_label": "Colombia 0–0 Perú (t.p.)",
+   "first_team": "Colombia",
+   "keepers": {
+    "Colombia": "David Ospina",
+    "Perú": "Pedro Gallese"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Colombia": [
+     {
+      "taker": "James Rodríguez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Juan Cuadrado",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Dayro Moreno",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Sebastián Pérez Cardona",
+      "outcome": "goal"
+     }
+    ],
+    "Perú": [
+     {
+      "taker": "Raúl Ruidíaz",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Renato Tapia",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Miguel Trauco",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Christian Cueva",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2016:final:chi-arg",
+   "competition": "Copa América Centenario 2016",
+   "season": "2016",
+   "stage": "Final",
+   "local_date": "2016-06-26",
+   "home": "Chile",
+   "away": "Argentina",
+   "score_aet": "0-0",
+   "match_label": "Chile 0–0 Argentina (t.p.)",
+   "first_team": "Chile",
+   "keepers": {
+    "Chile": "Claudio Bravo",
+    "Argentina": "Sergio Romero"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Chile": [
+     {
+      "taker": "Arturo Vidal",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Nicolás Castillo",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Charles Aránguiz",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Jean Beausejour",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Francisco Silva",
+      "outcome": "goal"
+     }
+    ],
+    "Argentina": [
+     {
+      "taker": "Lionel Messi",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Javier Mascherano",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Sergio Agüero",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Lucas Biglia",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2019:cuarto:bra-par",
+   "competition": "Copa América 2019",
+   "season": "2019",
+   "stage": "Cuartos de final",
+   "local_date": "2019-06-27",
+   "home": "Brasil",
+   "away": "Paraguay",
+   "score_aet": "0-0",
+   "match_label": "Brasil 0–0 Paraguay (t.p.)",
+   "first_team": "Paraguay",
+   "keepers": {
+    "Brasil": "Alisson Becker",
+    "Paraguay": "Gatito Fernández"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Brasil": [
+     {
+      "taker": "Willian",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Marquinhos",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Philippe Coutinho",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Roberto Firmino",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Gabriel Jesus",
+      "outcome": "goal"
+     }
+    ],
+    "Paraguay": [
+     {
+      "taker": "Gustavo Gómez",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Miguel Almirón",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Bruno Valdez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Juan Rodrigo Rojas",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Derlis González",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2019:cuarto:chi-col",
+   "competition": "Copa América 2019",
+   "season": "2019",
+   "stage": "Cuartos de final",
+   "local_date": "2019-06-28",
+   "home": "Chile",
+   "away": "Colombia",
+   "score_aet": "0-0",
+   "match_label": "Chile 0–0 Colombia (t.p.)",
+   "first_team": "Colombia",
+   "keepers": {
+    "Chile": "Gabriel Arias",
+    "Colombia": "David Ospina"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Chile": [
+     {
+      "taker": "Arturo Vidal",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Eduardo Vargas",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Erick Pulgar",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Charles Aránguiz",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Alexis Sánchez",
+      "outcome": "goal"
+     }
+    ],
+    "Colombia": [
+     {
+      "taker": "James Rodríguez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Edwin Cardona",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Juan Cuadrado",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Yerry Mina",
+      "outcome": "goal"
+     },
+     {
+      "taker": "William Tesillo",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2019:cuarto:per-uru",
+   "competition": "Copa América 2019",
+   "season": "2019",
+   "stage": "Cuartos de final",
+   "local_date": "2019-06-29",
+   "home": "Perú",
+   "away": "Uruguay",
+   "score_aet": "0-0",
+   "match_label": "Perú 0–0 Uruguay (t.p.)",
+   "first_team": "Uruguay",
+   "keepers": {
+    "Perú": "Pedro Gallese",
+    "Uruguay": "Fernando Muslera"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Perú": [
+     {
+      "taker": "Paolo Guerrero",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Raúl Ruidíaz",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Yoshimar Yotún",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Luis Advíncula",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Edison Flores",
+      "outcome": "goal"
+     }
+    ],
+    "Uruguay": [
+     {
+      "taker": "Luis Suárez",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Edinson Cavani",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Cristhian Stuani",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Rodrigo Bentancur",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Lucas Torreira",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2021:cuarto:per-par",
+   "competition": "Copa América 2021",
+   "season": "2021",
+   "stage": "Cuartos de final",
+   "local_date": "2021-07-02",
+   "home": "Perú",
+   "away": "Paraguay",
+   "score_aet": "3-3",
+   "match_label": "Perú 3–3 Paraguay (t.p.)",
+   "first_team": "Paraguay",
+   "keepers": {
+    "Perú": "Pedro Gallese",
+    "Paraguay": "Antony Silva"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Perú": [
+     {
+      "taker": "Gianluca Lapadula",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Yoshimar Yotún",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Santiago Ormeño",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Renato Tapia",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Christian Cueva",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Miguel Trauco",
+      "outcome": "goal"
+     }
+    ],
+    "Paraguay": [
+     {
+      "taker": "Ángel Romero",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Júnior Alonso",
+      "outcome": "goal"
+     },
+     {
+      "taker": "David Martínez",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Braian Samudio",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Robert Piris Da Motta",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Alberto Espínola",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2021:cuarto:col-uru",
+   "competition": "Copa América 2021",
+   "season": "2021",
+   "stage": "Cuartos de final",
+   "local_date": "2021-07-03",
+   "home": "Colombia",
+   "away": "Uruguay",
+   "score_aet": "0-0",
+   "match_label": "Colombia 0–0 Uruguay (t.p.)",
+   "first_team": "Colombia",
+   "keepers": {
+    "Colombia": "David Ospina",
+    "Uruguay": "Fernando Muslera"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Colombia": [
+     {
+      "taker": "Duván Zapata",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Davinson Sánchez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Yerry Mina",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Miguel Borja",
+      "outcome": "goal"
+     }
+    ],
+    "Uruguay": [
+     {
+      "taker": "Edinson Cavani",
+      "outcome": "goal"
+     },
+     {
+      "taker": "José María Giménez",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Luis Suárez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Matías Viña",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2021:semifi:arg-col",
+   "competition": "Copa América 2021",
+   "season": "2021",
+   "stage": "Semifinales",
+   "local_date": "2021-07-06",
+   "home": "Argentina",
+   "away": "Colombia",
+   "score_aet": "1-1",
+   "match_label": "Argentina 1–1 Colombia (t.p.)",
+   "first_team": "Colombia",
+   "keepers": {
+    "Argentina": "Emiliano Martínez",
+    "Colombia": "David Ospina"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Argentina": [
+     {
+      "taker": "Lionel Messi",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Rodrigo De Paul",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Leandro Paredes",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Lautaro Martínez",
+      "outcome": "goal"
+     }
+    ],
+    "Colombia": [
+     {
+      "taker": "Juan Cuadrado",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Davinson Sánchez",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Yerry Mina",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Miguel Borja",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Edwin Cardona",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2024:cuarto:arg-ecu",
+   "competition": "Copa América 2024",
+   "season": "2024",
+   "stage": "Cuartos de final",
+   "local_date": "2024-07-04",
+   "home": "Argentina",
+   "away": "Ecuador",
+   "score_aet": "1-1",
+   "match_label": "Argentina 1–1 Ecuador (t.p.)",
+   "first_team": "Argentina",
+   "keepers": {
+    "Argentina": "Emiliano Martínez",
+    "Ecuador": "Alexander Domínguez"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Argentina": [
+     {
+      "taker": "Lionel Messi",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Julián Álvarez",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Alexis Mac Allister",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Gonzalo Montiel",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Nicolás Otamendi",
+      "outcome": "goal"
+     }
+    ],
+    "Ecuador": [
+     {
+      "taker": "Ángel Mena",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Alan Minda",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "John Yeboah",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Jordy Caicedo",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2024:cuarto:can-ven",
+   "competition": "Copa América 2024",
+   "season": "2024",
+   "stage": "Cuartos de final",
+   "local_date": "2024-07-05",
+   "home": "Canadá",
+   "away": "Venezuela",
+   "score_aet": "1-1",
+   "match_label": "Canadá 1–1 Venezuela (t.p.)",
+   "first_team": "Venezuela",
+   "keepers": {
+    "Canadá": "Maxime Crépeau",
+    "Venezuela": "Rafael Romo"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Canadá": [
+     {
+      "taker": "Jonathan David",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Liam Millar",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Moïse Bombito",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Stephen Eustáquio",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Alphonso Davies",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ismaël Koné",
+      "outcome": "goal"
+     }
+    ],
+    "Venezuela": [
+     {
+      "taker": "Salomón Rondón",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Yangel Herrera",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Tomás Rincón",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Jefferson Savarino",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Jhonder Cádiz",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Wilker Ángel",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2024:cuarto:uru-bra",
+   "competition": "Copa América 2024",
+   "season": "2024",
+   "stage": "Cuartos de final",
+   "local_date": "2024-07-06",
+   "home": "Uruguay",
+   "away": "Brasil",
+   "score_aet": "0-0",
+   "match_label": "Uruguay 0–0 Brasil (t.p.)",
+   "first_team": "Uruguay",
+   "keepers": {
+    "Uruguay": "Sergio Rochet",
+    "Brasil": "Alisson Becker"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Uruguay": [
+     {
+      "taker": "Federico Valverde",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Rodrigo Bentancur",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Giorgian de Arrascaeta",
+      "outcome": "goal"
+     },
+     {
+      "taker": "José María Giménez",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Manuel Ugarte",
+      "outcome": "goal"
+     }
+    ],
+    "Brasil": [
+     {
+      "taker": "Éder Militão",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Andreas Pereira",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Douglas Luiz",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Gabriel Martinelli",
+      "outcome": "goal"
+     }
+    ]
+   }
+  },
+  {
+   "shootout_id": "copa2024:tercer:uru-can",
+   "competition": "Copa América 2024",
+   "season": "2024",
+   "stage": "Tercer puesto",
+   "local_date": "2024-07-13",
+   "home": "Uruguay",
+   "away": "Canadá",
+   "score_aet": "2-2",
+   "match_label": "Uruguay 2–2 Canadá (t.p.)",
+   "first_team": "Canadá",
+   "keepers": {
+    "Uruguay": "Sergio Rochet",
+    "Canadá": "Dayne St. Clair"
+   },
+   "reference_url": "https://en.wikipedia.org/w/index.php?title=List_of_Copa_Am%C3%A9rica_penalty_shoot-outs&oldid=1385351347",
+   "kicks_by_team": {
+    "Uruguay": [
+     {
+      "taker": "Federico Valverde",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Rodrigo Bentancur",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Giorgian de Arrascaeta",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Luis Suárez",
+      "outcome": "goal"
+     }
+    ],
+    "Canadá": [
+     {
+      "taker": "Jonathan David",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Moïse Bombito",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Ismaël Koné",
+      "outcome": "not_scored"
+     },
+     {
+      "taker": "Mathieu Choinière",
+      "outcome": "goal"
+     },
+     {
+      "taker": "Alphonso Davies",
+      "outcome": "not_scored"
+     }
+    ]
+   }
+  }
+ ]
+}

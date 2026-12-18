@@ -38,6 +38,7 @@ jobs:
       - name: Rebuild all verified inputs and validate the snapshot
         run: |
           python3 -m pipeline fetch
+          python3 scripts/import_wiki_shootout_lists.py --fetch --check
           python3 -m pipeline build --offline
           python3 -m pipeline validate
           python3 -m pipeline.export_static --mode demo-local

@@ -1,7 +1,11 @@
 """Acceptance tests for E4 (T02), E5 (P06-P08), E7 (V01, V03, V04), and E8 (V05)."""
+import json
+import re
 import tempfile
+import unicodedata
 import unittest
 import zipfile
+from collections import Counter
 from pathlib import Path
 
 from pipeline.annotation import (
@@ -117,7 +121,9 @@ class AnnotationAndMLSplitTests(unittest.TestCase):
         self.assertTrue(all(k["event_key"].startswith("wy:") and k["shootout_id"].startswith("euro2016:")
                             for k in e16["kicks"]))
         combined = build_all_shootouts(RAW)
-        self.assertEqual((combined["shootouts_count"], combined["total_kicks"], combined["total_goals"]), (19, 179, 123))
+        self.assertEqual((combined["shootouts_count"], combined["total_kicks"], combined["total_goals"]), (108, 1054, 770))
+        recent = build_all_shootouts(RAW, history_path=None)
+        self.assertEqual((recent["shootouts_count"], recent["total_kicks"], recent["total_goals"]), (19, 179, 123))
         self.assertIn("UEFA Euro 2016", combined["competitions"])
 
     @unittest.skipUnless((RAW / "e.zip").exists(), "requiere eventos Wyscout")
@@ -138,6 +144,59 @@ class AnnotationAndMLSplitTests(unittest.TestCase):
         self.assertEqual(by[("L. Messi", "2018-06-16")]["keeper"], "H. Halldórsson")
         self.assertEqual(by[("Cristiano Ronaldo", "2016-06-18")]["outcome"], "woodwork")
         self.assertEqual(by[("B. Ruiz", "2018-06-27")]["clock"], "90+3'")
+
+    def test_T07_historical_shootout_lists_ifab_validated(self):
+        from pipeline.tournaments_shootouts import DEFAULT_HISTORY
+        hist = build_curated_shootouts(DEFAULT_HISTORY)
+        self.assertEqual((hist["shootouts_count"], hist["total_kicks"], hist["total_goals"]), (89, 875, 647))
+        kicks = hist["kicks"]
+        self.assertEqual({k["outcome"] for k in kicks}, {"goal", "not_scored"})
+        self.assertTrue(all(k["keeper"] and k["keeper_method"] == "documented_list" for k in kicks))
+        self.assertTrue(all("oldid=" in s["reference_url"] for s in hist["shootouts"]))
+        families = Counter(re.sub(r" (Centenario )?\d{4}$", "", s["competition"]) for s in hist["shootouts"])
+        self.assertEqual(families, {"Mundial": 30, "UEFA Euro": 15, "Mundial femenino": 11, "Copa América": 33})
+        by_id = {s["shootout_id"]: s for s in hist["shootouts"]}
+        panenka = by_id["euro1976:final:tch-frg"]["kicks"][-1]
+        self.assertEqual((panenka["taker"], panenka["keeper"], panenka["outcome"], panenka["decided_here"]),
+                         ("Antonín Panenka", "Sepp Maier", "goal", True))
+        baggio = by_id["wc1994:final:bra-ita"]["kicks"][-1]
+        self.assertEqual((baggio["taker"], baggio["keeper"], baggio["outcome"]), ("Roberto Baggio", "Cláudio Taffarel", "not_scored"))
+        chastain = by_id["wwc1999:final:usa-chn"]
+        self.assertEqual((chastain["local_date"], chastain["kicks"][-1]["taker"], chastain["kicks"][-1]["keeper"]),
+                         ("1999-07-10", "Brandi Chastain", "Gao Hong"))
+        self.assertEqual(by_id["euro1980:tercer:tch-ita"]["final_shootout_score"], {"Checoslovaquia": 9, "Italia": 8})
+
+    @unittest.skipUnless((RAW / "wikipedia").is_dir(), "requiere revisiones fijadas de Wikipedia (--fetch)")
+    def test_T08_historical_lists_match_published_shootouts(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("imp", ROOT / "scripts/import_wiki_shootout_lists.py")
+        imp = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(imp)
+        _, overlap = imp.build_specs(fetch=False)
+        self.assertEqual(len(overlap), 19)
+        published = build_all_shootouts(RAW, history_path=None)["shootouts"]
+
+        def fold(x):
+            return "".join(c for c in unicodedata.normalize("NFKD", x) if not unicodedata.combining(c)).lower()
+
+        def same(a, b):  # any shared name token of 3+ letters (Alisson / Alisson Becker)
+            ta, tb = ({t for t in fold(x).replace(".", " ").split() if len(t) > 2} for x in (a, b))
+            return bool(ta & tb)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "overlap.json"
+            path.write_text(json.dumps({"budget_eur": 0, "shootouts": overlap}, ensure_ascii=False))
+            listed = build_curated_shootouts(path)["shootouts"]
+        name_mismatches = 0
+        for lst in listed:
+            same_day = [p for p in published if p["local_date"] == lst["local_date"]
+                        and [k["outcome"] == "goal" for k in p["kicks"]] == [k["outcome"] == "goal" for k in lst["kicks"]]]
+            self.assertEqual(len(same_day), 1, lst["shootout_id"])
+            pub = same_day[0]
+            for a, b in zip(lst["kicks"], pub["kicks"]):
+                self.assertTrue(same(a["keeper"], b["keeper"]), (lst["shootout_id"], a["keeper"], b["keeper"]))
+                name_mismatches += not same(a["taker"], b["taker"])
+        self.assertEqual(name_mismatches, 1)  # Kuzyayev (Wikipedia) / Kuzyaev (Wyscout)
 
     def test_T04_curated_shootouts_euro2020_wc2022_euro2024_ifab_validated(self):
         cur = build_curated_shootouts(ROOT / "config/shootouts/tournaments_2020_2024.json")
@@ -202,8 +261,8 @@ class WorldCupAndReleaseIntegrationTests(unittest.TestCase):
             self.assertTrue(rel["p0_gate"]["passed"])
             self.assertEqual(rel["league_records"], 541)
             self.assertEqual(rel["wc2018_shootout_kicks"], 39)
-            self.assertEqual(rel["all_shootouts_count"], 19)
-            self.assertEqual(rel["all_shootout_kicks"], 179)
+            self.assertEqual(rel["all_shootouts_count"], 108)
+            self.assertEqual(rel["all_shootout_kicks"], 1054)
             self.assertEqual(rel["excluded_by_rights"], 2992)
 
             # ZIP must exclude internal annotator and demo data
