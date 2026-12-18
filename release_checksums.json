@@ -5,10 +5,10 @@
   "league_records": 541,
   "excluded_by_rights": 2992,
   "wc2018_shootout_kicks": 39,
-  "all_shootouts_count": 19,
-  "all_shootout_kicks": 179,
+  "all_shootouts_count": 108,
+  "all_shootout_kicks": 1054,
   "tournament_penalty_kicks": 41,
-  "policy_sha256": "d188c286ccf88564e09249255032251d5b2ad816a1dfb5412543465c0a501eaf",
+  "policy_sha256": "c6c0eeb3e91b2a9689e5acd2ca1558e90e1cac121976f643e675f30023b7eff9",
   "dependencies": {
     "league": [
       "e.zip",
@@ -26,29 +26,32 @@
     ],
     "curated": [
       "config/shootouts/tournaments_2020_2024.json"
+    ],
+    "historical": [
+      "config/shootouts/historical_lists.json"
     ]
   },
   "files_count": 24,
   "files": {
     "CHANGES.md": {
-      "sha256": "2e21ce64612e1d7cacfa09f384dcab109236cca1d70b922336962100b5b7490a",
-      "bytes": 675
+      "sha256": "c7438c048175339c24f282307f21e89a3c367abb1ef2df50136660e68f0e4976",
+      "bytes": 690
     },
     "README.en.md": {
-      "sha256": "b1bdbda96f9913b1b6d2d1fae4e3c66cc6c4cfdb9b52ec0bca5e4e5cedbb3305",
-      "bytes": 1214
+      "sha256": "b8c7d8def20f5cb2e4a6b265bc844b5ee794cbf0369a0a0ef58d444533d127a1",
+      "bytes": 1457
     },
     "README.es.md": {
-      "sha256": "c1072decab3f0843c40ad37218cdabb4c2f9815051adc1e6d7b72ef3144b72e7",
-      "bytes": 1977
+      "sha256": "2d0a521658d7c27bb082dc57ff8382018a2ff1b5cecb917cfff79b3d715101f2",
+      "bytes": 2252
     },
     "app.js": {
-      "sha256": "3677bb5f252d0b902e9cb0236104de55003ab2f85b916109b340739a00b46812",
-      "bytes": 79460
+      "sha256": "3c6a6cefec707c6619745bdf1e0368a2e865d355cc70b18567376c8754223323",
+      "bytes": 83019
     },
     "data/CREDITS_AND_LICENSES.md": {
-      "sha256": "04776d9e4ec39e17bb71a1df746acc424dacbb58d6d209dfe1b1563f4afc142d",
-      "bytes": 2778
+      "sha256": "fb921cca53246c0cf898d734e3d7136adb5eefcbd307813a81e31e82edd51507",
+      "bytes": 3140
     },
     "data/attempts.csv": {
       "sha256": "21fccb5277ea7da2863174c1e2bbf60f1b93800e6043f93e7918cef249dc4763",
@@ -87,20 +90,20 @@
       "bytes": 187423
     },
     "data/manifest.json": {
-      "sha256": "35f1643e6422dc1187487359e849cd1739b9376b63b2f24973c886f2e212bffe",
-      "bytes": 20463
+      "sha256": "9799dd20507a8e0bc547c80822c7de3d2a7ac852c30eed69eba1511274c8f9b4",
+      "bytes": 20539
     },
     "data/people_index.json": {
       "sha256": "c29ee70e621c6fcf144362534f500801df2488ad332a49fec58c59ef3942192f",
       "bytes": 71454
     },
     "data/shootouts_all.csv": {
-      "sha256": "4fbf8e11c3eba32c1f07854b382b33692f0073c0cd6a217a4732f76d2b50a1bc",
-      "bytes": 51975
+      "sha256": "8b4094bb11ed219121483fa307e10b98d6989080bf25a1c3af10b2aeff3036fa",
+      "bytes": 348230
     },
     "data/shootouts_all.json": {
-      "sha256": "15dfab6c76e6f19487f9adf0e79ad73f10da61efcf1c60fe017fa68e8a4cf449",
-      "bytes": 386861
+      "sha256": "6f5d201cd94c9ca0ffd97b59025f3302ca596abc3f3215963cd444b2c9c631e4",
+      "bytes": 2167791
     },
     "data/shootouts_wc2018.csv": {
       "sha256": "82d5f5c79f6d539c6812f595f142a9f415bb6b44600f5a988b3435be478572cb",

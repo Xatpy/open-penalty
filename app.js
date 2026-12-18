@@ -318,8 +318,8 @@ async function viewInicio() {
   const isPublic = m.mode === "public-release";
   const main = document.getElementById("main-content");
   const leadScope = isPublic
-    ? "Proyección pública abierta: <strong>541 penaltis</strong> de las cinco grandes ligas europeas 2017/18 (CC BY 4.0) más <strong>19 tandas (179 tiros)</strong> de Euro 2016, Mundial 2018, Euro 2020, Mundial 2022 y Euro 2024, y <strong>41 penaltis en juego</strong> de la Euro 2016 y el Mundial 2018."
-    : "Histórico de trabajo con resultados documentados e inferidos: <strong>LaLiga (2000/01–2024/25)</strong> y <strong>Premier League (2017/18–2024/25)</strong> más Bundesliga, Serie A y Ligue 1 2017/18 y <strong>19 tandas internacionales (2016–2024)</strong>.";
+    ? "Proyección pública abierta: <strong>541 penaltis</strong> de las cinco grandes ligas europeas 2017/18 (CC BY 4.0) más <strong>108 tandas (1.054 tiros)</strong> de Mundiales masculinos y femeninos, Eurocopas y Copas América (1976–2026), y <strong>41 penaltis en juego</strong> de la Euro 2016 y el Mundial 2018."
+    : "Histórico de trabajo con resultados documentados e inferidos: <strong>LaLiga (2000/01–2024/25)</strong> y <strong>Premier League (2017/18–2024/25)</strong> más Bundesliga, Serie A y Ligue 1 2017/18 y <strong>108 tandas internacionales (1976–2026)</strong>.";
   const keeperSub = isPublic
     ? "100 % en las 5 ligas europeas 2017/18"
     : "1.018 LaLiga + 793 Premier (2017–25) + 348 Big-5";
@@ -327,9 +327,9 @@ async function viewInicio() {
     ? `
       <section class="card">
         <h2>Casos verificables destacados · 2017–2024</h2>
-        <p>Explora casos reales con evidencia evento a evento: el doble penalti ante <strong>Fernando Pacheco</strong> tras entrar en el 63' (Alavés–Atlético), el portero de emergencia <strong>Ibrahim Amadou</strong>, la comparativa <strong>LaLiga vs Premier 2017–25</strong> y las <strong>19 tandas de Mundial y Eurocopa (2016–2024)</strong>:</p>
+        <p>Explora casos reales con evidencia evento a evento: el doble penalti ante <strong>Fernando Pacheco</strong> tras entrar en el 63' (Alavés–Atlético), el portero de emergencia <strong>Ibrahim Amadou</strong>, la comparativa <strong>LaLiga vs Premier 2017–25</strong> y las <strong>108 tandas de Mundiales, Eurocopas y Copas América (1976–2026)</strong>:</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="#tandas">16 Tandas (2018–2024)</a>
+          <a class="btn btn-primary" href="#tandas">108 tandas (1976–2026)</a>
           <a class="btn btn-primary" href="#rankings">LaLiga vs Premier</a>
           <a class="btn" href="#intento/wy%3A247586643">Parada Pacheco (71')</a>
           <a class="btn" href="#intento/wy%3A178487325">Portero emergencia (82')</a>
@@ -1261,11 +1261,18 @@ async function viewTandas(params) {
     }
   }
   const allList = state.shootouts.shootouts || [];
+  const compOf = (x) => x.competition || "Mundial 2018";
+  const famOf = (x) => compOf(x).replace(/ (Centenario )?\d{4}$/, "").replace(/^UEFA Euro$/, "Eurocopa");
+  const famParam = params.get("torneo") || "";
   const compParam = params.get("comp") || "";
-  const comps = [...new Set(allList.map((x) => x.competition || "Mundial 2018"))];
-  const list = compParam ? allList.filter((x) => (x.competition || "Mundial 2018") === compParam) : allList;
-  const selectedId = params.get("id") || list[0]?.shootout_id;
-  const s = list.find((x) => x.shootout_id === selectedId) || list[0];
+  const famList = famParam ? allList.filter((x) => famOf(x) === famParam) : allList;
+  const list = compParam ? famList.filter((x) => compOf(x) === compParam) : famList;
+  if (!list.length) {
+    main.innerHTML = `<div class="alert">No hay tandas para este filtro. <a href="#tandas">Ver todas</a>.</div>`;
+    return;
+  }
+  const selectedId = params.get("id") || list[list.length - 1].shootout_id;
+  const s = list.find((x) => x.shootout_id === selectedId) || list[list.length - 1];
   const turnNum = Math.max(1, Math.min(s.kicks.length, Number(params.get("turn") || 1)));
   const kick = s.kicks[turnNum - 1];
 
@@ -1275,28 +1282,88 @@ async function viewTandas(params) {
   const totSaves = filteredKicks.filter((k) => k.outcome === "save_confirmed" || k.outcome === "save_inferred").length;
   const totWood = filteredKicks.filter((k) => k.outcome === "woodwork").length;
   const totOff = filteredKicks.filter((k) => k.outcome === "off_target").length;
+  const totUnclass = totK - totG - totSaves - totWood - totOff;
   const firstWins = list.filter((x) => x.winner === x.first_team).length;
   const wConv = wilson(totG, totK);
   const csvPath = String(state.shootouts.collection || "").startsWith("international_tournaments")
     ? `${DATA_ROOT}/shootouts_all.csv`
     : `${DATA_ROOT}/shootouts_wc2018.csv`;
-  const compQs = compParam ? `comp=${encodeURIComponent(compParam)}&` : "";
+  const qsOf = (fam, comp) => {
+    const q = new URLSearchParams();
+    if (fam) q.set("torneo", fam);
+    if (comp) q.set("comp", comp);
+    return q.toString();
+  };
+  const filterQs = qsOf(famParam, compParam);
+  const compQs = filterQs ? `${filterQs}&` : "";
+  const families = [...new Set(allList.map(famOf))].sort();
+  const editions = [...new Set(famList.map(compOf))];
+  const familyStats = families.map((f) => {
+    const sh = allList.filter((x) => famOf(x) === f);
+    const ks = sh.flatMap((x) => x.kicks || []);
+    const g = ks.filter((k) => k.outcome === "goal").length;
+    const fw = sh.filter((x) => x.winner === x.first_team).length;
+    const years = sh.map((x) => String(x.local_date).slice(0, 4)).sort();
+    return { f, n: sh.length, k: ks.length, g, w: wilson(g, ks.length), fw, from: years[0], to: years[years.length - 1] };
+  });
 
   main.innerHTML = `
-    <h1>Tandas de penaltis · Grandes torneos (2016–2024)</h1>
+    <h1>Tandas de penaltis · Grandes torneos (1976–2026)</h1>
     <p class="lead">
-      Colección separada verificada turno a turno con la máquina de estados IFAB (<strong>${allList.length} tandas · ${state.shootouts.total_kicks} tiros · ${state.shootouts.total_goals} goles</strong> en Euro 2016, Mundial 2018, Euro 2020, Mundial 2022 y Euro 2024).
+      Colección separada verificada turno a turno con la máquina de estados IFAB: <strong>${allList.length} tandas · ${state.shootouts.total_kicks} tiros · ${state.shootouts.total_goals} goles</strong>
+      en Mundiales masculinos (1982–2026) y femeninos (1995–2023), Eurocopas (1976–2024) y Copas América (1993–2024).
       Se mantiene siempre separada de los penaltis en tiempo reglamentario.
     </p>
 
-    <div class="btn-row" style="margin-bottom:0.85rem;">
-      <a class="btn btn-sm ${!compParam ? "btn-primary" : ""}" href="#tandas">Todos los torneos (${allList.length})</a>
-      ${comps.map((c) => {
-        const cnt = allList.filter((x) => (x.competition || "Mundial 2018") === c).length;
-        return `<a class="btn btn-sm ${compParam === c ? "btn-primary" : ""}" href="#tandas?comp=${encodeURIComponent(c)}">${esc(c)} (${cnt})</a>`;
-      }).join("")}
-      <a class="btn btn-sm" href="${csvPath}" download style="margin-left:auto;">Descargar CSV (${state.shootouts.total_kicks} tiros)</a>
-    </div>
+    <section class="card">
+      <h2 style="margin-top:0;">Comparativa por torneo</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Torneo</th><th>Periodo</th><th>Tandas</th><th>Tiros</th><th>Conversión</th><th>IC 95 %</th><th>Gana quien lanza 1º</th></tr></thead>
+          <tbody>
+            ${familyStats.map((r) => `
+              <tr style="${r.f === famParam ? "background:var(--accent-soft);font-weight:600;" : ""}">
+                <td><a href="#tandas?${qsOf(r.f, "")}">${esc(r.f)}</a></td>
+                <td class="mono">${esc(r.from)}–${esc(r.to)}</td>
+                <td class="mono">${r.n}</td>
+                <td class="mono">${r.k}</td>
+                <td class="mono">${r.w ? `${r.w.pct}%` : "—"} <span class="muted">(${r.g}/${r.k})</span></td>
+                <td class="mono">${r.w ? `${r.w.low}–${r.w.high}%` : "—"}</td>
+                <td class="mono">${r.fw}/${r.n} <span class="muted">(${r.n ? Math.round((100 * r.fw) / r.n) : 0}%)</span></td>
+              </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <form id="tandas-form" class="card">
+      <div class="filters-grid">
+        <div class="filter-field">
+          <label for="t-torneo">Torneo</label>
+          <select id="t-torneo" name="torneo">
+            <option value="">Todos (${allList.length})</option>
+            ${families.map((f) => `<option value="${esc(f)}" ${f === famParam ? "selected" : ""}>${esc(f)} (${allList.filter((x) => famOf(x) === f).length})</option>`).join("")}
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="t-comp">Edición</label>
+          <select id="t-comp" name="comp">
+            <option value="">Todas (${famList.length})</option>
+            ${editions.map((c) => `<option value="${esc(c)}" ${c === compParam ? "selected" : ""}>${esc(c)} (${famList.filter((x) => compOf(x) === c).length})</option>`).join("")}
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="t-id">Tanda</label>
+          <select id="t-id" name="id">
+            ${[...list].reverse().map((item) => `<option value="${esc(item.shootout_id)}" ${item.shootout_id === s.shootout_id ? "selected" : ""}>${esc(item.local_date)} · ${esc(compOf(item))} · ${esc(item.home)}–${esc(item.away)} (${item.final_shootout_score[item.home]}–${item.final_shootout_score[item.away]})</option>`).join("")}
+          </select>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:0.6rem;">
+        <a class="btn btn-sm" href="#tandas">Quitar filtros</a>
+        <a class="btn btn-sm" href="${csvPath}" download style="margin-left:auto;">Descargar CSV (${state.shootouts.total_kicks} tiros)</a>
+      </div>
+    </form>
 
     <div class="grid grid-4" style="margin-bottom:1rem;">
       <div class="kpi">
@@ -1312,23 +1379,13 @@ async function viewTandas(params) {
       <div class="kpi">
         <div class="kpi-label">Paradas / Madera / Fuera</div>
         <div class="kpi-value">${totSaves} / ${totWood} / ${totOff}</div>
-        <div class="kpi-sub">Sobre ${totK - totG} fallos en tanda</div>
+        <div class="kpi-sub">Sobre ${totK - totG} fallos${totUnclass ? ` · ${totUnclass} sin clasificar (la fuente no lo distingue)` : ""}</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Gana quien lanza 1º</div>
         <div class="kpi-value">${firstWins}/${list.length}</div>
         <div class="kpi-sub">${list.length ? `${Math.round((100 * firstWins) / list.length)}%` : "—"} en esta muestra</div>
       </div>
-    </div>
-
-    <div class="tabs" role="tablist">
-      ${list.map((item) => `
-        <a class="tab-btn ${item.shootout_id === s.shootout_id ? "active" : ""}"
-           href="#tandas?${compQs}id=${encodeURIComponent(item.shootout_id)}&turn=1">
-          <span class="muted" style="font-size:0.76rem;">${esc(item.competition || "Mundial 2018")}</span> ·
-          ${esc(item.home)} vs ${esc(item.away)} (${item.final_shootout_score[item.home]}–${item.final_shootout_score[item.away]})
-        </a>
-      `).join("")}
     </div>
 
     <div class="grid grid-2">
@@ -1383,6 +1440,12 @@ async function viewTandas(params) {
       </div>
     </section>
   `;
+  const tf = document.getElementById("tandas-form");
+  const go = (q) => { location.hash = `#tandas${q ? "?" + q : ""}`; };
+  tf.addEventListener("submit", (e) => e.preventDefault());
+  document.getElementById("t-torneo").addEventListener("change", (e) => go(qsOf(e.target.value, "")));
+  document.getElementById("t-comp").addEventListener("change", (e) => go(qsOf(famParam, e.target.value)));
+  document.getElementById("t-id").addEventListener("change", (e) => go(`${compQs}id=${encodeURIComponent(e.target.value)}&turn=1`));
   bindPerspectiveButtons();
 }
 

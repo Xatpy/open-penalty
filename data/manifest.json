@@ -828,16 +828,16 @@
       "bytes": 2839
     },
     "CREDITS_AND_LICENSES.md": {
-      "sha256": "04776d9e4ec39e17bb71a1df746acc424dacbb58d6d209dfe1b1563f4afc142d",
-      "bytes": 2778
+      "sha256": "fb921cca53246c0cf898d734e3d7136adb5eefcbd307813a81e31e82edd51507",
+      "bytes": 3140
     },
     "shootouts_all.csv": {
-      "sha256": "4fbf8e11c3eba32c1f07854b382b33692f0073c0cd6a217a4732f76d2b50a1bc",
-      "bytes": 51975
+      "sha256": "8b4094bb11ed219121483fa307e10b98d6989080bf25a1c3af10b2aeff3036fa",
+      "bytes": 348230
     },
     "shootouts_all.json": {
-      "sha256": "15dfab6c76e6f19487f9adf0e79ad73f10da61efcf1c60fe017fa68e8a4cf449",
-      "bytes": 386861
+      "sha256": "6f5d201cd94c9ca0ffd97b59025f3302ca596abc3f3215963cd444b2c9c631e4",
+      "bytes": 2167791
     },
     "shootouts_wc2018.csv": {
       "sha256": "82d5f5c79f6d539c6812f595f142a9f415bb6b44600f5a988b3435be478572cb",
@@ -865,6 +865,9 @@
     ],
     "curated": [
       "config/shootouts/tournaments_2020_2024.json"
+    ],
+    "historical": [
+      "config/shootouts/historical_lists.json"
     ]
   },
   "tournament_penalty_sources": [
