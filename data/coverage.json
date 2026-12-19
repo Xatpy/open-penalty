@@ -1,6 +1,188 @@
 [
   {
     "competition": "Bundesliga",
+    "season": "2003/04",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 306,
+    "attempts": 51,
+    "goals_including_inferred": 51,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2004/05",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 299,
+    "attempts": 37,
+    "goals_including_inferred": 33,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2005/06",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 302,
+    "attempts": 46,
+    "goals_including_inferred": 45,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2006/07",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 293,
+    "attempts": 48,
+    "goals_including_inferred": 46,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2007/08",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 271,
+    "attempts": 48,
+    "goals_including_inferred": 47,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2008/09",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 252,
+    "attempts": 56,
+    "goals_including_inferred": 53,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2009/10",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 305,
+    "attempts": 53,
+    "goals_including_inferred": 42,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2010/11",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 306,
+    "attempts": 80,
+    "goals_including_inferred": 56,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2011/12",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 306,
+    "attempts": 69,
+    "goals_including_inferred": 63,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2012/13",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 306,
+    "attempts": 72,
+    "goals_including_inferred": 62,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2013/14",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 306,
+    "attempts": 87,
+    "goals_including_inferred": 64,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2014/15",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 306,
+    "attempts": 71,
+    "goals_including_inferred": 58,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2015/16",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 306,
+    "attempts": 86,
+    "goals_including_inferred": 68,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2016/17",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 306,
+    "attempts": 98,
+    "goals_including_inferred": 71,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Bundesliga",
     "season": "2017/18",
     "matches_total": 306,
     "matches_with_events": 306,
@@ -9,7 +191,99 @@
     "goals_including_inferred": 68,
     "with_keeper": 93,
     "with_zone": 93,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2018/19",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 306,
+    "attempts": 91,
+    "goals_including_inferred": 74,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2019/20",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 306,
+    "attempts": 73,
+    "goals_including_inferred": 59,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2020/21",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 306,
+    "attempts": 111,
+    "goals_including_inferred": 86,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2021/22",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 306,
+    "attempts": 84,
+    "goals_including_inferred": 70,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2022/23",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 305,
+    "attempts": 109,
+    "goals_including_inferred": 85,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2023/24",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 306,
+    "attempts": 101,
+    "goals_including_inferred": 78,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2024/25",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 305,
+    "attempts": 83,
+    "goals_including_inferred": 58,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "LaLiga",
@@ -21,7 +295,8 @@
     "goals_including_inferred": 13,
     "with_keeper": 0,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
   },
   {
     "competition": "LaLiga",
@@ -33,7 +308,8 @@
     "goals_including_inferred": 17,
     "with_keeper": 0,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
   },
   {
     "competition": "LaLiga",
@@ -45,7 +321,8 @@
     "goals_including_inferred": 11,
     "with_keeper": 0,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
   },
   {
     "competition": "LaLiga",
@@ -57,7 +334,8 @@
     "goals_including_inferred": 91,
     "with_keeper": 0,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
   },
   {
     "competition": "LaLiga",
@@ -69,7 +347,8 @@
     "goals_including_inferred": 61,
     "with_keeper": 0,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
   },
   {
     "competition": "LaLiga",
@@ -81,7 +360,8 @@
     "goals_including_inferred": 70,
     "with_keeper": 0,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
   },
   {
     "competition": "LaLiga",
@@ -93,7 +373,8 @@
     "goals_including_inferred": 81,
     "with_keeper": 0,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
   },
   {
     "competition": "LaLiga",
@@ -105,7 +386,8 @@
     "goals_including_inferred": 87,
     "with_keeper": 0,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
   },
   {
     "competition": "LaLiga",
@@ -117,7 +399,8 @@
     "goals_including_inferred": 87,
     "with_keeper": 0,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
   },
   {
     "competition": "LaLiga",
@@ -129,7 +412,8 @@
     "goals_including_inferred": 59,
     "with_keeper": 0,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "LaLiga",
@@ -141,7 +425,8 @@
     "goals_including_inferred": 86,
     "with_keeper": 0,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "LaLiga",
@@ -153,7 +438,8 @@
     "goals_including_inferred": 80,
     "with_keeper": 0,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "LaLiga",
@@ -165,7 +451,8 @@
     "goals_including_inferred": 93,
     "with_keeper": 0,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "LaLiga",
@@ -177,7 +464,8 @@
     "goals_including_inferred": 80,
     "with_keeper": 0,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "LaLiga",
@@ -189,7 +477,8 @@
     "goals_including_inferred": 86,
     "with_keeper": 0,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "LaLiga",
@@ -201,7 +490,8 @@
     "goals_including_inferred": 69,
     "with_keeper": 0,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "LaLiga",
@@ -213,7 +503,8 @@
     "goals_including_inferred": 88,
     "with_keeper": 0,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "LaLiga",
@@ -225,7 +516,8 @@
     "goals_including_inferred": 81,
     "with_keeper": 113,
     "with_zone": 113,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "LaLiga",
@@ -237,7 +529,8 @@
     "goals_including_inferred": 106,
     "with_keeper": 130,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "LaLiga",
@@ -249,7 +542,8 @@
     "goals_including_inferred": 124,
     "with_keeper": 149,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "LaLiga",
@@ -261,7 +555,8 @@
     "goals_including_inferred": 105,
     "with_keeper": 141,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "LaLiga",
@@ -273,7 +568,8 @@
     "goals_including_inferred": 99,
     "with_keeper": 133,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "LaLiga",
@@ -285,7 +581,8 @@
     "goals_including_inferred": 83,
     "with_keeper": 115,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "LaLiga",
@@ -297,7 +594,8 @@
     "goals_including_inferred": 80,
     "with_keeper": 107,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "LaLiga",
@@ -309,7 +607,177 @@
     "goals_including_inferred": 106,
     "with_keeper": 130,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2004/05",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 379,
+    "attempts": 66,
+    "goals_including_inferred": 66,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2005/06",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 46,
+    "goals_including_inferred": 46,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2006/07",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 377,
+    "attempts": 77,
+    "goals_including_inferred": 77,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2007/08",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 363,
+    "attempts": 61,
+    "goals_including_inferred": 61,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2008/09",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 364,
+    "attempts": 45,
+    "goals_including_inferred": 45,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2009/10",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 83,
+    "goals_including_inferred": 66,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2010/11",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 72,
+    "goals_including_inferred": 55,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2011/12",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 378,
+    "attempts": 116,
+    "goals_including_inferred": 102,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2012/13",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 80,
+    "goals_including_inferred": 64,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2013/14",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 379,
+    "attempts": 92,
+    "goals_including_inferred": 67,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2014/15",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 129,
+    "goals_including_inferred": 102,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2015/16",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 93,
+    "goals_including_inferred": 66,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2016/17",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 379,
+    "attempts": 124,
+    "goals_including_inferred": 98,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "Ligue 1",
@@ -321,7 +789,294 @@
     "goals_including_inferred": 99,
     "with_keeper": 129,
     "with_zone": 129,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2018/19",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 379,
+    "attempts": 139,
+    "goals_including_inferred": 102,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2019/20",
+    "matches_total": 279,
+    "matches_with_events": 279,
+    "matches_score_complete": 279,
+    "attempts": 89,
+    "goals_including_inferred": 65,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2020/21",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 161,
+    "goals_including_inferred": 133,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2021/22",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 122,
+    "goals_including_inferred": 108,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2022/23",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 143,
+    "goals_including_inferred": 114,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2023/24",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 306,
+    "attempts": 105,
+    "goals_including_inferred": 85,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2024/25",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 306,
+    "attempts": 114,
+    "goals_including_inferred": 93,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Premier League",
+    "season": "2002/03",
+    "matches_total": 380,
+    "matches_with_events": 379,
+    "matches_score_complete": 370,
+    "attempts": 59,
+    "goals_including_inferred": 56,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Premier League",
+    "season": "2003/04",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 378,
+    "attempts": 68,
+    "goals_including_inferred": 66,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Premier League",
+    "season": "2004/05",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 376,
+    "attempts": 67,
+    "goals_including_inferred": 65,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Premier League",
+    "season": "2005/06",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 379,
+    "attempts": 58,
+    "goals_including_inferred": 57,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Premier League",
+    "season": "2006/07",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 364,
+    "attempts": 88,
+    "goals_including_inferred": 87,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Premier League",
+    "season": "2007/08",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 376,
+    "attempts": 67,
+    "goals_including_inferred": 67,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Premier League",
+    "season": "2008/09",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 378,
+    "attempts": 66,
+    "goals_including_inferred": 66,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Premier League",
+    "season": "2009/10",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 379,
+    "attempts": 75,
+    "goals_including_inferred": 73,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Premier League",
+    "season": "2010/11",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 379,
+    "attempts": 78,
+    "goals_including_inferred": 74,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Premier League",
+    "season": "2011/12",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 379,
+    "attempts": 66,
+    "goals_including_inferred": 64,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Premier League",
+    "season": "2012/13",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 84,
+    "goals_including_inferred": 68,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Premier League",
+    "season": "2013/14",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 87,
+    "goals_including_inferred": 74,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Premier League",
+    "season": "2014/15",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 83,
+    "goals_including_inferred": 63,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Premier League",
+    "season": "2015/16",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 91,
+    "goals_including_inferred": 74,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Premier League",
+    "season": "2016/17",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 106,
+    "goals_including_inferred": 81,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "Premier League",
@@ -333,7 +1088,8 @@
     "goals_including_inferred": 56,
     "with_keeper": 80,
     "with_zone": 80,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "Premier League",
@@ -345,7 +1101,8 @@
     "goals_including_inferred": 84,
     "with_keeper": 103,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "Premier League",
@@ -357,7 +1114,8 @@
     "goals_including_inferred": 72,
     "with_keeper": 92,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "Premier League",
@@ -369,7 +1127,8 @@
     "goals_including_inferred": 102,
     "with_keeper": 126,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "Premier League",
@@ -381,7 +1140,8 @@
     "goals_including_inferred": 84,
     "with_keeper": 103,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "Premier League",
@@ -393,7 +1153,8 @@
     "goals_including_inferred": 74,
     "with_keeper": 99,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "Premier League",
@@ -405,7 +1166,8 @@
     "goals_including_inferred": 96,
     "with_keeper": 107,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "Premier League",
@@ -417,7 +1179,190 @@
     "goals_including_inferred": 69,
     "with_keeper": 83,
     "with_zone": 0,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Serie A",
+    "season": "2003/04",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 306,
+    "attempts": 71,
+    "goals_including_inferred": 68,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Serie A",
+    "season": "2004/05",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 374,
+    "attempts": 86,
+    "goals_including_inferred": 82,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Serie A",
+    "season": "2005/06",
+    "matches_total": 380,
+    "matches_with_events": 379,
+    "matches_score_complete": 371,
+    "attempts": 103,
+    "goals_including_inferred": 98,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Serie A",
+    "season": "2006/07",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 372,
+    "attempts": 100,
+    "goals_including_inferred": 100,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Serie A",
+    "season": "2007/08",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 374,
+    "attempts": 97,
+    "goals_including_inferred": 93,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Serie A",
+    "season": "2008/09",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 346,
+    "attempts": 96,
+    "goals_including_inferred": 96,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Serie A",
+    "season": "2009/10",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 379,
+    "attempts": 98,
+    "goals_including_inferred": 88,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Serie A",
+    "season": "2010/11",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 379,
+    "attempts": 86,
+    "goals_including_inferred": 80,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Serie A",
+    "season": "2011/12",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 116,
+    "goals_including_inferred": 105,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": true
+  },
+  {
+    "competition": "Serie A",
+    "season": "2012/13",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 379,
+    "attempts": 113,
+    "goals_including_inferred": 97,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Serie A",
+    "season": "2013/14",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 128,
+    "goals_including_inferred": 101,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Serie A",
+    "season": "2014/15",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 117,
+    "goals_including_inferred": 82,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Serie A",
+    "season": "2015/16",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 121,
+    "goals_including_inferred": 93,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Serie A",
+    "season": "2016/17",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 379,
+    "attempts": 137,
+    "goals_including_inferred": 98,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   },
   {
     "competition": "Serie A",
@@ -429,6 +1374,98 @@
     "goals_including_inferred": 89,
     "with_keeper": 126,
     "with_zone": 126,
-    "with_keeper_direction": 0
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Serie A",
+    "season": "2018/19",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 122,
+    "goals_including_inferred": 97,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Serie A",
+    "season": "2019/20",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 187,
+    "goals_including_inferred": 152,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Serie A",
+    "season": "2020/21",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 379,
+    "attempts": 150,
+    "goals_including_inferred": 127,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Serie A",
+    "season": "2021/22",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 142,
+    "goals_including_inferred": 110,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Serie A",
+    "season": "2022/23",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 108,
+    "goals_including_inferred": 85,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Serie A",
+    "season": "2023/24",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 131,
+    "goals_including_inferred": 102,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Serie A",
+    "season": "2024/25",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 104,
+    "goals_including_inferred": 80,
+    "with_keeper": 0,
+    "with_zone": 0,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
   }
 ]

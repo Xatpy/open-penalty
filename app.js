@@ -317,7 +317,7 @@ async function viewInicio() {
   const ov = m.overall_metrics;
   const isPublic = m.mode === "public-release";
   const main = document.getElementById("main-content");
-  const leadScope = "Archivo público: <strong>3.533 penaltis de liga</strong> (LaLiga 2000/01–2024/25, Premier League 2017/18–2024/25 y Bundesliga, Serie A y Ligue 1 2017/18), <strong>108 tandas (1.054 tiros)</strong> de Mundiales masculinos y femeninos, Eurocopas y Copas América (1976–2026) y <strong>41 penaltis en juego</strong> de la Euro 2016 y el Mundial 2018.";
+  const leadScope = "Archivo público: <strong>10.600 penaltis de liga</strong> de las cinco grandes ligas (LaLiga 2000/01–2024/25, Premier League 2002/03–2024/25, Bundesliga y Serie A 2003/04–2024/25, Ligue 1 2004/05–2024/25), <strong>108 tandas (1.054 tiros)</strong> de Mundiales masculinos y femeninos, Eurocopas y Copas América (1976–2026) y <strong>41 penaltis en juego</strong> de la Euro 2016 y el Mundial 2018.";
   const keeperSub = "5 ligas 2017/18 y LaLiga y Premier 2018/19–2024/25 al 100 %";
   const featuredCard = `
       <section class="card">
@@ -338,6 +338,9 @@ async function viewInicio() {
           <a class="btn btn-primary" href="#rankings">LaLiga vs Premier</a>
           <a class="btn" href="#explorar?comp=LaLiga&season=2024%2F25">LaLiga 2024/25 (130/130)</a>
           <a class="btn" href="#explorar?comp=Premier+League&season=2024%2F25">Premier 2024/25 (83/83)</a>
+          <a class="btn" href="#explorar?comp=Serie+A&season=2019%2F20">Serie A 2019/20 (187, récord)</a>
+          <a class="btn" href="#explorar?comp=Bundesliga&season=2024%2F25">Bundesliga 2024/25</a>
+          <a class="btn" href="#explorar?comp=Ligue+1&season=2024%2F25">Ligue 1 2024/25</a>
           <a class="btn" href="#persona/OP00129">Lionel Messi (OP00129)</a>
           <a class="btn" href="#persona/OP00175">Cristiano Ronaldo (LaLiga + Premier)</a>
           <a class="btn" href="#persona/wy%3Aplayer%3A120353">Mohamed Salah</a>
@@ -346,7 +349,7 @@ async function viewInicio() {
         </div>
       </section>`;
   const covNote = isPublic
-    ? `<strong>Nota de cobertura y licencia:</strong> 2017/18 procede de Wyscout Open Data (<strong>CC BY 4.0</strong>); el histórico de LaLiga y Premier se basa en football-data de David Schoch (<strong>ODC-By 1.0</strong>) con porteros y desenlaces documentados y enlazados por Open Penalty. El archivo español es parcial en 2000/01–2002/03 y sesgado hacia goles en 2003/04; los resultados «inferidos» se deducen del marcador. Consulta atribución, hashes SHA-256 y descargas en <a href="#datos">Datos y metodología</a>.`
+    ? `<strong>Nota de cobertura y licencia:</strong> 2017/18 procede de Wyscout Open Data (<strong>CC BY 4.0</strong>); el histórico de las cinco ligas se basa en football-data de David Schoch (<strong>ODC-By 1.0</strong>); en LaLiga y Premier 2018/19–2024/25 Open Penalty añade porteros y desenlaces documentados y enlazados. En Premier League antes de 2018/19, Bundesliga, Serie A y Ligue 1 (salvo 2017/18) el lanzador lleva el nombre de la fuente, sin ficha de persona ni portero. El archivo español es parcial en 2000/01–2002/03 y sesgado hacia goles en 2003/04; las temporadas de las otras ligas sin incidencias en la fuente se han excluido. Los resultados «inferidos» se deducen del marcador. Consulta atribución, hashes SHA-256 y descargas en <a href="#datos">Datos y metodología</a>.`
     : `<strong>Nota de cobertura:</strong> El archivo histórico español es parcial en 2000/01–2002/03 (837 partidos sin incidencias) y sesgado hacia goles en 2003/04. Consulta siempre los denominadores y la cobertura antes de comparar épocas en <a href="#datos">Datos y metodología</a>.`;
 
   main.innerHTML = `
@@ -516,6 +519,14 @@ async function viewExplorar(params) {
       <div class="kpi"><div class="kpi-label">Con portero</div><div class="kpi-value">${stats.withKeeper}/${stats.valid}</div><div class="kpi-sub">Paradas: ${stats.savesConfirmed} conf. · ${stats.savesInferred} inf.</div></div>
       <div class="kpi"><div class="kpi-label">Desconocidos</div><div class="kpi-value">${stats.unknown}</div><div class="kpi-sub">Excluidos del denominador</div></div>
     </div>
+
+    ${(() => {
+      const flagged = (state.manifest.historical_aggregates || [])
+        .filter((a) => a.misses_underrecorded && (!comp || a.competition === comp) && (!season || a.season === season));
+      if (!flagged.length) return "";
+      const label = season && comp ? `${esc(comp)} ${esc(season)}` : `${flagged.length} temporada(s) de la selección`;
+      return `<div class="alert alert-info"><strong>Fallos infrarregistrados:</strong> en ${label} la fuente apenas anota penaltis fallados. Los lanzamientos son reales, pero la conversión aparece inflada y no es comparable con otras temporadas.</div>`;
+    })()}
 
     ${renderGoalMap(filtered, { cellFilter: cell })}
 
@@ -893,6 +904,14 @@ async function viewRankings(params) {
     }
     return tot;
   }
+  const leagueRows = [...new Set(aggs.map((a) => a.competition))].sort().map((c) => {
+    const list = aggs.filter((a) => a.competition === c && !a.misses_underrecorded);
+    const flagged = aggs.filter((a) => a.competition === c && a.misses_underrecorded);
+    const tot = sumAgg(list);
+    const seasons = list.map((a) => a.season).sort();
+    return { c, tot, w: wilson(tot.goals, tot.direct_valid), first: seasons[0], last: seasons[seasons.length - 1], n: seasons.length,
+             flagged: flagged.length, flaggedRows: flagged.reduce((s, a) => s + a.direct_valid, 0) };
+  }).sort((a, b) => b.tot.direct_valid - a.tot.direct_valid);
   const llTot = sumAgg(compRows.map((x) => x.ll));
   const plTot = sumAgg(compRows.map((x) => x.pl));
   const llW = wilson(llTot.goals, llTot.direct_valid);
@@ -961,8 +980,8 @@ async function viewRankings(params) {
     <p class="lead">
       Estadísticas calculadas con denominadores explícitos e intervalos de confianza de Wilson al 95 %.
       ${state.manifest.mode === "public-release"
-        ? "Edición pública completa: 3.533 lanzamientos de liga con 8 temporadas paralelas (2017/18–2024/25) en LaLiga y Premier League."
-        : "Edición local completa: 3.533 registros de trabajo con 8 temporadas paralelas (2017/18–2024/25) en LaLiga y Premier League."}
+        ? `Edición pública completa: ${all.length.toLocaleString("es-ES")} lanzamientos de liga de las cinco grandes ligas. Los rankings individuales solo cuentan lanzadores y porteros con ficha de persona.`
+        : `Edición local completa: ${all.length.toLocaleString("es-ES")} registros de trabajo de las cinco grandes ligas.`}
     </p>
 
     <div class="tabs" role="tablist">
@@ -972,6 +991,32 @@ async function viewRankings(params) {
     </div>
 
     ${tab === "comparativa" ? `
+      <section class="card">
+        <h2>Las cinco grandes ligas · todas las temporadas publicadas</h2>
+        <p class="muted" style="font-size:0.86rem;margin-top:0;">
+          Conversión = goles (incluidos los inferidos por el marcador) / lanzamientos directos válidos, con IC de Wilson al 95 %.
+          Solo cuentan las temporadas en que la fuente registra también los fallos. En las anteriores (columna «Excluidas»)
+          la fuente apenas anota penaltis fallados, así que su conversión superaría el 90 % de forma artificial; sus lanzamientos siguen en el explorador y en las descargas.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Liga</th><th>Temporadas fiables</th><th>Goles/Tiros</th><th>Conversión</th><th>IC 95 %</th><th>Con portero</th><th>Excluidas</th></tr></thead>
+            <tbody>
+              ${leagueRows.map(({ c, tot, w, first, last, n, flagged, flaggedRows }) => `
+                <tr>
+                  <td><a href="#explorar?comp=${encodeURIComponent(c)}">${esc(c)}</a></td>
+                  <td class="mono">${esc(first)}–${esc(last)} <span class="muted">(${n})</span></td>
+                  <td>${tot.goals}/${tot.direct_valid}</td>
+                  <td style="min-width:130px;">${w ? `<strong>${w.pct}%</strong><div class="bar-track"><div class="bar-fill" style="width:${w.pct}%"></div></div>` : "—"}</td>
+                  <td class="mono">${w ? `[${w.low}%, ${w.high}%]` : "—"}</td>
+                  <td>${tot.with_keeper}/${tot.direct_valid}</td>
+                  <td class="muted">${flagged ? `${flagged} temp. (${flaggedRows} tiros)` : "—"}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <div class="grid grid-2" style="margin-bottom:1rem;">
         <section class="kpi">
           <div class="kpi-label">LaLiga · 2017/18–2024/25 (8 campañas)</div>
