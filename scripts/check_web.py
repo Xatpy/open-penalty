@@ -15,6 +15,8 @@ ROUTES = {
     "inicio": "Archivo abierto",
     "explorar?comp=LaLiga&season=2017%2F18": "Explorador de lanzamientos",
     "rankings?tab=porteros": "Top porteros",
+    "rankings": "Las cinco grandes ligas",
+    "explorar?comp=Serie%20A&season=2019%2F20": "Explorador de lanzamientos",
     "tandas": "Comparativa por torneo",
     "tandas?comp=UEFA%20Euro%201976": "Turno 1 de 9",
     "tandas?torneo=Mundial%20femenino": "Mundial femenino 2023",

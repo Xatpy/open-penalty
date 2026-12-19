@@ -13,7 +13,7 @@ from .rights import CURATED, CURATED_HISTORY, EVENTS, LEAGUE, load_registry, req
 from .preflight import prepare_all
 from .public import FIELD_SOURCES, SCHOCH_ID
 
-LEAGUE_ROWS = 3533
+LEAGUE_ROWS = 10600
 from .sources import digest
 from .tournaments_shootouts import ALL_SHOOTOUT_CSV_COLS, export_all_shootouts
 from .tournament_penalties import CSV_COLS as TOURNAMENT_PENALTY_COLS, export_tournament_penalties
@@ -29,10 +29,10 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
 
 - **Presupuesto y acceso:** 0 € · Consulta y descarga abiertas sin registro ni claves de API.
 - **Alcance de esta versión pública:**
-  - **Penaltis de liga:** {data_manifest['records_exported']} lanzamientos. LaLiga 2000/01–2024/25 y Premier League 2017/18–2024/25, más Bundesliga, Ligue 1 y Serie A 2017/18. Las cinco ligas de 2017/18 proceden de Wyscout Open Data (CC BY 4.0). El resto se basa en football-data de David Schoch (ODC-By 1.0) con porteros y desenlaces documentados por Open Penalty, cada uno con su enlace de referencia.
+  - **Penaltis de liga:** {data_manifest['records_exported']} lanzamientos de las cinco grandes ligas: LaLiga 2000/01–2024/25, Premier League 2002/03–2024/25, Bundesliga y Serie A 2003/04–2024/25 y Ligue 1 2004/05–2024/25. Las cinco ligas de 2017/18 proceden de Wyscout Open Data (CC BY 4.0). El resto se basa en football-data de David Schoch (ODC-By 1.0). En LaLiga y Premier 2018/19–2024/25 Open Penalty añade porteros y desenlaces documentados, cada uno con su enlace de referencia; en las demás temporadas el lanzador figura con el nombre de la fuente y sin portero. Se excluyen las temporadas en que la fuente no registra incidencias y los partidos de promoción.
   - **Tandas de penaltis de grandes torneos internacionales (1976–2026):** {all_so_summary['total_kicks']} lanzamientos ({all_so_summary['total_goals']} goles) en {all_so_summary['shootouts_count']} tandas verificadas turno a turno: Mundiales masculinos 1982–2026 y femeninos 1995–2023, Eurocopas 1976–2024 y Copas América 1993–2024. Las tandas anteriores a 2016 y las de la Copa América y el Mundial 2026 se documentan con listas de Wikipedia (CC BY-SA 4.0, revisión fijada); en ellas un fallo figura como `not_scored` porque la fuente no distingue parada, palo o fuera.
   - **Penaltis en juego de torneos internacionales:** {tp_summary['total_kicks']} lanzamientos ({tp_summary['total_goals']} goles) en {', '.join(tp_summary['competitions'])}, en colección separada de las tandas.
-  - **Agregados históricos numéricos permitidos:** evolución temporada a temporada 2017/18–2024/25 en LaLiga y Premier League (sin filas restringidas).
+  - **Agregados históricos numéricos permitidos:** conversión por liga y temporada en las cinco ligas y comparativa LaLiga vs Premier League 2017/18–2024/25.
   - **Registros excluidos por derechos:** {data_manifest['records_excluded_by_rights']}. Los resultados marcados como inferidos (`goal_inferred`, `not_scored_inferred`) se deducen del marcador y no de una observación directa del tiro.
 - **Limitaciones conocidas:**
   - 0 observaciones de movimiento del portero (`keeper_direction`) en esta versión; la zona reportada del balón nunca sustituye a la estirada.
@@ -46,7 +46,7 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
 
 - **Budget & access:** 0 EUR · Free consultation and download without registration or API keys.
 - **Scope of this public release:**
-  - **League penalties:** {data_manifest['records_exported']} attempts. LaLiga 2000/01–2024/25 and Premier League 2017/18–2024/25, plus Bundesliga, Ligue 1 and Serie A 2017/18. The five 2017/18 leagues come from Wyscout Open Data (CC BY 4.0); the rest builds on David Schoch's football-data (ODC-By 1.0) with goalkeepers and outcomes documented by Open Penalty, each with a reference link.
+  - **League penalties:** {data_manifest['records_exported']} attempts across the big five leagues: LaLiga 2000/01–2024/25, Premier League 2002/03–2024/25, Bundesliga and Serie A 2003/04–2024/25 and Ligue 1 2004/05–2024/25. The five 2017/18 leagues come from Wyscout Open Data (CC BY 4.0); the rest builds on David Schoch's football-data (ODC-By 1.0). For LaLiga and Premier League 2018/19–2024/25 Open Penalty adds documented goalkeepers and outcomes with reference links; elsewhere the taker keeps the source name and no goalkeeper is given. Seasons without incident data and relegation play-offs are excluded.
   - **International Tournament Penalty Shootouts (1976–2026):** {all_so_summary['total_kicks']} kicks ({all_so_summary['total_goals']} goals) across {all_so_summary['shootouts_count']} shootouts checked by the local rules engine: men's World Cups 1982–2026, women's World Cups 1995–2023, Euros 1976–2024 and Copa América 1993–2024. Shootouts before 2016, Copa América and World Cup 2026 are documented from Wikipedia lists (CC BY-SA 4.0, pinned revision); misses there are `not_scored` because the source does not tell saves from misses.
   - **International Tournament In-Match Penalties:** {tp_summary['total_kicks']} kicks ({tp_summary['total_goals']} goals) in {', '.join(tp_summary['competitions'])}, kept separate from shootouts.
   - **Records excluded by rights:** {data_manifest['records_excluded_by_rights']}. Outcomes flagged as inferred (`goal_inferred`, `not_scored_inferred`) are deduced from the score, not observed directly.
@@ -159,7 +159,7 @@ def _build_candidate(
     }
 
 
-def run_p0_gate(site_dir: Path, sentinel: str | None = None, min_league_records: int = 3533, registry_path: Path | None = None) -> dict:
+def run_p0_gate(site_dir: Path, sentinel: str | None = None, min_league_records: int = LEAGUE_ROWS, registry_path: Path | None = None) -> dict:
     """Execute P0 publication acceptance gate (OP-05.04 / P06)."""
     checks = []
     required_files = [
@@ -226,7 +226,7 @@ def check_collections(site_dir, manifest, meta):
             return list(csv.DictReader(stream))
 
     attempts = records("attempts.csv")
-    expected = {"LaLiga": 2392, "Premier League": 793, "Serie A": 126, "Ligue 1": 129, "Bundesliga": 93}
+    expected = {"LaLiga": 2392, "Premier League": 1936, "Serie A": 2539, "Ligue 1": 2086, "Bundesliga": 1647}
     if (len(attempts) != LEAGUE_ROWS or manifest["records_exported"] != LEAGUE_ROWS
             or meta["league_records"] != LEAGUE_ROWS or manifest["records_excluded_by_rights"] != 0
             or Counter(r["competition"] for r in attempts) != expected
@@ -250,7 +250,7 @@ def check_collections(site_dir, manifest, meta):
                       "data/shootouts_wc2018.csv", "data/shootouts_all.csv",
                       "data/tournament_penalties.json", "data/tournament_penalties.csv"}
     expected_files.update("data/" + entry["path"] for entry in manifest["editions"].values())
-    if (expected_files != meta["files"].keys() or len(manifest["editions"]) != 36
+    if (expected_files != meta["files"].keys() or len(manifest["editions"]) != 113
             or meta["all_shootout_kicks"] != 1054 or meta["all_shootouts_count"] != 108
             or meta["wc2018_shootout_kicks"] != 39 or meta["mode"] != "public-release"
             or meta.get("tournament_penalty_kicks") != 41):

@@ -11,14 +11,16 @@ Los enlaces apuntan al último despliegue. Comprueba su versión en el [manifies
 | Colección | Modelo local | Descarga pública individual |
 |---|---:|---:|
 | LaLiga 2000/01–2024/25, histórico parcial | 2.392 | 2.392 |
-| Premier League 2017/18–2024/25 | 793 | 793 |
-| Bundesliga, Ligue 1 y Serie A 2017/18 | 348 | 348 |
+| Premier League 2002/03–2024/25 | 1.936 | 1.936 |
+| Serie A 2003/04–2024/25 | 2.539 | 2.539 |
+| Ligue 1 2004/05–2024/25 | 2.086 | 2.086 |
+| Bundesliga 2003/04–2024/25 | 1.647 | 1.647 |
 | Tandas de Mundiales masculinos 1982–2026 y femeninos 1995–2023, Eurocopas 1976–2024 y Copas América 1993–2024 | 1.054 | 1.054 |
 | Penaltis en juego de Euro 2016 y Mundial 2018 | 41 | 41 |
 
-La web ofrece también agregados de temporada, incluida la comparativa entre LaLiga y Premier League. La zona del balón se conoce en 541 registros de liga y su orientación está pendiente de validación visual. Hay cero observaciones de estirada. No se deduce el movimiento del portero del destino del balón.
+La web ofrece también agregados de temporada, con la conversión de las cinco ligas y la comparativa entre LaLiga y Premier League. La zona del balón se conoce en 541 registros de liga y su orientación está pendiente de validación visual. Hay cero observaciones de estirada. No se deduce el movimiento del portero del destino del balón.
 
-El modelo de trabajo reúne 3.533 registros de liga y 13.606 partidos. Incluye inferencias, una repetición anulada y un pase indirecto. La conversión excluye pases, anulaciones y resultados desconocidos. La descarga de liga contiene los 3.533 tiros: 541 de Wyscout (CC BY 4.0) y 2.992 históricos basados en football-data de David Schoch (ODC-By 1.0), con porteros y desenlaces documentados por Open Penalty y su enlace de referencia por evento. 2.159 tienen portero identificado. Las 108 tandas tienen 770 goles en 1.054 tiros y su propio denominador. De ellas, 89 proceden de las listas de tandas de Wikipedia con revisión fijada (`scripts/import_wiki_shootout_lists.py`); en esas un fallo figura como `not_scored` porque la fuente no distingue parada, palo o fuera. Los 41 penaltis en juego de torneos tienen 30 goles, se concilian con el marcador de cada partido y forman otra colección.
+El modelo de trabajo reúne 10.600 registros de liga y 40.989 partidos. Incluye inferencias, una repetición anulada y un pase indirecto. La conversión excluye pases, anulaciones y resultados desconocidos. La descarga de liga contiene los 10.600 tiros: 541 de Wyscout (CC BY 4.0) y 10.059 históricos basados en football-data de David Schoch (ODC-By 1.0). En LaLiga y Premier 2018/19–2024/25 llevan porteros y desenlaces documentados por Open Penalty con su enlace de referencia por evento; 2.159 tienen portero identificado. Los 7.067 de Premier 2002/03–2016/17, Bundesliga, Serie A y Ligue 1 (generados con `scripts/build_schoch_leagues.py`, que fija `config/history/leagues.json`) conservan el nombre del lanzador de la fuente, sin ficha ni portero. Se excluyen las temporadas con más de un 2 % de partidos sin incidencias (Premier 2000–02, Bundesliga y Serie A 2000–03, Ligue 1 2000–04) y los partidos de promoción; la Ligue 1 2019/20 se suspendió tras 279 partidos. En las temporadas antiguas la fuente apenas anota los penaltis fallados (LaLiga hasta 2008/09, Premier hasta 2011/12, Bundesliga y Serie A hasta 2011/12, Ligue 1 hasta 2008/09): esas 42 ediciones llevan `misses_underrecorded = true` en `coverage.csv` y en los agregados, y no cuentan en las tasas de conversión. Las 108 tandas tienen 770 goles en 1.054 tiros y su propio denominador. De ellas, 89 proceden de las listas de tandas de Wikipedia con revisión fijada (`scripts/import_wiki_shootout_lists.py`); en esas un fallo figura como `not_scored` porque la fuente no distingue parada, palo o fuera. Los 41 penaltis en juego de torneos tienen 30 goles, se concilian con el marcador de cada partido y forman otra colección.
 
 ## Reconstrucción a 0 €
 
@@ -37,7 +39,7 @@ python3 scripts/check_web.py
 python3 -m http.server 8080 --bind 127.0.0.1 --directory dist/public-site-v1
 ```
 
-Abre [la web local](http://127.0.0.1:8080/). Para el primer arranque hace falta conexión. Con los 42 ficheros ya descargados se puede omitir `fetch`. El comando abreviado `python3 -m pipeline` sigue descargando entradas ausentes y reconstruyendo la base. Si cambia un hash, investiga la fuente y conserva la última copia válida. Evita actualizar hashes a ciegas.
+Abre [la web local](http://127.0.0.1:8080/). Para el primer arranque hace falta conexión. Con los 122 ficheros ya descargados se puede omitir `fetch`. El comando abreviado `python3 -m pipeline` sigue descargando entradas ausentes y reconstruyendo la base. Si cambia un hash, investiga la fuente y conserva la última copia válida. Evita actualizar hashes a ciegas.
 
 - `data/open-penalty.sqlite` contiene la base v1 de 2.820 registros. La construcción valida v2 en memoria. El exportador materializa el modelo ampliado en una copia temporal.
 - `data/reports/validate_manifest.json` registra fuentes, huellas, auditoría de CSV y cobertura. Los informes de porteros se generan en `data/reports/e1/`.

@@ -7,7 +7,8 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
-from .history import inspect_score
+from .history import inspect_score, read_goals, tokens
+from .reconcile import clock
 from .keepers import MatchClock
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +22,38 @@ COMPETITION_META = {
     "Serie A": ("it-serie-a-m", "Italia", "male", "club_league", "Europe/Rome"),
     "Ligue 1": ("fr-ligue-1-m", "Francia", "male", "club_league", "Europe/Paris"),
 }
+
+
+# 13,606 fixtures before the Schoch-only leagues + 27,383 league games in config/history/leagues.json.
+EXPECTED_FIXTURES = 13606 + 27383
+EXPECTED_SCHOCH_LEAGUES = 7067
+LEAGUE_PREFIXES = ("en", "de", "it", "fr")
+
+
+def _csv_minute(value: str) -> int | None:
+    try:
+        return sum(int(part) for part in value.split("+"))
+    except ValueError:
+        return None
+
+
+def _goal_match(goals, game, names, inc):
+    """Unique goals_time CSV row: same date, fixture label, scoring team, minute (±1) and a shared name token."""
+    label = f"{names[game['home']]} vs. {names[game['away']]} {game['GH']}:{game['GA']}"
+    candidates = goals.get((game["date"], label, names[game[inc["team"]]]), [])
+    minute = clock(inc["minute"])
+    hits = [i for i, g in candidates
+            if (m := _csv_minute(g["time"])) is not None and abs(m - minute) <= 1
+            and tokens(g["scoring_player"]) & tokens(inc["player_name"])]
+    return hits[0] if len(hits) == 1 else None
+
+
+def _score_complete(incidents, final) -> bool:
+    """Tolerant version of history.inspect_score: an inconsistent sequence counts as incomplete."""
+    try:
+        return inspect_score(incidents, final)
+    except Exception:
+        return False
 
 
 def _stable_id(prefix: str, *parts) -> str:
@@ -617,8 +650,97 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
                     _add_obs(exec_id, "taker", kcsv_rel, inc["player_name"], taker_pid, "bdfutbol_squad", url=krow["starter_evidence_url"])
                     _add_obs(exec_id, "keeper", kcsv_rel, krow["keeper_name"], keeper_pid, kmethod_en, url=krow["starter_evidence_url"])
 
+    # 5d. Schoch-only league history (Premier League 2002/03-2016/17, Bundesliga, Serie A, Ligue 1).
+    # No keeper and no person ID: the taker keeps the source name. See config/history/leagues.json.
+    leagues_path = root / "config/history/leagues.json"
+    if leagues_path.exists():
+        leagues_cfg = json.loads(leagues_path.read_text(encoding="utf-8"))
+        for league in leagues_cfg["leagues"]:
+            comp, key = league["competition"], league["key"]
+            country = COMPETITION_META[comp][1]
+            alias_source = f"schoch_{key}"
+            for slug, name in sorted(league["teams"].items()):
+                tid = _ensure_team(country, name)
+                db.execute("INSERT OR IGNORE INTO v2_team_aliases VALUES (?,?,?,?,?)",
+                           (alias_source, slug, tid, None, None))
+            goals_fn = league["goals"]["schoch"]
+            goals = read_goals(raw_dir / goals_fn)
+            csv_names = league["goals_csv_names"]
+            for spec in league["seasons"]:
+                schoch_fn, year = spec["schoch"], spec["year"]
+                season = f"{year}/{(year + 1) % 100:02d}"
+                ed_id = _ensure_edition(comp, season, spec["league_games"])
+                games = json.loads((raw_dir / schoch_fn).read_text(encoding="utf-8"))
+                skip = {g["game_idx"] for g in spec.get("excluded_games", [])}
+                if len(games) != spec["games"] or len(games) - len(skip) != spec["league_games"]:
+                    raise ValueError(f"Cobertura {comp} incompleta: {season}")
+                events = 0
+                for gidx, game in enumerate(games):
+                    if gidx in skip:
+                        continue
+                    htid = teams_by_name[(country, league["teams"][game["home"]])]
+                    atid = teams_by_name[(country, league["teams"][game["away"]])]
+                    ldate = game["date"]
+                    hg, ag = int(game["GH"]), int(game["GA"])
+                    incs = game["incident"]["incidents"]
+                    complete = _score_complete(incs, (hg, ag))
+                    fid = _stable_id("fix", ed_id, ldate, htid, atid)
+                    db.execute(
+                        "INSERT INTO v2_fixtures VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                        (fid, ed_id, ldate, htid, atid, hg, ag, "played", int(bool(incs)), int(complete), None),
+                    )
+                    db.execute("INSERT INTO v2_fixture_sources VALUES (?,?,?)", (fid, alias_source, f"{season}:{gidx}"))
+                    for inc_idx, inc in enumerate(incs):
+                        if inc.get("incident_type") != "Penalty Awarded":
+                            continue
+                        events += 1
+                        event_key = f"{key}:{season}:{gidx}:{inc_idx}"
+                        att_tid = htid if inc["team"] == "home" else atid
+                        def_tid = atid if inc["team"] == "home" else htid
+                        clk = MatchClock.from_label(inc["minute"])
+                        award_id = _stable_id("awd", fid, att_tid, clk.period, clk.raw_label, inc_idx)
+                        exec_id = _stable_id("exe", award_id, 1)
+                        goal_row = None
+                        if "home_score" in inc:
+                            outcome, out_method = "goal_inferred", "score_event"
+                        elif complete:
+                            outcome, out_method = "not_scored_inferred", "score_balance"
+                        else:
+                            if game["home"] in csv_names and game["away"] in csv_names:
+                                goal_row = _goal_match(goals, game, csv_names, inc)
+                            outcome, out_method = ("goal_inferred", "goals_csv") if goal_row is not None else ("unknown", "unknown")
+                        name = inc["player_name"].strip()
+                        if not name:
+                            raise ValueError(f"Lanzador vacío: {event_key}")
+                        db.execute(
+                            "INSERT INTO v2_awards VALUES (?,?,?,?,?,?,?,?,?,?)",
+                            (award_id, fid, att_tid, def_tid, "open_play", clk.period, clk.raw_label,
+                             clk.base_minute, clk.added_minute, "executed"),
+                        )
+                        db.execute(
+                            "INSERT INTO v2_executions VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                            (
+                                exec_id, award_id, 1, event_key, None, name, "schoch_name",
+                                None, "unknown", "unknown", "insufficient_source",
+                                None, None, None, None, None, None,
+                                "direct_shot", 1, None, outcome, out_method,
+                            ),
+                        )
+                        db.execute("INSERT INTO v2_legacy_keys VALUES (?,?,?)", (event_key, exec_id, alias_source))
+                        _add_obs(exec_id, "outcome", schoch_fn, outcome, outcome, out_method)
+                        if goal_row is not None:
+                            _add_obs(exec_id, "outcome", goals_fn, f"row {goal_row}", outcome, "goals_csv")
+                        _add_obs(exec_id, "taker", schoch_fn, name, None, "schoch_name")
+                        if outcome == "unknown":
+                            _add_review(exec_id, "high", "outcome", "outcome_unknown")
+                        _add_review(exec_id, "low", "identity", "source_name_only")
+                        _add_review(exec_id, "low", "keeper", "keeper_not_sourced")
+                if events != spec["events"]:
+                    raise ValueError(f"Penaltis {comp} {season}: {events} != {spec['events']}")
+
     parity = verify_v1_v2_parity(db)
-    if not parity["parity_ok"] or parity["v2_fixtures"] != 13606 or parity["v2_additive_premier"] != 713:
+    if (not parity["parity_ok"] or parity["v2_fixtures"] != EXPECTED_FIXTURES
+            or parity["v2_additive_premier"] != 713 or parity["v2_additive_schoch_leagues"] != EXPECTED_SCHOCH_LEAGUES):
         raise ValueError(f"Modelo incompleto: {parity}")
     db.commit()
     return parity
@@ -678,7 +800,11 @@ def verify_v1_v2_parity(db: sqlite3.Connection) -> dict:
         "SELECT count(*) FROM v2_attempts_view WHERE event_key NOT IN (SELECT event_key FROM all_records)"
     ).fetchone()[0]
     additive_en = db.execute(
-        "SELECT count(*) FROM v2_attempts_view WHERE event_key LIKE 'en:%'"
+        "SELECT count(*) FROM v2_attempts_view WHERE event_key LIKE 'en:%' AND season >= '2018/19'"
+    ).fetchone()[0]
+    additive_leagues = db.execute(
+        "SELECT count(*) FROM v2_attempts_view WHERE substr(event_key,1,3) IN ('en:','de:','it:','fr:') "
+        "AND NOT (event_key LIKE 'en:%' AND season >= '2018/19')"
     ).fetchone()[0]
 
     integrity = db.execute("PRAGMA integrity_check").fetchall()
@@ -687,10 +813,10 @@ def verify_v1_v2_parity(db: sqlite3.Connection) -> dict:
     return {
         "parity_ok": (
             v2_all[0] == v2_all[1]
-            and v1_all[0] + additive_en == v2_all[0]
+            and v1_all[0] + additive_en + additive_leagues == v2_all[0]
             and v1_es == v2_es
             and missing_in_v2 == 0
-            and extra_in_v2 == additive_en
+            and extra_in_v2 == additive_en + additive_leagues
             and integrity == [("ok",)]
             and len(fk) == 0
         ),
@@ -702,6 +828,7 @@ def verify_v1_v2_parity(db: sqlite3.Connection) -> dict:
         "v2_premier_total": v2_premier,
         "v2_premier_with_keeper": v2_premier_keepers,
         "v2_additive_premier": additive_en,
+        "v2_additive_schoch_leagues": additive_leagues,
         "v2_fixtures": v2_fixtures,
         "v2_people": v2_people,
         "v2_review_items": v2_reviews_total,

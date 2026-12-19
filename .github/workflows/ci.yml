@@ -40,6 +40,7 @@ jobs:
           python3 -m pipeline fetch
           python3 scripts/import_wiki_shootout_lists.py --fetch --check
           python3 -m pipeline build --offline
+          python3 scripts/build_schoch_leagues.py --fetch --check
           python3 -m pipeline validate
           python3 -m pipeline.export_static --mode demo-local
       - name: Require all integration tests and exercise revocation

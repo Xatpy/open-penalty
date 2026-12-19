@@ -62,6 +62,29 @@ DATA_DICTIONARY = [
 ]
 
 
+MISS_BIAS_PCT = 90.0
+
+
+def flag_underrecorded_misses(aggregates):
+    """Per competition, misses are reliable from the first season after which no season exceeds
+    MISS_BIAS_PCT conversion. Earlier seasons are flagged: the source logged (almost) only scored
+    penalties there, so their conversion is not comparable. Returns {(competition, season): bool}."""
+    flags = {}
+    by_comp = defaultdict(list)
+    for a in aggregates:
+        by_comp[a["competition"]].append(a)
+    for comp, items in by_comp.items():
+        items.sort(key=lambda a: a["season"])
+        reliable_from = len(items)
+        for i in range(len(items) - 1, -1, -1):
+            if items[i]["conversion_pct"] is not None and items[i]["conversion_pct"] > MISS_BIAS_PCT:
+                break
+            reliable_from = i
+        for i, a in enumerate(items):
+            flags[(comp, a["season"])] = i < reliable_from
+    return flags
+
+
 def _ensure_v2_connection(db_path: Path, tmp_dir: Path, root: Path) -> sqlite3.Connection:
     """Open db_path; if v2 tables don't exist yet, materialize them in a temporary copy without altering source."""
     ro = sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)
@@ -219,6 +242,9 @@ def export_bundle(
                 n = a["direct_valid"]
                 a["conversion_pct"] = round(100.0 * a["goals"] / n, 1) if n else None
                 historical_aggregates.append(a)
+            miss_flags = flag_underrecorded_misses(historical_aggregates)
+            for a in historical_aggregates:
+                a["misses_underrecorded"] = miss_flags[(a["competition"], a["season"])]
 
     # Partition attempts by edition_id (so profiles and explorer load only needed partitions)
     by_edition: dict[str, list[dict]] = defaultdict(list)
@@ -340,6 +366,8 @@ def export_bundle(
         if r.get("keeper_direction"):
             c["with_keeper_direction"] += 1
 
+    for k, c in cov_by_ed.items():
+        c["misses_underrecorded"] = miss_flags.get(k, False)
     coverage_list = sorted(cov_by_ed.values(), key=lambda x: (x["competition"], x["season"]))
     cov_json_path = out_dir / "coverage.json"
     cov_json_path.write_text(json.dumps(coverage_list, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -348,6 +376,7 @@ def export_bundle(
     cov_cols = [
         "competition", "season", "matches_total", "matches_with_events", "matches_score_complete",
         "attempts", "goals_including_inferred", "with_keeper", "with_zone", "with_keeper_direction",
+        "misses_underrecorded",
     ]
     cov_csv_path.write_text(export_filtered_csv(coverage_list, cov_cols, spreadsheet_safe=True), encoding="utf-8")
 

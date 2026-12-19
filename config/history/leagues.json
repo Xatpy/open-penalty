@@ -1,0 +1,1754 @@
+{
+ "source": {
+  "id": "schoch_football_data_6ba5e7e",
+  "commit": "6ba5e7e8f8657b6ccdeb0e89778765423f8d5aaf",
+  "licence": "ODC-By-1.0",
+  "url": "https://github.com/schochastics/football-data/tree/6ba5e7e8f8657b6ccdeb0e89778765423f8d5aaf/data/goals_time2"
+ },
+ "policy": {
+  "skip": "2017/18 (piloto Wyscout) y Premier League 2018/19+ (config/history/england.json).",
+  "missing_incidents": "Se excluye una temporada si más del 2% de sus partidos no tiene incidencias.",
+  "league_games": "Solo el doble round-robin; promoción y desempates se listan como excluidos.",
+  "outcome": "goal_inferred si la incidencia lleva marcador; not_scored_inferred si el marcador del partido cuadra; si no, cruce con goals_time CSV; si no, unknown.",
+  "identity": "Sin ID de persona: el lanzador se publica con el nombre de la fuente y sin portero."
+ },
+ "leagues": [
+  {
+   "key": "en",
+   "competition": "Premier League",
+   "prefix": "england_premier-league",
+   "goals": {
+    "schoch": "eng-premier-league.csv",
+    "sha256": "ee0c3b3f03b7b09396f48e0eaa60838931da66317bc486a021ecdc33d09d0da4"
+   },
+   "teams": {
+    "afc-bournemouth": "AFC Bournemouth",
+    "afc-sunderland": "Sunderland AFC",
+    "aston-villa": "Aston Villa",
+    "birmingham-city": "Birmingham City",
+    "blackburn-rovers": "Blackburn Rovers",
+    "blackpool-fc": "Blackpool FC",
+    "bolton-wanderers": "Bolton Wanderers",
+    "cardiff-city": "Cardiff City",
+    "charlton-athletic": "Charlton Athletic",
+    "crystal-palace": "Crystal Palace",
+    "derby-county": "Derby County",
+    "fc-arsenal": "Arsenal",
+    "fc-burnley": "Burnley",
+    "fc-chelsea": "Chelsea",
+    "fc-everton": "Everton",
+    "fc-fulham": "Fulham",
+    "fc-liverpool": "Liverpool",
+    "fc-middlesbrough": "Middlesbrough FC",
+    "fc-reading": "Reading FC",
+    "fc-southampton": "Southampton",
+    "fc-watford": "Watford",
+    "hull-city": "Hull City",
+    "leeds-united": "Leeds United",
+    "leicester-city": "Leicester City",
+    "manchester-city": "Manchester City",
+    "manchester-united": "Manchester United",
+    "newcastle-united": "Newcastle United",
+    "norwich-city": "Norwich City",
+    "portsmouth-fc": "Portsmouth FC",
+    "queens-park-rangers": "Queens Park Rangers",
+    "sheffield-united-fc": "Sheffield United",
+    "stoke-city": "Stoke City",
+    "swansea-city": "Swansea City",
+    "tottenham-hotspur": "Tottenham Hotspur",
+    "west-bromwich-albion": "West Bromwich Albion",
+    "west-ham-united": "West Ham United",
+    "wigan-athletic": "Wigan Athletic",
+    "wolverhampton-wanderers": "Wolverhampton Wanderers"
+   },
+   "goals_csv_names": {
+    "afc-bournemouth": "AFC Bournemouth",
+    "afc-sunderland": "Sunderland AFC",
+    "aston-villa": "Aston Villa",
+    "birmingham-city": "Birmingham City",
+    "blackburn-rovers": "Blackburn Rovers",
+    "blackpool-fc": "Blackpool FC",
+    "bolton-wanderers": "Bolton Wanderers",
+    "cardiff-city": "Cardiff City",
+    "charlton-athletic": "Charlton Athletic",
+    "crystal-palace": "Crystal Palace",
+    "derby-county": "Derby County",
+    "fc-arsenal": "Arsenal FC",
+    "fc-burnley": "Burnley FC",
+    "fc-chelsea": "Chelsea FC",
+    "fc-everton": "Everton FC",
+    "fc-fulham": "Fulham FC",
+    "fc-liverpool": "Liverpool FC",
+    "fc-middlesbrough": "Middlesbrough FC",
+    "fc-reading": "Reading FC",
+    "fc-southampton": "Southampton FC",
+    "fc-watford": "Watford FC",
+    "hull-city": "Hull City",
+    "leeds-united": "Leeds United",
+    "leicester-city": "Leicester City",
+    "manchester-city": "Manchester City",
+    "manchester-united": "Manchester United",
+    "newcastle-united": "Newcastle United",
+    "norwich-city": "Norwich City",
+    "portsmouth-fc": "Portsmouth FC",
+    "queens-park-rangers": "Queens Park Rangers",
+    "sheffield-united-fc": "Sheffield United",
+    "stoke-city": "Stoke City",
+    "swansea-city": "Swansea City",
+    "tottenham-hotspur": "Tottenham Hotspur",
+    "west-bromwich-albion": "West Bromwich Albion",
+    "west-ham-united": "West Ham United",
+    "wigan-athletic": "Wigan Athletic",
+    "wolverhampton-wanderers": "Wolverhampton Wanderers"
+   },
+   "seasons": [
+    {
+     "year": 2002,
+     "schoch": "england_premier-league-2002-2003.json",
+     "sha256": "10cab9b5a56c70dbd69523cc863aa7b4ebb9fd15136054c40cdfb74d3b7eb342",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 59,
+     "games_without_incidents": 1
+    },
+    {
+     "year": 2003,
+     "schoch": "england_premier-league-2003-2004.json",
+     "sha256": "2bbfbe55e884f2b6e5f8f11041a1275c40725420d1088fc0ee108389196f3af1",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 68,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2004,
+     "schoch": "england_premier-league-2004-2005.json",
+     "sha256": "960ee6a0267a5985ba3a245c51a962797ba22980290b8b376cfce70c110d5c89",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 67,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2005,
+     "schoch": "england_premier-league-2005-2006.json",
+     "sha256": "39333d8231ea0ba7fe45a78dba9dfba553dc65b277c83ccafc418b3ff5d3489c",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 58,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2006,
+     "schoch": "england_premier-league-2006-2007.json",
+     "sha256": "e78de623348b2c4f9a106acb5db38c1a6ece36ca1b3f708370e189b01f79a36a",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 88,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2007,
+     "schoch": "england_premier-league-2007-2008.json",
+     "sha256": "9f35392a3377c5757c556b0edcb35a2aa4d58a29353f864e69aebb11a308274d",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 67,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2008,
+     "schoch": "england_premier-league-2008-2009.json",
+     "sha256": "9927396062f73e47f2cbd873ed5ccbfa0d39744d6d8878183a33278174ec7816",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 66,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2009,
+     "schoch": "england_premier-league-2009-2010.json",
+     "sha256": "e58109377a50c12f87cf769ed0cc74e39089510cb36e987feb3c08a2c71a1a60",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 75,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2010,
+     "schoch": "england_premier-league-2010-2011.json",
+     "sha256": "797a2752a26596f6ebd01dcaeea48913b4a2db1f8846bd39f930a3124008874b",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 78,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2011,
+     "schoch": "england_premier-league-2011-2012.json",
+     "sha256": "58faf2ffbdbcedc7fa8f26126d0fbbc3aa40e5a36fb598d083e6b8fe6d6ca5f8",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 66,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2012,
+     "schoch": "england_premier-league-2012-2013.json",
+     "sha256": "bad447b10f0d7baa10ca80bf6a2021e4ac8a51141e238991b7550b09ea05dcbc",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 84,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2013,
+     "schoch": "england_premier-league-2013-2014.json",
+     "sha256": "c8d51bbf799455b6d5faa4b00df846af568e22ce0ff94e6797f18410715cbbf7",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 87,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2014,
+     "schoch": "england_premier-league-2014-2015.json",
+     "sha256": "461f4757a8ce5b09617cf79376d971e5bfe45db0264f083bf7c6eb3c8598a710",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 83,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2015,
+     "schoch": "england_premier-league-2015-2016.json",
+     "sha256": "8b489b675184d2f32c3cfa48fd038f47d8bf6d3c6d28473a291cc528320fdeea",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 91,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2016,
+     "schoch": "england_premier-league-2016-2017.json",
+     "sha256": "1076b759ff39f3fcb958c2ff2610aeecb7c1a113c1dccd81f8fcdbdbab88118b",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 106,
+     "games_without_incidents": 0
+    }
+   ],
+   "excluded_seasons": [
+    {
+     "year": 2000,
+     "schoch": "england_premier-league-2000-2001.json",
+     "games": 380,
+     "games_without_incidents": 371,
+     "reason": "371 de 380 partidos sin incidencias en la fuente"
+    },
+    {
+     "year": 2001,
+     "schoch": "england_premier-league-2001-2002.json",
+     "games": 380,
+     "games_without_incidents": 374,
+     "reason": "374 de 380 partidos sin incidencias en la fuente"
+    }
+   ]
+  },
+  {
+   "key": "de",
+   "competition": "Bundesliga",
+   "prefix": "deutschland_bundesliga",
+   "goals": {
+    "schoch": "bundesliga.csv",
+    "sha256": "579c9f0cd5938121bd16311d8d41643546f3894cbdc2b422434cadef3bc7833b"
+   },
+   "teams": {
+    "1-fc-heidenheim-1846": "1. FC Heidenheim 1846",
+    "1-fc-kaiserslautern": "1. FC Kaiserslautern",
+    "1-fc-koln": "Köln",
+    "1-fc-nurnberg": "1. FC Nürnberg",
+    "1-fsv-mainz-05": "Mainz 05",
+    "aachen": "Alemannia Aachen",
+    "bayer-leverkusen": "Bayer Leverkusen",
+    "bayern-munchen": "Bayern München",
+    "borussia-dortmund": "Borussia Dortmund",
+    "borussia-monchengladbach": "Borussia M'gladbach",
+    "dsc-arminia-bielefeld": "Arminia Bielefeld",
+    "eintracht-braunschweig": "Eintracht Braunschweig",
+    "eintracht-frankfurt": "Eintracht Frankfurt",
+    "energie-cottbus": "Energie Cottbus",
+    "fc-augsburg": "Augsburg",
+    "fc-ingolstadt": "FC Ingolstadt 04",
+    "fc-schalke-04": "Schalke 04",
+    "fc-st-pauli": "FC St. Pauli",
+    "fortuna-dusseldorf-1895": "Fortuna Düsseldorf",
+    "hamburg": "Hamburger SV",
+    "hannover-96": "Hannover 96",
+    "hansa-rostock": "Hansa Rostock",
+    "hertha-bsc": "Hertha BSC",
+    "holstein-kiel": "Holstein Kiel",
+    "karlsruher-sc": "Karlsruher SC",
+    "msv-duisburg": "MSV Duisburg",
+    "rb-leipzig": "RB Leipzig",
+    "sc-freiburg": "Freiburg",
+    "sc-paderborn-07": "SC Paderborn 07",
+    "spvgg-greuther-furth": "SpVgg Greuther Fürth",
+    "sv-darmstadt-98": "SV Darmstadt 98",
+    "tsg-hoffenheim": "Hoffenheim",
+    "tsv-1860-munchen": "TSV 1860 München",
+    "union-berlin": "1. FC Union Berlin",
+    "vfb-stuttgart": "Stuttgart",
+    "vfl-bochum": "VfL Bochum",
+    "vfl-wolfsburg": "Wolfsburg",
+    "werder-bremen": "Werder Bremen"
+   },
+   "goals_csv_names": {
+    "1-fc-heidenheim-1846": "1. FC Heidenheim 1846",
+    "1-fc-kaiserslautern": "1. FC Kaiserslautern",
+    "1-fc-koln": "1. FC Köln",
+    "1-fc-nurnberg": "1. FC Nürnberg",
+    "1-fsv-mainz-05": "1. FSV Mainz 05",
+    "aachen": "Alemannia Aachen",
+    "bayer-leverkusen": "Bayer Leverkusen",
+    "bayern-munchen": "Bayern München",
+    "borussia-dortmund": "Borussia Dortmund",
+    "borussia-monchengladbach": "Bor. Mönchengladbach",
+    "dsc-arminia-bielefeld": "Arminia Bielefeld",
+    "eintracht-braunschweig": "Eintracht Braunschweig",
+    "eintracht-frankfurt": "Eintracht Frankfurt",
+    "energie-cottbus": "Energie Cottbus",
+    "fc-augsburg": "FC Augsburg",
+    "fc-ingolstadt": "FC Ingolstadt 04",
+    "fc-schalke-04": "FC Schalke 04",
+    "fc-st-pauli": "FC St. Pauli",
+    "fortuna-dusseldorf-1895": "Fortuna Düsseldorf",
+    "hamburg": "Hamburger SV",
+    "hannover-96": "Hannover 96",
+    "hansa-rostock": "Hansa Rostock",
+    "hertha-bsc": "Hertha BSC",
+    "holstein-kiel": "Holstein Kiel",
+    "karlsruher-sc": "Karlsruher SC",
+    "msv-duisburg": "MSV Duisburg",
+    "rb-leipzig": "RB Leipzig",
+    "sc-freiburg": "SC Freiburg",
+    "sc-paderborn-07": "SC Paderborn 07",
+    "spvgg-greuther-furth": "SpVgg Greuther Fürth",
+    "sv-darmstadt-98": "SV Darmstadt 98",
+    "tsg-hoffenheim": "1899 Hoffenheim",
+    "tsv-1860-munchen": "TSV 1860 München",
+    "union-berlin": "1. FC Union Berlin",
+    "vfb-stuttgart": "VfB Stuttgart",
+    "vfl-bochum": "VfL Bochum",
+    "vfl-wolfsburg": "VfL Wolfsburg",
+    "werder-bremen": "Werder Bremen"
+   },
+   "seasons": [
+    {
+     "year": 2003,
+     "schoch": "deutschland_bundesliga-2003-2004.json",
+     "sha256": "1ef7ca4ccdbed853cbf1f9f4f7053002a41cd0bf1574aeb08f6dd515231a4716",
+     "games": 306,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 51,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2004,
+     "schoch": "deutschland_bundesliga-2004-2005.json",
+     "sha256": "8e5717c589b5eb55dbbf9b1c6801314f3e1c6f77a204fe0f119e875ddab649a0",
+     "games": 306,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 37,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2005,
+     "schoch": "deutschland_bundesliga-2005-2006.json",
+     "sha256": "d7d566b3bae5ea3802789e063d8b52545c01581fd7749e6ec4a0a42a0d9e69b8",
+     "games": 306,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 46,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2006,
+     "schoch": "deutschland_bundesliga-2006-2007.json",
+     "sha256": "30623ea6d4f3e3a7a89f8dd91774cd1166824cd736347cb8c0f279a2b28ffc02",
+     "games": 306,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 48,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2007,
+     "schoch": "deutschland_bundesliga-2007-2008.json",
+     "sha256": "25a99008364404fe7bdd01aaa2e7509239d20c67416105fd85526e59c51f40d7",
+     "games": 306,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 48,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2008,
+     "schoch": "deutschland_bundesliga-2008-2009.json",
+     "sha256": "5427e23e468073dbea0ced1e57303632b64c73bf9c9008486ce9a48969e54bab",
+     "games": 308,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 56,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2009-05-31",
+       "home": "1-fc-nurnberg",
+       "away": "energie-cottbus",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2009-05-28",
+       "home": "energie-cottbus",
+       "away": "1-fc-nurnberg",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2009,
+     "schoch": "deutschland_bundesliga-2009-2010.json",
+     "sha256": "69b0c0723f76789ad2172b5410f2baecc27aa02eda59b6500b1365809a1cd449",
+     "games": 306,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 53,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2010,
+     "schoch": "deutschland_bundesliga-2010-2011.json",
+     "sha256": "3f70412a600ce153fdeb9ea449fbfb00e701da584cc21ca608a1e63afa7d346b",
+     "games": 308,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 80,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2011-05-25",
+       "home": "vfl-bochum",
+       "away": "borussia-monchengladbach",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2011-05-19",
+       "home": "borussia-monchengladbach",
+       "away": "vfl-bochum",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2011,
+     "schoch": "deutschland_bundesliga-2011-2012.json",
+     "sha256": "199bd6db719eba303811115ec4f524ba38184743c3fabaf8204aaa70e25e5864",
+     "games": 306,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 69,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2012,
+     "schoch": "deutschland_bundesliga-2012-2013.json",
+     "sha256": "d0915fa3f54db875e442cd514898126bedde164974959e668670222cc7c01fa8",
+     "games": 308,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 72,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2013-05-27",
+       "home": "1-fc-kaiserslautern",
+       "away": "tsg-hoffenheim",
+       "events": 1,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2013-05-23",
+       "home": "tsg-hoffenheim",
+       "away": "1-fc-kaiserslautern",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2013,
+     "schoch": "deutschland_bundesliga-2013-2014.json",
+     "sha256": "559eb476212ca5b0ccbae955073271a38d23726d80a89dd6514763fca39e6fe0",
+     "games": 308,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 87,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2014-05-18",
+       "home": "spvgg-greuther-furth",
+       "away": "hamburg",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2014-05-15",
+       "home": "hamburg",
+       "away": "spvgg-greuther-furth",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2014,
+     "schoch": "deutschland_bundesliga-2014-2015.json",
+     "sha256": "f938ae1ea78f77cc75868f9dbd7f9cb5366e39312aa07796567e6be2ab21c62c",
+     "games": 308,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 71,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2015-06-01",
+       "home": "karlsruher-sc",
+       "away": "hamburg",
+       "events": 1,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2015-05-28",
+       "home": "hamburg",
+       "away": "karlsruher-sc",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2015,
+     "schoch": "deutschland_bundesliga-2015-2016.json",
+     "sha256": "09b5f285c28f708297ce7eafa66baefcc2e92df67f954f423c20e750ba2fd780",
+     "games": 308,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 86,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2016-05-23",
+       "home": "1-fc-nurnberg",
+       "away": "eintracht-frankfurt",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2016-05-19",
+       "home": "eintracht-frankfurt",
+       "away": "1-fc-nurnberg",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2016,
+     "schoch": "deutschland_bundesliga-2016-2017.json",
+     "sha256": "e4001126d9c1b2ac711559fe33d0880d05352fd8bdd8d62be5c9a5370d557d83",
+     "games": 308,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 98,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2017-05-29",
+       "home": "eintracht-braunschweig",
+       "away": "vfl-wolfsburg",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2017-05-25",
+       "home": "vfl-wolfsburg",
+       "away": "eintracht-braunschweig",
+       "events": 1,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2018,
+     "schoch": "deutschland_bundesliga-2018-2019.json",
+     "sha256": "f3a55c4bf979d69e736db9612d1f07d553e59e8b829d3a01b10e38e96c81d167",
+     "games": 308,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 91,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 102,
+       "date": "2019-05-27",
+       "home": "union-berlin",
+       "away": "vfb-stuttgart",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 103,
+       "date": "2019-05-23",
+       "home": "vfb-stuttgart",
+       "away": "union-berlin",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2019,
+     "schoch": "deutschland_bundesliga-2019-2020.json",
+     "sha256": "98769f88d4fb2d8dc028a1b56be10f8e43937f76a45fb80984a5b7b58e637c40",
+     "games": 308,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 73,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 101,
+       "date": "2020-07-06",
+       "home": "1-fc-heidenheim-1846",
+       "away": "werder-bremen",
+       "events": 1,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 102,
+       "date": "2020-07-02",
+       "home": "werder-bremen",
+       "away": "1-fc-heidenheim-1846",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2020,
+     "schoch": "deutschland_bundesliga-2020-2021.json",
+     "sha256": "7d9f613b218f1f5d175358e881a873d6a46355be1c1a38560a83b003d1940a63",
+     "games": 308,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 111,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2021-05-29",
+       "home": "holstein-kiel",
+       "away": "1-fc-koln",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2021-05-26",
+       "home": "1-fc-koln",
+       "away": "holstein-kiel",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2021,
+     "schoch": "deutschland_bundesliga-2021-2022.json",
+     "sha256": "ae845284e86ed3f14734148cc54019e3cfb35df4cb528acd3ca95702ce60e4be",
+     "games": 308,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 84,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2022-05-23",
+       "home": "hamburg",
+       "away": "hertha-bsc",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2022-05-19",
+       "home": "hertha-bsc",
+       "away": "hamburg",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2022,
+     "schoch": "deutschland_bundesliga-2022-2023.json",
+     "sha256": "e0cd5ad122b8a1c9eff5c3c001a7da5e6af34c6a03c38910dd7fe58cd026992d",
+     "games": 308,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 109,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2023-06-05",
+       "home": "hamburg",
+       "away": "vfb-stuttgart",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2023-06-01",
+       "home": "vfb-stuttgart",
+       "away": "hamburg",
+       "events": 1,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2023,
+     "schoch": "deutschland_bundesliga-2023-2024.json",
+     "sha256": "380461f8ec4438147230f01371726a4f17a165b4e8c15922a6a2dcf99819041a",
+     "games": 308,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 101,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2024-05-27",
+       "home": "fortuna-dusseldorf-1895",
+       "away": "vfl-bochum",
+       "events": 15,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2024-05-23",
+       "home": "vfl-bochum",
+       "away": "fortuna-dusseldorf-1895",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2024,
+     "schoch": "deutschland_bundesliga-2024-2025.json",
+     "sha256": "046f6fbf09c212599d80a318ea4f120e91915bc5783943bc92af2fbbc97905c7",
+     "games": 308,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 83,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2025-05-26",
+       "home": "elversberg",
+       "away": "1-fc-heidenheim-1846",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2025-05-22",
+       "home": "1-fc-heidenheim-1846",
+       "away": "elversberg",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    }
+   ],
+   "excluded_seasons": [
+    {
+     "year": 2000,
+     "schoch": "deutschland_bundesliga-2000-2001.json",
+     "games": 306,
+     "games_without_incidents": 306,
+     "reason": "306 de 306 partidos sin incidencias en la fuente"
+    },
+    {
+     "year": 2001,
+     "schoch": "deutschland_bundesliga-2001-2002.json",
+     "games": 306,
+     "games_without_incidents": 305,
+     "reason": "305 de 306 partidos sin incidencias en la fuente"
+    },
+    {
+     "year": 2002,
+     "schoch": "deutschland_bundesliga-2002-2003.json",
+     "games": 309,
+     "games_without_incidents": 309,
+     "reason": "309 de 309 partidos sin incidencias en la fuente"
+    }
+   ]
+  },
+  {
+   "key": "it",
+   "competition": "Serie A",
+   "prefix": "italien_serie-a",
+   "goals": {
+    "schoch": "ita-serie-a.csv",
+    "sha256": "0f4c3bf7f055d9253ea1fcfa5ee86085fdb83f4eabafddb5e9a837c7ffbe4aae"
+   },
+   "teams": {
+    "ac-cesena": "AC Cesena",
+    "ac-florenz": "Fiorentina",
+    "ac-mailand": "Milan",
+    "ac-monza": "AC Monza",
+    "ac-perugia": "AC Perugia",
+    "acr-messina": "FC Messina",
+    "ancona": "Ancona Calcio",
+    "as-rom": "Roma",
+    "ascoli-picchio": "Ascoli Calcio",
+    "atalanta-bergamo": "Atalanta",
+    "bari": "AS Bari",
+    "benevento-calcio": "Benevento",
+    "brescia-calcio": "Brescia Calcio",
+    "cagliari-calcio": "Cagliari",
+    "carpi": "Carpi FC",
+    "catania": "Calcio Catania",
+    "cfc-genua": "Genoa",
+    "chievo-verona": "Chievo",
+    "como-calcio": "Como Calcio",
+    "delfino-pescara-1936": "Delfino Pescara",
+    "fbc-unione-venezia": "Venezia FC",
+    "fc-bologna": "Bologna",
+    "fc-crotone": "Crotone",
+    "fc-empoli": "Empoli FC",
+    "fc-modena": "Modena FC",
+    "fc-turin": "Torino",
+    "frosinone-calcio": "Frosinone Calcio",
+    "hellas-verona": "Hellas Verona",
+    "inter-mailand": "Internazionale",
+    "juventus-turin": "Juventus",
+    "lazio-rom": "Lazio",
+    "livorno": "AS Livorno",
+    "novara": "Novara Calcio",
+    "palermo": "US Palermo",
+    "reggina": "Reggina Calcio",
+    "sampdoria-genua": "Sampdoria",
+    "sassuolo-calcio": "Sassuolo",
+    "siena": "AC Siena",
+    "spal-2013": "SPAL",
+    "spezia-calcio": "Spezia Calcio",
+    "ssc-neapel": "Napoli",
+    "ssd-parma-calcio": "Parma FC",
+    "treviso": "Treviso FBC",
+    "udinese-calcio": "Udinese",
+    "us-cremonese": "US Cremonese",
+    "us-lecce": "US Lecce",
+    "us-salernitana": "US Salernitana 1919"
+   },
+   "goals_csv_names": {
+    "ac-cesena": "AC Cesena",
+    "ac-florenz": "ACF Fiorentina",
+    "ac-mailand": "AC Milan",
+    "ac-monza": "AC Monza",
+    "ac-perugia": "AC Perugia",
+    "acr-messina": "FC Messina",
+    "ancona": "Ancona Calcio",
+    "as-rom": "AS Roma",
+    "ascoli-picchio": "Ascoli Calcio",
+    "atalanta-bergamo": "Atalanta",
+    "bari": "AS Bari",
+    "benevento-calcio": "Benevento Calcio",
+    "brescia-calcio": "Brescia Calcio",
+    "cagliari-calcio": "Cagliari Calcio",
+    "carpi": "Carpi FC",
+    "catania": "Calcio Catania",
+    "cfc-genua": "Genoa CFC",
+    "chievo-verona": "Chievo Verona",
+    "como-calcio": "Como Calcio",
+    "delfino-pescara-1936": "Delfino Pescara",
+    "fbc-unione-venezia": "Venezia FC",
+    "fc-bologna": "Bologna FC",
+    "fc-crotone": "FC Crotone",
+    "fc-empoli": "Empoli FC",
+    "fc-modena": "Modena FC",
+    "fc-turin": "Torino FC",
+    "frosinone-calcio": "Frosinone Calcio",
+    "hellas-verona": "Hellas Verona",
+    "inter-mailand": "Inter",
+    "juventus-turin": "Juventus",
+    "lazio-rom": "Lazio Roma",
+    "livorno": "AS Livorno",
+    "novara": "Novara Calcio",
+    "palermo": "US Palermo",
+    "reggina": "Reggina Calcio",
+    "sampdoria-genua": "Sampdoria",
+    "sassuolo-calcio": "Sassuolo Calcio",
+    "siena": "AC Siena",
+    "spal-2013": "SPAL 2013 Ferrara",
+    "spezia-calcio": "Spezia Calcio",
+    "ssc-neapel": "SSC Napoli",
+    "ssd-parma-calcio": "Parma FC",
+    "treviso": "Treviso FBC",
+    "udinese-calcio": "Udinese Calcio",
+    "us-cremonese": "US Cremonese",
+    "us-lecce": "US Lecce",
+    "us-salernitana": "US Salernitana 1919"
+   },
+   "seasons": [
+    {
+     "year": 2003,
+     "schoch": "italien_serie-a-2003-2004.json",
+     "sha256": "552a81316d5f7ce72150958af3aadc65ee2a9459e2b90c543daf6cda18f84301",
+     "games": 308,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 71,
+     "games_without_incidents": 2,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2004-06-20",
+       "home": "ac-florenz",
+       "away": "ac-perugia",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2004-06-16",
+       "home": "ac-perugia",
+       "away": "ac-florenz",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2004,
+     "schoch": "italien_serie-a-2004-2005.json",
+     "sha256": "a3e1931d40ea34dec75358395bbfb10f2d46d3dff7b9eaadaccbb429974b41ba",
+     "games": 382,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 86,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2005-06-18",
+       "home": "fc-bologna",
+       "away": "ssd-parma-calcio",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2005-06-14",
+       "home": "ssd-parma-calcio",
+       "away": "fc-bologna",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2005,
+     "schoch": "italien_serie-a-2005-2006.json",
+     "sha256": "2d76d0e13711af5d5d6a40d179b7dbee14e41e6e28fa8f7bed593436d80c3fe2",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 103,
+     "games_without_incidents": 1
+    },
+    {
+     "year": 2006,
+     "schoch": "italien_serie-a-2006-2007.json",
+     "sha256": "614cd79819d4794a0f5d49e1ea237e14d85c9d33dec0719d69d165afb21ed89a",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 100,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2007,
+     "schoch": "italien_serie-a-2007-2008.json",
+     "sha256": "9d2143c4b2d9f457e0bc60a150dc7026e5a073f25ee57d2e6c9c3f838530d459",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 97,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2008,
+     "schoch": "italien_serie-a-2008-2009.json",
+     "sha256": "0c3a422d4bb06bfea497c3cc500c7896ccd8f28cce330bb450ec95cce9944e87",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 96,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2009,
+     "schoch": "italien_serie-a-2009-2010.json",
+     "sha256": "1c4a96963f1ebc608c30fc9e3c7a912463c32918c4ce5bb973710218d39a5071",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 98,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2010,
+     "schoch": "italien_serie-a-2010-2011.json",
+     "sha256": "3247e572023bbd95dcc9d8deab0365401c116d2280b94acd42283062419b78c5",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 86,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2011,
+     "schoch": "italien_serie-a-2011-2012.json",
+     "sha256": "1c0ad6fbbdf338c91d458e68a976448be9eee0cfa9efbcda59cbb5802a8d6335",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 116,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2012,
+     "schoch": "italien_serie-a-2012-2013.json",
+     "sha256": "89bd19b95be506b6f7c8080d0bc2d1368cd46dfe10bcd56e0574b41104b27db7",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 113,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2013,
+     "schoch": "italien_serie-a-2013-2014.json",
+     "sha256": "265c64370399da41a2a65e1e4e5515bdbdeec7161869f88361004340507184fb",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 128,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2014,
+     "schoch": "italien_serie-a-2014-2015.json",
+     "sha256": "1d12a716285cedcb98f19793dc5c25824c3edab773149bc2b2824153dfd373e8",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 117,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2015,
+     "schoch": "italien_serie-a-2015-2016.json",
+     "sha256": "88ed9a7e607b9de4781da19d5b1f9c107da4d75fadc51ff85a251e01dedb40d5",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 121,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2016,
+     "schoch": "italien_serie-a-2016-2017.json",
+     "sha256": "73a29298bfd0af767198e01ceb96fc672269dbb0cc5eab920c612dcb07e02252",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 137,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2018,
+     "schoch": "italien_serie-a-2018-2019.json",
+     "sha256": "1595ab5d5f782ec4ae636466492dd8c96fc8b7a6037a66930a77634ad42de425",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 122,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2019,
+     "schoch": "italien_serie-a-2019-2020.json",
+     "sha256": "28c081dc20705d6b2bdff71851865f48737668ad585fecf58c27f624628e8cb5",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 187,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2020,
+     "schoch": "italien_serie-a-2020-2021.json",
+     "sha256": "fd0cca8e8eb295c5a679493114da7dac55079916fb59173d3adadfa3d795c331",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 150,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2021,
+     "schoch": "italien_serie-a-2021-2022.json",
+     "sha256": "66b20d360a452b83451de46e697b63796cdf4b2e635bf6668fe7e36d559d10a3",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 142,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2022,
+     "schoch": "italien_serie-a-2022-2023.json",
+     "sha256": "947899defb115e2ccd0262ab748534210d047462e3f5ae0cf47d959bf333c31f",
+     "games": 381,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 108,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2023-06-11",
+       "home": "spezia-calcio",
+       "away": "hellas-verona",
+       "events": 1,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2023,
+     "schoch": "italien_serie-a-2023-2024.json",
+     "sha256": "e7d3aacc73b84f74f60f9814b4ccff459f0f141a48c6e1e3cf70f68566a70714",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 131,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2024,
+     "schoch": "italien_serie-a-2024-2025.json",
+     "sha256": "93aa3313654e928613a62a80aac2ee46aa369d14a3927d470987e74abf22004b",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 104,
+     "games_without_incidents": 0
+    }
+   ],
+   "excluded_seasons": [
+    {
+     "year": 2000,
+     "schoch": "italien_serie-a-2000-2001.json",
+     "games": 308,
+     "games_without_incidents": 292,
+     "reason": "292 de 308 partidos sin incidencias en la fuente"
+    },
+    {
+     "year": 2001,
+     "schoch": "italien_serie-a-2001-2002.json",
+     "games": 306,
+     "games_without_incidents": 272,
+     "reason": "272 de 306 partidos sin incidencias en la fuente"
+    },
+    {
+     "year": 2002,
+     "schoch": "italien_serie-a-2002-2003.json",
+     "games": 312,
+     "games_without_incidents": 277,
+     "reason": "277 de 312 partidos sin incidencias en la fuente"
+    }
+   ]
+  },
+  {
+   "key": "fr",
+   "competition": "Ligue 1",
+   "prefix": "frankreich_ligue-1",
+   "goals": {
+    "schoch": "fra-ligue-1.csv",
+    "sha256": "f988ab06ceb1ef52d71a2a88869dee2ffd10782929b7af78db79002526e4fe60"
+   },
+   "teams": {
+    "ac-ajaccio": "AC Ajaccio",
+    "ac-arles-avignon": "AC Arles-Avignon",
+    "ac-le-havre": "Le Havre AC",
+    "aj-auxerre": "AJ Auxerre",
+    "as-monaco": "Monaco",
+    "as-nancy": "AS Nancy Lorraine",
+    "as-st-etienne": "Saint-Étienne",
+    "clermont-foot": "Clermont Foot 63",
+    "cs-sedan": "CS Sedan",
+    "dijon-fco": "Dijon",
+    "ea-guingamp": "Guingamp",
+    "es-troyes-ac": "Troyes",
+    "fc-lorient": "FC Lorient",
+    "fc-metz": "Metz",
+    "fc-nantes": "Nantes",
+    "fc-sochaux": "FC Sochaux",
+    "fc-toulouse": "Toulouse",
+    "fc-valenciennes": "Valenciennes FC",
+    "gfc-ajaccio": "Gazélec FC Ajaccio",
+    "girondins-bordeaux": "Bordeaux",
+    "grenoble-foot": "Grenoble Foot 38",
+    "hsc-montpellier": "Montpellier",
+    "istres": "FC Istres",
+    "le-mans": "Le Mans UC 72",
+    "ogc-nizza": "Nice",
+    "olympique-lyon": "Olympique Lyonnais",
+    "olympique-marseille": "Olympique Marseille",
+    "olympique-nimes": "Nîmes Olympique",
+    "osc-lille": "Lille",
+    "paris-saint-germain": "PSG",
+    "racing-strassburg": "Strasbourg",
+    "rc-lens": "RC Lens",
+    "sc-amiens": "Amiens SC",
+    "sc-bastia": "SC Bastia",
+    "sco-angers": "Angers SCO",
+    "sm-caen": "Caen",
+    "stade-brest": "Stade Brestois 29",
+    "stade-reims": "Stade de Reims",
+    "stade-rennes": "Rennes",
+    "thonon-evian": "Évian Thonon Gaillard",
+    "us-boulogne": "US Boulogne"
+   },
+   "goals_csv_names": {
+    "ac-ajaccio": "AC Ajaccio",
+    "ac-arles-avignon": "AC Arles-Avignon",
+    "ac-le-havre": "Havre AC",
+    "aj-auxerre": "AJ Auxerre",
+    "as-monaco": "AS Monaco",
+    "as-nancy": "AS Nancy Lorraine",
+    "as-st-etienne": "AS Saint-Étienne",
+    "clermont-foot": "Clermont Foot 63",
+    "cs-sedan": "CS Sedan",
+    "dijon-fco": "Dijon FCO",
+    "ea-guingamp": "EA Guingamp",
+    "es-troyes-ac": "ESTAC Troyes",
+    "fc-lorient": "FC Lorient",
+    "fc-metz": "FC Metz",
+    "fc-nantes": "FC Nantes",
+    "fc-sochaux": "FC Sochaux",
+    "fc-toulouse": "Toulouse FC",
+    "fc-valenciennes": "Valenciennes FC",
+    "gfc-ajaccio": "Gazélec FC Ajaccio",
+    "girondins-bordeaux": "Girondins Bordeaux",
+    "grenoble-foot": "Grenoble Foot 38",
+    "hsc-montpellier": "Montpellier HSC",
+    "istres": "FC Istres",
+    "le-mans": "Le Mans UC 72",
+    "ogc-nizza": "OGC Nice",
+    "olympique-lyon": "Olympique Lyonnais",
+    "olympique-marseille": "Olympique Marseille",
+    "olympique-nimes": "Nîmes Olympique",
+    "osc-lille": "Lille OSC",
+    "paris-saint-germain": "Paris Saint-Germain",
+    "racing-strassburg": "RC Strasbourg",
+    "rc-lens": "RC Lens",
+    "sc-amiens": "Amiens SC",
+    "sc-bastia": "SC Bastia",
+    "sco-angers": "Angers SCO",
+    "sm-caen": "SM Caen",
+    "stade-brest": "Stade Brestois 29",
+    "stade-reims": "Stade de Reims",
+    "stade-rennes": "Stade Rennais",
+    "thonon-evian": "Évian Thonon Gaillard",
+    "us-boulogne": "US Boulogne"
+   },
+   "seasons": [
+    {
+     "year": 2004,
+     "schoch": "frankreich_ligue-1-2004-2005.json",
+     "sha256": "c13c490e8329ec4c47e8676888aaa92c56732c2f5dd3792ac2ff019f4b886ad3",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 66,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2005,
+     "schoch": "frankreich_ligue-1-2005-2006.json",
+     "sha256": "227cec02e16f25aa745d1dac7c6e22427a959f01551e6970305d5ba5410d5705",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 46,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2006,
+     "schoch": "frankreich_ligue-1-2006-2007.json",
+     "sha256": "2bfbefec874b06f6c130041ce0ef846bd018c22322daa19b9608eac4eee6d162",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 77,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2007,
+     "schoch": "frankreich_ligue-1-2007-2008.json",
+     "sha256": "910d09a0fbe8a860973e36f21964994cd1b736d72916d558241c89c308c7ffe6",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 61,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2008,
+     "schoch": "frankreich_ligue-1-2008-2009.json",
+     "sha256": "3f68eedfcc0ed496a2a7e6d0e3c76b6c8a5f813a6eef02c27d67f34b5fc8d0cc",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 45,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2009,
+     "schoch": "frankreich_ligue-1-2009-2010.json",
+     "sha256": "bcbb16c20793d06f71c86fc3be06894c31b0ba9ec2fb30ee7b6e369cf6379760",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 83,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2010,
+     "schoch": "frankreich_ligue-1-2010-2011.json",
+     "sha256": "67297e1f2a9f40c9d0569deabc614e67b295550aa0dc6123f7a62a1021cd0f82",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 72,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2011,
+     "schoch": "frankreich_ligue-1-2011-2012.json",
+     "sha256": "49516b8816a2f277f9d0807f9aacba35dd5aedc6999926fd01ae3c5cd511212e",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 116,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2012,
+     "schoch": "frankreich_ligue-1-2012-2013.json",
+     "sha256": "283e6e1ee8bb6d9f34d761162d4e886b55850ca796f6d24f759f3ddaed59bf6b",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 80,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2013,
+     "schoch": "frankreich_ligue-1-2013-2014.json",
+     "sha256": "3044352637232bc13ca2b11498397dd088676f80f356516e735e446a82facd51",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 92,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2014,
+     "schoch": "frankreich_ligue-1-2014-2015.json",
+     "sha256": "0460361643f377c7abf050629d8974379b92a7d151a2341dd127bd16b759b7e3",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 129,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2015,
+     "schoch": "frankreich_ligue-1-2015-2016.json",
+     "sha256": "e3f4c267b759528f98998ceed713373e11e388b1f193184d137fccb70e1b8b30",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 93,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2016,
+     "schoch": "frankreich_ligue-1-2016-2017.json",
+     "sha256": "3845347618b7c16e635a1b8d99481cb8522a7a2fc44c0ff7679d68f8df3f4cec",
+     "games": 382,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 124,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2017-05-28",
+       "home": "fc-lorient",
+       "away": "es-troyes-ac",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2017-05-25",
+       "home": "es-troyes-ac",
+       "away": "fc-lorient",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2018,
+     "schoch": "frankreich_ligue-1-2018-2019.json",
+     "sha256": "0b5db09c8d69a48bc78810f201149078963bf101028d447b360be3e5ac66d64e",
+     "games": 384,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 139,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2019-06-02",
+       "home": "dijon-fco",
+       "away": "rc-lens",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2019-05-30",
+       "home": "rc-lens",
+       "away": "dijon-fco",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 12,
+       "date": "2019-05-24",
+       "home": "es-troyes-ac",
+       "away": "rc-lens",
+       "events": 1,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 13,
+       "date": "2019-05-21",
+       "home": "fc-paris",
+       "away": "rc-lens",
+       "events": 10,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2019,
+     "schoch": "frankreich_ligue-1-2019-2020.json",
+     "sha256": "358bb1f8c9bf7586fe3904991a9f6b9b0619890d33e1b2eee6efa83b32a64725",
+     "games": 279,
+     "clubs": 20,
+     "league_games": 279,
+     "events": 89,
+     "games_without_incidents": 0,
+     "partial_reason": "Temporada suspendida por la COVID-19 tras 279 partidos (decisión de la LFP, abril de 2020)."
+    },
+    {
+     "year": 2020,
+     "schoch": "frankreich_ligue-1-2020-2021.json",
+     "sha256": "2b474e169f3e15af16524688c7702a102ef2f262845d620d2826fb47385a813a",
+     "games": 384,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 161,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2021-05-30",
+       "home": "fc-nantes",
+       "away": "fc-toulouse",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2021-05-27",
+       "home": "fc-toulouse",
+       "away": "fc-nantes",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 12,
+       "date": "2021-05-21",
+       "home": "fc-toulouse",
+       "away": "grenoble-foot",
+       "events": 1,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 13,
+       "date": "2021-05-18",
+       "home": "grenoble-foot",
+       "away": "fc-paris",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2021,
+     "schoch": "frankreich_ligue-1-2021-2022.json",
+     "sha256": "74665de1681e95babdd0a44475eff9cf29cd4ccf4ce1107ddf2840f1e7c013ed",
+     "games": 384,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 122,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2022-05-29",
+       "home": "as-st-etienne",
+       "away": "aj-auxerre",
+       "events": 10,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2022-05-26",
+       "home": "aj-auxerre",
+       "away": "as-st-etienne",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 12,
+       "date": "2022-05-20",
+       "home": "aj-auxerre",
+       "away": "fc-sochaux",
+       "events": 10,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 13,
+       "date": "2022-05-17",
+       "home": "fc-paris",
+       "away": "fc-sochaux",
+       "events": 2,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2022,
+     "schoch": "frankreich_ligue-1-2022-2023.json",
+     "sha256": "7523cfdb002d8c25461f6c9c16d8526f045ccf4ad941d38a902ef7060dde3dfd",
+     "games": 380,
+     "clubs": 20,
+     "league_games": 380,
+     "events": 143,
+     "games_without_incidents": 0
+    },
+    {
+     "year": 2023,
+     "schoch": "frankreich_ligue-1-2023-2024.json",
+     "sha256": "ee6e3aa6d20257ba4de090127fb4fbf26f15e5ce5493d960cea5db7e6159cb6e",
+     "games": 310,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 105,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2024-06-02",
+       "home": "fc-metz",
+       "away": "as-st-etienne",
+       "events": 1,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2024-05-30",
+       "home": "as-st-etienne",
+       "away": "fc-metz",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 2,
+       "date": "2024-05-24",
+       "home": "as-st-etienne",
+       "away": "rodez-af",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 3,
+       "date": "2024-05-21",
+       "home": "rodez-af",
+       "away": "fc-paris",
+       "events": 13,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    },
+    {
+     "year": 2024,
+     "schoch": "frankreich_ligue-1-2024-2025.json",
+     "sha256": "cdc82d2564e9aad514f3a2c9710f19fc377a6f5b2f7ce122bc770404cb88cd7c",
+     "games": 310,
+     "clubs": 18,
+     "league_games": 306,
+     "events": 114,
+     "games_without_incidents": 0,
+     "excluded_games": [
+      {
+       "game_idx": 0,
+       "date": "2025-05-29",
+       "home": "stade-reims",
+       "away": "fc-metz",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 1,
+       "date": "2025-05-21",
+       "home": "fc-metz",
+       "away": "stade-reims",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 11,
+       "date": "2025-05-17",
+       "home": "fc-metz",
+       "away": "usl-dunkerque",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      },
+      {
+       "game_idx": 12,
+       "date": "2025-05-14",
+       "home": "usl-dunkerque",
+       "away": "ea-guingamp",
+       "events": 0,
+       "reason": "Fuera del calendario de liga (promoción o desempate)"
+      }
+     ]
+    }
+   ],
+   "excluded_seasons": [
+    {
+     "year": 2000,
+     "schoch": "frankreich_ligue-1-2000-2001.json",
+     "games": 306,
+     "games_without_incidents": 306,
+     "reason": "306 de 306 partidos sin incidencias en la fuente"
+    },
+    {
+     "year": 2001,
+     "schoch": "frankreich_ligue-1-2001-2002.json",
+     "games": 306,
+     "games_without_incidents": 304,
+     "reason": "304 de 306 partidos sin incidencias en la fuente"
+    },
+    {
+     "year": 2002,
+     "schoch": "frankreich_ligue-1-2002-2003.json",
+     "games": 381,
+     "games_without_incidents": 375,
+     "reason": "375 de 381 partidos sin incidencias en la fuente"
+    },
+    {
+     "year": 2003,
+     "schoch": "frankreich_ligue-1-2003-2004.json",
+     "games": 380,
+     "games_without_incidents": 367,
+     "reason": "367 de 380 partidos sin incidencias en la fuente"
+    }
+   ]
+  }
+ ]
+}

@@ -20,8 +20,11 @@ def inputs(root=ROOT):
             add_source(files, spec)
     for path in sorted((root / "config").glob("*.json")):
         add_source(files, json.loads(path.read_text()))
-    if len(files) != 42:
-        raise ValueError("Se esperaban 42 fuentes")
+    for league in json.loads((root / "config/history/leagues.json").read_text())["leagues"]:
+        for spec in (league["goals"], *league["seasons"]):
+            add_source(files, spec)
+    if len(files) != 122:
+        raise ValueError("Se esperaban 122 fuentes")
     return files
 
 
