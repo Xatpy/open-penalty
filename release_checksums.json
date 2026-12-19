@@ -46,8 +46,8 @@
       "bytes": 2730
     },
     "app.js": {
-      "sha256": "1e9d76e9da5a6ede3c5681970594be18d8506893a11689cdaa719fa9857f4c02",
-      "bytes": 85465
+      "sha256": "9ad6249d0c3c9e6627be852c10d1501e615384e731fa6488c5b0d3174f140f05",
+      "bytes": 101797
     },
     "data/CREDITS_AND_LICENSES.md": {
       "sha256": "094336ac7b584d45a9fefb97b59245debadd4a10c24a0ae3eb95fbb47c2404fc",
@@ -554,12 +554,12 @@
       "bytes": 37574
     },
     "index.html": {
-      "sha256": "7dfabf180378e6e98f5f58960dd62a9c085ac5f9456a9162f74a7050bd54d04a",
-      "bytes": 2095
+      "sha256": "9e366afc3c6229684424e398d606455c3d8e204bc4ac31990b71d7b957d5b5f3",
+      "bytes": 2710
     },
     "styles.css": {
-      "sha256": "37818e93fbf605119819dd0ad650a33c1d920eb8639a15a95b21c6e7f9ec07dc",
-      "bytes": 9717
+      "sha256": "a917660c8267edc55bb7308aff6e43db8e9f6bd8232987351b152df36d432d50",
+      "bytes": 23316
     }
   }
 }
