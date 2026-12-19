@@ -15,6 +15,11 @@ const state = {
 const SIDE_FLIP = { left: "right", right: "left", center: "center" };
 const SIDE_ES = { left: "Izquierda", center: "Centro", right: "Derecha" };
 const HEIGHT_ES = { high: "Alta", center: "Media", low: "Baja" };
+const TARGET_ES = { goal: "a puerta", post: "al poste", out: "fuera" };
+const EVIDENCE_METHOD_ES = {
+  wyscout: "Dato de Wyscout", provider_tag: "Etiqueta del proveedor",
+  shortName: "Nombre corto del proveedor", name: "Nombre del proveedor",
+};
 const OUTCOME_LABELS = {
   goal: ["Gol", "badge-goal"],
   goal_inferred: ["Gol (inferido)", "badge-goal"],
@@ -50,9 +55,215 @@ function normText(s) {
     .trim();
 }
 
+const BADGE_ICON = { "badge-goal": "✓", "badge-miss": "✕", "badge-warn": "?", "badge-info": "•", "badge-neutral": "•" };
+
 function outcomeBadge(outcome) {
   const [label, cls] = OUTCOME_LABELS[outcome] || [outcome || "—", "badge-neutral"];
-  return `<span class="badge ${cls}">${esc(label)}</span>`;
+  const m = /^(.*?) \((inferid[oa]|confirmad[oa])\)$/.exec(label);
+  const main = m ? m[1] : label;
+  const qual = m ? ` <small>${esc(m[2])}</small>` : "";
+  const title = m && m[2].startsWith("inferid") ? ' title="Deducido del marcador, no observado directamente"' : "";
+  return `<span class="badge ${cls}"${title}><span class="ico" aria-hidden="true">${BADGE_ICON[cls] || "•"}</span>${esc(main)}${qual}</span>`;
+}
+
+// ---------- Spanish formatting ----------
+const NF = new Intl.NumberFormat("es-ES");
+function fmtN(n) {
+  return n === null || n === undefined || n === "" ? "—" : NF.format(Number(n));
+}
+function fmtPct(p, digits = 1) {
+  if (p === null || p === undefined || p === "" || Number.isNaN(Number(p))) return "—";
+  return `${Number(p).toLocaleString("es-ES", { minimumFractionDigits: digits, maximumFractionDigits: digits })} %`;
+}
+function fmtCi(w) {
+  return w ? `${Number(w.low).toLocaleString("es-ES", { minimumFractionDigits: 1 })}–${fmtPct(w.high)}` : "—";
+}
+const MONTHS_ES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"];
+function fmtDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
+  return m ? `${Number(m[3])} ${MONTHS_ES[Number(m[2]) - 1]} ${m[1]}` : (iso || "—");
+}
+function dateHtml(iso) {
+  return iso ? `<time datetime="${esc(iso)}">${esc(fmtDate(iso))}</time>` : "—";
+}
+const PERIOD_ES = { "1H": "1.ª parte", "2H": "2.ª parte", ET1: "prórroga", ET2: "prórroga", P: "tanda", HT: "descanso" };
+function clockText(r) {
+  const c = String(r.clock || "").replace("'", "′");
+  return PERIOD_ES[r.period] ? `${c} (${PERIOD_ES[r.period]})` : c;
+}
+const OUTCOME_METHOD_ES = {
+  paired: "Evento registrado por Wyscout",
+  score_event: "Deducido: el marcador cambia con el penalti",
+  score_balance: "Deducido: el marcador final no lo incluye",
+  goals_csv: "Deducido: aparece en el registro de goles",
+  documented_outcome: "Documentado con referencia",
+  pass: "Pase indirecto",
+  unknown: "Sin evidencia suficiente",
+};
+const KEEPER_METHOD_ES = {
+  "lineup+event": "Alineación y evento del partido",
+  lineup: "Alineación del partido",
+  "emergency+event": "Jugador de campo en portería (evento)",
+  "documented_starter+schoch_subs": "Titular documentado, sin cambio de portero antes del tiro",
+  "documented_sub+schoch_subs": "Suplente documentado que ya había entrado",
+  documented_list: "Lista documentada de la tanda",
+  unknown: "Sin portero identificado",
+};
+const FIELD_ES = { outcome: "Resultado", taker: "Lanzador", keeper: "Portero", ball_zone: "Zona del balón", names: "Nombres", review: "Revisión" };
+function human(map, code) {
+  return map[code] || code || "—";
+}
+
+// ---------- Charts (accessible SVG: focusable marks, tooltip, table view elsewhere) ----------
+function svgEsc(v) {
+  return esc(v);
+}
+
+function leagueSummary(aggs) {
+  return [...new Set(aggs.map((a) => a.competition))].map((c) => {
+    const list = aggs.filter((a) => a.competition === c && !a.misses_underrecorded);
+    const goals = list.reduce((t, a) => t + a.goals, 0);
+    const n = list.reduce((t, a) => t + a.direct_valid, 0);
+    const seasons = list.map((a) => a.season).sort();
+    return { c, goals, n, w: wilson(goals, n), first: seasons[0], last: seasons[seasons.length - 1], seasons: seasons.length };
+  }).filter((x) => x.n > 0).sort((a, b) => Number(b.w.pct) - Number(a.w.pct));
+}
+
+function chartWidth(max = 760) {
+  // Charts are drawn at the real container width so text stays at its CSS size on every screen.
+  const main = document.getElementById("main-content");
+  const w = (main?.clientWidth || 720) - 72;
+  return Math.round(Math.max(300, Math.min(max, w)));
+}
+
+function renderLeagueDotChart(rows, { caption = "Conversión por liga" } = {}) {
+  // Dot plot with 95 % Wilson interval: estimates are close, so position (not bar length) carries the value.
+  const W = chartWidth(880), narrow = W < 480;
+  const rowH = 44, top = 20, left = narrow ? 104 : 132, right = narrow ? 64 : 92, bottom = 30;
+  const H = top + rows.length * rowH + bottom;
+  const lo = 70, hi = 90;
+  const x = (v) => left + ((Number(v) - lo) / (hi - lo)) * (W - left - right);
+  const ticks = narrow ? [70, 80, 90] : [70, 75, 80, 85, 90];
+  const grid = ticks.map((t) => `
+      <line class="grid-line" x1="${x(t)}" x2="${x(t)}" y1="${top - 8}" y2="${H - bottom}"/>
+      <text class="tick" x="${x(t)}" y="${H - bottom + 18}" text-anchor="middle">${t} %</text>`).join("");
+  const marks = rows.map((r, i) => {
+    const cy = top + i * rowH + rowH / 2;
+    const tip = `<strong>${esc(r.c)}</strong>${fmtPct(r.w.pct)} de conversión<br>${fmtN(r.goals)} goles en ${fmtN(r.n)} tiros<br>IC 95 %: ${fmtCi(r.w)}<br>${esc(r.first)}–${esc(r.last)} (${r.seasons} temporadas)`;
+    const label = `${r.c}: ${fmtPct(r.w.pct)}, intervalo de ${fmtCi(r.w)}, ${fmtN(r.n)} tiros`;
+    return `
+      <g>
+        <text class="label" x="${left - 12}" y="${cy + 4}" text-anchor="end">${svgEsc(r.c)}</text>
+        <line class="ci" x1="${x(r.w.low)}" x2="${x(r.w.high)}" y1="${cy}" y2="${cy}"/>
+        <line class="ci" x1="${x(r.w.low)}" x2="${x(r.w.low)}" y1="${cy - 5}" y2="${cy + 5}"/>
+        <line class="ci" x1="${x(r.w.high)}" x2="${x(r.w.high)}" y1="${cy - 5}" y2="${cy + 5}"/>
+        <circle class="s1 mark" cx="${x(r.w.pct)}" cy="${cy}" r="7"/>
+        <text class="value" x="${W - right + (narrow ? 8 : 12)}" y="${cy + 4}">${fmtPct(r.w.pct)}</text>
+        <rect class="hit" x="0" y="${cy - rowH / 2}" width="${W}" height="${rowH}" tabindex="0" role="img"
+              aria-label="${esc(label)}" data-tip="${esc(tip)}"/>
+        <rect class="focus-ring" x="2" y="${cy - rowH / 2 + 2}" width="${W - 4}" height="${rowH - 4}" rx="6"/>
+      </g>`;
+  }).join("");
+  return `
+    <figure class="chart" style="margin:0;">
+      <figcaption class="visually-hidden">${esc(caption)}. Punto: conversión; línea: intervalo de confianza del 95 %.</figcaption>
+      <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(caption)}">
+        ${grid}
+        ${marks}
+      </svg>
+      <div class="chart-tip" hidden></div>
+    </figure>`;
+}
+
+function renderSeasonLineChart(rows, series) {
+  // rows: [{season, values: [v1|null, v2|null], extra: [..]}]; series: [{name, cls, shape}]
+  const W = chartWidth(760), narrow = W < 480;
+  const H = narrow ? 260 : 300, top = 20, left = 44, right = narrow ? 104 : 120, bottom = 34;
+  const all = rows.flatMap((r) => r.values).filter((v) => v !== null);
+  const lo = Math.max(0, Math.floor((Math.min(...all) - 3) / 5) * 5);
+  const hi = Math.min(100, Math.ceil((Math.max(...all) + 3) / 5) * 5);
+  const step = (W - left - right) / Math.max(1, rows.length - 1);
+  const x = (i) => left + i * step;
+  const y = (v) => top + (1 - (v - lo) / (hi - lo)) * (H - top - bottom);
+  const ticks = [];
+  for (let t = lo; t <= hi; t += 5) ticks.push(t);
+  const grid = ticks.map((t) => `
+      <line class="grid-line" x1="${left}" x2="${W - right}" y1="${y(t)}" y2="${y(t)}"/>
+      <text class="tick" x="${left - 8}" y="${y(t) + 4}" text-anchor="end">${t} %</text>`).join("");
+  const every = step < 44 ? Math.ceil(44 / step) : 1;
+  const showTick = (i) => i === rows.length - 1 || (i % every === 0 && rows.length - 1 - i >= every);
+  const xTicks = rows.map((r, i) => !showTick(i) ? "" : `<text class="tick" x="${x(i)}" y="${H - bottom + 20}" text-anchor="middle">${esc(r.season.slice(2))}</text>`).join("");
+  const lines = series.map((s, k) => {
+    const pts = rows.map((r, i) => (r.values[k] === null ? null : [x(i), y(r.values[k])]));
+    const d = pts.filter(Boolean).map((pt, i) => `${i ? "L" : "M"}${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(" ");
+    const markers = pts.map((pt) => {
+      if (!pt) return "";
+      return s.shape === "square"
+        ? `<rect class="${s.cls} mark" x="${pt[0] - 5}" y="${pt[1] - 5}" width="10" height="10" rx="1.5"/>`
+        : `<circle class="${s.cls} mark" cx="${pt[0]}" cy="${pt[1]}" r="5.5"/>`;
+    }).join("");
+    const last = [...pts].reverse().find(Boolean);
+    const lastVal = [...rows].reverse().find((r) => r.values[k] !== null)?.values[k];
+    return { k, d, markers, last, lastVal, s };
+  });
+  // End labels, nudged apart when they collide.
+  const ends = lines.filter((l) => l.last).map((l) => ({ ...l, ly: l.last[1] }));
+  ends.sort((a, b) => a.ly - b.ly);
+  for (let i = 1; i < ends.length; i++) if (ends[i].ly - ends[i - 1].ly < 36) ends[i].ly = ends[i - 1].ly + 36;
+  const endLabels = ends.map((l) => `
+      <text class="value" x="${W - right + 12}" y="${l.ly - 2}">${esc(l.s.name)}</text>
+      <text class="tick" x="${W - right + 12}" y="${l.ly + 14}">${fmtPct(l.lastVal)}</text>`).join("");
+  const cols = rows.map((r, i) => {
+    const tip = `<strong>Temporada ${esc(r.season)}</strong>` + series.map((s, k) =>
+      `${esc(s.name)}: ${r.values[k] === null ? "sin datos" : fmtPct(r.values[k])}${r.extra?.[k] ? ` <span class="muted">(${esc(r.extra[k])})</span>` : ""}`).join("<br>");
+    const label = `Temporada ${r.season}. ` + series.map((s, k) => `${s.name}: ${r.values[k] === null ? "sin datos" : fmtPct(r.values[k])}`).join(". ");
+    const x0 = i === 0 ? left - step / 2 : x(i) - step / 2;
+    return `
+      <rect class="hit" x="${x0}" y="${top}" width="${step}" height="${H - top - bottom}" tabindex="0" role="img"
+            aria-label="${esc(label)}" data-tip="${esc(tip)}"/>
+      <line class="focus-ring" x1="${x(i)}" x2="${x(i)}" y1="${top}" y2="${H - bottom}"/>`;
+  }).join("");
+  return `
+    <ul class="chart-legend" aria-hidden="true">
+      ${series.map((s) => `<li><span class="swatch ${s.cls} ${s.shape === "square" ? "sq" : ""}"></span>${esc(s.name)}</li>`).join("")}
+    </ul>
+    <figure class="chart" style="margin:0;">
+      <figcaption class="visually-hidden">Evolución de la conversión por temporada: ${series.map((s) => s.name).join(" y ")}.</figcaption>
+      <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Conversión por temporada">
+        ${grid}
+        <line class="axis-line" x1="${left}" x2="${W - right}" y1="${H - bottom}" y2="${H - bottom}"/>
+        ${xTicks}
+        ${lines.map((l) => `<path class="line l${l.k + 1}" d="${l.d}"/>`).join("")}
+        ${lines.map((l) => l.markers).join("")}
+        ${endLabels}
+        ${cols}
+      </svg>
+      <div class="chart-tip" hidden></div>
+    </figure>`;
+}
+
+function bindChartTips(root = document) {
+  root.querySelectorAll(".chart").forEach((fig) => {
+    const tip = fig.querySelector(".chart-tip");
+    if (!tip) return;
+    const show = (el) => {
+      tip.innerHTML = el.dataset.tip;
+      tip.hidden = false;
+      const fb = fig.getBoundingClientRect();
+      const eb = el.getBoundingClientRect();
+      const cx = Math.min(Math.max(eb.left + eb.width / 2 - fb.left, 80), fb.width - 80);
+      tip.style.left = `${cx}px`;
+      tip.style.top = `${Math.max(eb.top - fb.top + (el.tagName === "rect" && eb.height > 100 ? 40 : 6), 0)}px`;
+    };
+    const hide = () => { tip.hidden = true; };
+    fig.querySelectorAll("[data-tip]").forEach((el) => {
+      el.addEventListener("pointerenter", () => show(el));
+      el.addEventListener("focus", () => show(el));
+      el.addEventListener("pointerleave", hide);
+      el.addEventListener("blur", hide);
+    });
+    fig.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+  });
 }
 
 function wilson(k, n) {
@@ -186,6 +397,10 @@ function parseHash() {
 function renderGoalMap(rows, { title = "Zonas de lanzamiento reportadas", cellFilter = null, onCellAction = null } = {}) {
   const valid = rows.filter(isDirectValid);
   const withZone = valid.filter((r) => r.provider_side);
+  if (!withZone.length) {
+    // No zone data at all: a short note instead of an empty widget.
+    return `<p class="note stack">Sin datos de zona del balón en esta selección. La zona solo está disponible para la temporada 2017/18 (Wyscout).</p>`;
+  }
   const cells = {};
   const sideOnly = { left: 0, center: 0, right: 0 };
   let woodwork = 0;
@@ -221,11 +436,11 @@ function renderGoalMap(rows, { title = "Zonas de lanzamiento reportadas", cellFi
       const key = `${h}_${s}`;
       const c = cells[key] || { total: 0, goals: 0 };
       const alpha = c.total ? (0.12 + 0.45 * (c.total / maxCell)).toFixed(2) : "0";
-      const pct = c.total ? `${Math.round((100 * c.goals) / c.total)}% gol` : "0 tiros";
+      const pct = c.total ? `${Math.round((100 * c.goals) / c.total)} % gol` : "0 tiros";
       const activeCls = cellFilter === key ? "active-cell" : "";
       return `
         <button type="button" class="goal-cell ${activeCls}" data-goal-cell="${key}"
-                style="background: rgba(20, 90, 58, ${alpha});"
+                style="background: color-mix(in srgb, var(--series-1) ${Math.round(alpha * 100)}%, var(--surface));"
                 aria-label="${HEIGHT_ES[h]} ${SIDE_ES[s]}: ${c.total} tiros, ${c.goals} goles">
           <span class="cell-label">${HEIGHT_ES[h]} · ${SIDE_ES[s]}</span>
           <span class="cell-count">${c.total}</span>
@@ -239,7 +454,7 @@ function renderGoalMap(rows, { title = "Zonas de lanzamiento reportadas", cellFi
       <div class="btn-row" style="justify-content:space-between; margin-bottom:0.5rem;">
         <div>
           <h3 style="margin:0;">${esc(title)}</h3>
-          <small class="muted">Cobertura con zona: <strong>${withZone.length}/${valid.length}</strong> tiros directos válidos · Perspectiva visual: <strong>${perspLabel}</strong> (etiquetas del proveedor pendientes de validación geométrica independiente).</small>
+          <p class="note" style="margin:0.25rem 0 0;">Con zona: <strong>${fmtN(withZone.length)} de ${fmtN(valid.length)}</strong> tiros · Vista: <strong>${perspLabel}</strong>. Las zonas son las del proveedor y aún no se han validado de forma independiente.</p>
         </div>
         <div class="btn-row">
           <button type="button" class="btn btn-sm" data-toggle-perspective="taker" ${state.perspective === "taker" ? 'aria-pressed="true"' : ""}>Vista lanzador</button>
@@ -259,7 +474,7 @@ function renderGoalMap(rows, { title = "Zonas de lanzamiento reportadas", cellFi
           </div>
         </div>
         <details style="margin-top:0.5rem;">
-          <summary class="muted" style="cursor:pointer;font-size:0.86rem;">Ver alternativa tabular accesible (3×3 y totales por lado)</summary>
+          <summary class="note">Ver los mismos datos en tabla</summary>
           <div class="table-wrap" style="margin-top:0.4rem;">
             <table>
               <thead><tr><th>Altura</th><th>Izquierda</th><th>Centro</th><th>Derecha</th></tr></thead>
@@ -277,38 +492,42 @@ function renderGoalMap(rows, { title = "Zonas de lanzamiento reportadas", cellFi
   `;
 }
 
-function renderAttemptsTable(rows, limit = 100) {
+function renderAttemptsTable(rows, limit = 100, caption = "Lanzamientos") {
   if (!rows.length) {
-    return `<div class="alert alert-info">Sin coincidencias para los filtros actuales.</div>`;
+    return `<div class="alert alert-info"><strong>Sin resultados.</strong> Ningún lanzamiento coincide con los filtros actuales.</div>`;
   }
   const shown = rows.slice(0, limit);
+  const person = (id, name, rol) => id
+    ? `<a href="#persona/${encodeURIComponent(id)}${rol ? `?rol=${rol}` : ""}">${esc(name)}</a>`
+    : esc(name || "—");
   return `
-    <div class="table-wrap">
-      <table>
+    <div class="table-wrap" role="region" aria-label="${esc(caption)}" tabindex="0">
+      <table class="stackable">
+        <caption class="visually-hidden">${esc(caption)}</caption>
         <thead>
           <tr>
-            <th>Fecha</th><th>Competición</th><th>Partido</th><th>Reloj</th>
-            <th>Lanzador</th><th>Portero</th><th>Resultado</th><th>Zona</th><th>Evidencia</th>
+            <th scope="col">Fecha</th><th scope="col">Partido</th><th scope="col">Minuto</th>
+            <th scope="col">Lanzador</th><th scope="col">Portero</th><th scope="col">Resultado</th>
+            <th scope="col">Zona</th><th scope="col"><span class="visually-hidden">Ficha</span></th>
           </tr>
         </thead>
         <tbody>
           ${shown.map((r) => `
             <tr>
-              <td class="mono">${esc(r.local_date)}</td>
-              <td>${esc(r.competition)} <span class="muted">${esc(r.season)}</span></td>
-              <td><a href="#partido/${encodeURIComponent(r.fixture_id)}">${esc(r.home)} ${r.home_goals}–${r.away_goals} ${esc(r.away)}</a></td>
-              <td class="mono">${esc(r.period)} ${esc(r.clock)}</td>
-              <td>${r.taker_person_id ? `<a href="#persona/${encodeURIComponent(r.taker_person_id)}">${esc(r.taker)}</a>` : esc(r.taker)} <span class="muted">(${esc(r.team)})</span></td>
-              <td>${r.keeper_person_id ? `<a href="#persona/${encodeURIComponent(r.keeper_person_id)}">${esc(r.keeper)}</a>` : `<span class="muted">Pendiente</span>`}</td>
-              <td>${outcomeBadge(r.outcome)}</td>
-              <td>${r.provider_side ? `${SIDE_ES[displaySide(r.provider_side, state.perspective)] || r.provider_side}${r.height ? " · " + (HEIGHT_ES[r.height] || r.height) : ""}` : `<span class="muted">—</span>`}</td>
-              <td><a href="#intento/${encodeURIComponent(r.event_key)}">Ficha</a></td>
+              <td data-label="Fecha">${dateHtml(r.local_date)}<div class="muted small">${esc(r.competition)} ${esc(r.season)}</div></td>
+              <td data-label="Partido"><a href="#partido/${encodeURIComponent(r.fixture_id)}">${esc(r.home)} ${r.home_goals}–${r.away_goals} ${esc(r.away)}</a></td>
+              <td data-label="Minuto">${esc(clockText(r))}</td>
+              <td data-label="Lanzador">${person(r.taker_person_id, r.taker, "taker")}<div class="muted small">${esc(r.team)}</div></td>
+              <td data-label="Portero">${r.keeper_person_id ? person(r.keeper_person_id, r.keeper, "keeper") : `<span class="muted">No identificado</span>`}</td>
+              <td data-label="Resultado">${outcomeBadge(r.outcome)}</td>
+              <td data-label="Zona">${r.provider_side ? `${SIDE_ES[displaySide(r.provider_side, state.perspective)] || r.provider_side}${r.height ? " · " + (HEIGHT_ES[r.height] || r.height) : ""}` : `<span class="muted">—</span>`}</td>
+              <td data-label="Ficha"><a href="#intento/${encodeURIComponent(r.event_key)}" aria-label="Ver ficha del penalti de ${esc(r.taker)} (${esc(fmtDate(r.local_date))})">Ver ficha</a></td>
             </tr>
           `).join("")}
         </tbody>
       </table>
     </div>
-    ${rows.length > limit ? `<p class="muted" style="margin-top:0.5rem;">Mostrando los primeros ${limit} de ${rows.length} lanzamientos. La descarga CSV incluye los ${rows.length} registros completos.</p>` : ""}
+    ${rows.length > limit ? `<p class="note" style="margin-top:0.6rem;">Se muestran los primeros ${fmtN(limit)} de ${fmtN(rows.length)}. La descarga CSV incluye los ${fmtN(rows.length)}.</p>` : ""}
   `;
 }
 
@@ -317,90 +536,104 @@ async function viewInicio() {
   const ov = m.overall_metrics;
   const isPublic = m.mode === "public-release";
   const main = document.getElementById("main-content");
-  const leadScope = "Archivo público: <strong>10.600 penaltis de liga</strong> de las cinco grandes ligas (LaLiga 2000/01–2024/25, Premier League 2002/03–2024/25, Bundesliga y Serie A 2003/04–2024/25, Ligue 1 2004/05–2024/25), <strong>108 tandas (1.054 tiros)</strong> de Mundiales masculinos y femeninos, Eurocopas y Copas América (1976–2026) y <strong>41 penaltis en juego</strong> de la Euro 2016 y el Mundial 2018.";
-  const keeperSub = "5 ligas 2017/18 y LaLiga y Premier 2018/19–2024/25 al 100 %";
-  const featuredCard = `
-      <section class="card">
-        <h2>Demostración destacada · LaLiga 2018/19 (100 % porteros)</h2>
-        <p>Sigue los dos penaltis del <strong>Girona 1–4 Real Madrid (26/08/2018)</strong> desde el partido hasta la ficha de cada lanzador y del portero <strong>Yassine Bounou</strong>, con evidencia documental y continuidad de sustituciones:</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="#intento/es%3A2018%2F19%3A362%3A2">Penalti 1 · Ramos (39')</a>
-          <a class="btn btn-primary" href="#intento/es%3A2018%2F19%3A362%3A3">Penalti 2 · Benzema (52')</a>
-          <a class="btn" href="#persona/OP00517">Ficha Yassine Bounou</a>
-          <a class="btn" href="#intento/wy%3A247586643">Parada Pacheco (71')</a>
-          <a class="btn" href="#intento/wy%3A178487325">Portero emergencia (82')</a>
-        </div>
-      </section>
-      <section class="card">
-        <h2>Accesos rápidos verificables</h2>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="#tandas">108 tandas (1976–2026)</a>
-          <a class="btn btn-primary" href="#rankings">LaLiga vs Premier</a>
-          <a class="btn" href="#explorar?comp=LaLiga&season=2024%2F25">LaLiga 2024/25 (130/130)</a>
-          <a class="btn" href="#explorar?comp=Premier+League&season=2024%2F25">Premier 2024/25 (83/83)</a>
-          <a class="btn" href="#explorar?comp=Serie+A&season=2019%2F20">Serie A 2019/20 (187, récord)</a>
-          <a class="btn" href="#explorar?comp=Bundesliga&season=2024%2F25">Bundesliga 2024/25</a>
-          <a class="btn" href="#explorar?comp=Ligue+1&season=2024%2F25">Ligue 1 2024/25</a>
-          <a class="btn" href="#persona/OP00129">Lionel Messi (OP00129)</a>
-          <a class="btn" href="#persona/OP00175">Cristiano Ronaldo (LaLiga + Premier)</a>
-          <a class="btn" href="#persona/wy%3Aplayer%3A120353">Mohamed Salah</a>
-          <a class="btn" href="#persona/OP00425">Marko Dmitrović (lanzador y portero)</a>
-          <a class="btn" href="#duelo">Comparar cara a cara</a>
-        </div>
-      </section>`;
+  const aggs = m.historical_aggregates || [];
+  const leagues = leagueSummary(aggs);
+  const seasonsCount = new Set(Object.values(m.editions).map((e) => `${e.competition}|${e.season}`)).size;
+  const so = state.shootouts;
   const covNote = isPublic
-    ? `<strong>Nota de cobertura y licencia:</strong> 2017/18 procede de Wyscout Open Data (<strong>CC BY 4.0</strong>); el histórico de las cinco ligas se basa en football-data de David Schoch (<strong>ODC-By 1.0</strong>); en LaLiga y Premier 2018/19–2024/25 Open Penalty añade porteros y desenlaces documentados y enlazados. En Premier League antes de 2018/19, Bundesliga, Serie A y Ligue 1 (salvo 2017/18) el lanzador lleva el nombre de la fuente, sin ficha de persona ni portero. El archivo español es parcial en 2000/01–2002/03 y sesgado hacia goles en 2003/04; las temporadas de las otras ligas sin incidencias en la fuente se han excluido. Los resultados «inferidos» se deducen del marcador. Consulta atribución, hashes SHA-256 y descargas en <a href="#datos">Datos y metodología</a>.`
-    : `<strong>Nota de cobertura:</strong> El archivo histórico español es parcial en 2000/01–2002/03 (837 partidos sin incidencias) y sesgado hacia goles en 2003/04. Consulta siempre los denominadores y la cobertura antes de comparar épocas en <a href="#datos">Datos y metodología</a>.`;
+    ? `<p>La temporada 2017/18 procede de Wyscout Open Data (<strong>CC BY 4.0</strong>). El histórico de las cinco ligas se basa en football-data de David Schoch (<strong>ODC-By 1.0</strong>). En LaLiga y Premier League 2018/19–2024/25, Open Penalty añade el portero y el desenlace documentados, con enlace a la fuente.</p>
+       <p>En el resto de temporadas el lanzador aparece con el nombre que da la fuente y sin portero. En las temporadas más antiguas la fuente apenas anota los penaltis fallados: se publican, pero no cuentan en las tasas de conversión. Cuando el resultado aparece como «inferido» se ha deducido del marcador.</p>
+       <p><a href="#datos">Ver fuentes, licencias y descargas</a></p>`
+    : `<p>El archivo histórico español es parcial en 2000/01–2002/03 y sesgado hacia goles en 2003/04. Consulta la cobertura antes de comparar épocas en <a href="#datos">Datos</a>.</p>`;
 
   main.innerHTML = `
-    <h1>Archivo abierto y verificable de penaltis de fútbol</h1>
-    <p class="lead">
-      Consulta tendencias, inspecciona cada lanzamiento individual y rastrea la fuente exacta detrás de cada cifra.
-      ${leadScope}
-    </p>
-
-    <section class="card">
-      <h2 style="margin-bottom:0.35rem;">Buscar lanzador, portero o club</h2>
-      <p class="muted" style="margin:0 0 0.5rem;font-size:0.88rem;">Búsqueda sin tildes con desambiguación explícita de homónimos (prueba «Suarez», «Messi», «Oblak», «Pacheco» o «Ramos»).</p>
-      <div class="search-wrap">
-        <label for="global-search" class="skip-link">Buscar persona</label>
-        <input id="global-search" class="search-input" type="text" placeholder="Escribe un nombre (p. ej. Messi, Oblak, Sergio Ramos, Pacheco)…">
-        <div id="global-search-results" class="search-results" aria-live="polite"></div>
-      </div>
+    <section class="hero">
+      <h1>Archivo abierto de penaltis de fútbol</h1>
+      <p class="lead">${fmtN(m.records_exported)} penaltis de las cinco grandes ligas y ${so ? fmtN(so.shootouts.length) : "108"} tandas de Mundiales, Eurocopas y Copas América. Busca a un jugador, compara ligas o abre cualquier lanzamiento para ver de dónde sale cada dato.</p>
     </section>
 
-    <div class="grid grid-4" style="margin-bottom:1.1rem;">
+    <section class="card search-card" aria-labelledby="search-label">
+      <label id="search-label" for="global-search">Busca un lanzador, un portero o un club</label>
+      <div class="search-row">
+        <input id="global-search" class="search-input" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Por ejemplo: Messi, Oblak, Sergio Ramos" aria-describedby="search-hint" aria-controls="global-search-results">
+      </div>
+      <p id="search-hint" class="search-hint">No hace falta escribir tildes. Escribe al menos dos letras.</p>
+      <div id="global-search-results" class="search-results" role="region" aria-live="polite" aria-label="Resultados de búsqueda"></div>
+    </section>
+
+    <div class="grid grid-4 stack">
       <div class="kpi">
-        <div class="kpi-label">Registros únicos</div>
-        <div class="kpi-value">${m.records_exported.toLocaleString("es-ES")}</div>
-        <div class="kpi-sub">${m.editions_count} ediciones cargadas</div>
+        <div class="kpi-label">Penaltis de liga</div>
+        <div class="kpi-value">${fmtN(m.records_exported)}</div>
+        <div class="kpi-sub">${fmtN(seasonsCount)} temporadas de 5 ligas</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Personas indexadas</div>
-        <div class="kpi-value">${m.people_count.toLocaleString("es-ES")}</div>
-        <div class="kpi-sub">Lanzadores y porteros compartidos</div>
+        <div class="kpi-label">Tandas de penaltis</div>
+        <div class="kpi-value">${so ? fmtN(so.shootouts.length) : "108"}</div>
+        <div class="kpi-sub">${so ? fmtN(so.kicks.length) : "1.054"} tiros · 1976–2026</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Con portero identificado</div>
-        <div class="kpi-value">${ov.coverage.keeper_identified.known}/${ov.coverage.keeper_identified.eligible}</div>
-        <div class="kpi-sub">${keeperSub}</div>
+        <div class="kpi-value">${fmtN(ov.coverage.keeper_identified.known)}</div>
+        <div class="kpi-sub">LaLiga y Premier 2017/18–2024/25 y las otras ligas en 2017/18</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Movimiento de portero</div>
-        <div class="kpi-value">0/${ov.coverage.keeper_direction.eligible}</div>
-        <div class="kpi-sub">Pendiente de evidencia audiovisual (E7)</div>
+        <div class="kpi-label">Personas con ficha</div>
+        <div class="kpi-value">${fmtN(m.people_count)}</div>
+        <div class="kpi-sub">Lanzadores y porteros</div>
       </div>
     </div>
 
-    <div class="grid grid-2">
-      ${featuredCard}
+    ${leagues.length ? `
+    <section class="card" aria-labelledby="h-conv">
+      <div class="card-head">
+        <div>
+          <h2 id="h-conv">¿En qué liga se marcan más penaltis?</h2>
+          <p class="note" style="margin:0;">Porcentaje de penaltis convertidos en las temporadas con datos fiables de fallos. La línea gris es el intervalo de confianza del 95 %: si dos líneas se solapan, la diferencia puede deberse al azar.</p>
+        </div>
+        <a class="btn btn-sm" href="#rankings">Ver comparativa completa</a>
+      </div>
+      ${renderLeagueDotChart(leagues)}
+      <details style="margin-top:0.5rem;">
+        <summary class="note">Ver los mismos datos en tabla</summary>
+        <div class="table-wrap" style="margin-top:0.5rem;">
+          <table>
+            <caption class="visually-hidden">Conversión por liga</caption>
+            <thead><tr><th scope="col">Liga</th><th scope="col">Temporadas</th><th scope="col" class="num">Goles / tiros</th><th scope="col" class="num">Conversión</th><th scope="col" class="num">IC 95 %</th></tr></thead>
+            <tbody>${leagues.map((r) => `<tr><th scope="row">${esc(r.c)}</th><td>${esc(r.first)}–${esc(r.last)}</td><td class="num">${fmtN(r.goals)} / ${fmtN(r.n)}</td><td class="num">${fmtPct(r.w.pct)}</td><td class="num">${fmtCi(r.w)}</td></tr>`).join("")}</tbody>
+          </table>
+        </div>
+      </details>
+    </section>` : ""}
+
+    <h2>Qué puedes hacer</h2>
+    <div class="feature-grid">
+      <a class="feature" href="#explorar"><strong>Explorar lanzamientos</strong><span>Filtra por liga, temporada y resultado, y descarga la selección en CSV.</span><span class="go">Abrir el explorador</span></a>
+      <a class="feature" href="#rankings"><strong>Rankings y ligas</strong><span>Mejores lanzadores y porteros, y conversión por liga y temporada.</span><span class="go">Ver rankings</span></a>
+      <a class="feature" href="#tandas"><strong>Tandas de penaltis</strong><span>Sigue cada tanda tiro a tiro: Mundiales, Eurocopas y Copas América.</span><span class="go">Ver tandas</span></a>
+      <a class="feature" href="#duelo"><strong>Cara a cara</strong><span>Enfrenta a un lanzador con un portero y mira sus duelos reales.</span><span class="go">Comparar</span></a>
     </div>
 
-    <div class="alert">
-      ${covNote}
-    </div>
+    <section class="card" aria-labelledby="h-ex">
+      <h2 id="h-ex">Para empezar</h2>
+      <ul class="example-list">
+        <li><a href="#intento/es%3A2018%2F19%3A362%3A2"><span>Sergio Ramos contra Bounou · Girona 1–4 Real Madrid <small>(26 ago 2018)</small></span></a></li>
+        <li><a href="#persona/OP00129"><span>Lionel Messi · todos sus penaltis en LaLiga</span></a></li>
+        <li><a href="#persona/OP00175"><span>Cristiano Ronaldo · LaLiga y Premier League</span></a></li>
+        <li><a href="#explorar?comp=Serie+A&season=2019%2F20"><span>Serie A 2019/20 · el récord de 187 penaltis</span></a></li>
+        <li><a href="#intento/wy%3A178487325"><span>Un jugador de campo bajo palos en un penalti</span></a></li>
+        <li><a href="#tandas?id=wc2018%3A2058004"><span>Tanda del Mundial 2018, tiro a tiro</span></a></li>
+      </ul>
+    </section>
+
+    <details class="disclosure">
+      <summary>Sobre los datos: fuentes, cobertura y licencias</summary>
+      <div class="disclosure-body">${covNote}</div>
+    </details>
   `;
 
+  bindChartTips(main);
   const input = document.getElementById("global-search");
   const box = document.getElementById("global-search-results");
   input.addEventListener("input", () => {
@@ -417,18 +650,18 @@ async function viewInicio() {
       })
       .slice(0, 12);
     if (!hits.length) {
-      box.innerHTML = `<div class="muted" style="padding:0.4rem;">Sin coincidencias para «${esc(input.value)}».</div>`;
+      box.innerHTML = `<p class="note" style="margin:0;">Sin coincidencias para «${esc(input.value)}». Prueba con el apellido o sin tildes.</p>`;
       return;
     }
     box.innerHTML = hits.map((p) => `
       <a class="search-hit" href="#persona/${encodeURIComponent(p.person_id)}">
         <div>
-          <strong>${esc(p.name)}</strong> <span class="mono muted">${esc(p.person_id)}</span>
-          <div class="muted" style="font-size:0.82rem;">${esc(p.clubs.slice(0, 4).join(", "))}${p.clubs.length > 4 ? "…" : ""} · ${esc(p.seasons[0])}–${esc(p.seasons[p.seasons.length - 1])}</div>
+          <strong>${esc(p.name)}</strong>
+          <div class="muted small">${esc(p.clubs.slice(0, 4).join(", "))}${p.clubs.length > 4 ? "…" : ""} · ${esc(p.seasons[0])}–${esc(p.seasons[p.seasons.length - 1])}</div>
         </div>
         <div class="btn-row">
-          ${p.taker_records ? `<span class="badge badge-goal">Lanzador: ${p.taker_records}</span>` : ""}
-          ${p.keeper_records ? `<span class="badge badge-info">Portero: ${p.keeper_records}</span>` : ""}
+          ${p.taker_records ? `<span class="badge badge-neutral">${fmtN(p.taker_records)} como lanzador</span>` : ""}
+          ${p.keeper_records ? `<span class="badge badge-neutral">${fmtN(p.keeper_records)} como portero</span>` : ""}
         </div>
       </a>
     `).join("");
@@ -475,7 +708,8 @@ async function viewExplorar(params) {
 
   main.innerHTML = `
     <h1>Explorador de lanzamientos</h1>
-    <form id="explorer-form" class="card">
+    <p class="lead">Elige liga, temporada o resultado. Cada fila enlaza a la ficha del penalti con su fuente.</p>
+    <form id="explorer-form" class="card" aria-label="Filtros">
       <div class="filters-grid">
         <div class="filter-field">
           <label for="f-comp">Competición</label>
@@ -492,32 +726,34 @@ async function viewExplorar(params) {
           </select>
         </div>
         <div class="filter-field">
-          <label for="f-outcome">Desenlace</label>
+          <label for="f-outcome">Resultado</label>
           <select id="f-outcome" name="outcome">
             <option value="">Todos</option>
             ${Object.entries(OUTCOME_LABELS).map(([k, [lbl]]) => `<option value="${k}" ${k === outcome ? "selected" : ""}>${esc(lbl)}</option>`).join("")}
           </select>
         </div>
         <div class="filter-field">
-          <label for="f-q">Texto libre</label>
-          <input id="f-q" name="q" type="text" value="${esc(q)}" placeholder="Jugador, portero, club o ID…">
+          <label for="f-q">Buscar</label>
+          <input id="f-q" name="q" type="search" value="${esc(q)}" placeholder="Jugador, portero o club">
         </div>
       </div>
       <div class="btn-row">
-        <label style="font-size:0.88rem;"><input type="checkbox" name="only_zone" value="1" ${onlyZone ? "checked" : ""}> Solo con zona</label>
-        <label style="font-size:0.88rem;"><input type="checkbox" name="only_keeper" value="1" ${onlyKeeper ? "checked" : ""}> Solo con portero</label>
-        <button type="submit" class="btn btn-primary btn-sm">Aplicar filtros</button>
-        <a class="btn btn-sm" href="#explorar">Limpiar</a>
-        ${cell ? `<button type="button" class="btn btn-sm" id="clear-cell">Quitar celda (${esc(cell)})</button>` : ""}
-        <button type="button" class="btn btn-sm" id="btn-download-csv">Descargar CSV (${filtered.length})</button>
+        <label class="check"><input type="checkbox" name="only_keeper" value="1" ${onlyKeeper ? "checked" : ""}> Solo con portero identificado</label>
+        <label class="check"><input type="checkbox" name="only_zone" value="1" ${onlyZone ? "checked" : ""}> Solo con zona del balón</label>
+      </div>
+      <div class="btn-row" style="margin-top:0.5rem;">
+        <button type="submit" class="btn btn-primary">Aplicar filtros</button>
+        <a class="btn" href="#explorar">Quitar filtros</a>
+        ${cell ? `<button type="button" class="btn" id="clear-cell">Quitar zona seleccionada</button>` : ""}
+        <button type="button" class="btn" id="btn-download-csv">Descargar CSV (${fmtN(filtered.length)})</button>
       </div>
     </form>
 
     <div class="grid grid-4" style="margin-bottom:1rem;">
-      <div class="kpi"><div class="kpi-label">Registros filtrados</div><div class="kpi-value">${stats.physical}</div><div class="kpi-sub">${stats.valid} directos válidos · ${stats.passes} pase(s)</div></div>
-      <div class="kpi"><div class="kpi-label">Conversión registrada</div><div class="kpi-value">${stats.conv ? stats.conv.pct + "%" : "Sin datos"}</div><div class="kpi-sub">${stats.goals}/${stats.known} conocidos ${stats.conv ? `(IC95 ${stats.conv.low}–${stats.conv.high}%)` : ""}</div></div>
-      <div class="kpi"><div class="kpi-label">Con portero</div><div class="kpi-value">${stats.withKeeper}/${stats.valid}</div><div class="kpi-sub">Paradas: ${stats.savesConfirmed} conf. · ${stats.savesInferred} inf.</div></div>
-      <div class="kpi"><div class="kpi-label">Desconocidos</div><div class="kpi-value">${stats.unknown}</div><div class="kpi-sub">Excluidos del denominador</div></div>
+      <div class="kpi"><div class="kpi-label">Lanzamientos</div><div class="kpi-value">${fmtN(stats.physical)}</div><div class="kpi-sub">${fmtN(stats.valid)} tiros directos${stats.passes ? ` · ${stats.passes} pase(s) indirecto(s)` : ""}</div></div>
+      <div class="kpi"><div class="kpi-label">Conversión</div><div class="kpi-value">${stats.conv ? fmtPct(stats.conv.pct) : "Sin datos"}</div><div class="kpi-sub">${fmtN(stats.goals)} goles de ${fmtN(stats.known)}${stats.conv ? ` · IC 95 % ${fmtCi(stats.conv)}` : ""}</div></div>
+      <div class="kpi"><div class="kpi-label">Con portero identificado</div><div class="kpi-value">${fmtN(stats.withKeeper)}</div><div class="kpi-sub">de ${fmtN(stats.valid)} · ${fmtN(stats.savesConfirmed + stats.savesInferred)} paradas</div></div>
+      <div class="kpi"><div class="kpi-label">Resultado desconocido</div><div class="kpi-value">${fmtN(stats.unknown)}</div><div class="kpi-sub">No cuentan en la conversión</div></div>
     </div>
 
     ${(() => {
@@ -525,14 +761,14 @@ async function viewExplorar(params) {
         .filter((a) => a.misses_underrecorded && (!comp || a.competition === comp) && (!season || a.season === season));
       if (!flagged.length) return "";
       const label = season && comp ? `${esc(comp)} ${esc(season)}` : `${flagged.length} temporada(s) de la selección`;
-      return `<div class="alert alert-info"><strong>Fallos infrarregistrados:</strong> en ${label} la fuente apenas anota penaltis fallados. Los lanzamientos son reales, pero la conversión aparece inflada y no es comparable con otras temporadas.</div>`;
+      return `<div class="alert"><strong>Atención: faltan fallos.</strong> En ${label} la fuente apenas anota los penaltis fallados. Los lanzamientos son reales, pero la conversión sale inflada y no es comparable con otras temporadas.</div>`;
     })()}
 
     ${renderGoalMap(filtered, { cellFilter: cell })}
 
-    <section class="card">
-      <h2>Lanzamientos (${filtered.length})</h2>
-      ${renderAttemptsTable(filtered, 120)}
+    <section class="card" aria-labelledby="h-results">
+      <h2 id="h-results">Resultados (${fmtN(filtered.length)})</h2>
+      ${renderAttemptsTable(filtered, 120, "Lanzamientos filtrados")}
     </section>
   `;
 
@@ -581,17 +817,17 @@ async function viewPersona(personId, params) {
   const stats = summarize(activeRows);
 
   main.innerHTML = `
-    <div style="margin-bottom:0.6rem;"><a href="#inicio">← Inicio</a> · <a href="#explorar">Explorar</a></div>
-    <h1>${esc(person.name)} <span class="mono muted" style="font-size:1rem;">${esc(person.person_id)}</span></h1>
+    <nav class="breadcrumb" aria-label="Migas de pan"><a href="#inicio">Inicio</a> › <a href="#explorar">Explorar</a></nav>
+    <h1>${esc(person.name)}</h1>
     <p class="lead">
-      Equipos registrados: <strong>${esc(person.clubs.join(", "))}</strong> ·
-      Temporadas con registro: <strong>${esc(person.seasons[0])}–${esc(person.seasons[person.seasons.length - 1])}</strong> (${person.seasons.length} campaña/s).
+      ${esc(person.clubs.join(", "))} · ${esc(person.seasons[0])}–${esc(person.seasons[person.seasons.length - 1])} (${person.seasons.length} temporada${person.seasons.length === 1 ? "" : "s"})
+      <span class="muted small" style="display:block;">ID ${esc(person.person_id)}</span>
     </p>
 
-    <div class="tabs" role="tablist">
-      ${asTaker.length ? `<a class="tab-btn ${defaultTab === "taker" ? "active" : ""}" href="#persona/${encodeURIComponent(personId)}?rol=taker">Como lanzador (${asTaker.length})</a>` : ""}
-      ${asKeeper.length ? `<a class="tab-btn ${defaultTab === "keeper" ? "active" : ""}" href="#persona/${encodeURIComponent(personId)}?rol=keeper">Como portero (${asKeeper.length})</a>` : ""}
-    </div>
+    <nav class="tabs" aria-label="Rol">
+      ${asTaker.length ? `<a class="tab-btn" ${defaultTab === "taker" ? 'aria-current="page"' : ""} href="#persona/${encodeURIComponent(personId)}?rol=taker">Como lanzador (${asTaker.length})</a>` : ""}
+      ${asKeeper.length ? `<a class="tab-btn" ${defaultTab === "keeper" ? 'aria-current="page"' : ""} href="#persona/${encodeURIComponent(personId)}?rol=keeper">Como portero (${asKeeper.length})</a>` : ""}
+    </nav>
 
     ${stats.known < 10 ? `<div class="alert"><strong>Muestra pequeña (n = ${stats.known} con resultado conocido):</strong> Se muestran recuentos exactos; evita inferir preferencias estables con menos de 10 observaciones.</div>` : ""}
 
@@ -599,14 +835,14 @@ async function viewPersona(personId, params) {
       <div class="grid grid-4" style="margin-bottom:1rem;">
         <div class="kpi"><div class="kpi-label">Penaltis afrontados</div><div class="kpi-value">${stats.valid}</div><div class="kpi-sub">${stats.known} desenlaces conocidos</div></div>
         <div class="kpi"><div class="kpi-label">Paradas acreditadas</div><div class="kpi-value">${stats.saves}</div><div class="kpi-sub">${stats.savesConfirmed} confirmadas · ${stats.savesInferred} inferidas</div></div>
-        <div class="kpi"><div class="kpi-label">Goles / Madera / Fuera</div><div class="kpi-value">${stats.goals} / ${stats.woodwork} / ${stats.offTarget}</div><div class="kpi-sub">Parada/(Gol+Parada): ${stats.saveVsGoal ? stats.saveVsGoal.pct + "%" : "—"}</div></div>
+        <div class="kpi"><div class="kpi-label">Goles / Madera / Fuera</div><div class="kpi-value">${stats.goals} / ${stats.woodwork} / ${stats.offTarget}</div><div class="kpi-sub">Paradas sobre tiros a puerta: ${stats.saveVsGoal ? fmtPct(stats.saveVsGoal.pct) : "—"}</div></div>
         <div class="kpi"><div class="kpi-label">Movimiento del portero</div><div class="kpi-value">${stats.withKeeperDir}/${stats.valid}</div><div class="kpi-sub">Sin observaciones de estirada en este corte</div></div>
       </div>
       ${stats.withKeeperDir === 0 ? `<div class="alert alert-info"><strong>Cobertura de movimiento 0/${stats.valid}:</strong> Los datos actuales identifican la presencia bajo palos y, en 2017/18, la zona del balón, pero no registran hacia qué lado se lanzó el portero. La dirección del balón recibido nunca sustituye a la estirada.</div>` : ""}
     ` : `
       <div class="grid grid-4" style="margin-bottom:1rem;">
         <div class="kpi"><div class="kpi-label">Tiros directos válidos</div><div class="kpi-value">${stats.valid}</div><div class="kpi-sub">${stats.passes ? `${stats.passes} pase indirecto excluido · ` : ""}${stats.unknown} desconocido(s)</div></div>
-        <div class="kpi"><div class="kpi-label">Goles registrados</div><div class="kpi-value">${stats.goals}</div><div class="kpi-sub">Conversión: ${stats.conv ? `${stats.conv.pct}% (IC95 ${stats.conv.low}–${stats.conv.high}%)` : "Sin datos"}</div></div>
+        <div class="kpi"><div class="kpi-label">Goles registrados</div><div class="kpi-value">${stats.goals}</div><div class="kpi-sub">Conversión: ${stats.conv ? `${fmtPct(stats.conv.pct)} (IC 95 % ${fmtCi(stats.conv)})` : "sin datos"}</div></div>
         <div class="kpi"><div class="kpi-label">Con zona reportada</div><div class="kpi-value">${stats.withZone}/${stats.valid}</div><div class="kpi-sub">Solo 2017/18 dispone de zonas</div></div>
         <div class="kpi"><div class="kpi-label">Con portero identificado</div><div class="kpi-value">${stats.withKeeper}/${stats.valid}</div><div class="kpi-sub">Cobertura documental según temporada</div></div>
       </div>
@@ -616,10 +852,10 @@ async function viewPersona(personId, params) {
 
     <section class="card">
       <div class="btn-row" style="justify-content:space-between; margin-bottom:0.5rem;">
-        <h2 style="margin:0;">Historial cronológico (${activeRows.length})</h2>
+        <h2 style="margin:0;">Historial (${fmtN(activeRows.length)})</h2>
         <button type="button" class="btn btn-sm" id="btn-dl-person">Descargar CSV</button>
       </div>
-      ${renderAttemptsTable(activeRows, 250)}
+      ${renderAttemptsTable(activeRows, 250, `Penaltis de ${person.name}`)}
     </section>
   `;
 
@@ -652,18 +888,18 @@ async function viewDuelo(params) {
       <section class="card">
         <h2>Enfrentamientos reales: ${esc(tObj?.name)} vs ${esc(kObj?.name)}</h2>
         ${direct.length === 0
-          ? `<div class="alert alert-info"><strong>Sin enfrentamientos registrados en la muestra disponible.</strong> Las distribuciones individuales de abajo son marginales y no representan un duelo directo.</div>`
+          ? `<div class="alert alert-info"><strong>Sin enfrentamientos registrados en la muestra disponible.</strong> Los números de abajo son de cada uno contra cualquier rival, no de un duelo entre ellos.</div>`
           : `<p><strong>${direct.length} enfrentamiento(s) directo(s) registrado(s):</strong></p>${renderAttemptsTable(direct, 50)}`
         }
       </section>
       <div class="grid grid-2">
         <div class="card">
-          <h3>Perfil marginal · ${esc(tObj?.name)}</h3>
-          <p>${ts.valid} tiros directos válidos · ${ts.goals} goles (${ts.conv ? ts.conv.pct + "%" : "—"}) · ${ts.withZone} con zona.</p>
+          <h3>${esc(tObj?.name)} contra cualquier portero</h3>
+          <p>${ts.valid} tiros directos válidos · ${ts.goals} goles (${ts.conv ? fmtPct(ts.conv.pct) : "—"}) · ${ts.withZone} con zona.</p>
           <a class="btn btn-sm" href="#persona/${encodeURIComponent(tId)}?rol=taker">Abrir ficha completa</a>
         </div>
         <div class="card">
-          <h3>Perfil marginal · ${esc(kObj?.name)}</h3>
+          <h3>${esc(kObj?.name)} contra cualquier lanzador</h3>
           <p>${ks.valid} tiros afrontados · ${ks.saves} paradas (${ks.savesConfirmed} conf., ${ks.savesInferred} inf.) · Movimiento: ${ks.withKeeperDir}/${ks.valid}.</p>
           <a class="btn btn-sm" href="#persona/${encodeURIComponent(kId)}?rol=keeper">Abrir ficha completa</a>
         </div>
@@ -672,8 +908,8 @@ async function viewDuelo(params) {
   }
 
   main.innerHTML = `
-    <h1>Comparador cara a cara (Head-to-Head)</h1>
-    <p class="lead">Separa estrictamente los enfrentamientos directos registrados de las estadísticas marginales individuales.</p>
+    <h1>Comparador cara a cara</h1>
+    <p class="lead">Elige un lanzador y un portero para ver los penaltis en que se enfrentaron de verdad. Debajo, por separado, los números de cada uno contra cualquier rival.</p>
     <form id="duelo-form" class="card">
       <div class="grid grid-2">
         <div class="filter-field">
@@ -713,12 +949,12 @@ async function viewPartido(fixtureId) {
   }
   const f = rows[0];
   main.innerHTML = `
-    <div style="margin-bottom:0.6rem;"><a href="#explorar?comp=${encodeURIComponent(f.competition)}&season=${encodeURIComponent(f.season)}">← ${esc(f.competition)} ${esc(f.season)}</a></div>
+    <nav class="breadcrumb" aria-label="Migas de pan"><a href="#explorar?comp=${encodeURIComponent(f.competition)}&season=${encodeURIComponent(f.season)}">${esc(f.competition)} ${esc(f.season)}</a></nav>
     <h1>${esc(f.home)} ${f.home_goals}–${f.away_goals} ${esc(f.away)}</h1>
-    <p class="lead">${esc(f.competition)} · Temporada ${esc(f.season)} · Fecha local <span class="mono">${esc(f.local_date)}</span> · ${rows.length} lanzamiento(s) registrado(s).</p>
+    <p class="lead">${esc(f.competition)} ${esc(f.season)} · ${dateHtml(f.local_date)} · ${rows.length} penalti${rows.length === 1 ? "" : "s"}</p>
     <section class="card">
-      <h2>Cronología de penaltis del encuentro</h2>
-      ${renderAttemptsTable(rows, 50)}
+      <h2>Penaltis del partido</h2>
+      ${renderAttemptsTable(rows, 50, "Penaltis del partido")}
     </section>
   `;
 }
@@ -733,63 +969,79 @@ async function viewIntento(eventKey) {
     return;
   }
 
+  const keeperCell = r.keeper_person_id
+    ? `<a href="#persona/${encodeURIComponent(r.keeper_person_id)}?rol=keeper">${esc(r.keeper)}</a> <span class="muted">(${esc(r.defending_team)})</span>`
+    : `<span class="muted">No identificado</span> <span class="muted">(${esc(r.defending_team)})</span>`;
+  const zoneCell = r.provider_side
+    ? `${SIDE_ES[displaySide(r.provider_side, state.perspective)] || r.provider_side} · altura ${(HEIGHT_ES[r.height] || r.height || "—").toLowerCase()}${r.target ? ` · ${esc(TARGET_ES[r.target] || r.target)}` : ""}`
+    : `<span class="muted">Sin datos</span>`;
   main.innerHTML = `
-    <div style="margin-bottom:0.6rem;">
-      <a href="#partido/${encodeURIComponent(r.fixture_id)}">← Ver partido (${esc(r.home)} ${r.home_goals}–${r.away_goals} ${esc(r.away)})</a>
-    </div>
-    <h1>${esc(r.taker)} · ${esc(r.period)} ${esc(r.clock)}</h1>
-    <p class="lead">
-      ${esc(r.competition)} ${esc(r.season)} · <span class="mono">${esc(r.local_date)}</span> ·
-      Clave <span class="mono">${esc(r.event_key)}</span> · ID canónico <span class="mono">${esc(r.execution_id)}</span>
-    </p>
+    <nav class="breadcrumb" aria-label="Migas de pan">
+      <a href="#partido/${encodeURIComponent(r.fixture_id)}">${esc(r.home)} ${r.home_goals}–${r.away_goals} ${esc(r.away)}</a>
+    </nav>
+    <p class="eyebrow">${esc(r.competition)} ${esc(r.season)} · ${dateHtml(r.local_date)}</p>
+    <h1>${esc(r.taker)} · ${esc(String(r.clock || "").replace("'", "′"))}</h1>
+    <p class="lead">${outcomeBadge(r.outcome)} <span style="margin-left:0.35rem;">${esc(human(OUTCOME_METHOD_ES, r.outcome_method))}</span></p>
 
     <div class="grid grid-2">
-      <section class="card">
-        <h2>Datos del lanzamiento</h2>
-        <table>
+      <section class="card" aria-labelledby="h-shot">
+        <h2 id="h-shot">El lanzamiento</h2>
+        <table class="kv">
           <tbody>
-            <tr><th>Desenlace</th><td>${outcomeBadge(r.outcome)} <span class="muted">(método: ${esc(r.outcome_method)})</span></td></tr>
-            <tr><th>Lanzador</th><td>${r.taker_person_id ? `<a href="#persona/${encodeURIComponent(r.taker_person_id)}?rol=taker">${esc(r.taker)}</a> <span class="mono muted">${esc(r.taker_person_id)}</span>` : esc(r.taker)} · Equipo: ${esc(r.team)}</td></tr>
-            <tr><th>Portero efectivo</th><td>${r.keeper_person_id ? `<a href="#persona/${encodeURIComponent(r.keeper_person_id)}?rol=keeper">${esc(r.keeper)}</a> <span class="mono muted">${esc(r.keeper_person_id)}</span>` : `<span class="muted">Pendiente / desconocido</span>`} · Equipo: ${esc(r.defending_team)}</td></tr>
-            <tr><th>Método portero</th><td><span class="mono">${esc(r.keeper_method)}</span> · Estado: <span class="badge badge-neutral">${esc(r.keeper_status)}</span> · Rol: ${esc(r.keeper_role)}</td></tr>
-            <tr><th>Pie utilizado</th><td>${r.foot ? (r.foot === "left" ? "Izquierdo" : "Derecho") : `<span class="muted">Desconocido</span>`}</td></tr>
-            <tr><th>Zona del proveedor</th><td>${r.provider_side ? `${SIDE_ES[displaySide(r.provider_side, state.perspective)] || r.provider_side} · Altura: ${HEIGHT_ES[r.height] || r.height || "—"} · Destino: ${esc(r.target || "—")}` : `<span class="muted">Sin observación de zona</span>`}</td></tr>
-            <tr><th>Movimiento portero</th><td>${r.keeper_direction ? esc(r.keeper_direction) : `<span class="muted">No observado (0/N en este corte)</span>`}</td></tr>
+            <tr><th scope="row">Lanzador</th><td>${r.taker_person_id ? `<a href="#persona/${encodeURIComponent(r.taker_person_id)}?rol=taker">${esc(r.taker)}</a>` : esc(r.taker)} <span class="muted">(${esc(r.team)})</span></td></tr>
+            <tr><th scope="row">Portero</th><td>${keeperCell}</td></tr>
+            <tr><th scope="row">Minuto</th><td>${esc(clockText(r))}</td></tr>
+            <tr><th scope="row">Resultado</th><td>${outcomeBadge(r.outcome)}</td></tr>
+            <tr><th scope="row">Cómo se sabe el portero</th><td>${esc(human(KEEPER_METHOD_ES, r.keeper_method))}</td></tr>
+            <tr><th scope="row">Pie</th><td>${r.foot ? (r.foot === "left" ? "Izquierdo" : "Derecho") : `<span class="muted">Sin datos</span>`}</td></tr>
+            <tr><th scope="row">Zona del balón</th><td>${zoneCell}</td></tr>
+            <tr><th scope="row">Movimiento portero</th><td>${r.keeper_direction ? esc(r.keeper_direction) : `<span class="muted">Sin datos (ninguna fuente lo registra aún)</span>`}</td></tr>
           </tbody>
         </table>
       </section>
 
-      <section class="card">
-        <h2>Trazabilidad y evidencias</h2>
+      <section class="card" aria-labelledby="h-ev">
+        <h2 id="h-ev">De dónde sale cada dato</h2>
         ${(r.evidence && r.evidence.length) ? `
-          <div class="table-wrap"><table>
-            <thead><tr><th>Campo</th><th>Fuente</th><th>Método</th><th>Referencia</th></tr></thead>
-            <tbody>
-              ${r.evidence.map((ev) => `
-                <tr>
-                  <td class="mono">${esc(ev.field)}</td>
-                  <td class="mono" style="word-break:break-all;">${esc(ev.source_id)}</td>
-                  <td>${esc(ev.method)}</td>
-                  <td>${ev.url && ev.url.startsWith("https://") ? `<a href="${esc(ev.url)}" target="_blank" rel="noopener noreferrer">Enlace externo</a>` : `<span class="muted">—</span>`}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table></div>
+          <ul class="evidence-list">
+            ${r.evidence.map((ev) => `
+              <li>
+                <strong>${esc(human(FIELD_ES, ev.field))}</strong>
+                <div class="small">${esc(human(EVIDENCE_METHOD_ES, human(OUTCOME_METHOD_ES, human(KEEPER_METHOD_ES, ev.method))))}</div>
+                <div class="muted small mono">${esc(ev.source_id)}</div>
+                ${ev.url && ev.url.startsWith("https://") ? `<a class="small" href="${esc(ev.url)}" target="_blank" rel="noopener noreferrer">Abrir la fuente <span aria-hidden="true">↗</span><span class="visually-hidden">(se abre en otra pestaña)</span></a>` : ""}
+              </li>`).join("")}
+          </ul>
         ` : `<p class="muted">Sin evidencias detalladas adjuntas.</p>`}
         ${(r.reviews && r.reviews.length) ? `
           <div class="alert" style="margin-top:0.75rem;margin-bottom:0;">
-            <strong>Avisos de revisión abiertos:</strong>
+            <strong>Pendiente de revisión:</strong>
             ${r.reviews.map((rv) => `<span class="badge badge-warn">${esc(rv.category)}: ${esc(rv.reason)}</span>`).join(" ")}
           </div>
         ` : ""}
       </section>
     </div>
 
-    ${renderGoalMap([r], { title: "Visualización de zona del intento" })}
+    ${renderGoalMap([r], { title: "Zona del balón" })}
+
+    <details class="disclosure">
+      <summary>Datos técnicos</summary>
+      <div class="disclosure-body">
+        <table class="kv"><tbody>
+          <tr><th scope="row">Clave del evento</th><td class="mono">${esc(r.event_key)}</td></tr>
+          <tr><th scope="row">ID canónico</th><td class="mono">${esc(r.execution_id)}</td></tr>
+          <tr><th scope="row">Periodo / reloj</th><td class="num-inline">${esc(r.period)} ${esc(r.clock)}</td></tr>
+          <tr><th scope="row">Método del resultado</th><td class="mono">${esc(r.outcome_method)}</td></tr>
+          <tr><th scope="row">Portero (método · estado · rol)</th><td class="mono">${esc(r.keeper_method)} · ${esc(r.keeper_status)} · ${esc(r.keeper_role)}</td></tr>
+          ${r.taker_person_id ? `<tr><th scope="row">ID del lanzador</th><td class="mono">${esc(r.taker_person_id)}</td></tr>` : ""}
+          ${r.keeper_person_id ? `<tr><th scope="row">ID del portero</th><td class="mono">${esc(r.keeper_person_id)}</td></tr>` : ""}
+        </tbody></table>
+      </div>
+    </details>
 
     <section class="card">
-      <h2>Proponer una corrección (GitHub Issues o JSON local)</h2>
-      <p class="muted" style="font-size:0.88rem;">Puedes abrir una propuesta moderada directamente en <strong>GitHub Issues</strong> (sin servidor propio, 0 €) o descargar un fichero JSON local versionado. No se modifica automáticamente la base.</p>
+      <h2>¿Algún dato está mal?</h2>
+      <p class="note">Propón una corrección con una fuente pública. Se revisa a mano en GitHub antes de cambiar nada.</p>
       <form id="corr-form" class="grid grid-2">
         <div class="filter-field">
           <label for="c-field">Campo a corregir</label>
@@ -806,16 +1058,16 @@ async function viewIntento(eventKey) {
           <input id="c-val" name="proposed_value" type="text" required placeholder="p. ej. Yassine Bounou">
         </div>
         <div class="filter-field">
-          <label for="c-url">URL de evidencia pública (acta, crónica o vídeo autorizado)</label>
-          <input id="c-url" name="evidence_url" type="text" required placeholder="https://...">
+          <label for="c-url">Enlace a la fuente (acta, crónica o vídeo)</label>
+          <input id="c-url" name="evidence_url" type="url" required placeholder="https://…" inputmode="url">
         </div>
         <div class="filter-field">
           <label for="c-exp">Explicación breve</label>
           <input id="c-exp" name="explanation" type="text" required placeholder="Motivo verificable de la corrección">
         </div>
         <div class="btn-row" style="grid-column:1 / -1;">
-          <button type="submit" class="btn btn-primary btn-sm">Descargar propuesta JSON</button>
-          <button type="button" id="corr-gh-btn" class="btn btn-sm">Abrir en GitHub Issues ↗</button>
+          <button type="button" id="corr-gh-btn" class="btn btn-primary">Enviar en GitHub <span aria-hidden="true">↗</span></button>
+          <button type="submit" class="btn">Descargar como JSON</button>
         </div>
       </form>
     </section>
@@ -978,75 +1230,72 @@ async function viewRankings(params) {
   main.innerHTML = `
     <h1>Rankings y comparativa entre ligas</h1>
     <p class="lead">
-      Estadísticas calculadas con denominadores explícitos e intervalos de confianza de Wilson al 95 %.
-      ${state.manifest.mode === "public-release"
-        ? `Edición pública completa: ${all.length.toLocaleString("es-ES")} lanzamientos de liga de las cinco grandes ligas. Los rankings individuales solo cuentan lanzadores y porteros con ficha de persona.`
-        : `Edición local completa: ${all.length.toLocaleString("es-ES")} registros de trabajo de las cinco grandes ligas.`}
+      ${fmtN(all.length)} penaltis de las cinco grandes ligas. Cada porcentaje lleva su número de tiros y su intervalo de confianza del 95 %.
+      Los rankings de jugadores solo incluyen a quienes tienen ficha de persona.
     </p>
 
-    <div class="tabs" role="tablist">
-      <a class="tab-btn ${tab === "comparativa" ? "active" : ""}" href="${tabUrl("comparativa")}">LaLiga vs Premier (2017–25)</a>
-      <a class="tab-btn ${tab === "porteros" ? "active" : ""}" href="${tabUrl("porteros")}">Top porteros (${topKeepers.length})</a>
-      <a class="tab-btn ${tab === "lanzadores" ? "active" : ""}" href="${tabUrl("lanzadores")}">Top lanzadores (${topTakers.length})</a>
-    </div>
+    <nav class="tabs" aria-label="Secciones de rankings">
+      <a class="tab-btn" ${tab === "comparativa" ? 'aria-current="page"' : ""} href="${tabUrl("comparativa")}">Ligas</a>
+      <a class="tab-btn" ${tab === "porteros" ? 'aria-current="page"' : ""} href="${tabUrl("porteros")}">Top porteros (${topKeepers.length})</a>
+      <a class="tab-btn" ${tab === "lanzadores" ? 'aria-current="page"' : ""} href="${tabUrl("lanzadores")}">Top lanzadores (${topTakers.length})</a>
+    </nav>
 
     ${tab === "comparativa" ? `
-      <section class="card">
-        <h2>Las cinco grandes ligas · todas las temporadas publicadas</h2>
-        <p class="muted" style="font-size:0.86rem;margin-top:0;">
-          Conversión = goles (incluidos los inferidos por el marcador) / lanzamientos directos válidos, con IC de Wilson al 95 %.
-          Solo cuentan las temporadas en que la fuente registra también los fallos. En las anteriores (columna «Excluidas»)
-          la fuente apenas anota penaltis fallados, así que su conversión superaría el 90 % de forma artificial; sus lanzamientos siguen en el explorador y en las descargas.
+      <section class="card" aria-labelledby="h-five">
+        <h2 id="h-five">Las cinco grandes ligas</h2>
+        <p class="note">
+          Porcentaje de penaltis convertidos, con su intervalo de confianza del 95 %. Solo cuentan las temporadas en que la fuente registra también los fallos;
+          las anteriores («Excluidas») inflarían la conversión, aunque sus lanzamientos siguen en el explorador y en las descargas.
         </p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Liga</th><th>Temporadas fiables</th><th>Goles/Tiros</th><th>Conversión</th><th>IC 95 %</th><th>Con portero</th><th>Excluidas</th></tr></thead>
+        ${renderLeagueDotChart(leagueSummary(aggs), { caption: "Conversión de penaltis por liga" })}
+        <div class="table-wrap" role="region" aria-label="Tabla de conversión por liga" tabindex="0" style="margin-top:1rem;">
+          <table class="stackable">
+            <caption class="visually-hidden">Conversión por liga, temporadas fiables</caption>
+            <thead><tr><th scope="col">Liga</th><th scope="col">Temporadas fiables</th><th scope="col" class="num">Goles / tiros</th><th scope="col" class="num">Conversión</th><th scope="col" class="num">IC 95 %</th><th scope="col" class="num">Con portero</th><th scope="col">Excluidas</th></tr></thead>
             <tbody>
               ${leagueRows.map(({ c, tot, w, first, last, n, flagged, flaggedRows }) => `
                 <tr>
-                  <td><a href="#explorar?comp=${encodeURIComponent(c)}">${esc(c)}</a></td>
-                  <td class="mono">${esc(first)}–${esc(last)} <span class="muted">(${n})</span></td>
-                  <td>${tot.goals}/${tot.direct_valid}</td>
-                  <td style="min-width:130px;">${w ? `<strong>${w.pct}%</strong><div class="bar-track"><div class="bar-fill" style="width:${w.pct}%"></div></div>` : "—"}</td>
-                  <td class="mono">${w ? `[${w.low}%, ${w.high}%]` : "—"}</td>
-                  <td>${tot.with_keeper}/${tot.direct_valid}</td>
-                  <td class="muted">${flagged ? `${flagged} temp. (${flaggedRows} tiros)` : "—"}</td>
+                  <th scope="row"><a href="#explorar?comp=${encodeURIComponent(c)}">${esc(c)}</a></th>
+                  <td data-label="Temporadas fiables">${esc(first)}–${esc(last)} <span class="muted">(${n})</span></td>
+                  <td class="num" data-label="Goles / tiros">${fmtN(tot.goals)} / ${fmtN(tot.direct_valid)}</td>
+                  <td class="num" data-label="Conversión"><strong>${w ? fmtPct(w.pct) : "—"}</strong></td>
+                  <td class="num" data-label="IC 95 %">${fmtCi(w)}</td>
+                  <td class="num" data-label="Con portero">${fmtN(tot.with_keeper)}</td>
+                  <td class="muted" data-label="Excluidas">${flagged ? `${flagged} temporadas (${fmtN(flaggedRows)} tiros)` : "—"}</td>
                 </tr>`).join("")}
             </tbody>
           </table>
         </div>
       </section>
 
-      <div class="grid grid-2" style="margin-bottom:1rem;">
-        <section class="kpi">
-          <div class="kpi-label">LaLiga · 2017/18–2024/25 (8 campañas)</div>
-          <div class="kpi-value">${llW ? `${llW.pct}%` : "—"} <span class="muted" style="font-size:0.95rem;font-weight:400;">(${llTot.goals}/${llTot.direct_valid})</span></div>
-          <div class="kpi-sub">IC 95 %: ${llW ? `[${llW.low}%, ${llW.high}%]` : "—"} · Portero identificado: ${llTot.with_keeper}/${llTot.direct_valid} · Paradas confirmadas: ${llTot.saves}</div>
-        </section>
-        <section class="kpi">
-          <div class="kpi-label">Premier League · 2017/18–2024/25 (8 campañas)</div>
-          <div class="kpi-value">${plW ? `${plW.pct}%` : "—"} <span class="muted" style="font-size:0.95rem;font-weight:400;">(${plTot.goals}/${plTot.direct_valid})</span></div>
-          <div class="kpi-sub">IC 95 %: ${plW ? `[${plW.low}%, ${plW.high}%]` : "—"} · Portero identificado: ${plTot.with_keeper}/${plTot.direct_valid} · Paradas confirmadas: ${plTot.saves} (100 % desglosado)</div>
-        </section>
-      </div>
-
-      <section class="card">
-        <h2>Evolución temporada a temporada · LaLiga vs Premier League (2017/18–2024/25)</h2>
-        <p class="muted" style="font-size:0.86rem;margin-top:0;">
-          Barras verdes: <strong>LaLiga</strong> · Barras azules: <strong>Premier League</strong>. Incluye solo agregados numéricos (sin filas restringidas).
-          El desglose incluye paradas inferidas. La identificación del portero mide cobertura documental. La precisión independiente de 2018–2025 sigue pendiente.
+      <section class="card" aria-labelledby="h-evo">
+        <h2 id="h-evo">LaLiga y Premier League, temporada a temporada</h2>
+        <p class="note">
+          De 2017/18 a 2024/25 las dos ligas tienen portero identificado en todos los tiros.
+          LaLiga ${fmtPct(llW?.pct)} (IC 95 % ${fmtCi(llW)}, ${fmtN(llTot.direct_valid)} tiros) · Premier League ${fmtPct(plW?.pct)} (IC 95 % ${fmtCi(plW)}, ${fmtN(plTot.direct_valid)} tiros).
         </p>
-        <div class="table-wrap">
+        ${renderSeasonLineChart(compRows.map(({ season, ll, pl }) => ({
+          season,
+          values: [ll ? Number(ll.conversion_pct) : null, pl ? Number(pl.conversion_pct) : null],
+          extra: [ll ? `${ll.goals}/${ll.direct_valid}` : "", pl ? `${pl.goals}/${pl.direct_valid}` : ""],
+        })), [{ name: "LaLiga", cls: "s1", shape: "circle" }, { name: "Premier League", cls: "s2", shape: "square" }])}
+        <details style="margin-top:0.75rem;">
+          <summary class="note">Ver la tabla por temporada (paradas, madera y fuera)</summary>
+        <div class="table-wrap" role="region" aria-label="Tabla por temporada" tabindex="0" style="margin-top:0.5rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Temporada</th>        <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Temporada</th>
-                <th>LaLiga (Goles/Tiros)</th>
-                <th>Conv. LaLiga</th>
-                <th>LaLiga Par/Mad/Fue</th>
-                <th>Premier (Goles/Tiros)</th>
-                <th>Conv. Premier</th>
-                <th>Premier Par/Mad/Fue</th>
+                <th class="num">LaLiga goles / tiros</th>
+                <th class="num">LaLiga</th>
+                <th>Paradas / madera / fuera</th>
+                <th class="num">Premier goles / tiros</th>
+                <th class="num">Premier</th>
+                <th>Paradas / madera / fuera</th>
               </tr>
             </thead>
             <tbody>
@@ -1055,22 +1304,19 @@ async function viewRankings(params) {
                 const plSaves = pl ? (pl.saves_confirmed || 0) + (pl.saves_inferred || 0) : 0;
                 return `
                   <tr>
-                    <td class="mono"><strong>${esc(season)}</strong></td>
-                    <td>${ll ? `${ll.goals}/${ll.direct_valid}` : "—"}</td>
-                    <td style="min-width:130px;">
-                      ${ll ? `<strong>${ll.conversion_pct}%</strong><div class="bar-track"><div class="bar-fill" style="width:${ll.conversion_pct}%"></div></div>` : "—"}
-                    </td>
-                    <td class="mono">${ll ? `${llSaves}/${ll.woodwork}/${ll.off_target}${ll.not_scored_unclassified ? ` <span class="muted">(+${ll.not_scored_unclassified} s/d)</span>` : ""}` : "—"}</td>
-                    <td>${pl ? `${pl.goals}/${pl.direct_valid}` : "—"}</td>
-                    <td style="min-width:130px;">
-                      ${pl ? `<strong>${pl.conversion_pct}%</strong><div class="bar-track"><div class="bar-fill-alt" style="width:${pl.conversion_pct}%"></div></div>` : "—"}
-                    </td>
-                    <td class="mono">${pl ? `${plSaves}/${pl.woodwork}/${pl.off_target}${pl.not_scored_unclassified ? ` <span class="muted">(+${pl.not_scored_unclassified} s/d)</span>` : ""}` : "—"}</td>
+                    <th scope="row">${esc(season)}</th>
+                    <td class="num">${ll ? `${ll.goals}/${ll.direct_valid}` : "—"}</td>
+                    <td class="num"><strong>${ll ? fmtPct(ll.conversion_pct) : "—"}</strong></td>
+                    <td class="num-inline">${ll ? `${llSaves}/${ll.woodwork}/${ll.off_target}${ll.not_scored_unclassified ? ` <span class="muted">(+${ll.not_scored_unclassified} sin clasificar)</span>` : ""}` : "—"}</td>
+                    <td class="num">${pl ? `${pl.goals}/${pl.direct_valid}` : "—"}</td>
+                    <td class="num"><strong>${pl ? fmtPct(pl.conversion_pct) : "—"}</strong></td>
+                    <td class="num-inline">${pl ? `${plSaves}/${pl.woodwork}/${pl.off_target}${pl.not_scored_unclassified ? ` <span class="muted">(+${pl.not_scored_unclassified} sin clasificar)</span>` : ""}` : "—"}</td>
                   </tr>`;
               }).join("")}
             </tbody>
           </table>
         </div>
+        </details>
       </section>
     ` : `
       <section class="card">
@@ -1089,7 +1335,7 @@ async function viewRankings(params) {
             </select>
           </div>
           <div class="filter-field" style="display:flex;align-items:flex-end;">
-            <button type="submit" class="btn btn-primary btn-sm">Aplicar</button>
+            <button type="submit" class="btn btn-primary">Aplicar</button>
           </div>
         </form>
 
@@ -1114,9 +1360,9 @@ async function viewRankings(params) {
                     <td><a href="#persona/${encodeURIComponent(k.id)}?rol=keeper">${esc(k.name)}</a></td>
                     <td>${k.n}</td>
                     <td><strong>${k.saves}</strong></td>
-                    <td><strong>${k.wSave.pct}%</strong> <span class="muted">[${k.wSave.low}–${k.wSave.high}%]</span></td>
-                    <td>${k.wSaveOnTarget ? `${k.wSaveOnTarget.pct}%` : "—"}</td>
-                    <td class="mono">${k.woodwork}/${k.off_target}</td>
+                    <td class="num"><strong>${fmtPct(k.wSave.pct)}</strong> <span class="muted">(${fmtCi(k.wSave)})</span></td>
+                    <td class="num">${k.wSaveOnTarget ? fmtPct(k.wSaveOnTarget.pct) : "—"}</td>
+                    <td class="num-inline">${k.woodwork}/${k.off_target}</td>
                     <td>${k.unclass ? `<span class="badge badge-warn">${k.unclass}</span>` : `<span class="muted">0</span>`}</td>
                     <td class="muted">${esc([...k.comps].sort().join(", "))}</td>
                   </tr>
@@ -1139,7 +1385,7 @@ async function viewRankings(params) {
                     <td>${t.n}</td>
                     <td><strong>${t.goals}</strong></td>
                     <td>${t.misses}</td>
-                    <td><strong>${t.w.pct}%</strong> <span class="muted">[${t.w.low}–${t.w.high}%]</span></td>
+                    <td class="num"><strong>${fmtPct(t.w.pct)}</strong> <span class="muted">(${fmtCi(t.w)})</span></td>
                     <td class="muted">${esc([...t.comps].sort().join(", "))}</td>
                   </tr>
                 `).join("")}
@@ -1151,6 +1397,7 @@ async function viewRankings(params) {
     `}
   `;
 
+  bindChartTips(main);
   const rf = document.getElementById("rank-filters");
   if (rf) {
     rf.addEventListener("submit", (e) => {
@@ -1222,8 +1469,8 @@ async function viewTorneos(params) {
       </div>
       <div class="kpi">
         <div class="kpi-label">Conversión en juego</div>
-        <div class="kpi-value">${w ? `${w.pct}%` : "—"}</div>
-        <div class="kpi-sub">${goals}/${rows.length} · IC 95 % ${w ? `[${w.low}–${w.high}%]` : "—"}${rows.length && rows.length < 10 ? " · muestra pequeña" : ""}</div>
+        <div class="kpi-value">${w ? fmtPct(w.pct) : "—"}</div>
+        <div class="kpi-sub">${goals}/${rows.length} · IC 95 % ${w ? `${fmtCi(w)}` : "—"}${rows.length && rows.length < 10 ? " · muestra pequeña" : ""}</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Paradas / Madera / Fuera</div>
@@ -1250,10 +1497,10 @@ async function viewTorneos(params) {
           <tbody>
             ${rows.map((k) => `
               <tr>
-                <td class="mono">${esc(k.local_date)}</td>
+                <td>${dateHtml(k.local_date)}</td>
                 <td>${esc(k.competition)} <span class="muted">${esc(k.stage)}</span></td>
                 <td>${esc(k.match_label)}</td>
-                <td class="mono">${esc(k.period)} ${esc(k.clock)}</td>
+                <td>${esc(clockText(k))}</td>
                 <td>${esc(k.taker)} <span class="muted">(${esc(k.team)})</span></td>
                 <td>${esc(k.keeper)} <span class="muted" title="${esc(k.keeper_method)}">${k.keeper_method === "lineup+event" ? "· evento" : "· alineación"}</span></td>
                 <td>${outcomeBadge(k.outcome)}</td>
@@ -1339,19 +1586,19 @@ async function viewTandas(params) {
 
     <section class="card">
       <h2 style="margin-top:0;">Comparativa por torneo</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Torneo</th><th>Periodo</th><th>Tandas</th><th>Tiros</th><th>Conversión</th><th>IC 95 %</th><th>Gana quien lanza 1º</th></tr></thead>
+      <div class="table-wrap" role="region" aria-label="Comparativa por torneo" tabindex="0">
+        <table class="stackable">
+          <thead><tr><th scope="col">Torneo</th><th scope="col">Periodo</th><th scope="col" class="num">Tandas</th><th scope="col" class="num">Tiros</th><th scope="col" class="num">Conversión</th><th scope="col" class="num">IC 95 %</th><th scope="col" class="num">Gana quien lanza 1º</th></tr></thead>
           <tbody>
             ${familyStats.map((r) => `
-              <tr style="${r.f === famParam ? "background:var(--accent-soft);font-weight:600;" : ""}">
-                <td><a href="#tandas?${qsOf(r.f, "")}">${esc(r.f)}</a></td>
-                <td class="mono">${esc(r.from)}–${esc(r.to)}</td>
-                <td class="mono">${r.n}</td>
-                <td class="mono">${r.k}</td>
-                <td class="mono">${r.w ? `${r.w.pct}%` : "—"} <span class="muted">(${r.g}/${r.k})</span></td>
-                <td class="mono">${r.w ? `${r.w.low}–${r.w.high}%` : "—"}</td>
-                <td class="mono">${r.fw}/${r.n} <span class="muted">(${r.n ? Math.round((100 * r.fw) / r.n) : 0}%)</span></td>
+              <tr${r.f === famParam ? ' class="row-selected" aria-current="true"' : ""}>
+                <th scope="row"><a href="#tandas?${qsOf(r.f, "")}">${esc(r.f)}</a></th>
+                <td data-label="Periodo">${esc(r.from)}–${esc(r.to)}</td>
+                <td class="num" data-label="Tandas">${r.n}</td>
+                <td class="num" data-label="Tiros">${fmtN(r.k)}</td>
+                <td class="num" data-label="Conversión"><strong>${r.w ? fmtPct(r.w.pct) : "—"}</strong> <span class="muted">(${r.g}/${r.k})</span></td>
+                <td class="num" data-label="IC 95 %">${r.w ? fmtCi(r.w) : "—"}</td>
+                <td class="num" data-label="Gana quien lanza 1º">${r.fw}/${r.n} <span class="muted">(${r.n ? Math.round((100 * r.fw) / r.n) : 0} %)</span></td>
               </tr>`).join("")}
           </tbody>
         </table>
@@ -1395,8 +1642,8 @@ async function viewTandas(params) {
       </div>
       <div class="kpi">
         <div class="kpi-label">Conversión en tanda</div>
-        <div class="kpi-value">${wConv ? `${wConv.pct}%` : "—"}</div>
-        <div class="kpi-sub">${totG}/${totK} · IC 95 % ${wConv ? `[${wConv.low}–${wConv.high}%]` : "—"}</div>
+        <div class="kpi-value">${wConv ? fmtPct(wConv.pct) : "—"}</div>
+        <div class="kpi-sub">${totG}/${totK} · IC 95 % ${wConv ? `${fmtCi(wConv)}` : "—"}</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Paradas / Madera / Fuera</div>
@@ -1406,7 +1653,7 @@ async function viewTandas(params) {
       <div class="kpi">
         <div class="kpi-label">Gana quien lanza 1º</div>
         <div class="kpi-value">${firstWins}/${list.length}</div>
-        <div class="kpi-sub">${list.length ? `${Math.round((100 * firstWins) / list.length)}%` : "—"} en esta muestra</div>
+        <div class="kpi-sub">${list.length ? `${Math.round((100 * firstWins) / list.length)} %` : "—"} en esta muestra</div>
       </div>
     </div>
 
@@ -1422,11 +1669,11 @@ async function viewTandas(params) {
         <p class="muted" style="font-size:0.84rem;margin-top:0;">Atajo de teclado: flechas <strong>←</strong> y <strong>→</strong>. Empieza lanzando: <strong>${esc(s.first_team)}</strong> · Ganador: <strong>${esc(s.winner)}</strong>.</p>
         <table>
           <tbody>
-            <tr><th>Torneo y fase</th><td><strong>${esc(s.competition || "Mundial 2018")}</strong> · ${esc(s.stage || "Eliminatoria")} · <span class="mono">${esc(s.local_date)}</span></td></tr>
+            <tr><th>Torneo y fase</th><td><strong>${esc(s.competition || "Mundial 2018")}</strong> · ${esc(s.stage || "Eliminatoria")} · ${dateHtml(s.local_date)}</td></tr>
             <tr><th>Partido</th><td>${esc(s.match_label)} ${s.reference_url ? `· <a href="${esc(s.reference_url)}" target="_blank" rel="noopener noreferrer">Referencia ↗</a>` : ""}</td></tr>
             <tr><th>Lanzador</th><td><strong>${esc(kick.taker)}</strong> (${esc(kick.team)}, tiro #${kick.team_ordinal} de su equipo)</td></tr>
-            <tr><th>Portero</th><td><strong>${esc(kick.keeper || "Desconocido")}</strong> (${esc(kick.defending_team)}) · <span class="mono">${esc(kick.keeper_method)}</span></td></tr>
-            <tr><th>Marcador tanda</th><td>Antes: <span class="mono">${esc(kick.score_before)}</span> → Después: <strong class="mono">${esc(kick.score_after)}</strong> ${kick.decided_here ? `<span class="badge badge-info">Decide la tanda</span>` : ""}</td></tr>
+            <tr><th>Portero</th><td><strong>${esc(kick.keeper || "Desconocido")}</strong> (${esc(kick.defending_team)}) <span class="muted">· ${esc(human(KEEPER_METHOD_ES, kick.keeper_method))}</span></td></tr>
+            <tr><th>Marcador tanda</th><td>Antes: <span class="num-inline">${esc(kick.score_before)}</span> → después: <strong class="num-inline">${esc(kick.score_after)}</strong> ${kick.decided_here ? `<span class="badge badge-info">Decide la tanda</span>` : ""}</td></tr>
             <tr><th>Desenlace</th><td>${outcomeBadge(kick.outcome)}${kick.note ? ` · <span class="muted">${esc(kick.note)}</span>` : ""}${kick.foot ? ` · Pie: ${kick.foot === "left" ? "Izquierdo" : "Derecho"}` : ""}</td></tr>
             <tr><th>Zona reportada</th><td>${kick.provider_side ? `${SIDE_ES[displaySide(kick.provider_side, state.perspective)] || kick.provider_side} · Altura: ${HEIGHT_ES[kick.height] || kick.height} · Destino: ${esc(kick.target || "—")}` : `<span class="muted">Sin datos de zona (disponible en Euro 2016 y Mundial 2018 CC BY 4.0)</span>`}</td></tr>
           </tbody>
@@ -1452,7 +1699,7 @@ async function viewTandas(params) {
                 <td>${esc(k.team)}</td>
                 <td>${esc(k.taker)}</td>
                 <td>${esc(k.keeper || "—")}</td>
-                <td class="mono">${esc(k.score_before)} → ${esc(k.score_after)}</td>
+                <td class="num-inline">${esc(k.score_before)} → ${esc(k.score_after)}</td>
                 <td>${outcomeBadge(k.outcome)} ${k.decided_here ? `<span class="badge badge-info">Fin</span>` : ""}</td>
                 <td>${k.provider_side ? `${SIDE_ES[displaySide(k.provider_side, state.perspective)] || k.provider_side} · ${HEIGHT_ES[k.height] || k.height}` : (k.note ? `<span class="muted">${esc(k.note)}</span>` : `<span class="muted">—</span>`)}</td>
               </tr>
@@ -1546,10 +1793,13 @@ function bindPerspectiveButtons() {
   });
 }
 
+let lastRoute = null;
 async function router() {
   const { route, arg, params } = parseHash();
+  const navRoute = { persona: "explorar", partido: "explorar", intento: "explorar", metodologia: "datos" }[route] || route;
   document.querySelectorAll(".main-nav a").forEach((a) => {
-    a.classList.toggle("active", a.dataset.nav === route);
+    if (a.dataset.nav === navRoute) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
   });
   try {
     if (route === "explorar") await viewExplorar(params);
@@ -1562,6 +1812,7 @@ async function router() {
     else if (route === "intento") await viewIntento(arg);
     else if (route === "datos" || route === "metodologia") viewDatos();
     else await viewInicio();
+    afterRender(route);
   } catch (err) {
     document.getElementById("main-content").innerHTML = `
       <div class="alert">
@@ -1572,7 +1823,45 @@ async function router() {
   }
 }
 
+function afterRender(route) {
+  const main = document.getElementById("main-content");
+  const h1 = main.querySelector("h1");
+  const heading = h1 ? h1.textContent.trim().replace(/\s+/g, " ") : "Open Penalty";
+  document.title = route === "inicio" || !h1 ? "Open Penalty · Archivo abierto de penaltis de fútbol" : `${heading} · Open Penalty`;
+  const routeChanged = lastRoute !== null && lastRoute !== location.hash.split("?")[0];
+  if (lastRoute !== null) {
+    document.getElementById("route-announcer").textContent = heading;
+    if (routeChanged) {
+      window.scrollTo(0, 0);
+      if (h1) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
+    }
+  }
+  lastRoute = location.hash.split("?")[0];
+}
+
+function setupThemeToggle() {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const effective = () => document.documentElement.dataset.theme
+    || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const sync = () => {
+    const dark = effective() === "dark";
+    btn.setAttribute("aria-label", dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+    btn.setAttribute("aria-pressed", String(dark));
+    document.getElementById("theme-icon").textContent = dark ? "☀" : "☾";
+  };
+  btn.addEventListener("click", () => {
+    const next = effective() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("op-theme", next); } catch (e) { /* private mode */ }
+    sync();
+  });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", sync);
+  sync();
+}
+
 async function boot() {
+  setupThemeToggle();
   try {
     const [manifest, people, coverage] = await Promise.all([
       fetchJson(`${DATA_ROOT}/manifest.json`),
@@ -1588,9 +1877,9 @@ async function boot() {
       banner.textContent = `Demo local · Corte ${manifest.version} · Incluye fuentes de trabajo pendientes de autorización para redistribución masiva (usar dist/public-v1/ para difusión pública).`;
     } else {
       banner.classList.add("public-mode");
-      banner.textContent = `Proyección pública autorizada · Corte ${manifest.version} · ${manifest.records_exported} registros redistribuibles.`;
+      banner.textContent = `Datos abiertos y descargables · ${fmtN(manifest.records_exported)} penaltis de liga · versión ${manifest.version}`;
     }
-    document.getElementById("footer-version").textContent = `v${manifest.version} · ${manifest.mode}`;
+    document.getElementById("footer-version").textContent = `Versión ${manifest.version}`;
 
     window.addEventListener("hashchange", router);
     window.addEventListener("keydown", (e) => {
