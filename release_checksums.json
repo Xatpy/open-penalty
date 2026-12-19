@@ -8,7 +8,7 @@
   "all_shootouts_count": 108,
   "all_shootout_kicks": 1054,
   "tournament_penalty_kicks": 41,
-  "policy_sha256": "a7c40768b46dea695224671bbd24fa64f56b7a0b97bf67a5c997b1bac4acee3c",
+  "policy_sha256": "2dd14f8faa6f3cc21647889ba88047c03afa3bfd6ab4b789cfb30f40279a68fd",
   "dependencies": {
     "league": [
       "e.zip",
@@ -38,24 +38,24 @@
       "bytes": 707
     },
     "README.en.md": {
-      "sha256": "f2ad68a992bcae954d41825c4c60e8e9d4ca2c7f6c58c1b7f511963a670180e7",
-      "bytes": 1920
+      "sha256": "b00b37352fce627bf9da93de4cdf113f354b1a3d5902916e537a6017af0788a4",
+      "bytes": 2077
     },
     "README.es.md": {
-      "sha256": "7072d75875663f7e4cd0d2d89b312f5009b6134b68fe4699f8b807c70d25ba02",
-      "bytes": 2730
+      "sha256": "2afd6ce73d029a9442c87c45273ebb9ee637a7f67c1819d2e41e67665f655c30",
+      "bytes": 2891
     },
     "app.js": {
-      "sha256": "9ad6249d0c3c9e6627be852c10d1501e615384e731fa6488c5b0d3174f140f05",
-      "bytes": 101797
+      "sha256": "d2ee3620be43c5bcca8ed90d577d730dc855ab0778e93e06fcd0e6b1eb2f0474",
+      "bytes": 104560
     },
     "data/CREDITS_AND_LICENSES.md": {
       "sha256": "094336ac7b584d45a9fefb97b59245debadd4a10c24a0ae3eb95fbb47c2404fc",
       "bytes": 3093
     },
     "data/attempts.csv": {
-      "sha256": "2908d9be1fd8b703f5fb49d1d11ebd7101df1c4e623843ac4a4116b82e2b9bbd",
-      "bytes": 2644648
+      "sha256": "bc5fc8fb604aff585e900c05dea2cf8d98fdc2c36ac3cb77fe407214725158bb",
+      "bytes": 2776139
     },
     "data/coverage.csv": {
       "sha256": "f718e780a7f6403038b2216e065502b5c87c0182be39357d536c7fda8b462516",
@@ -70,92 +70,92 @@
       "bytes": 2839
     },
     "data/editions/bundesliga_2003-04.json": {
-      "sha256": "34f56a86f45e21ddcb0d61647256add91503d56a676e8469428d85581fa21c86",
-      "bytes": 51757
+      "sha256": "9d1fc68ed47e9808209473c355c072ab9a8c78ddf7d3b03087fcc616de2c25f7",
+      "bytes": 57707
     },
     "data/editions/bundesliga_2004-05.json": {
-      "sha256": "afd5fdc7b387764df10a91e0555d2e252800b8b9aafe7c527a479f2d10bc4be5",
-      "bytes": 37528
+      "sha256": "41484eda6387976269475329c7bc119c823624b79e90df4b2fcc91360596e2c8",
+      "bytes": 41334
     },
     "data/editions/bundesliga_2005-06.json": {
-      "sha256": "52df977b0a170e9046deccf597cc5675d7495c761eaa07ad6cc431d1a26fcc9c",
-      "bytes": 46616
+      "sha256": "7821faf8687a720b3031573d812035f50018adab4a38326a48c0560eb7ce98d2",
+      "bytes": 52053
     },
     "data/editions/bundesliga_2006-07.json": {
-      "sha256": "756bc95150087fd2cec6c85525429c21c75ef7a6659040cd6486929b45d01ba6",
-      "bytes": 48871
+      "sha256": "c2a42523991e355da53500ae6332053844a7598b434cc42608f060859f6ff431",
+      "bytes": 54596
     },
     "data/editions/bundesliga_2007-08.json": {
-      "sha256": "f2d7bb10f7f59d108ec4d4199e1ba189abcfa85dd63f3d440c80bb474854550f",
-      "bytes": 49128
+      "sha256": "6992fabc00276bff5c6629e068ba99ff1794b870467cb5d25dc08bb7aa960fd5",
+      "bytes": 54279
     },
     "data/editions/bundesliga_2008-09.json": {
-      "sha256": "f186515caf9a64387b5b96bf593ed0d14ae0ad087333e3a1ddf887c0728800ea",
-      "bytes": 57774
+      "sha256": "f3e18c4498a131c7b4b2805fb15ea23a0be5ee43d0825b927b3754700c2f9566",
+      "bytes": 63176
     },
     "data/editions/bundesliga_2009-10.json": {
-      "sha256": "cd82d74ddb987c895b91ec9a40f3d52c5e8e3e4a04ff87bb90758cc36450114b",
-      "bytes": 53518
+      "sha256": "e30deec6e6f30c543b130dc80a864a5e85fe14b0b661ac9d2cd60862a6887f01",
+      "bytes": 58365
     },
     "data/editions/bundesliga_2010-11.json": {
-      "sha256": "884e653a37684badacd2df222475c37da3013214d0c86e650c503fad6a11057f",
-      "bytes": 81053
+      "sha256": "76fd822a5ae2425b101f56139ace82dc50a83d428d0bbb2809840830d5dacfd6",
+      "bytes": 88242
     },
     "data/editions/bundesliga_2011-12.json": {
-      "sha256": "668c091b46bafaa0e3a48cc14dec5ebc08dc21ce7a8fae67c666c3251c8d6bcd",
-      "bytes": 69326
+      "sha256": "015b91883d1b625fa111d42721a2ca6398e88dc91c5bb38582926b7915e351f1",
+      "bytes": 77073
     },
     "data/editions/bundesliga_2012-13.json": {
-      "sha256": "64a5e9575e8d3cd837b14b16dacf045badbb912f81b9149a4ce1b08954e932d5",
-      "bytes": 73093
+      "sha256": "96ceafe29a26d1ef924e38051e91e5c6673428816e71b2bb43236e57d5a47a7c",
+      "bytes": 80032
     },
     "data/editions/bundesliga_2013-14.json": {
-      "sha256": "08501718fc07abd02b59b8ec80cb1e99c63c9e318aedc3f5113791c0e877ff38",
-      "bytes": 88313
+      "sha256": "611709a95c545195abfa171a6905cb5cd32c675c39c47a6697542148d805b6e5",
+      "bytes": 95977
     },
     "data/editions/bundesliga_2014-15.json": {
-      "sha256": "80e14bf6af44863edc42cfe25dd172ea51dcbbd8eac8600893f3d05dd202029c",
-      "bytes": 71585
+      "sha256": "90ebf8d23ea4e458281a28ab8a47af546cad203d4a6352bcfc0f1860cf34f692",
+      "bytes": 78671
     },
     "data/editions/bundesliga_2015-16.json": {
-      "sha256": "12c364e976ea5ba85f6be95a70733faedeb42e3ef637aa798a46fa363dbed86a",
-      "bytes": 87107
+      "sha256": "dff295296b4320bb8d48eeefffc617dab52c624e257ad7ef0d075e9a6866e0a2",
+      "bytes": 95498
     },
     "data/editions/bundesliga_2016-17.json": {
-      "sha256": "4a30f9980c729b5fa404ffdc89d3590ff8ca3959b3063d4f026b10fe92963376",
-      "bytes": 99249
+      "sha256": "595d04706a99e67af922e82de6920a6b3d402ef43a199c5a352e6e4db4d7c7c0",
+      "bytes": 107089
     },
     "data/editions/bundesliga_2017-18.json": {
       "sha256": "19f5fc1ec40661fea128ecc188d82ccf29d84f2455f75bcab71c21f0a78ede6c",
       "bytes": 140186
     },
     "data/editions/bundesliga_2018-19.json": {
-      "sha256": "8d8846887e680cfcb5155bf6a485359b6d3dc1eb7c4395832f75e9c62640f6c2",
-      "bytes": 92129
+      "sha256": "36c859b6802777db299c681db3841ad83e5c3bd01ae989f0fbc1a9c3132b6809",
+      "bytes": 100704
     },
     "data/editions/bundesliga_2019-20.json": {
-      "sha256": "66ddd094c391613034cb7af11ea34baf57203b22d4fc83c5d07068b405ee7153",
-      "bytes": 73840
+      "sha256": "ebd78fd159c0ee3b070d5e6ab0872596ef9d59fdc69edb5f3e22e157b75ed999",
+      "bytes": 80954
     },
     "data/editions/bundesliga_2020-21.json": {
-      "sha256": "2d742f8966e52389c275deba0411c11f83264ee727ae30e155774196ab825736",
-      "bytes": 112231
+      "sha256": "1d457b4264d73b03af55694975687fc58cdc5172f463513e947086df626621e5",
+      "bytes": 122471
     },
     "data/editions/bundesliga_2021-22.json": {
-      "sha256": "7f28b07e9ea072c2a1c8111449e496031ec6f8aa4f6178970b866c6398a56d3e",
-      "bytes": 85201
+      "sha256": "8392f64b98972c81f48e3866681595b6c61f9f51390ad98c06e9e4a120ba867d",
+      "bytes": 93876
     },
     "data/editions/bundesliga_2022-23.json": {
-      "sha256": "49c9802b842fe662cb9f2d4a4dc4dac7ef1664fffbf48c9ea7678f3b4a96128f",
-      "bytes": 110007
+      "sha256": "510d33b9950b51b72f822cbdbfbb71eb78097cc2b5e142aa0179962d15576539",
+      "bytes": 121152
     },
     "data/editions/bundesliga_2023-24.json": {
-      "sha256": "bbc765cfebaf33e78eb695e3fbcb02039050fc9861ae09fe1bd1594b551835b8",
-      "bytes": 102358
+      "sha256": "873b5d7230c681b81a6d4c1de9e15db493fdc6a55040dd0425bc8cad768a52ae",
+      "bytes": 112588
     },
     "data/editions/bundesliga_2024-25.json": {
-      "sha256": "a0000650161855215430629c48a3ba75f3c9e8deb0bcc253ebb7c54fa71c8051",
-      "bytes": 84370
+      "sha256": "21a5132256f178ab45a32c6e61b9ec36df416e33fbe111855fd13040bcd59b6e",
+      "bytes": 88083
     },
     "data/editions/laliga_2000-01.json": {
       "sha256": "dbc324affc66c5582ea40586a5bfb32a3c6e7900401a5c58f433213bbe482432",
@@ -258,148 +258,148 @@
       "bytes": 163232
     },
     "data/editions/ligue-1_2004-05.json": {
-      "sha256": "7f6cdaf802faf170e97ee0c8136d02f865e315535e1aac3fbd20075596ae062a",
-      "bytes": 64724
+      "sha256": "ada5ec74861558cef67a6cbcf2e4c24e4086d72ebb937ac8a25e1602898aedaa",
+      "bytes": 72516
     },
     "data/editions/ligue-1_2005-06.json": {
-      "sha256": "03b9b6f77aa52e633434cac44c3c655e495c09ff49b968365cbd43ba94742222",
-      "bytes": 45180
+      "sha256": "b60c88fcf8d509f7408ca5d8d3f97f9186deaa7f3342e9777273e0cf92f9591e",
+      "bytes": 50825
     },
     "data/editions/ligue-1_2006-07.json": {
-      "sha256": "197b75ead59f04282dbc2fd3ac55e8b219b710c4ed2ea2ddd00c8d15b833418b",
-      "bytes": 76192
+      "sha256": "fc8bd3e05db0f4a97aa61d05c67b5011f1f8c1c875223ecfc8d21ee051b8b295",
+      "bytes": 85695
     },
     "data/editions/ligue-1_2007-08.json": {
-      "sha256": "de34eb81675077b108d7d77afe872d7abdffb190488f444706dc2640b346d7ad",
-      "bytes": 60573
+      "sha256": "884abca824be5ad948cc0651e74cf0bd5c0cabfbd0d37d1c66354ee70ebab1ee",
+      "bytes": 67781
     },
     "data/editions/ligue-1_2008-09.json": {
-      "sha256": "7a5f68296f4f3024583b863381cb05370bde5f63e9d1d46eef96a356c07f1ea6",
-      "bytes": 44865
+      "sha256": "e915df7e548033fbf8200383ba5f3f6376329d00d175e9d6fdfae486167c039b",
+      "bytes": 49838
     },
     "data/editions/ligue-1_2009-10.json": {
-      "sha256": "11a14f863fd07dcf07d731b2e7b4bfcf23686ccb323a49735ae412334e68b01e",
-      "bytes": 82261
+      "sha256": "2d85bc3787c64e59e44483808968d57d7cf3fa193c4006f9ff38de46fd7e7e4b",
+      "bytes": 90504
     },
     "data/editions/ligue-1_2010-11.json": {
-      "sha256": "14cece9fd460155f201026407f630c975143002b1715188202d0e79fb8111f2e",
-      "bytes": 71469
+      "sha256": "bc22c6c1fca45b327b402ecf9a6354a0c9f76e602e3bcda8fb9dd782fe9da809",
+      "bytes": 78161
     },
     "data/editions/ligue-1_2011-12.json": {
-      "sha256": "ac6a0f9736d3be882fed190a8e650a537bcbb077f73dbe1243d6e3b9345bcc17",
-      "bytes": 114858
+      "sha256": "b01b89bf125a5450c3cca89757e05f71b65eb865c1545e9350c853cbfe31c15d",
+      "bytes": 126989
     },
     "data/editions/ligue-1_2012-13.json": {
-      "sha256": "7fe148f386c136dd85e1df35f7c39a697a3cd11bf3512a07a34af936d4d07aa3",
-      "bytes": 79719
+      "sha256": "27184809ea20be2e4f9d721688e80985ccce4239d6634d5e446b6a1393a6da64",
+      "bytes": 87761
     },
     "data/editions/ligue-1_2013-14.json": {
-      "sha256": "bd95913f8c517ecd3e9c109baebba818a8cb58e9b1a671b601df189770969d86",
-      "bytes": 91252
+      "sha256": "b4158a4bb2f8559fd99862d70b54d0205521a7f3202c0adb98fcf950dc6cb392",
+      "bytes": 99613
     },
     "data/editions/ligue-1_2014-15.json": {
-      "sha256": "6419aa92777e5730cf81604763e8497230eb7738a3109a78bc79d40e40d2fea3",
-      "bytes": 127301
+      "sha256": "99fc9d3b542d6b678a69b125d110799c7f090cc61923e2f4fb6b59d6952b26a1",
+      "bytes": 139629
     },
     "data/editions/ligue-1_2015-16.json": {
-      "sha256": "c1d18097c0c93e4b6144030cc6d2326686ed154afbd757a5b6f42cece7499f38",
-      "bytes": 91906
+      "sha256": "d56ed33e05d939734ca29f28254221fe6d410e36111700862005d030feded519",
+      "bytes": 100233
     },
     "data/editions/ligue-1_2016-17.json": {
-      "sha256": "0b23ac04b6b6e59391970a93c85b5bf6466445e9ee784fbc2d65038d69a433c7",
-      "bytes": 122062
+      "sha256": "a4615dd330932bc1c171b82cd6e960d0415755f8f6980cba33e53906c9347e01",
+      "bytes": 134091
     },
     "data/editions/ligue-1_2017-18.json": {
       "sha256": "bb9d14351e686b88252a2aee84f47943bea254a468ade071878a416846d97e45",
       "bytes": 192517
     },
     "data/editions/ligue-1_2018-19.json": {
-      "sha256": "ff0ae395d1f0cbe1806edef9eccbe1503e72466879b8287f3670bda10763e393",
-      "bytes": 137189
+      "sha256": "3f54e63d4462f6618f9e30e8e48df7d05f2979649e376ecd6ee9ee77a926d218",
+      "bytes": 149513
     },
     "data/editions/ligue-1_2019-20.json": {
-      "sha256": "4dbf2d5a92f709d1e54dbab4612d219add387ed8dfc991f9f04300b58d58c1d0",
-      "bytes": 88199
+      "sha256": "abd02e1fc8b60f4376ef9f39e83deb7784e1dd2b55e32ad73f9755b6d1b1badc",
+      "bytes": 95561
     },
     "data/editions/ligue-1_2020-21.json": {
-      "sha256": "14b14af12efb4e32efca2ba706fe97de524f13d020915d44d61b6772d8af0442",
-      "bytes": 159111
+      "sha256": "1c4f7c79851d40458e300680289b358eac7f2805c873da842f44d649d49a10a4",
+      "bytes": 174645
     },
     "data/editions/ligue-1_2021-22.json": {
-      "sha256": "eae892dea15f1b607f6ea3afb2c4ab85a0a9dfc8fa43885ea73b06ae92ffd3ee",
-      "bytes": 120656
+      "sha256": "38583ae3d70059c0500ac12871e1f3efcfc0470601c3c926a77bb76c380e614a",
+      "bytes": 132507
     },
     "data/editions/ligue-1_2022-23.json": {
-      "sha256": "37920c5e4d0bcc1c84b14d314a4c0909358ac4406de6602a85969a7bafbda217",
-      "bytes": 141866
+      "sha256": "0e3422a29f15d29cbf9bed31616ef9d3bc4e245fcbb834ff82ee814bcb00af0e",
+      "bytes": 156827
     },
     "data/editions/ligue-1_2023-24.json": {
-      "sha256": "ba188e78d753e0c03010c0919ef074940b205aaccf014eac320c7b64abe21bbb",
-      "bytes": 103748
+      "sha256": "e182b7fb4e6ef70f1256705c9a639fc21d482adb56bbce1fe237c9dd447b5f8a",
+      "bytes": 114881
     },
     "data/editions/ligue-1_2024-25.json": {
-      "sha256": "a0ced7c294cd12d45860cc7bdd364ef6aac8fc8de0d004f3f0b7fca30b0650ca",
-      "bytes": 113245
+      "sha256": "509d1b3f7b832a8375b107a41aa03760d846bca77feea3f11bf9fd05cdb14cbb",
+      "bytes": 119018
     },
     "data/editions/premier-league_2002-03.json": {
-      "sha256": "588f30c426fa577a7af3ca15815a4ed6c8eae8906c5a4ecfb996ca2a1ad94aa5",
-      "bytes": 60240
+      "sha256": "d39a64cae67431e3a3f8468d1514b6c998c01e74dea3ec7da1dbe8590c178d7e",
+      "bytes": 67396
     },
     "data/editions/premier-league_2003-04.json": {
-      "sha256": "7ef2b1388e820e6cde1084547ae40fae889d1862d6e73458bfcfeeba4a92df49",
-      "bytes": 68988
+      "sha256": "89b31384cee9603534d1331d56d7cb8c477cbe4aabe91a16192efe94c87e0bf6",
+      "bytes": 76933
     },
     "data/editions/premier-league_2004-05.json": {
-      "sha256": "5c8afa6df5936b9dd2cf3ed7c9b3edc35216bda8a3ad15227fc0f51dbb4cd93c",
-      "bytes": 68252
+      "sha256": "530d9820f7201605daf833bab4cc67faf921429f5e9edfd54432bda6239aaf91",
+      "bytes": 76228
     },
     "data/editions/premier-league_2005-06.json": {
-      "sha256": "f276cc75c217af9b5ac38ec82f639386ada107e266aec4adc4470e36b575ad66",
-      "bytes": 59078
+      "sha256": "5d2a237268285796233dfd56959294b6f36505521e5df48779d97b83eefa86a6",
+      "bytes": 65992
     },
     "data/editions/premier-league_2006-07.json": {
-      "sha256": "7cd4daccce391b4b35919a35cfa0dc04c2430480874eb868d51d4dab482c27f4",
-      "bytes": 89856
+      "sha256": "584648c392c8bf09bc1b4e86763d22451449184facdfcffadfccffd04e751f63",
+      "bytes": 100559
     },
     "data/editions/premier-league_2007-08.json": {
-      "sha256": "bf7af906baf7ced73d068184d06ee82648692caf2b663117fa0ea7a935e2b698",
-      "bytes": 67976
+      "sha256": "8d0864ca4d01e5c3653a9b1d5d56a5d9f20a11e85592951638404dadaa7a2dc8",
+      "bytes": 76310
     },
     "data/editions/premier-league_2008-09.json": {
-      "sha256": "ab61837d9b94784b883f87ee593f532791074dfb94f39a6d802a010c7569310e",
-      "bytes": 67076
+      "sha256": "527f9a7125a11d12c78b301b26ce775bfa215713ee2f16c225f55ac43f442f84",
+      "bytes": 75127
     },
     "data/editions/premier-league_2009-10.json": {
-      "sha256": "4e58b7098f3c15f4631eb22edf67def9fe01c6227391c91443a76c191401ed90",
-      "bytes": 75941
+      "sha256": "ebfcf73789f5138ab2be05840c40d361cf15436729061ec2254d02f28484d4ea",
+      "bytes": 84713
     },
     "data/editions/premier-league_2010-11.json": {
-      "sha256": "80eddec121d734828450217a682c40d90fbc22b9d41d60318ffc988d23beb7b9",
-      "bytes": 79390
+      "sha256": "4979b43c24123abb2010639b7f1ac130014805c9f53903c7b75815f8a161a9e3",
+      "bytes": 88623
     },
     "data/editions/premier-league_2011-12.json": {
-      "sha256": "bf7916954a2f7b1c1af9b9eb6549389afa959d0b4effe51ce0ee5c34829ea2d3",
-      "bytes": 67271
+      "sha256": "4ca6559602689170b1ee0f36b1b758e63a96972c6c6873d523a804715a370a16",
+      "bytes": 74813
     },
     "data/editions/premier-league_2012-13.json": {
-      "sha256": "a205d1b2ea89f83e229148d0c7e741044de8522c50d93778f767898e15e3afc7",
-      "bytes": 85146
+      "sha256": "9e0eddb884211d403947d37821fb1b16e2cab0bdf8e9e1eb4e72cbf3ee3c40aa",
+      "bytes": 93803
     },
     "data/editions/premier-league_2013-14.json": {
-      "sha256": "1e3af9a3fe297cb633e52143cc67f30872b5b1aced13c2b9e2a5dfb2b3b50c2c",
-      "bytes": 88164
+      "sha256": "ae6a426b4375f69cbdc58d101e968f6a4d9de85bb2db0cfe2f883e21c686a1a8",
+      "bytes": 97261
     },
     "data/editions/premier-league_2014-15.json": {
-      "sha256": "163f343626897031a52274c5c6a9b9147933d9ad426ff61584014dde4d263032",
-      "bytes": 84431
+      "sha256": "100442b9c7ec1e5dfd50afa2ea290428003407c04dca73304fe686a9637ab388",
+      "bytes": 92353
     },
     "data/editions/premier-league_2015-16.json": {
-      "sha256": "f3a8a3a4e8d72db8dbf2ba69fd40f0f063d6716de7ac8cf47013f10a52237bee",
-      "bytes": 92424
+      "sha256": "6cce38fce535cd5dc98f3b0d3177e568e95d2a87bce74ccdd615fb424c9cc5cf",
+      "bytes": 100958
     },
     "data/editions/premier-league_2016-17.json": {
-      "sha256": "d75ff18e6340c7da14f4de9dc38aca491a2465a9dc260f285ab46d1676952135",
-      "bytes": 107416
+      "sha256": "78b1055717068bda673e8e7135b6c6c066f9e3d50e83c29d3e411538ff70c981",
+      "bytes": 116683
     },
     "data/editions/premier-league_2017-18.json": {
       "sha256": "24f7895a571eea4089dbe4c40e5e5d6f913883c2a75287ba15bb0460208fb22c",
@@ -434,100 +434,100 @@
       "bytes": 111529
     },
     "data/editions/serie-a_2003-04.json": {
-      "sha256": "096e75cfaf2ece70b3358f0c052cf77c21b2ff89a6e262654ebfa36e7cf696a7",
-      "bytes": 69476
+      "sha256": "44fd4423c60bec716e93bc8fdfd8b5de2c9e8b9bfe3dd183458a239e20affb69",
+      "bytes": 77078
     },
     "data/editions/serie-a_2004-05.json": {
-      "sha256": "5499a63e7526c479a66464d0f76168f641c5d6051948bbee73ae29ab30d7bbff",
-      "bytes": 84598
+      "sha256": "8bc3cea60336b1b6cb4abb6b728368feadbd750c9cfe93df9c18622ff09fd9e7",
+      "bytes": 94168
     },
     "data/editions/serie-a_2005-06.json": {
-      "sha256": "88630f85f580054b5b2ebee7e4779ad666227008e266bbb839eacfed3c1650e9",
-      "bytes": 100825
+      "sha256": "90f29b502dd7ad761fad91f09e13fccd73cef61b2659c6f9412635b4483e86ed",
+      "bytes": 111618
     },
     "data/editions/serie-a_2006-07.json": {
-      "sha256": "b1f39e3f3f234b26625f702a451d713d99015bd867f4514e2ec73ff5f5821fd8",
-      "bytes": 97952
+      "sha256": "1aae82424aa3758723169f74ab4962b19905822e60f3f4e510ff8c26bab18c13",
+      "bytes": 109329
     },
     "data/editions/serie-a_2007-08.json": {
-      "sha256": "7e8c8dcdd9cca90c48901b288f2e4accab8ae8579361f324067aa7a22cc84f21",
-      "bytes": 94894
+      "sha256": "0f27bc792ab9bcbdc0b3effbd2cb2a6036d4139d52d798d24988dc561113ffe3",
+      "bytes": 105890
     },
     "data/editions/serie-a_2008-09.json": {
-      "sha256": "93abf5a21a272febe2e1c5fcf36df5d54d54b3577b871f665dc7ca3cbec6fd86",
-      "bytes": 94751
+      "sha256": "be3ed45b34d71f54b13df097e89e9a3f2dfbe836b4ef558812f5bab97f0890c9",
+      "bytes": 105314
     },
     "data/editions/serie-a_2009-10.json": {
-      "sha256": "19ec8baac34afcec8287af9431f471da26c54a535d76df47b57cf9d54abc47f1",
-      "bytes": 95570
+      "sha256": "e422ae93fb7423ae18c13b5dcec57fa78f8ac8b2e9a51a66f1b20ec747d67235",
+      "bytes": 106539
     },
     "data/editions/serie-a_2010-11.json": {
-      "sha256": "3bf598181ecf09fa5e621b113d61e9d8068d047e91fa6b46025f1962ef9f646d",
-      "bytes": 83945
+      "sha256": "561852b364b54eac7f30f04315b4696680d308c79415229697b89445f3a3f990",
+      "bytes": 93362
     },
     "data/editions/serie-a_2011-12.json": {
-      "sha256": "af0ee26037576a72fd10e1d78a5ee2f5f72128f3e6de10949d612f3ebf1261f6",
-      "bytes": 113419
+      "sha256": "65e048dcf30a66dbdc8096f6f67a3f8c46bf47de968bcbef0625f5f78f10f892",
+      "bytes": 125997
     },
     "data/editions/serie-a_2012-13.json": {
-      "sha256": "00c7ef29fa3ea95916f16dbd146fce9058421fabe22de0a290871527e02e30d4",
-      "bytes": 110303
+      "sha256": "6918d8798b3dfd5fdac961544a326a2103c15f765ead85e582e0b8e93e1576eb",
+      "bytes": 122027
     },
     "data/editions/serie-a_2013-14.json": {
-      "sha256": "eebeb0d557a12d9c28f4ae6fe2b143d9f2072e1d6801b05b509277c6a4207601",
-      "bytes": 125035
+      "sha256": "b94ef23d7523af3ad3c3c7958878fbd68cf3e632b788bb76f071e68932f5e94b",
+      "bytes": 137384
     },
     "data/editions/serie-a_2014-15.json": {
-      "sha256": "37e2dafc7300f78c7b163e43c3fd3bfdd2acb24f1a1e47695890814e8861c6ac",
-      "bytes": 114357
+      "sha256": "462b6ae67a20c45aaf8d3dd769609bdb7850adf8386a5f14a7f731e723b8361e",
+      "bytes": 124562
     },
     "data/editions/serie-a_2015-16.json": {
-      "sha256": "ca0d9c902405587983ef8bc2f762b16ab340bdbec02b731854870d5d3130af95",
-      "bytes": 118204
+      "sha256": "c3ff27aebc6d74d36ca04fb121db1cb4b75e2ed9ee528463237b8d5c29271f34",
+      "bytes": 129540
     },
     "data/editions/serie-a_2016-17.json": {
-      "sha256": "05a62880e6db7e52347cd1e8d639e88a6e253c0f961e9d999899c8928c4efb49",
-      "bytes": 133821
+      "sha256": "805bc4bad49d9286f9894f5c1e3cc4357f3cadb812c8ce3238ff136f3cb9f8b2",
+      "bytes": 145538
     },
     "data/editions/serie-a_2017-18.json": {
       "sha256": "d231b608e4c8b821ded648965611ab0d8b4ddf084ef55c2c2b1b9f93ff861493",
       "bytes": 187423
     },
     "data/editions/serie-a_2018-19.json": {
-      "sha256": "b5e1994cb1cfeeb8d0ae60643150e443d250044786d0870e88252ae36ff47809",
-      "bytes": 119165
+      "sha256": "7250f0ebb4e0ea42390f8ba6317b21b6be1449634339277f81675e1d4f9f8a96",
+      "bytes": 129397
     },
     "data/editions/serie-a_2019-20.json": {
-      "sha256": "bfa4e293ac294a1727d7becc96966934a4512ba96ca340eae98cd6eb1dc886df",
-      "bytes": 182581
+      "sha256": "81f5aa77ce0aef5df4c938e537a17332f700a15dbd5ff4d410de0e1250f2cdb6",
+      "bytes": 200210
     },
     "data/editions/serie-a_2020-21.json": {
-      "sha256": "322f9d2cad51f4042372706fdb0ea468c18b32a6b4d39b350e9ebf0318ae38bf",
-      "bytes": 146403
+      "sha256": "f69290f9d29656b5e199bc91e68a0d62afb9b1f83f83663d519081fcb46e75b5",
+      "bytes": 160853
     },
     "data/editions/serie-a_2021-22.json": {
-      "sha256": "8576fb02892bdfd4a35056ae8b14d2d40ba632908d6ee969806793f83468d789",
-      "bytes": 139293
+      "sha256": "f1f631e54e7c15271104ff8429f503aef9416a92da17b5d7df936d91e0e28ca3",
+      "bytes": 152924
     },
     "data/editions/serie-a_2022-23.json": {
-      "sha256": "21d0e66f23079a5d1af93337c0aa989139554b1a4cdd367ed5cffc54efac5340",
-      "bytes": 105971
+      "sha256": "ede0c64b4168582e4af7cfd307ac17324ccee0a67b74b4460d314277bad0a536",
+      "bytes": 117210
     },
     "data/editions/serie-a_2023-24.json": {
-      "sha256": "47fa21045d49d84c483d91614f9422b4193043bf9de155e0ac872c03b8e401ea",
-      "bytes": 128586
+      "sha256": "80573997f60d6a59830de219af3656416ec48b7e7bade4c33c5cf0ff736e0fb0",
+      "bytes": 141622
     },
     "data/editions/serie-a_2024-25.json": {
-      "sha256": "e553d97b825872b9552cd1862489bf7cad9855b1ed2ed176999013ac59f8b501",
-      "bytes": 101679
+      "sha256": "18c96ed5865c806bded1ca9ee187057dab85c0d3a0d5a7b6af0844a433c71df0",
+      "bytes": 106326
     },
     "data/manifest.json": {
-      "sha256": "3613c169a7df3c596ab7f64142e6a2628dfd8da97b6a0711b6eb49d8552fb8ab",
-      "bytes": 82747
+      "sha256": "f27e26bb84f6c04c1cc607e1cbb707db7f6daa5b05e5a2db392c39ec96306085",
+      "bytes": 82756
     },
     "data/people_index.json": {
-      "sha256": "f31e4d7bb75c87b6f092a214e994c041dff1d5a45140bddc7c1c8bf16c7a2c26",
-      "bytes": 230513
+      "sha256": "8e888bf33773b4a22c1e3065b5d608279ef7ec66df08721c150378c3cabc78fa",
+      "bytes": 555929
     },
     "data/shootouts_all.csv": {
       "sha256": "8b4094bb11ed219121483fa307e10b98d6989080bf25a1c3af10b2aeff3036fa",
