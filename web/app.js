@@ -19,7 +19,14 @@ const TARGET_ES = { goal: "a puerta", post: "al poste", out: "fuera" };
 const EVIDENCE_METHOD_ES = {
   wyscout: "Dato de Wyscout", provider_tag: "Etiqueta del proveedor",
   shortName: "Nombre corto del proveedor", name: "Nombre del proveedor",
+  goals_csv_fullname: "Nombre completo según la lista de goleadores de la misma fuente",
+  schoch_fullname: "Nombre completo tal como lo da la fuente",
+  schoch_name_league: "Mismo nombre abreviado en la misma liga",
+  schoch_name_only: "Solo el nombre abreviado de la fuente",
+  schoch_name: "Nombre abreviado de la fuente",
+  ambiguous_name: "Nombre compartido por varios jugadores: sin ficha de persona",
 };
+const NAME_BASED_IDENTITY = new Set(["goals_csv_fullname", "schoch_fullname", "schoch_name_league", "schoch_name_only"]);
 const OUTCOME_LABELS = {
   goal: ["Gol", "badge-goal"],
   goal_inferred: ["Gol (inferido)", "badge-goal"],
@@ -829,6 +836,25 @@ async function viewPersona(personId, params) {
       ${asKeeper.length ? `<a class="tab-btn" ${defaultTab === "keeper" ? 'aria-current="page"' : ""} href="#persona/${encodeURIComponent(personId)}?rol=keeper">Como portero (${asKeeper.length})</a>` : ""}
     </nav>
 
+    ${(() => {
+      const byName = asTaker.filter((r) => (r.evidence || []).some((ev) => ev.field === "taker" && NAME_BASED_IDENTITY.has(ev.method)));
+      if (!byName.length) return "";
+      const comps = [...new Set(byName.map((r) => r.competition))].join(", ");
+      return `<div class="alert alert-info"><strong>Identidad por nombre en ${byName.length === asTaker.length ? "todo el historial" : `${fmtN(byName.length)} de ${fmtN(asTaker.length)} penaltis`}</strong> (${esc(comps)}).
+        La fuente de esas temporadas no trae un identificador de jugador: se han unido por el nombre completo de la lista de goleadores y por el nombre abreviado dentro de cada liga.
+        Puede haber algún error con jugadores homónimos; la ficha de cada penalti explica cómo se atribuyó.</div>`;
+    })()}
+
+    ${(() => {
+      if (defaultTab !== "taker") return "";
+      const flagged = new Set((state.manifest.historical_aggregates || []).filter((x) => x.misses_underrecorded).map((x) => `${x.competition}|${x.season}`));
+      const old = asTaker.filter((r) => flagged.has(`${r.competition}|${r.season}`));
+      if (!old.length) return "";
+      const rel = summarize(asTaker.filter((r) => !flagged.has(`${r.competition}|${r.season}`)));
+      return `<div class="alert"><strong>Atención: ${fmtN(old.length)} de ${fmtN(asTaker.length)} penaltis son de temporadas en que la fuente apenas registra fallos</strong>, así que la conversión de arriba puede estar inflada.
+        ${rel.known ? `Contando solo temporadas fiables: ${fmtPct(rel.conv.pct)} (${rel.goals} de ${rel.known}${rel.known < 10 ? ", muestra pequeña" : ""}).` : "No tiene penaltis en temporadas fiables."}</div>`;
+    })()}
+
     ${stats.known < 10 ? `<div class="alert"><strong>Muestra pequeña (n = ${stats.known} con resultado conocido):</strong> Se muestran recuentos exactos; evita inferir preferencias estables con menos de 10 observaciones.</div>` : ""}
 
     ${defaultTab === "keeper" ? `
@@ -1170,7 +1196,10 @@ async function viewRankings(params) {
   const plW = wilson(plTot.goals, plTot.direct_valid);
 
   // 2. Player rankings computed strictly from currently loaded direct valid records
-  const filtered = all.filter((r) => isDirectValid(r) && (!compFilter || r.competition === compFilter));
+  // Seasons whose source barely logs misses would inflate conversion: they stay out of the rankings.
+  const underrecorded = new Set(aggs.filter((a) => a.misses_underrecorded).map((a) => `${a.competition}|${a.season}`));
+  const filtered = all.filter((r) => isDirectValid(r) && (!compFilter || r.competition === compFilter)
+    && !underrecorded.has(`${r.competition}|${r.season}`));
   const takerMap = new Map();
   const keeperMap = new Map();
 
@@ -1372,6 +1401,7 @@ async function viewRankings(params) {
           </div>
         ` : `
           <h2>Top lanzadores por % de conversión (n ≥ ${minN})</h2>
+          <p class="note">Solo cuentan las temporadas en que la fuente registra también los fallos (${underrecorded.size} temporadas antiguas excluidas). Las fichas de Premier League 2002–2017, Bundesliga, Serie A y Ligue 1 se han unido por nombre.</p>
           <div class="table-wrap">
             <table>
               <thead>

@@ -250,7 +250,7 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
                 cr7_comps = {
                     r[0] for r in db.execute("SELECT DISTINCT competition FROM v2_attempts_view WHERE taker_person_id='OP00175'")
                 }
-                self.assertEqual(cr7_comps, {"LaLiga", "Premier League"})
+                self.assertEqual(cr7_comps, {"LaLiga", "Premier League", "Serie A"})
 
                 # Documented outcome decisions: 97 PL saves + 1 annulled retake + 51 LaLiga 23/24-24/25 classified misses
                 pl_saves = db.execute(
@@ -447,15 +447,48 @@ class SchochLeaguesTests(unittest.TestCase):
                 self.assertEqual(self.rows("SELECT count(*) FROM v2_attempts_view WHERE competition=? AND season=?",
                                            comp, season), [(0,)])
 
-    def test_L04_no_invented_identity_or_keeper(self):
-        bad = self.rows("""
-            SELECT event_key FROM v2_attempts_view
-            WHERE (substr(event_key,1,3) IN ('de:','it:','fr:') OR (event_key LIKE 'en:%' AND season < '2018/19'))
-              AND (taker_person_id IS NOT NULL OR keeper_person_id IS NOT NULL OR keeper_role != 'unknown'
-                   OR identity_basis != 'schoch_name' OR length(trim(taker)) = 0)""")
+    def test_L04_no_invented_keeper_and_traceable_identity(self):
+        scope = """(substr(event_key,1,3) IN ('de:','it:','fr:') OR (event_key LIKE 'en:%' AND season < '2018/19'))"""
+        bad = self.rows(f"""
+            SELECT event_key FROM v2_attempts_view WHERE {scope}
+              AND (keeper_person_id IS NOT NULL OR keeper_role != 'unknown' OR length(trim(taker)) = 0
+                   OR identity_basis NOT IN ('goals_csv_fullname','schoch_fullname','schoch_name_league',
+                                             'schoch_name_only','ambiguous_name')
+                   OR (identity_basis = 'ambiguous_name') != (taker_person_id IS NULL))""")
         self.assertEqual(bad, [])
+        # Homonyms that cannot be told apart keep the source name only.
+        self.assertEqual(self.rows(f"SELECT count(*) FROM v2_attempts_view WHERE {scope} AND taker_person_id IS NULL"), [(6,)])
+        # A row whose full name comes from the goals CSV cites that CSV.
+        missing = self.rows(f"""
+            SELECT e.legacy_event_key FROM v2_executions e WHERE e.taker_identity_basis = 'goals_csv_fullname'
+              AND NOT EXISTS (SELECT 1 FROM v2_field_observations o WHERE o.execution_id = e.execution_id
+                              AND o.field_name = 'taker' AND o.method = 'goals_csv_fullname')""")
+        self.assertEqual(missing, [])
         # Same club, same canonical team as the 2017/18 Wyscout pilot.
         self.assertEqual(self.rows("SELECT count(*) FROM v2_teams WHERE canonical_name='Bayern München'"), [(1,)])
+
+    def test_L08_homonyms_split_and_existing_people_reused(self):
+        def people(comp, raw):
+            return {r[0] for r in self.rows(
+                "SELECT DISTINCT taker_person_id FROM v2_attempts_view WHERE competition=? AND raw_name=?", comp, raw)}
+        # "Johnson A." is Andy and Adam Johnson; "Niang M." is M'Baye and Mamadou Niang.
+        self.assertTrue({"sc:andy-johnson", "sc:adam-johnson"} <= people("Premier League", "Johnson A."))
+        self.assertEqual(len(people("Ligue 1", "Niang M.") - {None}), 2)
+        # Thomas Henry (Verona 2023/24) is not Thierry Henry (Arsenal), despite the same short name.
+        self.assertEqual(people("Serie A", "Henry T."), {"sc:it:henry-t"})
+        self.assertEqual(people("Premier League", "Henry T."), {"sc:thierry-henry"})
+        # Cristiano Ronaldo keeps one record across LaLiga, Premier League and Serie A.
+        comps = {r[0] for r in self.rows("SELECT DISTINCT competition FROM v2_attempts_view WHERE taker_person_id='OP00175'")}
+        self.assertEqual(comps, {"LaLiga", "Premier League", "Serie A"})
+        # Wyscout 2017/18 records continue into the other seasons of the same league.
+        self.assertGreater(self.rows(
+            "SELECT count(*) FROM v2_attempts_view WHERE taker_person_id='wy:player:21384' AND season != '2017/18'")[0][0], 40)
+
+    def test_L09_league_takers_csv_is_reproducible(self):
+        import subprocess, sys
+        out = subprocess.run([sys.executable, str(ROOT / "scripts/build_league_people.py"), "--check"],
+                             capture_output=True, text=True, cwd=ROOT)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
 
     def test_L05_outcomes_trace_to_schoch(self):
         schoch = {s["schoch"] for lg in self.cfg["leagues"] for s in lg["seasons"]}

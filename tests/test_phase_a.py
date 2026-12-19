@@ -19,7 +19,7 @@ from pipeline.sources import digest
 class CleanCheckout(unittest.TestCase):
     def test_inventory(self):
         self.assertEqual(len(inputs()), 122)
-        self.assertEqual(len(audit_csv()), 21)
+        self.assertEqual(len(audit_csv()), 22)
         self.assertEqual(set(PUBLIC_ATTEMPT_COLUMNS), FIELD_SOURCES.keys())
 
     def test_revoke_each_dependency(self):

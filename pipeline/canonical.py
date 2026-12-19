@@ -84,8 +84,11 @@ def drop_canonical_v2(db: sqlite3.Connection) -> None:
         db.execute(f"DROP TABLE IF EXISTS {table}")
 
 
-def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
-    """Populate additive v2_* canonical tables from v1 tables + versioned keeper configs (idempotent)."""
+def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT, league_people: bool = True) -> dict:
+    """Populate additive v2_* canonical tables from v1 tables + versioned keeper configs (idempotent).
+
+    league_people=False skips config/history/league_takers.csv (used by the script that generates it).
+    """
     from .preflight import prepare_all, keeper_documents, verify_snapshot_inputs
     prepare_all(root)
     verify_snapshot_inputs(db, root)
@@ -651,8 +654,14 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
                     _add_obs(exec_id, "keeper", kcsv_rel, krow["keeper_name"], keeper_pid, kmethod_en, url=krow["starter_evidence_url"])
 
     # 5d. Schoch-only league history (Premier League 2002/03-2016/17, Bundesliga, Serie A, Ligue 1).
-    # No keeper and no person ID: the taker keeps the source name. See config/history/leagues.json.
+    # No keeper. Takers get a person from config/history/league_takers.csv (scripts/build_league_people.py);
+    # homonyms that cannot be told apart keep the source name only. See config/history/leagues.json.
     leagues_path = root / "config/history/leagues.json"
+    takers_path = root / "config/history/league_takers.csv"
+    league_takers = {}
+    if league_people and takers_path.exists():
+        with takers_path.open(encoding="utf-8", newline="") as f:
+            league_takers = {row["event_key"]: row for row in csv.DictReader(f)}
     if leagues_path.exists():
         leagues_cfg = json.loads(leagues_path.read_text(encoding="utf-8"))
         for league in leagues_cfg["leagues"]:
@@ -712,6 +721,17 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
                         name = inc["player_name"].strip()
                         if not name:
                             raise ValueError(f"Lanzador vacío: {event_key}")
+                        lt = league_takers.get(event_key)
+                        if league_takers and lt is None:
+                            raise ValueError(f"Lanzador sin resolver en league_takers.csv: {event_key}")
+                        taker_pid = (lt or {}).get("person_id") or None
+                        id_basis = lt["basis"] if lt else "schoch_name"
+                        if taker_pid:
+                            if db.execute("SELECT 1 FROM v2_people WHERE person_id=?", (taker_pid,)).fetchone() is None:
+                                if not taker_pid.startswith("sc:"):
+                                    raise ValueError(f"Persona existente desconocida: {taker_pid}")
+                                _add_person(taker_pid, lt["display_name"], None, "taker")
+                            _grant_role(taker_pid, "taker")
                         db.execute(
                             "INSERT INTO v2_awards VALUES (?,?,?,?,?,?,?,?,?,?)",
                             (award_id, fid, att_tid, def_tid, "open_play", clk.period, clk.raw_label,
@@ -720,7 +740,7 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
                         db.execute(
                             "INSERT INTO v2_executions VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                             (
-                                exec_id, award_id, 1, event_key, None, name, "schoch_name",
+                                exec_id, award_id, 1, event_key, taker_pid, name, id_basis,
                                 None, "unknown", "unknown", "insufficient_source",
                                 None, None, None, None, None, None,
                                 "direct_shot", 1, None, outcome, out_method,
@@ -730,10 +750,14 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT) -> dict:
                         _add_obs(exec_id, "outcome", schoch_fn, outcome, outcome, out_method)
                         if goal_row is not None:
                             _add_obs(exec_id, "outcome", goals_fn, f"row {goal_row}", outcome, "goals_csv")
-                        _add_obs(exec_id, "taker", schoch_fn, name, None, "schoch_name")
+                        _add_obs(exec_id, "taker", schoch_fn, name, taker_pid,
+                                 "schoch_name" if id_basis == "goals_csv_fullname" else id_basis)
+                        if lt and lt["goals_row"]:
+                            _add_obs(exec_id, "taker", goals_fn, lt["full_name"], taker_pid, "goals_csv_fullname")
                         if outcome == "unknown":
                             _add_review(exec_id, "high", "outcome", "outcome_unknown")
-                        _add_review(exec_id, "low", "identity", "source_name_only")
+                        _add_review(exec_id, "low", "identity",
+                                    "identity_by_name" if taker_pid else "source_name_only")
                         _add_review(exec_id, "low", "keeper", "keeper_not_sourced")
                 if events != spec["events"]:
                     raise ValueError(f"Penaltis {comp} {season}: {events} != {spec['events']}")
