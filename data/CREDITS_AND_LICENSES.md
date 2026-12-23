@@ -1,6 +1,6 @@
 # Open Penalty · Créditos y licencias (public-release)
 
-Versión: `2026.12.16-v2` · Presupuesto de adquisición/servicio: `0 €`
+Versión: `2026.12.23-v2` · Presupuesto de adquisición/servicio: `0 €`
 
 > **Proyección pública autorizada:** Incluye únicamente registros y evidencias cuyos artefactos cuentan con permiso explícito de publicación y reexportación en `config/rights/sources_rights.json`. Se han excluido automáticamente los registros dependientes de fuentes restringidas o pendientes.
 

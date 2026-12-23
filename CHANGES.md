@@ -1,5 +1,13 @@
 # Historial de cambios · Open Penalty
 
+## 2026.12.23-v2
+- `attempts.csv` añade tres columnas al final: `fixture_id`, `taker_identity_basis` y `misses_underrecorded`. Las anteriores conservan nombre y posición.
+- `data_dictionary.csv` describe todas las columnas y todos los valores posibles (columna nueva `values`).
+- Un solo nombre por persona y por club en todas las temporadas; 222 fichas pasan de inicial o apellido a nombre completo.
+- 69 fichas duplicadas unidas. Sus ID anteriores siguen funcionando (`former_ids` en `people_index.json`).
+- El ranking de porteros divide solo entre tiros con desenlace detallado (gol, parada, palo o fuera). Los fallos sin desglose se muestran aparte.
+- Corregidos: James Rodríguez y Tobias Werner tenían penaltis en la ficha de Jay Rodriguez y de Timo Werner; dos penaltis de Ligue 1 2011/12 figuraban como gol contra el marcador final; 191 resultados documentados citaban como fuente el fichero de incidencias.
+
 ## 2026.12.16-v2
 - Distribución pública autocontenida y verificada con puerta de calidad P0.
 - Proyección pública filtrada estrictamente por `config/rights/sources_rights.json`: 10600 lanzamientos de liga (CC BY 4.0 y ODC-By 1.0) + 1054 tiros en 108 tandas internacionales (Mundiales masculinos y femeninos, Eurocopas y Copas América, 1976–2026) + 41 penaltis en juego de la Euro 2016 y el Mundial 2018.
