@@ -10,7 +10,7 @@ from pathlib import Path
 from .history import inspect_score, read_goals, tokens
 from .keepers import MatchClock
 from .reconcile import clock
-from .zones import ZONE_SOURCES, load_zones, resolve
+from .zones import ZONE_SOURCES, load_zones, miss_outcome, resolve
 
 COMPETITION_META = {
     "LaLiga": ("es-primera-m", "España", "male", "club_league", "Europe/Madrid"),
@@ -760,15 +760,24 @@ class ModelBuilder:
         """Side, height and foot from the shot descriptions (config/history/shot_zones_*.csv).
 
         Wyscout keeps its own zones in 2017/18; there the other sources only serve to compare.
+        The same commentary tells how a miss ended when no other source does. Documented outcomes stay.
         """
         for key, sources in load_zones(self.root).items():
-            found = self.db.execute("SELECT execution_id, provider_side FROM v2_executions WHERE legacy_event_key=?",
+            found = self.db.execute("SELECT execution_id, outcome FROM v2_executions WHERE legacy_event_key=?",
                                     (key,)).fetchone()
             if found is None:
                 raise ValueError(f"Zona de un penalti desconocido: {key}")
             if key.startswith("wy:"):
                 continue
-            exec_id = found[0]
+            exec_id, outcome = found
+            told = miss_outcome(sources) if outcome == "not_scored_inferred" else None
+            if told:
+                self.db.execute("UPDATE v2_executions SET outcome=?, outcome_method='match_commentary' WHERE execution_id=?",
+                                (told, exec_id))
+                for source, row in sources.items():
+                    if ZONE_SOURCES[source] == "match_commentary":
+                        self._add_obs(exec_id, "outcome", source, row["source_zone"], told, "match_commentary",
+                                      url=row["evidence_url"])
             zone = resolve(sources)
             if zone is None:
                 self._add_review(exec_id, "medium", "ball_zone", "sources_disagree_on_side")

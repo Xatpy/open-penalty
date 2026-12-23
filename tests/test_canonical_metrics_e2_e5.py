@@ -559,14 +559,14 @@ class SchochLeaguesTests(unittest.TestCase):
         # A documented outcome never appears as if the match file had said it.
         self.assertEqual(self.rows("""SELECT count(*) FROM v2_field_observations
             WHERE method='documented_outcome' AND source_id != 'config/history/outcome_decisions.csv'"""), [(0,)])
-        # Two 2011/12 penalties logged as scored that the final score rules out.
-        for key in ("fr:2011/12:319:9", "fr:2011/12:287:14"):
+        # Two 2011/12 penalties logged as scored that the final score rules out; the commentary tells how they ended.
+        for key, told in (("fr:2011/12:319:9", "woodwork"), ("fr:2011/12:287:14", "save_confirmed")):
             with self.subTest(key=key):
                 self.assertEqual(self.rows("SELECT outcome, outcome_method FROM v2_attempts_view WHERE event_key=?", key),
-                                 [("not_scored_inferred", "score_balance")])
+                                 [(told, "match_commentary")])
                 self.assertEqual(self.rows("""SELECT o.normalized_value, o.method FROM v2_field_observations o
                     JOIN v2_executions e USING(execution_id)
-                    WHERE e.legacy_event_key=? AND o.field_name='outcome' ORDER BY o.observation_id""", key),
+                    WHERE e.legacy_event_key=? AND o.field_name='outcome' AND o.method != 'match_commentary' ORDER BY o.observation_id""", key),
                     [("goal_inferred", "score_event"), ("not_scored_inferred", "score_balance")])
         self.assertEqual(self.rows("SELECT count(*) FROM v2_review_items WHERE reason='source_contradiction'"), [(2,)])
 
@@ -593,7 +593,8 @@ class SchochLeaguesTests(unittest.TestCase):
         for obs in per_exec.values():
             self.assertTrue(any(f == "outcome" and s in schoch for f, s in obs))
             self.assertTrue(any(f == "taker" and s in schoch for f, s in obs))
-            self.assertTrue(all(s in (ZONE_SOURCES if f == "ball_zone" else schoch | goals) for f, s in obs))
+            self.assertTrue(all(s in {"ball_zone": ZONE_SOURCES.keys(), "outcome": ZONE_SOURCES.keys() | schoch | goals}.get(f, schoch | goals)
+                                for f, s in obs))
         methods = dict(self.rows("""
             SELECT outcome_method, count(*) FROM v2_attempts_view
             WHERE substr(event_key,1,3) IN ('de:','it:','fr:') OR (event_key LIKE 'en:%' AND season < '2018/19')

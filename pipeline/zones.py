@@ -26,6 +26,8 @@ def classify(zone: str, scored: bool) -> tuple:
     inside = "goal" if scored else None
     if m := re.fullmatch(r"(bottom|top) (left|right) corner", zone):
         return SIDES[m[2]], "low" if m[1] == "bottom" else "high", "goal"
+    if m := re.fullmatch(r"wide of the (bottom|top) (left|right) corner", zone):
+        return m[2], "low" if m[1] == "bottom" else "high", "out"
     if m := re.fullmatch(r"(high |top )?centre of the goal", zone):
         return "center", "high" if m[1] else "", "goal"
     if m := re.fullmatch(r"(left|right) post", zone):
@@ -51,6 +53,19 @@ def load_zones(root: Path) -> dict:
                 for row in csv.DictReader(f):
                     found.setdefault(row["event_key"], {})[rel] = row
     return found
+
+
+MISSES = {"goal": "save_confirmed", "post": "woodwork", "out": "off_target"}
+
+
+def miss_outcome(rows: dict) -> str | None:
+    """How a penalty that was not scored ended, from the commentary. None if it is silent or contradictory.
+
+    A shot described inside the goal and not scored is one the text calls "Penalty saved"
+    (scripts/build_shot_zones.py stops if a text says otherwise).
+    """
+    told = {MISSES[rows[s]["target"]] for s, how in ZONE_SOURCES.items() if how == "match_commentary" and s in rows}
+    return told.pop() if len(told) == 1 else None
 
 
 def resolve(rows: dict) -> dict | None:

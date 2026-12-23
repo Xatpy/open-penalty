@@ -13,13 +13,13 @@ from .canonical import build_canonical_v2
 from .dictionary import HEADER, PUBLIC_ATTEMPT_COLUMNS, dictionary_rows
 from .metrics import compute_metrics, export_filtered_csv
 from .rights import EVENTS, SPORT, allowed, artifact_map, load_registry
-from .public import FIELD_SOURCES, public_attempts, public_history_attempts
+from .public import FIELD_SOURCES, public_attempts, public_history_attempts, without_withdrawn_zones
 from .sources import digest
 from .zones import load_zones
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "data/open-penalty.sqlite"
-EXPORT_VERSION = "2026.12.23-v4"
+EXPORT_VERSION = "2026.12.24-v1"
 
 MISS_BIAS_PCT = 90.0
 
@@ -126,9 +126,9 @@ def export_bundle(
             # Filter rows according to mode (strict positive allowlist for public-release, P01/P02)
             selected_rows = []
             if mode == "public-release":
+                all_rows, obs_by_exec = without_withdrawn_zones(all_rows, obs_by_exec, mapping, load_zones(root))
                 selected_rows = public_attempts(db, obs_by_exec, mapping, PUBLIC_ATTEMPT_COLUMNS)
-                selected_rows += public_history_attempts(all_rows, obs_by_exec, mapping, PUBLIC_ATTEMPT_COLUMNS,
-                                                         load_zones(root))
+                selected_rows += public_history_attempts(all_rows, obs_by_exec, mapping, PUBLIC_ATTEMPT_COLUMNS)
                 order = {r["execution_id"]: i for i, r in enumerate(all_rows)}
                 selected_rows.sort(key=lambda r: order[r["execution_id"]])
             else:

@@ -137,6 +137,7 @@ TAKER = re.compile(r"(?:Goal!.*?\d+\. ?|Penalty saved[!.] ?|Penalty missed[!.] ?
                    r"(?:Bad penalty by ?)?)([^()]+?) ?\([^()]+(?:\([^)]*\))?\)")
 ZONE = re.compile(r"(?P<corner>(?:bottom|top) (?:left|right) corner)|(?P<centre>(?:high |top )?centre of the goal)"
                   r"|hits the (?P<post>left post|right post|bar)\b"
+                  r"|misses the (?P<near>(?:bottom|top) (?:left|right) corner)"
                   r"|(?P<wide>high and wide to the (?:left|right))|misses to the (?P<miss>left|right)"
                   r"|(?P<high>too high)")
 
@@ -147,8 +148,12 @@ def commentary(text: str, **shot) -> dict | None:
     if not taker or not zone or shot["minute"] is None:
         return None
     foot = re.search(r"(left|right) footed", text)
-    words_ = f"wide to the {zone['miss']}" if zone["miss"] else next(g for g in zone.groups() if g)
-    return dict(shot, player=repair(taker[1].strip()), scored="converts the penalty" in text,
+    words_ = (f"wide to the {zone['miss']}" if zone["miss"] else f"wide of the {zone['near']}" if zone["near"]
+              else next(g for g in zone.groups() if g))
+    scored = "converts the penalty" in text
+    if bool(re.search("penalty saved", text, re.I)) != (not scored and classify(words_, scored)[2] == "goal"):
+        raise ValueError(f"Parada y zona no concuerdan: {text}")
+    return dict(shot, player=repair(taker[1].strip()), scored=scored,
                 zone=words_, foot=foot[1] if foot else "")
 
 

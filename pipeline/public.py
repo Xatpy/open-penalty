@@ -1,6 +1,6 @@
 """Public data contract. Never copy a mixed historical row to the public site."""
 from .rights import EVENTS, LEAGUE, SPORT, allowed
-from .zones import ZONE_FIELDS, ZONE_SOURCES, resolve
+from .zones import ZONE_FIELDS, ZONE_SOURCES, miss_outcome, resolve
 
 SCHOCH_ID = "schoch_football_data_6ba5e7e"
 
@@ -100,34 +100,53 @@ def public_attempts(db, observations, mapping, columns):
     return rows
 
 
-def public_history_attempts(all_rows, observations, mapping, columns, zones):
+def without_withdrawn_zones(all_rows, observations, mapping, zones):
+    """(rows, observations) as if the shot descriptions without permission did not exist.
+
+    Each of those sources is allowed or withdrawn by itself. Without it the shot stays, with what the
+    others say; the outcome goes back to the one deduced from the score if nobody else tells it.
+    """
+    permitted = {s for s in ZONE_SOURCES if allowed(mapping, [s])}
+    observations = {key: [o for o in obs if o["source_id"] not in ZONE_SOURCES or o["source_id"] in permitted]
+                    for key, obs in observations.items()}
+    rows = []
+    for r in all_rows:
+        if not r["event_key"].startswith("wy:"):
+            told = {s: z for s, z in zones.get(r["event_key"], {}).items() if s in permitted}
+            zone = resolve(told) or dict.fromkeys(ZONE_FIELDS)
+            r = {**r, "provider_side": zone["side"], "height": zone["height"], "foot": zone["foot"],
+                 "target": zone["target"]}
+            if r["outcome_method"] == "match_commentary":
+                before = [o["method"] for o in observations[r["execution_id"]]
+                          if o["field_name"] == "outcome" and o["normalized_value"] == "not_scored_inferred"]
+                outcome = miss_outcome(told)
+                r["outcome"] = outcome or "not_scored_inferred"
+                r["outcome_method"] = "match_commentary" if outcome else before[-1]
+        rows.append(r)
+    return rows, observations
+
+
+def public_history_attempts(all_rows, observations, mapping, columns):
     """Historical league rows (Schoch ODC-By base + documented keepers/outcomes), row by row.
 
     A row is published only if every source behind its observations allows row display and
     re-export, and at least one observation comes from the Schoch base that supplies the
     fixture, clock and taker facts. Evidence keeps field, source, method and reference URL.
-
-    Shot zones are the exception: each zone source is allowed or withdrawn by itself, and without
-    it the row stays, with whatever the other zone sources say.
+    Shot descriptions are filtered before (without_withdrawn_zones): they never cost the row.
     """
     if set(columns) != FIELD_SOURCES.keys():
         raise ValueError("Columna pública sin contrato de procedencia")
-    zones_allowed = {s for s in ZONE_SOURCES if allowed(mapping, [s])}
     rows = []
     for r in all_rows:
         if r["event_key"].startswith("wy:"):
             continue
-        obs = [o for o in observations.get(r["execution_id"], [])
-               if o["source_id"] not in ZONE_SOURCES or o["source_id"] in zones_allowed]
+        obs = observations.get(r["execution_id"], [])
         deps = sorted({o["source_id"] for o in obs})
         if not obs or not any(mapping.get(d, {}).get("id") == SCHOCH_ID for d in deps):
             continue
         if not allowed(mapping, deps):
             continue
-        zone = resolve({s: z for s, z in zones.get(r["event_key"], {}).items() if s in zones_allowed})
-        zone = zone or dict.fromkeys(ZONE_FIELDS)
-        r = {**r, "taker_identity_basis": r["identity_basis"], "misses_underrecorded": 0,
-             "provider_side": zone["side"], "height": zone["height"], "foot": zone["foot"], "target": zone["target"]}
+        r = {**r, "taker_identity_basis": r["identity_basis"], "misses_underrecorded": 0}
         row = {c: r[c] for c in columns}
         row["evidence"] = [
             dict(field=o["field_name"], source_id=o["source_id"], method=o["method"],

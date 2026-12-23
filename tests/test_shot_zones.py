@@ -10,7 +10,7 @@ from contextlib import closing
 from pathlib import Path
 
 from pipeline.export_static import _ensure_v2_connection, export_bundle
-from pipeline.zones import ZONE_SOURCES, classify, load_zones, resolve
+from pipeline.zones import ZONE_SOURCES, classify, load_zones, miss_outcome, resolve
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data/open-penalty.sqlite"
@@ -33,6 +33,7 @@ class Words(unittest.TestCase):
             "centre of the goal": ("center", "", "goal"), "high centre of the goal": ("center", "high", "goal"),
             "left post": ("left", "", "post"), "bar": ("", "high", "post"), "too high": ("", "high", "out"),
             "wide to the right": ("right", "", "out"), "high and wide to the left": ("left", "high", "out"),
+            "wide of the top right corner": ("right", "high", "out"),
         }.items():
             self.assertEqual(classify(words, False), expected, words)
         self.assertEqual(classify("kick left", True), ("left", "", "goal"))
@@ -49,6 +50,9 @@ class Words(unittest.TestCase):
         post = script.commentary("Penalty missed! Still  Dijon 1, Rennes 3. Gregory Thil (Dijon) hits the left post "
                                  "with a right footed shot.", **shot)
         self.assertEqual((post["player"], post["zone"], post["foot"]), ("Gregory Thil", "left post", "right"))
+        near = script.commentary("Penalty missed! Bad penalty by Guido Carrillo (Leganés) right footed shot is close, "
+                                 "but misses the top right corner. Guido Carrillo should be disappointed.", **shot)
+        self.assertEqual(near["zone"], "wide of the top right corner")
         self.assertIsNone(script.commentary("Penalty saved. The keeper was brilliant.", **shot))
 
     def test_broken_accents(self):
@@ -85,6 +89,12 @@ class Resolve(unittest.TestCase):
         self.assertEqual(resolve({MANUAL: zone("right", "")}), dict(side="right", height=None, foot="right", target="goal"))
         self.assertIsNone(resolve({}))
 
+    def test_how_a_miss_ended(self):
+        for target, outcome in (("goal", "save_confirmed"), ("post", "woodwork"), ("out", "off_target")):
+            self.assertEqual(miss_outcome({EUROPEAN: zone("left", target=target)}), outcome)
+        self.assertIsNone(miss_outcome({EUROPEAN: zone("left", target="post"), EVENTS: zone("left", target="out")}))
+        self.assertIsNone(miss_outcome({MANUAL: zone("left", target="")}))
+
 
 @unittest.skipUnless(DB.exists(), "sin base")
 class Archive(unittest.TestCase):
@@ -92,8 +102,10 @@ class Archive(unittest.TestCase):
     def setUpClass(cls):
         cls.zones = load_zones(ROOT)
         with tempfile.TemporaryDirectory() as tmp, closing(_ensure_v2_connection(DB, Path(tmp), ROOT)) as db:
-            cls.rows = {k: (side, person) for k, side, person in db.execute(
-                "SELECT event_key, provider_side, taker_person_id FROM v2_attempts_view")}
+            cls.rows, cls.outcomes = {}, {}
+            for k, side, person, outcome, method in db.execute(
+                    "SELECT event_key, provider_side, taker_person_id, outcome, outcome_method FROM v2_attempts_view"):
+                cls.rows[k], cls.outcomes[k] = (side, person), (outcome, method)
 
     def test_left_and_right_are_the_same_as_in_wyscout(self):
         """The commentary against 2017/18, which it does not feed: no shot changes from left to right."""
@@ -109,6 +121,22 @@ class Archive(unittest.TestCase):
                 seen[sources[MANUAL]["side"], told["side"]] += 1
         self.assertEqual(seen["left", "left"] + seen["right", "right"], 63)
         self.assertEqual(seen["left", "right"] + seen["right", "left"], 7)
+
+    def test_the_commentary_agrees_with_the_misses_already_known(self):
+        seen = Counter()
+        for key, sources in self.zones.items():
+            outcome, method = self.outcomes[key]
+            told = miss_outcome(sources)
+            if told and method != "match_commentary" and outcome in ("save_confirmed", "save_inferred", "woodwork", "off_target"):
+                seen[outcome.replace("inferred", "confirmed"), told] += 1
+        self.assertEqual(seen["save_confirmed", "save_confirmed"], 185)
+        self.assertEqual(seen["woodwork", "save_confirmed"], 1)
+        self.assertEqual(sum(n for (ours, told), n in seen.items() if ours != told), 4)
+
+    def test_only_unexplained_misses_change(self):
+        changed = Counter(outcome for outcome, method in self.outcomes.values() if method == "match_commentary")
+        self.assertEqual(changed.keys(), {"save_confirmed", "woodwork", "off_target"})
+        self.assertEqual(sum(outcome in ("goal", "goal_inferred") for outcome, _ in self.outcomes.values()), 8787)
 
     def test_coverage(self):
         self.assertGreater(sum(bool(side) for side, _ in self.rows.values()), 6800)
@@ -132,7 +160,12 @@ class Archive(unittest.TestCase):
                 self.assertEqual(manifest["records_exported"], 10600)
                 self.assertEqual(len(manifest["historical_aggregates"]), 113)
                 with (Path(tmp) / name / "attempts.csv").open(encoding="utf-8", newline="") as f:
-                    permitted[name] = {r["event_key"]: r["provider_side"] for r in csv.DictReader(f)}
+                    rows = list(csv.DictReader(f))
+                permitted[name] = {r["event_key"]: r["provider_side"] for r in rows}
+                told = {r["event_key"]: r["outcome"] for r in rows if r["outcome_method"] == "match_commentary"}
+                self.assertEqual(bool(told), bool(allowed))
+                for key, outcome in told.items():
+                    self.assertEqual(outcome, miss_outcome({EUROPEAN: self.zones[key][EUROPEAN]}))
         self.assertTrue(all(k.startswith("wy:") for k, side in permitted["none"].items() if side))
         for key, side in permitted["one"].items():
             if not key.startswith("wy:"):

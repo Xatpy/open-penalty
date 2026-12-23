@@ -106,6 +106,7 @@ export const OUTCOME_METHOD_ES = {
   score_balance: "Deducido: el marcador final no lo incluye",
   goals_csv: "Deducido: aparece en el registro de goles",
   documented_outcome: "Documentado con referencia",
+  match_commentary: "Según la narración minuto a minuto del partido",
   pass: "Pase indirecto",
   unknown: "Sin evidencia suficiente",
 };

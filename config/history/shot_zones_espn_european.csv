@@ -252,7 +252,7 @@ de:2011/12:208:2,320944,2011-10-30,24,"FC Köln 2, FC Augsburg 0. Lukas Podolski
 de:2011/12:212:4,320951,2011-10-29,73,Klaas-Jan Huntelaar,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/320951
 de:2011/12:214:3,320949,2011-10-29,37,Levan Kobiashvili,high centre of the goal,center,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/320949
 de:2011/12:216:0,320953,2011-10-23,23,Mohammed Abdellaoue,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/320953
-de:2011/12:226:10,320966,2011-10-16,81,Papiss Demba Cissé,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/320966
+de:2011/12:226:10,320966,2011-10-16,81,Papiss Demba Cissé,wide of the top right corner,right,high,right,out,https://www.espn.com/soccer/commentary/_/gameId/320966
 de:2011/12:227:2,320965,2011-10-15,30,Christian Tiffert,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/320965
 de:2011/12:228:6,320968,2011-10-15,69,Mario Gomez,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/320968
 de:2011/12:230:10,320962,2011-10-15,88,Jan-Ingwer Callsen-Bracker,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/320962
@@ -416,7 +416,7 @@ de:2013/14:239:6,369827,2013-10-05,83,Max Kruse,bottom left corner,left,low,left
 de:2013/14:241:2,369825,2013-10-05,16,Kevin-Prince Boateng,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/369825
 de:2013/14:250:2,369839,2013-09-28,45,Marco Reus,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/369839
 de:2013/14:252:5,369840,2013-09-28,48,Roberto Firmino,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/369840
-de:2013/14:254:12,369848,2013-09-22,90,Vedad Ibisevic,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/369848
+de:2013/14:254:12,369848,2013-09-22,90,Vedad Ibisevic,wide of the top right corner,right,high,right,out,https://www.espn.com/soccer/commentary/_/gameId/369848
 de:2013/14:259:12,369843,2013-09-21,90,Szabolcs Huszti,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/369843
 de:2013/14:259:3,369843,2013-09-21,53,Paul Verhaegh,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/369843
 de:2013/14:262:6,369847,2013-09-20,73,Max Kruse,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/369847
@@ -1662,7 +1662,7 @@ en:2016/17:289:7,450908,2016-10-29,65,Jermain Defoe,top right corner,right,high,
 en:2016/17:28:3,450652,2017-05-07,66,James Milner,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/450652
 en:2016/17:301:10,450928,2016-10-16,72,Sam Vokes,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/450928
 en:2016/17:301:6,450928,2016-10-16,66,Charlie Austin,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/450928
-en:2016/17:303:2,450937,2016-10-15,45,Christian Benteke,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/450937
+en:2016/17:303:2,450937,2016-10-15,45,Christian Benteke,wide of the top right corner,right,high,right,out,https://www.espn.com/soccer/commentary/_/gameId/450937
 en:2016/17:304:5,450930,2016-10-15,45,Junior Stanislas,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/450930
 en:2016/17:306:0,450929,2016-10-15,43,Kevin De Bruyne,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/450929
 en:2016/17:306:4,450929,2016-10-15,70,Sergio Agüero,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/450929
@@ -2645,7 +2645,7 @@ es:2013/14:218:13,373056,2013-12-21,89,Jérémy Perbet,bottom left corner,left,l
 es:2013/14:221:11,373065,2013-12-15,75,Diego Costa,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/373065
 es:2013/14:221:13,373065,2013-12-15,84,Diego Costa,top left corner,left,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/373065
 es:2013/14:222:5,373057,2013-12-15,45,Markel Susaeta,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/373057
-es:2013/14:224:0,373060,2013-12-15,23,Verza,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/373060
+es:2013/14:224:0,373060,2013-12-15,23,Verza,wide of the top right corner,right,high,right,out,https://www.espn.com/soccer/commentary/_/gameId/373060
 es:2013/14:226:0,373066,2013-12-14,30,Neymar,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/373066
 es:2013/14:232:8,373076,2013-12-01,64,Yacine Brahimi,top left corner,left,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/373076
 es:2013/14:243:4,373079,2013-11-24,27,Sergio García,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/373079
@@ -3140,7 +3140,7 @@ es:2018/19:322:0,521865,2018-09-27,41,Ibai Gómez,bottom right corner,right,low,
 es:2018/19:329:3,521867,2018-09-25,36,Óscar Trejo,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/521867
 es:2018/19:334:4,521880,2018-09-23,26,José Luis Morales,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/521880
 es:2018/19:33:0,521576,2019-04-28,21,Willian José,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/521576
-es:2018/19:345:4,521891,2018-09-16,49,Guido Carrillo,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/521891
+es:2018/19:345:4,521891,2018-09-16,49,Guido Carrillo,wide of the top right corner,right,high,right,out,https://www.espn.com/soccer/commentary/_/gameId/521891
 es:2018/19:352:18,521899,2018-09-02,90,Luis Suárez,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/521899
 es:2018/19:353:4,521894,2018-09-02,42,Leo Baptistao,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/521894
 es:2018/19:354:6,521901,2018-09-02,52,Daniel Parejo,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/521901
@@ -4805,7 +4805,7 @@ it:2021/22:35:18,614584,2022-05-01,87,Andrea Belotti,bottom left corner,left,low
 it:2021/22:360:7,614907,2021-08-29,43,Olivier Giroud,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/614907
 it:2021/22:367:5,614913,2021-08-28,45,Ciro Immobile,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/614913
 it:2021/22:371:7,614924,2021-08-23,66,João Pedro,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/614924
-it:2021/22:373:10,614925,2021-08-22,57,Lorenzo Insigne,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/614925
+it:2021/22:373:10,614925,2021-08-22,57,Lorenzo Insigne,wide of the top right corner,right,high,right,out,https://www.espn.com/soccer/commentary/_/gameId/614925
 it:2021/22:373:12,614925,2021-08-22,62,Lorenzo Insigne,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/614925
 it:2021/22:374:4,614922,2021-08-22,52,Federico Bonazzoli,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/614922
 it:2021/22:375:3,614919,2021-08-22,51,Roberto Pereyra,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/614919

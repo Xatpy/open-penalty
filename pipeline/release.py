@@ -17,7 +17,7 @@ from .sources import digest
 from .tournaments_shootouts import ALL_SHOOTOUT_CSV_COLS, export_all_shootouts
 from .tournament_penalties import CSV_COLS as TOURNAMENT_PENALTY_COLS, export_tournament_penalties
 from .wc2018_shootouts import export_wc2018_shootouts
-from .zones import ZONE_FIELDS, ZONE_SOURCES, load_zones, resolve
+from .zones import ZONE_FIELDS, ZONE_SOURCES, load_zones, miss_outcome, resolve
 
 LEAGUE_ROWS = 10600
 WEB_MODULES = ("app.js", "core.js", "components.js", "views-league.js", "views-stats.js", "views-tournaments.js")
@@ -34,6 +34,8 @@ def photos_allowed(registry: dict) -> bool:
 def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: dict, all_so_summary: dict, tp_summary: dict) -> None:
     flagged = sum(a["misses_underrecorded"] for a in data_manifest["historical_aggregates"])
     with_zone = sum(e["with_zone"] for e in data_manifest["editions"].values())
+    told = sum((site_dir / "data" / e["path"]).read_text(encoding="utf-8").count('"outcome_method":"match_commentary"')
+               for e in data_manifest["editions"].values())
     readme_es = f"""# Open Penalty · Distribución pública ({EXPORT_VERSION})
 
 - **Presupuesto y acceso:** 0 € · Consulta y descarga abiertas sin registro ni claves de API.
@@ -68,6 +70,10 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
     changes_md = f"""# Historial de cambios · Open Penalty
 
 ## {EXPORT_VERSION}
+- {told} fallos que constaban como `not_scored_inferred` dicen ahora si fueron parada, palo o fuera, según la narración del partido (`outcome_method = match_commentary`). Los goles y la conversión no cambian. Cambian las paradas y el ranking de porteros.
+- Corrección: los tiros que la narración describe como cerca de una esquina, pero fuera, figuraban en `target` como a puerta. Ahora son `out`.
+
+## 2026.12.23-v4
 - {with_zone} de {data_manifest['records_exported']} penaltis de liga dicen a qué lado fue el balón. Se rellenan `provider_side`, `height`, `foot` y `target` fuera de 2017/18, y la evidencia de cada tiro enlaza su fuente. Los nombres y el orden de las columnas no cambian.
 
 ## 2026.12.23-v3
@@ -347,6 +353,9 @@ def check_collections(site_dir, manifest, meta, registry_path=None) -> list[str]
     reject("tiros cuya zona no es la de sus fuentes",
            [r["event_key"] for r in partitions if not r["event_key"].startswith("wy:")
             and [r["provider_side"], r["height"], r["foot"], r["target"]] != zone_of(r["event_key"])])
+    reject("fallos cuyo desenlace no es el de la narración que citan",
+           [r["event_key"] for r in partitions if r["outcome_method"] == "match_commentary" and r["outcome"] !=
+            miss_outcome({s: z for s, z in described.get(r["event_key"], {}).items() if s in zone_files})])
     reject("tiros que citan una fuente de zonas sin permiso",
            [r["event_key"] for r in partitions
             if {e["source_id"] for e in r["evidence"]} & (ZONE_SOURCES.keys() - zone_files)])

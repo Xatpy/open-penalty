@@ -222,7 +222,7 @@ export async function viewRankings(params) {
           <h2>Los porteros que más paran</h2>
           <p class="note">
             Paradas, confirmadas o inferidas, entre los tiros cuyo desenlace se conoce con detalle: gol, parada, palo o fuera.
-            En LaLiga 2018–2023 hay fallos que no se sabe si fueron parada, palo o fuera. No entran en el porcentaje: están en «Sin desglose», y al lado se indica entre qué valores quedaría si ninguno o todos fueran paradas.
+            De algunos fallos no se sabe si fueron parada, palo o fuera. No entran en el porcentaje: están en «Sin desglose», y al lado se indica entre qué valores quedaría si ninguno o todos fueran paradas.
             Con menos de 10 tiros, el orden puede cambiar mucho con un solo resultado.
           </p>
           <div class="table-wrap" role="region" aria-label="Ranking de porteros" tabindex="0">
