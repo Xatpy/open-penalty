@@ -1,5 +1,9 @@
 # Historial de cambios · Open Penalty
 
+## 2026.12.24-v1
+- 1134 fallos que constaban como `not_scored_inferred` dicen ahora si fueron parada, palo o fuera, según la narración del partido (`outcome_method = match_commentary`). Los goles y la conversión no cambian. Cambian las paradas y el ranking de porteros.
+- Corrección: los tiros que la narración describe como cerca de una esquina, pero fuera, figuraban en `target` como a puerta. Ahora son `out`.
+
 ## 2026.12.23-v4
 - 6896 de 10600 penaltis de liga dicen a qué lado fue el balón. Se rellenan `provider_side`, `height`, `foot` y `target` fuera de 2017/18, y la evidencia de cada tiro enlaza su fuente. Los nombres y el orden de las columnas no cambian.
 
