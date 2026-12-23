@@ -9,6 +9,7 @@ from contextlib import closing
 from pathlib import Path
 
 from .canonical import build_canonical_v2
+from .dictionary import HEADER, PUBLIC_ATTEMPT_COLUMNS, dictionary_rows
 from .metrics import compute_metrics, export_filtered_csv
 from .rights import EVENTS, SPORT, allowed, artifact_map, load_registry
 from .public import FIELD_SOURCES, public_attempts, public_history_attempts
@@ -16,51 +17,7 @@ from .sources import digest
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "data/open-penalty.sqlite"
-EXPORT_VERSION = "2026.12.16-v2"
-
-PUBLIC_ATTEMPT_COLUMNS = [
-    "execution_id", "event_key", "competition", "season", "local_date",
-    "home", "away", "home_goals", "away_goals", "team", "defending_team",
-    "context", "period", "clock", "base_minute", "added_minute", "ordinal",
-    "taker_person_id", "taker", "keeper_person_id", "keeper",
-    "keeper_role", "keeper_method", "keeper_status",
-    "foot", "provider_side", "height", "target", "keeper_direction",
-    "execution_type", "is_valid", "exclusion_reason", "outcome", "outcome_method",
-]
-
-DATA_DICTIONARY = [
-    ("execution_id", "string", "ID canónico persistente de ejecución física (independiente del orden del proveedor).", "no nulo"),
-    ("event_key", "string", "Clave heredada v1 (wy:<id> o es:<season>:<game_idx>:<incident_idx>) mantenida por compatibilidad.", "no nulo"),
-    ("competition", "string", "Nombre de la competición.", "no nulo"),
-    ("season", "string", "Temporada deportiva (p. ej. 2017/18).", "no nulo"),
-    ("local_date", "date", "Fecha local del partido en formato ISO YYYY-MM-DD.", "no nulo"),
-    ("home", "string", "Equipo local normalizado.", "no nulo"),
-    ("away", "string", "Equipo visitante normalizado.", "no nulo"),
-    ("team", "string", "Equipo ejecutor del penalti.", "no nulo"),
-    ("defending_team", "string", "Equipo defensor del penalti.", "no nulo"),
-    ("context", "enum", "Contexto competitivo: open_play, extra_time o shootout.", "no nulo"),
-    ("period", "enum", "Periodo estructurado: 1H, HT, 2H, ET1, ET_HT, ET2, P.", "no nulo"),
-    ("clock", "string", "Etiqueta original de reloj conservando tiempo añadido (p. ej. 45+6').", "no nulo"),
-    ("base_minute", "integer", "Minuto base dentro del periodo.", "no nulo"),
-    ("added_minute", "integer", "Minutos de tiempo añadido (0 si no aplica).", "no nulo"),
-    ("taker_person_id", "string", "ID persistente del lanzador (OP00001+ o wy:player:<id>); vacío si está en disputa.", "nulo si disputado"),
-    ("taker", "string", "Nombre normalizado del lanzador.", "no nulo"),
-    ("keeper_person_id", "string", "ID persistente del portero efectivo en el instante del tiro.", "nulo si desconocido"),
-    ("keeper", "string", "Nombre normalizado del portero efectivo.", "nulo si desconocido"),
-    ("keeper_role", "enum", "Rol efectivo: gk, emergency_gk o unknown.", "no nulo"),
-    ("keeper_method", "string", "Método de identificación del portero (lineup+event, lineup, emergency+event, documented_starter+schoch_subs, unknown).", "no nulo"),
-    ("keeper_status", "string", "Estado de evidencia del portero (corroborated_event, inferred_intervals, emergency_event, insufficient_source).", "no nulo"),
-    ("foot", "enum", "Pie utilizado en el lanzamiento: left, right o vacío.", "nulo si desconocido"),
-    ("provider_side", "enum", "Lado reportado por el proveedor (sin asumir perspectiva canónica hasta validación): left, center, right.", "nulo si sin zona"),
-    ("height", "enum", "Altura reportada: low, center, high.", "nulo si sin zona"),
-    ("target", "string", "Destino reportado por el proveedor (goal, post, out).", "nulo si sin zona"),
-    ("keeper_direction", "enum", "Dirección principal del movimiento del portero (actualmente 0 observaciones en este corte).", "nulo si no observado"),
-    ("execution_type", "enum", "direct_shot o indirect_pass (los pases indirectos se excluyen del denominador de tiros directos).", "no nulo"),
-    ("is_valid", "boolean", "1 si la ejecución física cuenta en el cómputo de tiros directos válidos; 0 si excluida.", "no nulo"),
-    ("outcome", "enum", "Desenlace oficial o inferido (goal, goal_inferred, save_confirmed, save_inferred, woodwork, off_target, not_scored_inferred, pass, unknown).", "no nulo"),
-    ("outcome_method", "string", "Método de clasificación del desenlace (paired, score_event, score_balance, goals_csv, pass, unknown).", "no nulo"),
-]
-
+EXPORT_VERSION = "2026.12.23-v2"
 
 MISS_BIAS_PCT = 90.0
 
@@ -255,6 +212,9 @@ def export_bundle(
             for a in historical_aggregates:
                 a["misses_underrecorded"] = miss_flags[(a["competition"], a["season"])]
 
+    for r in selected_rows:
+        r["misses_underrecorded"] = int(miss_flags.get((r["competition"], r["season"]), False))
+
     # Partition attempts by edition_id (so profiles and explorer load only needed partitions)
     by_edition: dict[str, list[dict]] = defaultdict(list)
     for r in selected_rows:
@@ -278,9 +238,8 @@ def export_bundle(
 
     # Build lightweight search indexes for people & clubs
     people_idx: dict[str, dict] = {}
-    # A person's index name is their record name when some published row carries it, else the
-    # name most used in their published rows (Wyscout 2017/18 rows may only publish the source
-    # short name, e.g. "M. Depay" next to "Memphis Depay").
+    # Every row carries the name of the person's record. Only when a source is withdrawn may the
+    # Wyscout 2017/18 rows fall back to its short name; the index then uses the most frequent one.
     names_seen: dict[str, Counter] = defaultdict(Counter)
     for r in selected_rows:
         ed_key = f"{r['competition'].lower().replace(' ', '-')}_{r['season'].replace('/', '-')}"
@@ -411,8 +370,8 @@ def export_bundle(
     dict_path = out_dir / "data_dictionary.csv"
     with dict_path.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["column", "type", "description", "nullability"])
-        w.writerows(DATA_DICTIONARY)
+        w.writerow(HEADER)
+        w.writerows(dictionary_rows())
 
     # Credits & licenses markdown (OP-05.02 / P04)
     credits_lines = [

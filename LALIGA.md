@@ -4,12 +4,14 @@
 
 Los 25 calendarios contienen 9.500 partidos de 42 clubes. En 2.048 partidos hay alguna incidencia etiquetada como penalti. El resultado es un inventario histórico parcial. No usarlo para proclamar récords ni comparar tasas de conversión entre épocas. En las tres primeras temporadas hay 837 fichas sin eventos. En 2003/04 todos los registros detectados son goles, indicio de un sesgo de cobertura. Tener todos los goles de un partido tampoco demuestra haber recogido todos los fallos.
 
+Este documento describe la base SQLite v1. La descarga pública añade porteros y desenlaces documentados en 2018/19–2024/25, así que sus recuentos por resultado son distintos: consulta el [README](README.md) y el [diccionario](https://xatpy.github.io/open-penalty/data/data_dictionary.csv).
+
 ## Cómo usar los datos
 
 Desde la raíz, con Python 3.11 o posterior y sin claves ni suscripciones:
 
 ```sh
-python3 -m pipeline
+python3 -m pipeline build
 python3 -m pipeline.report laliga_summary
 python3 -m pipeline.report laliga_review
 python3 -m unittest -v
@@ -18,7 +20,7 @@ python3 -m unittest -v
 Para regenerar los informes locales desde la caché:
 
 ```sh
-python3 -m pipeline --offline
+python3 -m pipeline build --offline --replace
 for report in laliga laliga_summary laliga_review laliga_clubs laliga_takers laliga_aliases identity_review identity_decisions all_records sources; do
   python3 -m pipeline.report "$report" --csv > "data/reports/$report.csv"
 done

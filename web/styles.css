@@ -11,7 +11,7 @@
   --ink-2: #545454;
   --border: #d9d9d3;
   --hair: #e7e7e7;
-  --axis: #b8b8b8;
+  --axis: #b8b8b8; --field: #858585;
   --accent: #12613d;
   --accent-hover: #0c4a2d;
   --accent-ink: #ffffff;
@@ -34,7 +34,7 @@
   :root:where(:not([data-theme="light"])) {
     color-scheme: dark;
     --bg: #0f0f0f; --surface: #1b1b1b; --surface-2: #242424;
-    --ink: #efefef; --ink-2: #ababab; --border: #353535; --hair: #2c2c2c; --axis: #4a4a4a;
+    --ink: #efefef; --ink-2: #ababab; --border: #353535; --hair: #2c2c2c; --axis: #4a4a4a; --field: #7d7d7d;
     --accent: #1f7a4f; --accent-hover: #26915f; --accent-ink: #ffffff; --accent-soft: #15291e;
     --link: #6fd39e; --focus: #8ab4ff;
     --series-1: #338ced; --series-2: #e76624;
@@ -48,7 +48,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0f0f0f; --surface: #1b1b1b; --surface-2: #242424;
-  --ink: #efefef; --ink-2: #ababab; --border: #353535; --hair: #2c2c2c; --axis: #4a4a4a;
+  --ink: #efefef; --ink-2: #ababab; --border: #353535; --hair: #2c2c2c; --axis: #4a4a4a; --field: #7d7d7d;
   --accent: #1f7a4f; --accent-hover: #26915f; --accent-ink: #ffffff; --accent-soft: #15291e;
   --link: #6fd39e; --focus: #8ab4ff;
   --series-1: #338ced; --series-2: #e76624;
@@ -174,7 +174,7 @@ a:hover { text-decoration-thickness: 2px; }
 .mode-banner:empty { display: none; }
 
 /* ---------- Typography ---------- */
-main { padding-top: 1.75rem; padding-bottom: 3.5rem; outline: none; }
+main.container { padding-top: 1.75rem; padding-bottom: 3.5rem; outline: none; }
 h1, h2, h3 { margin-top: 0; line-height: 1.2; letter-spacing: -0.01em; }
 h1 { font-size: clamp(1.6rem, 3.4vw, 2.35rem); font-weight: 750; margin-bottom: 0.6rem; }
 h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.65rem; }
@@ -278,7 +278,7 @@ code { font-family: var(--font-mono); font-size: 0.85em; background: var(--surfa
   width: 100%;
   min-height: 2.75rem;
   padding: 0.55rem 0.75rem;
-  border: 1px solid var(--axis);
+  border: 1px solid var(--field);
   border-radius: 8px;
   font-size: 1rem;
   background-color: var(--surface);
@@ -287,7 +287,7 @@ code { font-family: var(--font-mono); font-size: 0.85em; background: var(--surfa
 }
 input::placeholder { color: var(--ink-2); opacity: 1; }
 select { cursor: pointer; }
-input[type="checkbox"] { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); vertical-align: -0.15em; }
+input[type="checkbox"] { width: 1.5rem; height: 1.5rem; accent-color: var(--accent); vertical-align: -0.35em; }
 .check { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; font-size: 0.95rem; cursor: pointer; }
 
 .filters-grid {
@@ -348,6 +348,7 @@ details.disclosure[open] > summary { border-bottom: 1px solid var(--hair); }
 details.disclosure > .disclosure-body { padding: 0.9rem 1.1rem 1rem; }
 details.disclosure > .disclosure-body > :last-child { margin-bottom: 0; }
 details summary { cursor: pointer; }
+summary.note { padding: 0.6rem 0; }
 
 /* ---------- Tables ---------- */
 .table-wrap { overflow-x: auto; border-radius: 8px; }
@@ -435,16 +436,17 @@ td a { font-weight: 550; }
   border: 1px solid var(--border); border-radius: 6px;
   padding: 0.7rem 0.4rem; min-height: 4.5rem;
   text-align: center; background: var(--surface); color: var(--ink);
-  cursor: pointer; font-family: inherit;
+  font-family: inherit;
 }
-.goal-cell:hover { border-color: var(--accent); }
+button.goal-cell { cursor: pointer; }
+button.goal-cell:hover { border-color: var(--accent); }
 .goal-cell.active-cell { outline: 3px solid var(--focus); }
 .goal-cell .cell-count { display: block; font-size: 1.25rem; font-weight: 750; }
-.goal-cell .cell-label { display: block; font-size: 0.78rem; color: var(--ink-2); }
+.goal-cell .cell-label { display: block; font-size: 0.78rem; }
 .goal-cell .cell-sub { display: block; font-size: 0.8rem; margin-top: 0.15rem; }
 
 /* ---------- Tabs ---------- */
-.tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; gap: 0.25rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+.tabs { display: flex; flex-wrap: nowrap; overflow: auto hidden; scrollbar-width: thin; gap: 0.25rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
 .tab-btn { white-space: nowrap; flex: none;
   display: inline-flex; align-items: center; min-height: 2.75rem;
   padding: 0 1rem; margin-bottom: -1px;

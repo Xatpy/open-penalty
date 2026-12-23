@@ -1,0 +1,70 @@
+former_id,person_id,rule,former_name,name,evidence
+sc:ademola-lookman,en:bdf:25280,same_full_name,Ademola Lookman,Ademola Lookman,ademola lookman
+sc:alessandro-faiolhe-amantino-mancini,sc:it:mancini,confirmed,Alessandro Faiolhe Amantino Mancini,Mancini,Mismo club y temporada (Roma 2005/06)
+sc:andrew-johnson,sc:andy-johnson,confirmed,Andrew Johnson,Andy Johnson,"Dos grafías de la misma fuente, mismo club y temporada (Crystal Palace 2004/05)"
+sc:christiano-doni,sc:cristiano-doni,confirmed,Christiano Doni,Cristiano Doni,"Dos grafías de la misma fuente, mismo club y temporada (Sampdoria 2003/04)"
+sc:daniel-osvaldo,OP00200,confirmed,Daniel Osvaldo,Dani Osvaldo,Pablo Daniel Osvaldo: Espanyol 2010/11 y Roma 2012/13
+sc:de:ajorque-l,sc:ludovic-ajorque,same_full_name,Ludovic Ajorque,Ludovic Ajorque,ludovic ajorque
+sc:de:amoroso,OP00078,confirmed,Amoroso,Márcio Amoroso,"Márcio Amoroso: Borussia Dortmund 2003/04 y Málaga 2004/05, consecutivos"
+sc:de:babel-r,OP00329,same_full_name,Ryan Babel,Ryan Babel,ryan babel
+sc:de:barrios-l,sc:lucas-barrios,same_full_name,Lucas Barrios,Lucas Barrios,lucas barrios
+sc:de:erdinc-m,sc:mevlut-erdinc,confirmed,M. Erdinc,Mevlüt Erdinç,"Mevlüt Erdinç: Saint-Étienne 2014/15, Hannover 96 2015/16, Metz 2016/17"
+sc:de:ewerthon,OP00092,confirmed,Ewerthon,Ewerthon,"Ewerthon: Borussia Dortmund 2003-05 y Real Zaragoza 2005-10, consecutivos"
+sc:de:gross-p,wy:player:15526,same_full_name,Pascal Groß,Pascal Groß,pascal gross
+sc:de:immobile-c,wy:player:21384,same_full_name,Ciro Immobile,Ciro Immobile,ciro immobile
+sc:de:joselu,OP00408,confirmed,Joselu,Joselu,"Joselu: Eintracht Frankfurt 2013/14, Hannover 96 2014/15 y Newcastle 2017/18"
+sc:de:perisic-i,sc:ivan-perisic,same_full_name,Ivan Perišić,Ivan Perišić,ivan perisic
+sc:de:sigurdsson-g,en:bdf:93218,same_full_name,Gylfi Sigurðsson,Gylfi Sigurðsson,gylfi sigurdsson
+sc:de:sorloth-a,OP00511,same_full_name,Alexander Sørloth,Alexander Sørloth,alexander sorloth
+sc:en:chicharito,sc:de:chicharito,confirmed,Chicharito,Chicharito,Chicharito Hernández: Manchester United 2011/12 y Bayer Leverkusen 2015-17
+sc:en:dzeko-e,sc:edin-dzeko,same_full_name,Edin Džeko,Edin Džeko,edin dzeko
+sc:en:kolarov-a,sc:aleksandar-kolarov,same_full_name,Aleksandar Kolarov,Aleksandar Kolarov,aleksandar kolarov
+sc:en:krkic-b,OP00207,confirmed,B. Krkic,Bojan Krkić,Bojan Krkić: Barcelona 2010/11 y Stoke City 2014-17
+sc:en:mane-s,sc:sadio-mane,same_full_name,Sadio Mané,Sadio Mané,sadio mane
+sc:en:robinho,OP00089,confirmed,Robinho,Robinho,Robinho: Real Madrid 2005/06 y Manchester City 2008/09
+sc:en:slimani-i,sc:islam-slimani,same_full_name,Islam Slimani,Islam Slimani,islam slimani
+sc:en:soldado,OP00166,confirmed,Soldado,Roberto Soldado,"Roberto Soldado: Valencia hasta 2012/13, Tottenham 2013-15, Villarreal 2016/17"
+sc:en:torres-f,OP00047,same_full_name,Fernando Torres,Fernando Torres,fernando torres
+sc:erling-haaland,en:bdf:27671,same_full_name,Erling Haaland,Erling Haaland,erling haaland
+sc:fr:embolo-b,sc:de:embolo-b,same_full_name,Breel Embolo,Breel Embolo,breel embolo
+sc:fr:fajr-f,OP00294,same_full_name,Fayçal Fajr,Fayçal Fajr,faycal fajr
+sc:fr:grafite,sc:de:grafite,confirmed,Grafite,Grafite,"Grafite: Le Mans 2006/07 y Wolfsburg 2007-11, consecutivos"
+sc:fr:jese,OP00341,confirmed,Jesé,Jesé Rodríguez,Jesé Rodríguez: PSG y Las Palmas en 2016/17 (cesión en enero)
+sc:fr:jovetic-s,OP00337,same_full_name,Stevan Jovetić,Stevan Jovetić,stevan jovetic
+sc:fr:juninho,sc:juninho-pernambucano,confirmed,Juninho,Juninho Pernambucano,Mismo club y temporada (Olympique Lyonnais 2007/08)
+sc:fr:ljuboja-d,sc:danijel-ljuboja,same_full_name,Danijel Ljuboja,Danijel Ljuboja,danijel ljuboja
+sc:fr:malbranque-s,sc:steed-malbranque,same_full_name,Steed Malbranque,Steed Malbranque,steed malbranque
+sc:fr:nene,OP00086,confirmed,Nenê,Nenê,"Nenê: Espanyol 2008/09 y Monaco 2009/10, consecutivos"
+sc:fr:raphinha,OP00489,confirmed,Raphinha,Raphinha,"Raphinha: Rennes 2019/20, Leeds 2021/22 y Barcelona desde 2022"
+sc:fr:strootman-k,sc:kevin-strootman,same_full_name,Kevin Strootman,Kevin Strootman,kevin strootman
+sc:fr:traore-l,OP00340,same_full_name,Lacina Traoré,Lacina Traoré,lacina traore
+sc:gerard-deulofeu,en:bdf:8641,same_full_name,Gerard Deulofeu,Gerard Deulofeu,gerard deulofeu
+sc:hugo-ekitike,sc:de:ekitike-h,same_full_name,Hugo Ekitike,Hugo Ekitike,hugo ekitike
+sc:ismaila-sarr,en:bdf:28018,same_full_name,Ismaïla Sarr,Ismaïla Sarr,ismaila sarr
+sc:it:amoroso,OP00078,confirmed,Amoroso,Márcio Amoroso,Márcio Amoroso: Málaga 2004/05 y Milan 2005/06
+sc:it:bakayoko-i,sc:ibrahima-bakayoko,same_full_name,Ibrahima Bakayoko,Ibrahima Bakayoko,ibrahima bakayoko
+sc:it:beto,en:bdf:25907,confirmed,Beto,Beto,"Beto: Udinese 2022/23 y Everton 2023/24, consecutivos"
+sc:it:castellanos-t,OP00463,same_full_name,Taty Castellanos,Taty Castellanos,taty castellanos
+sc:it:dovbyk-a,OP00473,same_full_name,Artem Dovbyk,Artem Dovbyk,artem dovbyk
+sc:it:duda-o,sc:ondrej-duda,same_full_name,Ondrej Duda,Ondrej Duda,ondrej duda
+sc:it:fernandez-m,OP00136,same_full_name,Matías Fernández,Matías Fernández,matias fernandez
+sc:it:gomez-m,wy:player:14731,same_full_name,Mario Gómez,Mario Gómez,mario gomez
+sc:it:jonathas,OP00289,confirmed,Jonathas,Jonathas,Jonathas: Torino 2012/13 y Elche 2014/15
+sc:it:jovic-l,sc:de:jovic-l,same_full_name,Luka Jović,Luka Jović,luka jovic
+sc:it:kaka,OP00177,confirmed,Kaká,Kaká,"Kaká: Milan 2005-09 y Real Madrid 2009-13, consecutivos"
+sc:it:kolo-muani-r,sc:randal-kolo-muani,confirmed,R. Kolo Muani,Randal Kolo Muani,Randal Kolo Muani: PSG y Juventus en 2024/25 (cesión en enero)
+sc:it:lopez-c,sc:claudio-lopez,same_full_name,Claudio López,Claudio Lopez,claudio lopez
+sc:it:milik-a,sc:arkadiusz-milik,same_full_name,Arkadiusz Milik,Arkadiusz Milik,arkadiusz milik
+sc:it:robinho,OP00089,confirmed,Robinho,Robinho,Robinho: Manchester City 2008/09 y Milan 2012/13
+sc:it:ronaldinho,OP00054,confirmed,Ronaldinho,Ronaldinho,"Ronaldinho: Barcelona 2003-08 y Milan 2008-10, consecutivos"
+sc:jean-philippe-mateta,en:bdf:28098,same_full_name,Jean-Philippe Mateta,Jean-Philippe Mateta,jean philippe mateta
+sc:kai-havertz,en:bdf:26205,same_full_name,Kai Havertz,Kai Havertz,kai havertz
+sc:lucas-paqueta,en:bdf:22887,same_full_name,Lucas Paqueta,Lucas Paquetá,lucas paqueta
+sc:mateja-kezman,sc:en:kezman-m,same_full_name,Mateja Kežman,Mateja Kežman,mateja kezman
+sc:matheus-cunha,en:bdf:20299,same_full_name,Matheus Cunha,Matheus Cunha,matheus cunha
+sc:nicklas-bendtner,sc:en:bendtner-n,same_full_name,Nicklas Bendtner,Nicklas Bendtner,nicklas bendtner
+sc:paul-pogba,en:bdf:95622,same_full_name,Paul Pogba,Paul Pogba,paul pogba
+sc:roberto-pereyra,en:bdf:97809,same_full_name,Roberto Pereyra,Roberto Pereyra,roberto pereyra
+sc:steven-fletcher,sc:fr:fletcher-s,same_full_name,Steven Fletcher,Steven Fletcher,steven fletcher
+sc:szabolcz-huszti,sc:szabolcs-huszti,confirmed,Szabolcz Huszti,Szabolcs Huszti,"Dos grafías de la misma fuente, mismo club (Hannover 96)"
+sc:youri-tielemans,en:bdf:28202,same_full_name,Youri Tielemans,Youri Tielemans,youri tielemans

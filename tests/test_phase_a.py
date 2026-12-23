@@ -1,25 +1,41 @@
 """Regression cases for clean checkout, provenance and publishing failures."""
+import contextlib
 import csv
+import io
 import json
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from pipeline import canonical
+from pipeline.__main__ import main
 from pipeline.keeper_pilot import evaluate_holdout
 from pipeline.preflight import ROOT, audit_csv, inputs, keeper_documents
-from pipeline.public import FIELD_SOURCES
-from pipeline.export_static import PUBLIC_ATTEMPT_COLUMNS
-from pipeline.release import build_public_release, restore_release, run_p0_gate
+from pipeline.public import FIELD_SOURCES, SCHOCH_ID
+from pipeline.dictionary import PUBLIC_ATTEMPT_COLUMNS
+from pipeline.release import build_public_release, check_collections, restore_release, run_p0_gate
 from pipeline.rights import (CURATED, LEAGUE, SPORT, allowed, artifact_map,
                              load_registry, require_release_policy)
 from pipeline.sources import digest
 
 
 class CleanCheckout(unittest.TestCase):
+    def test_build_never_replaces_a_database_by_accident(self):
+        with tempfile.TemporaryDirectory() as tmp, patch("pipeline.preflight.prepare_all") as prepare:
+            output = Path(tmp) / "open-penalty.sqlite"
+            output.write_bytes(b"keep")
+            for arguments in ([], ["build", "--offline", "--output", str(output)]):
+                with self.subTest(arguments=arguments), contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                    main(arguments)
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                canonical.main(["--db", str(canonical.DEFAULT_DB)])
+            self.assertEqual(output.read_bytes(), b"keep")
+            prepare.assert_not_called()
+
     def test_inventory(self):
         self.assertEqual(len(inputs()), 122)
-        self.assertEqual(len(audit_csv()), 23)
+        self.assertEqual(len(audit_csv()), 25)
         self.assertEqual(set(PUBLIC_ATTEMPT_COLUMNS), FIELD_SOURCES.keys())
 
     def test_revoke_each_dependency(self):
@@ -118,3 +134,17 @@ class Distribution(unittest.TestCase):
             self.assertEqual(digest(site / "release_checksums.json"), old)
             (site / "data/secret.csv").write_text("restricted")
             self.assertFalse(run_p0_gate(site)["passed"])
+            # The contract says what is wrong, and follows the registry it is given.
+            (site / "data/secret.csv").unlink()
+            meta = json.loads((site / "release_checksums.json").read_text())
+            manifest = json.loads((site / "data/manifest.json").read_text())
+            self.assertEqual(check_collections(site, manifest, meta), [])
+            other = load_registry()
+            next(s for s in other["sources"] if s["id"] == SCHOCH_ID)["artefactos"] = ["otro.json"]
+            registry = folder / "other.json"
+            registry.write_text(json.dumps(other))
+            self.assertIn("filas históricas sin evidencia de Schoch: 10059",
+                          "\n".join(check_collections(site, manifest, meta, registry)))
+            lines = (site / "data/attempts.csv").read_text(encoding="utf-8").splitlines(keepends=True)
+            (site / "data/attempts.csv").write_text("".join(lines[:-1]), encoding="utf-8")
+            self.assertIn("filas en attempts.csv: 10599, se esperaba 10600", check_collections(site, manifest, meta))

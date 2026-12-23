@@ -20,7 +20,7 @@
 Python 3.11 o superior, SQLite y zonas horarias del sistema. Probado con Python 3.15 en macOS. Solo biblioteca estándar. No hay cuentas, claves, servidores ni dependencias de pago. Desde la raíz del proyecto:
 
 ```sh
-python3 -m pipeline
+python3 -m pipeline build
 python3 -m pipeline.report summary
 python3 -m pipeline.report adjudications
 python3 -m pipeline.report takers
@@ -32,7 +32,7 @@ python3 -m unittest -v
 El piloto usa nueve archivos públicos. La ejecución completa incluye también los 25 ficheros adicionales del [histórico español](LALIGA.md), incluidos los ZIP multiliga. La caché está en data/raw. La base y la caché son regenerables y quedan fuera de Git. Para reconstruir sin red y actualizar las copias CSV locales:
 
 ```sh
-python3 -m pipeline --offline
+python3 -m pipeline build --offline --replace
 for report in penalties takers keepers review sources summary adjudications; do
   python3 -m pipeline.report "$report" --csv > "data/reports/$report.csv"
 done

@@ -40,13 +40,16 @@ def validate_snapshot(path):
         return result
 
 
-def main():
+def main(argv=None):
     from .preflight import prepare_all
     parser = argparse.ArgumentParser(description="Open Penalty · reconstrucción completa a 0 €")
-    parser.add_argument("command", nargs="?", choices=("fetch", "build", "validate"), default="build")
+    parser.add_argument("command", choices=("fetch", "build", "validate"))
     parser.add_argument("--offline", action="store_true", help="Solo caché local verificada")
     parser.add_argument("--output", type=Path, default=ROOT / "data/open-penalty.sqlite")
-    args = parser.parse_args()
+    parser.add_argument("--replace", action="store_true", help="build: sustituye la base si ya existe")
+    args = parser.parse_args(argv)
+    if args.command == "build" and args.output.exists() and not args.replace:
+        parser.error(f"{args.output} ya existe; usa --replace para sustituirla o --output para escribir en otro sitio")
     raw = ROOT / "data/raw"
     report = prepare_all(ROOT, offline=args.offline or args.command == "validate")
     if args.command == "build":

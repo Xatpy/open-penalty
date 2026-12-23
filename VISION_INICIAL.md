@@ -8,7 +8,7 @@
 
 **Fase 1 · Cinco grandes ligas 2017/18 · 541 lanzamientos en 1.826 partidos.** [Guía de ejecución](PILOTO.md) · [Base SQLite](data/open-penalty.sqlite) · [541 penaltis en CSV](data/reports/penalties.csv) · [Licencias](data/reports/README.md)
 
-Para reconstruir la base con Python 3.11 o superior, ejecutar `python3 -m pipeline`. Para comparar ligas, `python3 -m pipeline.report summary`. Para consultar los lanzadores, `python3 -m pipeline.report takers`.
+Para reconstruir la base con Python 3.11 o superior, ejecutar `python3 -m pipeline build`. Para comparar ligas, `python3 -m pipeline.report summary`. Para consultar los lanzadores, `python3 -m pipeline.report takers`.
 
 ## Investigación y propuesta inicial · 15 de diciembre de 2026
 

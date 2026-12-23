@@ -1,4 +1,4 @@
-"""Noninteractive browser smoke tests over the actual release. No external server."""
+"""Browser tests over the actual release: 14 routes and a click-through. No external server."""
 import functools
 import http.server
 import os
@@ -54,6 +54,10 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler
                                       "--dump-dom", url], capture_output=True, text=True, timeout=30)
                 if run.returncode or marker not in run.stdout or "Error al cargar" in run.stdout or errors:
                     raise SystemExit(f"Error en {route}, falta {marker}, HTTP {errors}, {run.stderr[-300:]}")
-                print(f"OK {route} ({size})")
+                print(f"OK {route} ({size})", flush=True)
+        subprocess.run(["node", str(Path(__file__).with_name("check_navigation.mjs")),
+                        f"http://127.0.0.1:{server.server_port}/", CHROME], check=True, timeout=90)
+        if errors:
+            raise SystemExit(f"Error HTTP al navegar: {errors}")
     finally:
         server.shutdown()

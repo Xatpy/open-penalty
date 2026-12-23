@@ -11,6 +11,8 @@ from pathlib import Path
 from pipeline.audit import diff_snapshots
 from pipeline.canonical import build_canonical_v2, drop_canonical_v2, verify_v1_v2_parity, withdraw_source
 from pipeline.corrections import create_proposal, transition_proposal
+from pipeline.dictionary import ALWAYS, COLUMNS
+from pipeline.release import WEB_MODULES
 from pipeline.export_static import export_bundle, flag_underrecorded_misses
 from pipeline.metrics import (
     compute_metrics,
@@ -350,6 +352,9 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
             manifest = export_bundle(cand, pub_dir, mode="public-release", root=ROOT, registry_path=restricted)
             self.assertEqual(manifest["records_exported"], 541)
             self.assertEqual(manifest["records_excluded_by_rights"], 10059)
+            # Without the Schoch base the rows keep the Wyscout short name, not the name of the record.
+            names = {p["person_id"]: p["name"] for p in json.loads((pub_dir / "people_index.json").read_text(encoding="utf-8"))}
+            self.assertEqual(names["wy:player:21384"], "C. Immobile")
             self.assertGreaterEqual(len(manifest.get("historical_aggregates", [])), 16)
 
             # P02: Sentinel must NOT appear in ANY file inside public_out
@@ -373,11 +378,12 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
         first_screen_files = [
             web_dir / "index.html",
             web_dir / "styles.css",
-            web_dir / "app.js",
+            *(web_dir / name for name in WEB_MODULES),
             demo_dir / "manifest.json",
             demo_dir / "people_index.json",
             demo_dir / "coverage.json",
         ]
+        self.assertEqual({p.name for p in web_dir.glob("*.js")}, set(WEB_MODULES))  # every module gets published
         gz_bytes = sum(len(gzip.compress(p.read_bytes())) for p in first_screen_files)
         self.assertLess(gz_bytes, 500 * 1024, f"Primera pantalla supera 500 KB gzip: {gz_bytes} bytes")
 
@@ -452,17 +458,18 @@ class SchochLeaguesTests(unittest.TestCase):
         bad = self.rows(f"""
             SELECT event_key FROM v2_attempts_view WHERE {scope}
               AND (keeper_person_id IS NOT NULL OR keeper_role != 'unknown' OR length(trim(taker)) = 0
-                   OR identity_basis NOT IN ('goals_csv_fullname','schoch_fullname','schoch_name_league',
+                   OR identity_basis NOT IN ('goals_csv_fullname','goals_csv_club_season','schoch_fullname','schoch_name_league',
                                              'schoch_name_only','ambiguous_name')
                    OR (identity_basis = 'ambiguous_name') != (taker_person_id IS NULL))""")
         self.assertEqual(bad, [])
         # Homonyms that cannot be told apart keep the source name only.
-        self.assertEqual(self.rows(f"SELECT count(*) FROM v2_attempts_view WHERE {scope} AND taker_person_id IS NULL"), [(6,)])
+        self.assertEqual(self.rows(f"SELECT count(*) FROM v2_attempts_view WHERE {scope} AND taker_person_id IS NULL"), [(1,)])
         # A row whose full name comes from the goals CSV cites that CSV.
         missing = self.rows(f"""
-            SELECT e.legacy_event_key FROM v2_executions e WHERE e.taker_identity_basis = 'goals_csv_fullname'
+            SELECT e.legacy_event_key FROM v2_executions e
+            WHERE e.taker_identity_basis IN ('goals_csv_fullname','goals_csv_club_season')
               AND NOT EXISTS (SELECT 1 FROM v2_field_observations o WHERE o.execution_id = e.execution_id
-                              AND o.field_name = 'taker' AND o.method = 'goals_csv_fullname')""")
+                              AND o.field_name = 'taker' AND o.method = e.taker_identity_basis)""")
         self.assertEqual(missing, [])
         # Same club, same canonical team as the 2017/18 Wyscout pilot.
         self.assertEqual(self.rows("SELECT count(*) FROM v2_teams WHERE canonical_name='Bayern München'"), [(1,)])
@@ -477,6 +484,10 @@ class SchochLeaguesTests(unittest.TestCase):
         # Thomas Henry (Verona 2023/24) is not Thierry Henry (Arsenal), despite the same short name.
         self.assertEqual(people("Serie A", "Henry T."), {"sc:it:henry-t"})
         self.assertEqual(people("Premier League", "Henry T."), {"sc:thierry-henry"})
+        # Same surname and initial, another first name: James is not Jay Rodriguez, Tobias is not Timo Werner.
+        self.assertEqual(people("Ligue 1", "Rodriguez J."), {"sc:james-rodriguez"})
+        self.assertEqual(self.rows("SELECT taker_person_id FROM v2_attempts_view WHERE event_key='de:2014/15:95:3'"),
+                         [("sc:tobias-werner",)])
         # Cristiano Ronaldo keeps one record across LaLiga, Premier League and Serie A.
         comps = {r[0] for r in self.rows("SELECT DISTINCT competition FROM v2_attempts_view WHERE taker_person_id='OP00175'")}
         self.assertEqual(comps, {"LaLiga", "Premier League", "Serie A"})
@@ -517,6 +528,44 @@ class SchochLeaguesTests(unittest.TestCase):
             "SELECT DISTINCT season FROM v2_attempts_view WHERE taker_person_id='OP00205'")})
         # Look-alike names stay apart (Jesé / Jay Rodriguez, Moi / Maxi / Mario Gómez).
         self.assertEqual(self.rows("SELECT count(*) FROM v2_people WHERE person_id IN ('wy:player:8958','wy:player:14731')")[0][0], 2)
+
+    def test_L12_league_records_of_one_player_are_joined(self):
+        import csv as _csv
+        with (ROOT / "config/history/league_person_merges.csv").open(encoding="utf-8", newline="") as f:
+            merges = list(_csv.DictReader(f))
+        people = {p for (p,) in self.rows("SELECT person_id FROM v2_people")}
+        former = dict(self.rows("SELECT external_id, person_id FROM v2_person_external_ids "
+                                "WHERE source_system='open_penalty_former_id'"))
+        for m in merges:
+            with self.subTest(former=m["former_id"]):
+                self.assertTrue(m["former_id"].startswith("sc:"))  # ids older than the league history never retire
+                self.assertNotIn(m["former_id"], people)
+                self.assertEqual(former[m["former_id"]], m["person_id"])
+                self.assertIn(m["person_id"], people)
+                self.assertTrue(m["evidence"])
+        seasons = lambda pid: {s for (s,) in self.rows(
+            "SELECT DISTINCT competition || ' ' || season FROM v2_attempts_view WHERE taker_person_id=?", pid)}
+        self.assertTrue({"Bundesliga 2014/15", "Serie A 2019/20"} <= seasons("wy:player:21384"))  # Immobile
+        self.assertTrue({"LaLiga 2009/10", "Serie A 2006/07"} <= seasons("OP00177"))  # Kaká
+        # Same name, different players: two Nenê, two Ederson, two João Pedro, two Palmer.
+        for pid in ("OP00086", "sc:it:nene", "sc:fr:ederson", "wy:player:71654", "wy:player:116171",
+                    "en:bdf:27706", "en:bdf:24952", "en:bdf:84151"):
+            self.assertIn(pid, people)
+
+    def test_L13_sources_are_cited_with_what_they_say(self):
+        # A documented outcome never appears as if the match file had said it.
+        self.assertEqual(self.rows("""SELECT count(*) FROM v2_field_observations
+            WHERE method='documented_outcome' AND source_id != 'config/history/outcome_decisions.csv'"""), [(0,)])
+        # Two 2011/12 penalties logged as scored that the final score rules out.
+        for key in ("fr:2011/12:319:9", "fr:2011/12:287:14"):
+            with self.subTest(key=key):
+                self.assertEqual(self.rows("SELECT outcome, outcome_method FROM v2_attempts_view WHERE event_key=?", key),
+                                 [("not_scored_inferred", "score_balance")])
+                self.assertEqual(self.rows("""SELECT o.normalized_value, o.method FROM v2_field_observations o
+                    JOIN v2_executions e USING(execution_id)
+                    WHERE e.legacy_event_key=? AND o.field_name='outcome' ORDER BY o.observation_id""", key),
+                    [("goal_inferred", "score_event"), ("not_scored_inferred", "score_balance")])
+        self.assertEqual(self.rows("SELECT count(*) FROM v2_review_items WHERE reason='source_contradiction'"), [(2,)])
 
     def test_L11_person_merges_csv_is_reproducible(self):
         import subprocess, sys
@@ -569,6 +618,25 @@ class UnderrecordedMissesTests(unittest.TestCase):
             out = Path(tmp) / "public"
             m = export_bundle(REAL_DB, out, mode="public-release", root=ROOT)
             cov = json.loads((out / "coverage.json").read_text(encoding="utf-8"))
+            people = {p["person_id"]: p["name"] for p in json.loads((out / "people_index.json").read_text(encoding="utf-8"))}
+            rows = [r for e in m["editions"].values() for r in json.loads((out / e["path"]).read_text(encoding="utf-8"))]
+        # Every column and value is described in the dictionary.
+        for name, _, _, nulls, values in COLUMNS:
+            seen = {None if r[name] in (None, "") else str(r[name]) for r in rows}
+            with self.subTest(column=name):
+                self.assertFalse(nulls == ALWAYS and None in seen)
+                self.assertFalse(values and seen - {None} - values.keys())
+        flags = {(a["competition"], a["season"]): a["misses_underrecorded"] for a in m["historical_aggregates"]}
+        self.assertTrue(all(r["misses_underrecorded"] == flags[r["competition"], r["season"]] for r in rows))
+        # One name per person and per club, in every row and in the index.
+        for role in ("taker", "keeper"):
+            wrong = {(r[f"{role}_person_id"], r[role]) for r in rows
+                     if r[f"{role}_person_id"] and r[role] != people[r[f"{role}_person_id"]]}
+            self.assertEqual(wrong, set(), role)
+        clubs = {t for r in rows if r["competition"] == "LaLiga" for t in (r["home"], r["away"], r["team"], r["defending_team"])}
+        spain = set(json.loads((ROOT / "config/history/spain.json").read_text(encoding="utf-8"))["teams"].values())
+        self.assertEqual(clubs - spain, set())
+        self.assertTrue(all({r["team"], r["defending_team"]} == {r["home"], r["away"]} for r in rows))
         flagged = {}
         for a in m["historical_aggregates"]:
             if a["misses_underrecorded"]:

@@ -29,7 +29,9 @@ jobs:
           node-version: "22"
 
       - name: Check static frontend JS syntax
-        run: node --check web/app.js
+        run: |
+          for module in web/*.js; do node --input-type=module --check < "$module"; done
+          node --check scripts/check_navigation.mjs
 
       - name: Check rights and run offline unit tests
         run: |
@@ -41,10 +43,13 @@ jobs:
           python3 scripts/import_wiki_shootout_lists.py --fetch --check
           python3 -m pipeline build --offline
           python3 scripts/build_schoch_leagues.py --fetch --check
-          python3 scripts/build_league_people.py --check
-          python3 scripts/build_person_merges.py --check
-          python3 -m pipeline validate
-          python3 -m pipeline.export_static --mode demo-local
+          # Independent of each other: they only read the inputs. Any failure fails the step.
+          pids=()
+          python3 scripts/build_league_people.py --check & pids+=($!)
+          python3 scripts/build_person_merges.py --check & pids+=($!)
+          python3 -m pipeline validate & pids+=($!)
+          python3 -m pipeline.export_static --mode demo-local & pids+=($!)
+          for pid in "${pids[@]}"; do wait "$pid"; done
       - name: Require all integration tests and exercise revocation
         run: |
           python3 scripts/check_tests.py

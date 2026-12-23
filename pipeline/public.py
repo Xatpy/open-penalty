@@ -1,17 +1,31 @@
 """Public data contract. Never copy a mixed historical row to the public site."""
 from .rights import EVENTS, LEAGUE, SPORT, allowed
 
+SCHOCH_ID = "schoch_football_data_6ba5e7e"
+
 # Conservative union for computed fields. All declared dependencies must pass.
 FIELDS = {
     "e.zip": "event_key period clock base_minute added_minute ordinal context execution_type is_valid exclusion_reason keeper_direction",
-    "matches.zip": "competition season local_date home away home_goals away_goals",
-    "e.zip matches.zip": "team defending_team",
+    "matches.zip": "competition season local_date home_goals away_goals",
+    "matches.zip config/history/spain.json": "home away",
+    "e.zip matches.zip config/history/spain.json": "team defending_team",
     "e.zip tags2name.csv": "provider_side height target",
     "e.zip config/pilot_adjudications": "foot",
     "e.zip config/identity_links": "execution_id",
-    " ".join(LEAGUE): "taker_person_id taker keeper_person_id keeper keeper_role keeper_method keeper_status outcome outcome_method",
+    "matches.zip config/identity_links": "fixture_id",
+    " ".join(LEAGUE): "taker_person_id taker keeper_person_id keeper keeper_role keeper_method keeper_status outcome outcome_method taker_identity_basis misses_underrecorded",
 }
 FIELD_SOURCES = {field: deps.split() for deps, fields in FIELDS.items() for field in fields.split()}
+
+
+# Where the name of a record comes from, by the first letters of its id.
+RECORD_NAME_SOURCES = {"OP": "config/history/takers.csv", "wy": "config/history/person_names.csv",
+                       "en": "config/history/england_people.csv", "sc": "config/history/league_takers.csv"}
+
+
+def history_sources(mapping):
+    """Artifacts of the Schoch base, which the record names lean on."""
+    return [art for art, entry in mapping.items() if entry["id"] == SCHOCH_ID]
 
 
 def public_attempts(db, observations, mapping, columns):
@@ -20,13 +34,16 @@ def public_attempts(db, observations, mapping, columns):
     if not all(allowed(mapping, deps) for deps in FIELD_SOURCES.values()):
         return []
     rows = []
-    # Names are shortName only. Match labels and clocks come from the pilot,
-    # never from historical aliases, incident timestamps or editorial notes.
+    # Clocks come from the pilot, never from incident timestamps or editorial notes. Clubs carry the
+    # archive's own name, the same in every season. People carry the name of their record when the
+    # sources behind it may be published, and the Wyscout short name otherwise.
+    record_names = allowed(mapping, [*RECORD_NAME_SOURCES.values(), *history_sources(mapping)])
     query = """
-        SELECT p.id, p.competition, p.season, p.local_date, p.home, p.away, p.team,
+        SELECT p.id, p.competition, p.season, p.local_date, v.home, v.away, v.team, v.defending_team,
                p.period, p.minute, p.taker, p.keeper, p.keeper_method, p.foot,
                p.provider_side, p.height, p.target, p.outcome, m.home_goals, m.away_goals,
-               v.execution_id, v.event_key, v.taker_person_id, v.keeper_person_id,
+               v.execution_id, v.fixture_id, v.event_key, v.taker_person_id, v.keeper_person_id,
+               t.display_name AS taker_record, k.display_name AS keeper_record,
                a.attempt_id AS correction
         FROM penalties p JOIN matches m ON m.id=p.match_id
         JOIN v2_attempts_view v ON v.event_key='wy:' || p.id
@@ -46,16 +63,22 @@ def public_attempts(db, observations, mapping, columns):
         added = minute - base
         method = row["keeper_method"]
         row.pop("id")
+        named_by = set()
+        for role in ("taker", "keeper"):
+            name = row.pop(f"{role}_record")
+            if record_names and name != row[role]:
+                row[role] = name
+                named_by.add(RECORD_NAME_SOURCES[row[f"{role}_person_id"].split(":")[0][:2]])
         corrected = row.pop("correction")
         row.update(
             context="open_play", base_minute=base, added_minute=added, ordinal=1,
             clock=f"{base}+{added}'" if added else f"{base}'",
-            defending_team=row["home"] if row["team"] == row["away"] else row["away"],
             keeper_direction=None, execution_type="direct_shot", is_valid=1, exclusion_reason=None,
             keeper_role="emergency_gk" if method == "emergency+event" else "gk",
             keeper_status={"emergency+event": "emergency_event", "lineup+event": "corroborated_event",
                            "lineup": "inferred_intervals"}[method],
-            outcome_method="paired",
+            outcome_method="paired", taker_identity_basis="wyscout",
+            misses_underrecorded=0,  # export_bundle sets it once every season is counted
         )
         if row.keys() != FIELD_SOURCES.keys():
             raise ValueError("Proyección pública incompleta")
@@ -66,7 +89,7 @@ def public_attempts(db, observations, mapping, columns):
             for field, source, how in [
                 ("taker", "e.zip", "wyscout"), ("keeper", "matches.zip", method),
                 ("outcome", "e.zip", "paired"), ("ball_zone", "tags2name.csv", "provider_tag"),
-                ("names", SPORT, "shortName"),
+                ("names", SPORT, "shortName"), *(("names", source, "record_name") for source in sorted(named_by)),
             ]
         ]
         if corrected:
@@ -74,9 +97,6 @@ def public_attempts(db, observations, mapping, columns):
                                         method="manual", perspective=None, url=None))
         rows.append(row)
     return rows
-
-
-SCHOCH_ID = "schoch_football_data_6ba5e7e"
 
 
 def public_history_attempts(all_rows, observations, mapping, columns):
@@ -98,6 +118,7 @@ def public_history_attempts(all_rows, observations, mapping, columns):
             continue
         if not allowed(mapping, deps):
             continue
+        r = {**r, "taker_identity_basis": r["identity_basis"], "misses_underrecorded": 0}
         row = {c: r[c] for c in columns}
         row["evidence"] = [
             dict(field=o["field_name"], source_id=o["source_id"], method=o["method"],

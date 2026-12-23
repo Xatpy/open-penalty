@@ -48,9 +48,30 @@ El recuento records incluye las ocasiones de resultado pendiente y el pase de Me
 5. Conservar las [atribuciones de los datos](data/reports/README.md) y los enlaces de las decisiones. Para reconstruir y auditar en local, con la caché ya descargada:
 
 ```sh
-python3 -m pipeline --offline
+python3 -m pipeline build --offline --replace
 python3 -m unittest -v
 for report in laliga laliga_review laliga_takers laliga_aliases identity_review identity_decisions all_records; do
   python3 -m pipeline.report "$report" --csv > "data/reports/$report.csv"
 done
 ```
+
+## Las otras ligas
+
+Las tablas anteriores describen LaLiga en la base v1. Los 7.067 tiros de Premier 2002/03–2016/17, Bundesliga, Serie A y Ligue 1 no traen identificador de jugador, solo un nombre abreviado («Immobile C.»). [El generador](scripts/build_league_people.py) deduce la ficha y escribe tres ficheros. Con `--check` comprueba que se reproducen, también en la CI.
+
+| Fichero | Contenido |
+|---|---|
+| [league_takers.csv](config/history/league_takers.csv) | Ficha de cada tiro y en qué se basa |
+| [league_person_merges.csv](config/history/league_person_merges.csv) | 69 fichas duplicadas que se unen a otra: 44 por mismo nombre completo y 25 confirmadas a mano, con su evidencia |
+| [person_names.csv](config/history/person_names.csv) | 222 fichas que pasan de inicial o apellido a nombre completo |
+
+| taker_identity_basis | Tiros | Evidencia |
+|---|---:|---|
+| goals_csv_fullname | 5.248 | El CSV de goles de Schoch da el nombre completo en la fila de ese mismo gol. |
+| goals_csv_club_season | 267 | Único goleador de ese club y temporada con ese apellido e inicial. |
+| schoch_name_league | 1.348 | Mismo nombre abreviado que otro tiro ya identificado en la misma liga. |
+| schoch_fullname | 102 | La incidencia ya trae el nombre completo. |
+| schoch_name_only | 101 | Solo hay nombre abreviado. |
+| ambiguous_name | 1 | «Mancosu M.» en Serie A 2023/24: puede ser Matteo o Marco. Sin ficha. |
+
+Además, [person_merges.csv](config/history/person_merges.csv) une 16 fichas de LaLiga con las de Wyscout ([generador](scripts/build_person_merges.py)). Un ID retirado nunca se reutiliza: queda en `former_ids` de `people_index.json` y la web redirige a la ficha actual.

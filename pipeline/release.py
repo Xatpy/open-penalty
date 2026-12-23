@@ -12,29 +12,31 @@ from .export_static import EXPORT_VERSION, export_bundle
 from .rights import CURATED, CURATED_HISTORY, EVENTS, LEAGUE, load_registry, require_release_policy
 from .preflight import prepare_all
 from .public import FIELD_SOURCES, SCHOCH_ID
-
-LEAGUE_ROWS = 10600
 from .sources import digest
 from .tournaments_shootouts import ALL_SHOOTOUT_CSV_COLS, export_all_shootouts
 from .tournament_penalties import CSV_COLS as TOURNAMENT_PENALTY_COLS, export_tournament_penalties
 from .wc2018_shootouts import export_wc2018_shootouts
 
+LEAGUE_ROWS = 10600
+WEB_MODULES = ("app.js", "core.js", "components.js", "views-league.js", "views-stats.js", "views-tournaments.js")
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "data/open-penalty.sqlite"
 DEFAULT_RAW = ROOT / "data/raw"
 
 
 def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: dict, all_so_summary: dict, tp_summary: dict) -> None:
+    flagged = sum(a["misses_underrecorded"] for a in data_manifest["historical_aggregates"])
     readme_es = f"""# Open Penalty · Distribución pública ({EXPORT_VERSION})
 
 - **Presupuesto y acceso:** 0 € · Consulta y descarga abiertas sin registro ni claves de API.
 - **Alcance de esta versión pública:**
-  - **Penaltis de liga:** {data_manifest['records_exported']} lanzamientos de las cinco grandes ligas: LaLiga 2000/01–2024/25, Premier League 2002/03–2024/25, Bundesliga y Serie A 2003/04–2024/25 y Ligue 1 2004/05–2024/25. Las cinco ligas de 2017/18 proceden de Wyscout Open Data (CC BY 4.0). El resto se basa en football-data de David Schoch (ODC-By 1.0). En LaLiga y Premier 2018/19–2024/25 Open Penalty añade porteros y desenlaces documentados, cada uno con su enlace de referencia; en las demás temporadas no hay portero y el lanzador se une a su ficha por nombre: el nombre completo de la lista de goleadores de la misma fuente y el nombre abreviado dentro de cada liga (6 tiros de homónimos sin distinguir quedan sin ficha). Se excluyen las temporadas en que la fuente no registra incidencias y los partidos de promoción.
+  - **Penaltis de liga:** {data_manifest['records_exported']} lanzamientos de las cinco grandes ligas: LaLiga 2000/01–2024/25, Premier League 2002/03–2024/25, Bundesliga y Serie A 2003/04–2024/25 y Ligue 1 2004/05–2024/25. Las cinco ligas de 2017/18 proceden de Wyscout Open Data (CC BY 4.0). El resto se basa en football-data de David Schoch (ODC-By 1.0). En LaLiga y Premier 2018/19–2024/25 Open Penalty añade porteros y desenlaces documentados, cada uno con su enlace de referencia; en las demás temporadas no hay portero y el lanzador se une a su ficha por nombre: el nombre completo de la lista de goleadores de la misma fuente y el nombre abreviado dentro de cada liga (un tiro de homónimos sin distinguir queda sin ficha; la columna `taker_identity_basis` dice cómo se atribuyó cada uno). Se excluyen las temporadas en que la fuente no registra incidencias y los partidos de promoción.
   - **Tandas de penaltis de grandes torneos internacionales (1976–2026):** {all_so_summary['total_kicks']} lanzamientos ({all_so_summary['total_goals']} goles) en {all_so_summary['shootouts_count']} tandas verificadas turno a turno: Mundiales masculinos 1982–2026 y femeninos 1995–2023, Eurocopas 1976–2024 y Copas América 1993–2024. Las tandas anteriores a 2016 y las de la Copa América y el Mundial 2026 se documentan con listas de Wikipedia (CC BY-SA 4.0, revisión fijada); en ellas un fallo figura como `not_scored` porque la fuente no distingue parada, palo o fuera.
   - **Penaltis en juego de torneos internacionales:** {tp_summary['total_kicks']} lanzamientos ({tp_summary['total_goals']} goles) en {', '.join(tp_summary['competitions'])}, en colección separada de las tandas.
   - **Agregados históricos numéricos permitidos:** conversión por liga y temporada en las cinco ligas y comparativa LaLiga vs Premier League 2017/18–2024/25.
   - **Registros excluidos por derechos:** {data_manifest['records_excluded_by_rights']}. Los resultados marcados como inferidos (`goal_inferred`, `not_scored_inferred`) se deducen del marcador y no de una observación directa del tiro.
 - **Limitaciones conocidas:**
+  - En {flagged} temporadas antiguas la fuente apenas anota los penaltis fallados. Sus tiros se publican con `misses_underrecorded = 1`, pero no deben usarse para medir la conversión.
   - 0 observaciones de movimiento del portero (`keeper_direction`) en esta versión; la zona reportada del balón nunca sustituye a la estirada.
   - Perspectiva geométrica de las etiquetas de zona del proveedor pendiente de validación visual asimétrica.
   - No es una plataforma en tiempo real ni actualizada jornada a jornada.
@@ -46,17 +48,25 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
 
 - **Budget & access:** 0 EUR · Free consultation and download without registration or API keys.
 - **Scope of this public release:**
-  - **League penalties:** {data_manifest['records_exported']} attempts across the big five leagues: LaLiga 2000/01–2024/25, Premier League 2002/03–2024/25, Bundesliga and Serie A 2003/04–2024/25 and Ligue 1 2004/05–2024/25. The five 2017/18 leagues come from Wyscout Open Data (CC BY 4.0); the rest builds on David Schoch's football-data (ODC-By 1.0). For LaLiga and Premier League 2018/19–2024/25 Open Penalty adds documented goalkeepers and outcomes with reference links; elsewhere no goalkeeper is given and takers are linked to a person record by name: the full name in the same source's scorer list and the short name within each league (6 attempts by indistinguishable namesakes stay unlinked). Seasons without incident data and relegation play-offs are excluded.
+  - **League penalties:** {data_manifest['records_exported']} attempts across the big five leagues: LaLiga 2000/01–2024/25, Premier League 2002/03–2024/25, Bundesliga and Serie A 2003/04–2024/25 and Ligue 1 2004/05–2024/25. The five 2017/18 leagues come from Wyscout Open Data (CC BY 4.0); the rest builds on David Schoch's football-data (ODC-By 1.0). For LaLiga and Premier League 2018/19–2024/25 Open Penalty adds documented goalkeepers and outcomes with reference links; elsewhere no goalkeeper is given and takers are linked to a person record by name: the full name in the same source's scorer list and the short name within each league (one attempt by indistinguishable namesakes stays unlinked; column `taker_identity_basis` says how each one was linked). Seasons without incident data and relegation play-offs are excluded.
   - **International Tournament Penalty Shootouts (1976–2026):** {all_so_summary['total_kicks']} kicks ({all_so_summary['total_goals']} goals) across {all_so_summary['shootouts_count']} shootouts checked by the local rules engine: men's World Cups 1982–2026, women's World Cups 1995–2023, Euros 1976–2024 and Copa América 1993–2024. Shootouts before 2016, Copa América and World Cup 2026 are documented from Wikipedia lists (CC BY-SA 4.0, pinned revision); misses there are `not_scored` because the source does not tell saves from misses.
   - **International Tournament In-Match Penalties:** {tp_summary['total_kicks']} kicks ({tp_summary['total_goals']} goals) in {', '.join(tp_summary['competitions'])}, kept separate from shootouts.
   - **Records excluded by rights:** {data_manifest['records_excluded_by_rights']}. Outcomes flagged as inferred (`goal_inferred`, `not_scored_inferred`) are deduced from the score, not observed directly.
-- **Known limitations:** 0 goalkeeper dive-direction observations (`keeper_direction`); provider shot zones remain labeled as provider zones pending independent visual orientation validation.
+- **Known limitations:** in {flagged} older seasons the source barely logs missed penalties (rows flagged `misses_underrecorded = 1`; do not use them for conversion rates); 0 goalkeeper dive-direction observations (`keeper_direction`); provider shot zones remain labeled as provider zones pending independent visual orientation validation.
 - **Run locally:** unzip and run `python3 -m http.server 8080`, then open `http://localhost:8080/`.
 - **Credits & licenses:** see `data/CREDITS_AND_LICENSES.md` and `data/data_dictionary.csv`.
 """
     changes_md = f"""# Historial de cambios · Open Penalty
 
 ## {EXPORT_VERSION}
+- `attempts.csv` añade tres columnas al final: `fixture_id`, `taker_identity_basis` y `misses_underrecorded`. Las anteriores conservan nombre y posición.
+- `data_dictionary.csv` describe todas las columnas y todos los valores posibles (columna nueva `values`).
+- Un solo nombre por persona y por club en todas las temporadas; 222 fichas pasan de inicial o apellido a nombre completo.
+- 69 fichas duplicadas unidas. Sus ID anteriores siguen funcionando (`former_ids` en `people_index.json`).
+- El ranking de porteros divide solo entre tiros con desenlace detallado (gol, parada, palo o fuera). Los fallos sin desglose se muestran aparte.
+- Corregidos: James Rodríguez y Tobias Werner tenían penaltis en la ficha de Jay Rodriguez y de Timo Werner; dos penaltis de Ligue 1 2011/12 figuraban como gol contra el marcador final; 191 resultados documentados citaban como fuente el fichero de incidencias.
+
+## 2026.12.16-v2
 - Distribución pública autocontenida y verificada con puerta de calidad P0.
 - Proyección pública filtrada estrictamente por `config/rights/sources_rights.json`: {data_manifest['records_exported']} lanzamientos de liga (CC BY 4.0 y ODC-By 1.0) + {all_so_summary['total_kicks']} tiros en {all_so_summary['shootouts_count']} tandas internacionales (Mundiales masculinos y femeninos, Eurocopas y Copas América, 1976–2026) + {tp_summary['total_kicks']} penaltis en juego de la Euro 2016 y el Mundial 2018.
 - Aplicación web estática accesible con buscador, explorador, rankings y comparativa LaLiga vs Premier, portería interactiva, fichas, cara a cara, tandas paso a paso, propuestas vía GitHub Issues y descargas CSV seguras contra inyección de fórmulas.
@@ -101,7 +111,8 @@ def _build_candidate(
     )
     (out_site_dir / "index.html").write_text(html_pub, encoding="utf-8")
     shutil.copy2(root / "web/styles.css", out_site_dir / "styles.css")
-    shutil.copy2(root / "web/app.js", out_site_dir / "app.js")
+    for name in WEB_MODULES:
+        shutil.copy2(root / "web" / name, out_site_dir / name)
 
     # 4. Write transparency docs (README.es.md, README.en.md, CHANGES.md)
     _write_transparency_docs(out_site_dir, data_manifest, wc_summary, all_so_summary, tp_summary)
@@ -162,15 +173,7 @@ def _build_candidate(
 def run_p0_gate(site_dir: Path, sentinel: str | None = None, min_league_records: int = LEAGUE_ROWS, registry_path: Path | None = None) -> dict:
     """Execute P0 publication acceptance gate (OP-05.04 / P06)."""
     checks = []
-    required_files = [
-        "index.html", "styles.css", "app.js", "README.es.md", "README.en.md", "CHANGES.md",
-        "release_checksums.json", "data/manifest.json", "data/attempts.csv",
-        "data/coverage.json", "data/people_index.json",
-        "data/shootouts_all.csv", "data/shootouts_all.json",
-        "data/shootouts_wc2018.csv", "data/shootouts_wc2018.json",
-        "data/tournament_penalties.csv", "data/tournament_penalties.json",
-        "data/coverage.csv", "data/data_dictionary.csv", "data/CREDITS_AND_LICENSES.md",
-    ]
+    required_files = sorted(SITE_FILES | {"release_checksums.json"} | {f"data/{name}" for name in DATA_FILES})
     missing = [f for f in required_files if not (site_dir / f).exists()]
     checks.append({"check": "required_files", "ok": not missing, "detail": missing})
 
@@ -203,7 +206,8 @@ def run_p0_gate(site_dir: Path, sentinel: str | None = None, min_league_records:
     checks.append({"check": "all_sha256_valid", "ok": valid})
     if not valid:
         return {"passed": False, "checks": checks}
-    checks.append({"check": "release_contract", "ok": check_collections(site_dir, data_manifest, rel_meta)})
+    problems = check_collections(site_dir, data_manifest, rel_meta, reg_path)
+    checks.append({"check": "release_contract", "ok": not problems, "detail": problems})
     # Web shell points to "./data", never "./data/demo"
     index_txt = (site_dir / "index.html").read_text(encoding="utf-8")
     checks.append({"check": "no_demo_data_pointer", "ok": 'OPEN_PENALTY_DATA_ROOT = "./data"' in index_txt})
@@ -219,90 +223,120 @@ def run_p0_gate(site_dir: Path, sentinel: str | None = None, min_league_records:
     return {"passed": all(c["ok"] for c in checks), "checks": checks}
 
 
-def check_collections(site_dir, manifest, meta):
+LEAGUE_COUNTS = {"LaLiga": 2392, "Premier League": 1936, "Serie A": 2539, "Ligue 1": 2086, "Bundesliga": 1647}
+WYSCOUT_ROWS = 541
+SITE_FILES = {"index.html", "styles.css", *WEB_MODULES, "README.es.md", "README.en.md", "CHANGES.md"}
+DATA_FILES = {"manifest.json", "people_index.json", "coverage.csv", "coverage.json", "attempts.csv",
+              "CREDITS_AND_LICENSES.md", "data_dictionary.csv",
+              "shootouts_wc2018.json", "shootouts_all.json", "shootouts_wc2018.csv", "shootouts_all.csv",
+              "tournament_penalties.json", "tournament_penalties.csv"}
+
+
+def check_collections(site_dir, manifest, meta, registry_path=None) -> list[str]:
+    """What is wrong with the release contract, in plain words. An empty list means it holds."""
     data = site_dir / "data"
+    problems = []
+
+    def expect(what, got, want):
+        if got != want:
+            problems.append(f"{what}: {got}, se esperaba {want}")
+
+    def reject(what, bad):
+        bad = sorted(map(str, bad))
+        if bad:
+            problems.append(f"{what}: {len(bad)}, p. ej. {', '.join(bad[:3])}")
+
     def records(name):
         with (data / name).open(encoding="utf-8", newline="") as stream:
             return list(csv.DictReader(stream))
 
+    # League rows
     attempts = records("attempts.csv")
-    expected = {"LaLiga": 2392, "Premier League": 1936, "Serie A": 2539, "Ligue 1": 2086, "Bundesliga": 1647}
-    if (len(attempts) != LEAGUE_ROWS or manifest["records_exported"] != LEAGUE_ROWS
-            or meta["league_records"] != LEAGUE_ROWS or manifest["records_excluded_by_rights"] != 0
-            or Counter(r["competition"] for r in attempts) != expected
-            or sum(r["outcome"] == "goal" for r in attempts) != 395
-            or sum(bool(r["keeper"]) for r in attempts) != 2159
-            or len({r["event_key"] for r in attempts}) != LEAGUE_ROWS
-            or any(r["event_key"].startswith("wy:") != (r["season"] == "2017/18" and not r["event_key"].startswith(("es:", "en:")))
-                   for r in attempts)
-            or sum(r["event_key"].startswith("wy:") for r in attempts) != 541):
-        return False
-    schoch = set(next(s for s in load_registry(ROOT / "config/rights/sources_rights.json")["sources"]
-                      if s["id"] == SCHOCH_ID)["artefactos"])
+    keys = {r["event_key"] for r in attempts}
+    expect("filas en attempts.csv", len(attempts), LEAGUE_ROWS)
+    expect("claves distintas en attempts.csv", len(keys), LEAGUE_ROWS)
+    expect("records_exported", manifest["records_exported"], LEAGUE_ROWS)
+    expect("league_records", meta["league_records"], LEAGUE_ROWS)
+    expect("filas excluidas por derechos", manifest["records_excluded_by_rights"], 0)
+    expect("filas por liga", dict(sorted(Counter(r["competition"] for r in attempts).items())), dict(sorted(LEAGUE_COUNTS.items())))
+    expect("goles observados", sum(r["outcome"] == "goal" for r in attempts), 395)
+    expect("filas con portero", sum(bool(r["keeper"]) for r in attempts), 2159)
+    expect("filas de Wyscout", sum(k.startswith("wy:") for k in keys), WYSCOUT_ROWS)
+    reject("filas de 2017/18 que no son de Wyscout, o al revés",
+           [r["event_key"] for r in attempts if r["event_key"].startswith("wy:") != (r["season"] == "2017/18")])
     comparison = {(a["competition"], a["season"]) for a in manifest["historical_aggregates"]}
-    if any((comp, f"{year}/{(year+1)%100:02d}") not in comparison
-           for comp in ("LaLiga", "Premier League") for year in range(2017, 2025)):
-        return False
-    expected_files = {"index.html", "styles.css", "app.js", "README.es.md", "README.en.md", "CHANGES.md",
-                      "data/manifest.json", "data/people_index.json", "data/coverage.csv", "data/coverage.json",
-                      "data/attempts.csv", "data/CREDITS_AND_LICENSES.md", "data/data_dictionary.csv",
-                      "data/shootouts_wc2018.json", "data/shootouts_all.json",
-                      "data/shootouts_wc2018.csv", "data/shootouts_all.csv",
-                      "data/tournament_penalties.json", "data/tournament_penalties.csv"}
-    expected_files.update("data/" + entry["path"] for entry in manifest["editions"].values())
-    if (expected_files != meta["files"].keys() or len(manifest["editions"]) != 113
-            or meta["all_shootout_kicks"] != 1054 or meta["all_shootouts_count"] != 108
-            or meta["wc2018_shootout_kicks"] != 39 or meta["mode"] != "public-release"
-            or meta.get("tournament_penalty_kicks") != 41):
-        return False
-    if any(meta["files"].get("data/" + name) != info for name, info in manifest["files"].items()):
-        return False
+    reject("temporadas sin agregado", {(comp, f"{year}/{(year + 1) % 100:02d}")
+                                       for comp in ("LaLiga", "Premier League") for year in range(2017, 2025)} - comparison)
+
+    # Files and headline counts
+    expected_files = SITE_FILES | {f"data/{name}" for name in DATA_FILES} | {
+        "data/" + entry["path"] for entry in manifest["editions"].values()}
+    reject("ficheros que faltan", expected_files - meta["files"].keys())
+    reject("ficheros que sobran", meta["files"].keys() - expected_files)
+    expect("ediciones", len(manifest["editions"]), 113)
+    expect("modo", meta["mode"], "public-release")
+    for name, want in (("all_shootout_kicks", 1054), ("all_shootouts_count", 108), ("wc2018_shootout_kicks", 39),
+                       ("tournament_penalty_kicks", 41)):
+        expect(name, meta.get(name), want)
+    reject("huellas distintas entre el manifiesto y el sitio",
+           [name for name, info in manifest["files"].items() if meta["files"].get("data/" + name) != info])
+
+    # Season files hold the same rows, with evidence
+    registry = load_registry(registry_path or ROOT / "config/rights/sources_rights.json")
+    schoch = set(next(s for s in registry["sources"] if s["id"] == SCHOCH_ID)["artefactos"])
     partitions = []
     for entry in manifest["editions"].values():
-        if "data/" + entry["path"] not in expected_files:
-            return False
         path = data / entry["path"]
-        if digest(path) != entry["sha256"]:
-            return False
-        partitions.extend(json.loads(path.read_text()))
-    if (len(partitions) != LEAGUE_ROWS or any(r.keys() != FIELD_SOURCES.keys() | {"evidence"} for r in partitions)
-            or {r["event_key"] for r in partitions} != {r["event_key"] for r in attempts}
-            or any(not r["event_key"].startswith("wy:") and not {e["source_id"] for e in r["evidence"]} & schoch
-                   for r in partitions)):
-        return False
+        if not path.is_file() or digest(path) != entry["sha256"]:
+            problems.append(f"huella incorrecta o fichero ausente: {entry['path']}")
+            continue
+        partitions.extend(json.loads(path.read_text(encoding="utf-8")))
+    expect("filas en las ediciones", len(partitions), LEAGUE_ROWS)
+    columns = FIELD_SOURCES.keys() | {"evidence"}
+    reject("filas con otras columnas", [r.get("event_key") for r in partitions if r.keys() != columns])
+    reject("claves distintas entre el CSV y las ediciones", {r["event_key"] for r in partitions} ^ keys)
+    reject("filas históricas sin evidencia de Schoch",
+           [r["event_key"] for r in partitions
+            if not r["event_key"].startswith("wy:") and not {e["source_id"] for e in r["evidence"]} & schoch])
+
+    # Shoot-outs
     for name, count, groups, goals in (("shootouts_wc2018", 39, 4, 26), ("shootouts_all", 1054, 108, 770)):
         kicks = records(name + ".csv")
-        obj = json.loads((data / (name + ".json")).read_text())
-        if (len(kicks) != count or len({r["event_key"] for r in kicks}) != count
-                or len(obj["shootouts"]) != groups or sum(r["outcome"] == "goal" for r in kicks) != goals):
-            return False
+        obj = json.loads((data / (name + ".json")).read_text(encoding="utf-8"))
+        expect(f"{name}: tiros", len(kicks), count)
+        expect(f"{name}: claves distintas", len({r["event_key"] for r in kicks}), count)
+        expect(f"{name}: tandas", len(obj["shootouts"]), groups)
+        expect(f"{name}: goles", sum(r["outcome"] == "goal" for r in kicks), goals)
         permitted = set(ALL_SHOOTOUT_CSV_COLS) | {
             "wyscout_event_id", "match_id", "home", "away", "event_sec", "taker_id", "keeper_id",
             "keeper_direction", "source_license",
         }
         indexed = {k["event_key"]: k for k in obj["kicks"]}
-        if (len(indexed) != count or len(obj["kicks"]) != count
-                or any(k.keys() - permitted for k in obj["kicks"])
-                or any(indexed.get(k["event_key"]) != k or k["shootout_id"] != s["shootout_id"]
-                       for s in obj["shootouts"] for k in s["kicks"])):
-            return False
-        flat = [(k["shootout_id"], k["event_key"], int(k["global_turn"])) for k in kicks]
-        nested = [(s["shootout_id"], k["event_key"], i)
-                  for s in obj["shootouts"] for i, k in enumerate(s["kicks"], 1)]
-        if (sorted(flat) != sorted(nested) or any(not sid for sid, _, _ in flat)
-                or len({sid for sid, _, _ in flat}) != groups):
-            return False
+        expect(f"{name}: tiros en JSON", (len(obj["kicks"]), len(indexed)), (count, count))
+        reject(f"{name}: tiros con campos no permitidos", [k["event_key"] for k in obj["kicks"] if k.keys() - permitted])
+        reject(f"{name}: tiros que no coinciden con su tanda",
+               [k["event_key"] for s in obj["shootouts"] for k in s["kicks"]
+                if indexed.get(k["event_key"]) != k or k["shootout_id"] != s["shootout_id"]])
+        flat = {(k["shootout_id"], k["event_key"], int(k["global_turn"])) for k in kicks}
+        nested = {(s["shootout_id"], k["event_key"], i)
+                  for s in obj["shootouts"] for i, k in enumerate(s["kicks"], 1)}
+        reject(f"{name}: orden distinto entre CSV y JSON", flat ^ nested)
+        expect(f"{name}: tandas en CSV", len({sid for sid, _, _ in flat if sid}), groups)
+
+    # In-match tournament penalties
     in_match = records("tournament_penalties.csv")
-    obj = json.loads((data / "tournament_penalties.json").read_text())
+    obj = json.loads((data / "tournament_penalties.json").read_text(encoding="utf-8"))
+    in_match_keys = {r["event_key"] for r in in_match}
     permitted = set(TOURNAMENT_PENALTY_COLS) | {"collection", "event_sec"}
-    if (len(in_match) != 41 or len(obj["kicks"]) != 41 or sum(r["outcome"] == "goal" for r in in_match) != 30
-            or {r["event_key"] for r in in_match} != {k["event_key"] for k in obj["kicks"]}
-            or len({r["event_key"] for r in in_match}) != 41
-            or any(k.keys() - permitted or k["period"] == "P" or k["source_license"] != "CC-BY-4.0"
-                   for k in obj["kicks"])
-            or {r["event_key"] for r in in_match} & {r["event_key"] for r in records("shootouts_all.csv")}):
-        return False
-    return True
+    expect("penaltis de torneos", (len(in_match), len(in_match_keys), len(obj["kicks"])), (41, 41, 41))
+    expect("goles de torneos", sum(r["outcome"] == "goal" for r in in_match), 30)
+    reject("penaltis de torneos distintos entre CSV y JSON", in_match_keys ^ {k["event_key"] for k in obj["kicks"]})
+    reject("penaltis de torneos con campos, periodo o licencia no permitidos",
+           [k["event_key"] for k in obj["kicks"]
+            if k.keys() - permitted or k["period"] == "P" or k["source_license"] != "CC-BY-4.0"])
+    reject("penaltis que están a la vez en torneos y en tandas",
+           in_match_keys & {r["event_key"] for r in records("shootouts_all.csv")})
+    return problems
 
 
 def _promote(candidate, destination, archive=None, zip_path=None):
