@@ -13,7 +13,12 @@ const closed = new Promise((r) => proc.on("exit", r));
 const finish = async (code) => {
   proc.kill();
   await closed;
-  fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  // Chrome's helper processes may still write to the profile after it exits: leftovers are not a failed check.
+  try {
+    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  } catch (err) {
+    console.log(`AVISO perfil temporal sin borrar: ${err.code}`);
+  }
   process.exit(code);
 };
 setTimeout(() => { console.log("ERROR tiempo agotado"); finish(2); }, 60000);
