@@ -1,6 +1,6 @@
 // Pieces of page used by several views: charts, goal map, table of shots, menus.
 import {
-  DATA_ROOT, GITHUB_REPO, state, SIDE_ES, HEIGHT_ES, OUTCOME_LABELS, esc, outcomeBadge, fmtN, fmtPct, fmtCi, fmtDate, dateHtml, clockText, svgEsc,
+  DATA_ROOT, GITHUB_REPO, state, SIDE_ES, HEIGHT_ES, TARGET_ES, OUTCOME_LABELS, esc, outcomeBadge, fmtN, fmtPct, fmtCi, fmtDate, dateHtml, clockText, svgEsc,
   wilson, isDirectValid, displaySide, matchHref,
 } from "./core.js";
 
@@ -151,102 +151,103 @@ export function bindChartTips(root = document) {
   });
 }
 
-export function renderGoalMap(rows, { title = "Zonas de lanzamiento reportadas", cellFilter = null } = {}) {
+// Sides the shots go to, as the current view sees them.
+export function sideCounts(rows) {
+  const n = { left: 0, center: 0, right: 0, total: 0 };
+  for (const r of rows.filter(isDirectValid)) {
+    const s = displaySide(r.provider_side, state.perspective);
+    if (s) { n[s]++; n.total++; }
+  }
+  return n;
+}
+
+export function renderGoalMap(rows, { title = "Dónde van los tiros", cellFilter = null } = {}) {
   const valid = rows.filter(isDirectValid);
-  const withZone = valid.filter((r) => r.provider_side);
-  if (!withZone.length) {
+  const n = sideCounts(rows);
+  const filterable = cellFilter !== null;
+  if (!n.total) {
     // No zone data at all: a short note instead of an empty widget.
-    return `<p class="note stack">Sin datos de zona del balón en esta selección. La zona solo está disponible para la temporada 2017/18 (Wyscout).</p>`;
+    return `<p class="note stack">Ninguna fuente dice a dónde ${valid.length === 1 ? "fue este tiro" : "fueron estos tiros"}. <a href="#datos">Qué temporadas tienen la dirección</a>.</p>`;
   }
   const cells = {};
-  const sideOnly = { left: 0, center: 0, right: 0 };
   let woodwork = 0;
   let offTarget = 0;
-
-  for (const r of withZone) {
+  for (const r of valid) {
+    if (r.target === "post" || r.outcome === "woodwork") { woodwork++; continue; }
+    if (r.target === "out" || r.outcome === "off_target") { offTarget++; continue; }
     const s = displaySide(r.provider_side, state.perspective);
     if (!s) continue;
-    sideOnly[s]++;
-    if (r.target === "post" || r.outcome === "woodwork") {
-      woodwork++;
-      continue;
-    }
-    if (r.target === "out" || r.outcome === "off_target") {
-      offTarget++;
-      continue;
-    }
-    if (r.height && HEIGHT_ES[r.height]) {
-      const key = `${r.height}_${s}`;
-      cells[key] = cells[key] || { total: 0, goals: 0 };
-      cells[key].total++;
-      if (r.outcome === "goal" || r.outcome === "goal_inferred") cells[key].goals++;
-    }
+    const c = (cells[`${r.height || "none"}_${s}`] ||= { total: 0, goals: 0 });
+    c.total++;
+    if (r.outcome === "goal" || r.outcome === "goal_inferred") c.goals++;
   }
 
-  const maxCell = Math.max(1, ...Object.values(cells).map((c) => c.total));
-  const heights = ["high", "center", "low"];
   const sides = ["left", "center", "right"];
-  const perspLabel = state.perspective === "taker" ? "Lanzador mirando a portería" : "Portero (espejo horizontal)";
+  const label = { ...HEIGHT_ES, none: "Altura sin dato" };
+  const used = (h) => sides.some((s) => cells[`${h}_${s}`]);
+  // Only 2017/18 tells mid-height shots; a row nobody could fill would look like a finding.
+  // Shots without a height never enter the 3x3 goal: alone they make three columns, otherwise they go below it.
+  const drawn = !used("high") && !used("center") && !used("low") && used("none")
+    ? ["none"] : ["high", "center", "low"].filter((h) => h !== "center" || used(h));
+  const heights = used("none") && drawn[0] !== "none" ? [...drawn, "none"] : drawn;
+  const at = (h, s) => cells[`${h}_${s}`] || { total: 0, goals: 0 };
+  const maxCell = Math.max(1, ...Object.values(cells).map((c) => c.total));
+  const pct = (k) => Math.round((100 * k) / n.total);
+  const top = Math.max(n.left, n.center, n.right);
+  const oneShot = n.total === 1;
 
-  const gridHtml = heights.map((h) =>
-    sides.map((s) => {
-      const key = `${h}_${s}`;
-      const c = cells[key] || { total: 0, goals: 0 };
-      const alpha = c.total ? (0.12 + 0.45 * (c.total / maxCell)).toFixed(2) : "0";
-      const pct = c.total ? `${Math.round((100 * c.goals) / c.total)} % gol` : "0 tiros";
-      const activeCls = cellFilter === key ? "active-cell" : "";
-      // Only the explorer filters by zone (it passes cellFilter); elsewhere the cell is plain text, not a dead button.
-      const [open, close] = cellFilter === null ? ["div", "div"] : [`button type="button" data-goal-cell="${key}" aria-pressed="${cellFilter === key}"
-                aria-label="${HEIGHT_ES[h]} ${SIDE_ES[s]}: ${c.total} tiros, ${c.goals} goles. Filtrar por esta zona"`, "button"];
-      return `
-        <${open} class="goal-cell ${activeCls}"
-                style="background: color-mix(in srgb, var(--series-1) ${Math.round(alpha * 100)}%, var(--surface));">
-          <span class="cell-label">${HEIGHT_ES[h]} · ${SIDE_ES[s]}</span>
-          <span class="cell-count">${c.total}</span>
-          <span class="cell-sub">${pct}</span>
-        </${close}>`;
-    }).join("")
-  ).join("");
+  const gridHtml = drawn.map((h) => sides.map((s) => {
+    const key = `${h}_${s}`;
+    const c = at(h, s);
+    const alpha = c.total ? 12 + Math.round(45 * (c.total / maxCell)) : 0;
+    const activeCls = cellFilter === key ? "active-cell" : "";
+    // Only the explorer filters by zone (it passes cellFilter); elsewhere the cell is plain text, not a dead button.
+    const [open, close] = !filterable ? ["div", "div"] : [`button type="button" data-goal-cell="${key}" aria-pressed="${cellFilter === key}"
+              aria-label="${label[h]} ${SIDE_ES[s]}: ${c.total} tiros, ${c.goals} goles. Filtrar por esta zona"`, "button"];
+    return `
+      <${open} class="goal-cell ${activeCls}" style="background: color-mix(in srgb, var(--series-1) ${alpha}%, var(--surface));">
+        <span class="cell-label">${h === "none" ? "" : `${label[h]} · `}${SIDE_ES[s]}</span>
+        <span class="cell-count">${fmtN(c.total)}</span>
+        <span class="cell-sub">${c.total ? `${Math.round((100 * c.goals) / c.total)} % gol` : "0 tiros"}</span>
+      </${close}>`;
+  }).join("")).join("");
 
   return `
     <section class="card" aria-label="${esc(title)}">
-      <div class="btn-row" style="justify-content:space-between; margin-bottom:0.5rem;">
-        <div>
-          <h3 style="margin:0;">${esc(title)}</h3>
-          <p class="note" style="margin:0.25rem 0 0;">Con zona: <strong>${fmtN(withZone.length)} de ${fmtN(valid.length)}</strong> tiros · Vista: <strong>${perspLabel}</strong>. Las zonas son las del proveedor y aún no se han validado de forma independiente.</p>
-        </div>
+      <div class="card-head">
+        <h2>${esc(title)}</h2>
         <div class="btn-row">
-          <button type="button" class="btn btn-sm" data-toggle-perspective="taker" ${state.perspective === "taker" ? 'aria-pressed="true"' : ""}>Vista lanzador</button>
-          <button type="button" class="btn btn-sm" data-toggle-perspective="keeper" ${state.perspective === "keeper" ? 'aria-pressed="true"' : ""}>Vista portero</button>
+          <button type="button" class="btn btn-sm" data-toggle-perspective="taker" aria-pressed="${state.perspective === "taker"}">Vista lanzador</button>
+          <button type="button" class="btn btn-sm" data-toggle-perspective="keeper" aria-pressed="${state.perspective === "keeper"}">Vista portero</button>
         </div>
       </div>
-      ${withZone.length > 1 && withZone.length < 10 ? '<p class="alert alert-info">Muestra pequeña. Estos tiros describen el historial disponible y no permiten establecer una preferencia fiable.</p>' : ''}
-      ${withZone.length === 0 ? `<div class="alert alert-info">Sin observaciones de zona en esta selección (0/${valid.length}).</div>` : `
-        <div class="goal-frame-wrap">
-          <div class="goal-out-strip">
-            <span><strong>Fuera:</strong> ${offTarget}</span>
-            <span><strong>Madera (poste/larguero):</strong> ${woodwork}</span>
-            <span><strong>Total por lado:</strong> Izq ${sideOnly.left} · Cen ${sideOnly.center} · Der ${sideOnly.right}</span>
-          </div>
-          <div class="goal-posts">
-            <div class="goal-grid">${gridHtml}</div>
-          </div>
+      <p class="note">${valid.length === 1 ? "" : `Se sabe la dirección de <strong>${fmtN(n.total)} de ${fmtN(valid.length)}</strong> tiros. `}Izquierda y derecha, ${state.perspective === "taker" ? "vistas por el lanzador" : "vistas por el portero"}.</p>
+      <div class="goal-frame-wrap">
+        ${oneShot ? "" : `<div class="goal-sides">
+          ${sides.map((s) => `<p${n[s] === top ? ' class="top"' : ""}><b>${pct(n[s])}&nbsp;%</b> <span>${SIDE_ES[s]}, ${fmtN(n[s])}</span></p>`).join("")}
+        </div>`}
+        <div class="goal-posts">
+          <div class="goal-grid">${gridHtml}</div>
         </div>
-        <details style="margin-top:0.5rem;">
-          <summary class="note">Ver los mismos datos en tabla</summary>
-          <div class="table-wrap" role="region" aria-label="Zonas en tabla" tabindex="0" style="margin-top:0.4rem;">
-            <table>
-              <thead><tr><th scope="col">Altura</th><th scope="col">Izquierda</th><th scope="col">Centro</th><th scope="col">Derecha</th></tr></thead>
-              <tbody>
-                ${heights.map((h) => `<tr><th scope="col">${HEIGHT_ES[h]}</th>${sides.map((s) => {
-                  const c = cells[`${h}_${s}`] || { total: 0, goals: 0 };
-                  return `<td>${c.total} (${c.goals} goles)</td>`;
-                }).join("")}</tr>`).join("")}
-              </tbody>
-            </table>
-          </div>
-        </details>
-      `}
+        ${heights.length > drawn.length ? `<p class="goal-out-strip">${sides.filter((s) => cells[`none_${s}`]).map((s) => {
+          const c = at("none", s);
+          const text = `${SIDE_ES[s]}, sin saber la altura: <strong>${fmtN(c.total)}</strong> (${Math.round((100 * c.goals) / c.total)}&nbsp;% gol)`;
+          return filterable ? `<button type="button" class="btn btn-sm" data-goal-cell="none_${s}" aria-pressed="${cellFilter === `none_${s}`}">${text}</button>` : `<span>${text}</span>`;
+        }).join(" ")}</p>` : ""}
+        ${woodwork || offTarget ? `<p class="goal-out-strip"><span>Al palo: <strong>${fmtN(woodwork)}</strong></span> <span>Fuera: <strong>${fmtN(offTarget)}</strong></span></p>` : ""}
+      </div>
+      ${!oneShot && n.total < 10 ? '<p class="note">Son pocos tiros: describen lo que pasó, no una costumbre.</p>' : ""}
+      ${oneShot ? "" : `<details style="margin-top:0.5rem;">
+        <summary class="note">Ver los mismos datos en tabla</summary>
+        <div class="table-wrap" role="region" aria-label="Zonas en tabla" tabindex="0" style="margin-top:0.4rem;">
+          <table>
+            <thead><tr><th scope="col">Altura</th>${sides.map((s) => `<th scope="col">${SIDE_ES[s]}</th>`).join("")}</tr></thead>
+            <tbody>
+              ${heights.map((h) => `<tr><th scope="row">${label[h]}</th>${sides.map((s) => `<td>${at(h, s).total} (${at(h, s).goals} goles)</td>`).join("")}</tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      </details>`}
     </section>
   `;
 }
@@ -279,7 +280,7 @@ export function renderAttemptsTable(rows, limit = 100, caption = "Lanzamientos")
               <td data-label="Lanzador">${person(r.taker_person_id, r.taker, "taker")}<div class="muted small">${esc(r.team)}</div></td>
               <td data-label="Portero">${r.keeper_person_id ? person(r.keeper_person_id, r.keeper, "keeper") : `<span class="muted">No identificado</span>`}</td>
               <td data-label="Resultado">${outcomeBadge(r.outcome)}</td>
-              <td data-label="Zona">${r.provider_side ? `${SIDE_ES[displaySide(r.provider_side, state.perspective)] || r.provider_side}${r.height ? " · " + (HEIGHT_ES[r.height] || r.height) : ""}` : `<span class="muted">—</span>`}</td>
+              <td data-label="Zona">${r.provider_side ? `${SIDE_ES[displaySide(r.provider_side, state.perspective)] || r.provider_side}${r.height ? " · " + (HEIGHT_ES[r.height] || r.height) : ""}${r.target === "post" || r.target === "out" ? `, ${TARGET_ES[r.target]}` : ""}` : `<span class="muted">—</span>`}</td>
               <td data-label="Ficha"><a href="#intento/${encodeURIComponent(r.event_key)}" aria-label="Ver ficha del penalti de ${esc(r.taker)} (${esc(fmtDate(r.local_date))})">Ver ficha</a></td>
             </tr>
           `).join("")}

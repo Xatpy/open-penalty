@@ -1,5 +1,8 @@
 # Historial de cambios · Open Penalty
 
+## 2026.12.23-v4
+- 6896 de 10600 penaltis de liga dicen a qué lado fue el balón. Se rellenan `provider_side`, `height`, `foot` y `target` fuera de 2017/18, y la evidencia de cada tiro enlaza su fuente. Los nombres y el orden de las columnas no cambian.
+
 ## 2026.12.23-v3
 - 2008 fichas de jugador llevan una foto con licencia libre de Wikimedia Commons, con autor, licencia, año y enlace al original (`data/people_photos.json` y `data/photos/`). El resto muestra una silueta.
 - Diseño nuevo de la web, con la letra Archivo (SIL OFL 1.1, `fonts/OFL.txt`) servida desde el propio sitio. Las direcciones de las páginas no cambian.

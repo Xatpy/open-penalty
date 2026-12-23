@@ -1,4 +1,4 @@
-# Open Penalty · Public Release (2026.12.23-v3)
+# Open Penalty · Public Release (2026.12.23-v4)
 
 - **Budget & access:** 0 EUR · Free consultation and download without registration or API keys.
 - **Scope of this public release:**

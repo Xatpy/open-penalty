@@ -1,4 +1,4 @@
-# Open Penalty · Distribución pública (2026.12.23-v3)
+# Open Penalty · Distribución pública (2026.12.23-v4)
 
 - **Presupuesto y acceso:** 0 € · Consulta y descarga abiertas sin registro ni claves de API.
 - **Alcance de esta versión pública:**

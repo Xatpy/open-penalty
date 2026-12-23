@@ -1,6 +1,6 @@
 # Open Penalty · Créditos y licencias (public-release)
 
-Versión: `2026.12.23-v3` · Presupuesto de adquisición/servicio: `0 €`
+Versión: `2026.12.23-v4` · Presupuesto de adquisición/servicio: `0 €`
 
 > **Proyección pública autorizada:** Incluye únicamente registros y evidencias cuyos artefactos cuentan con permiso explícito de publicación y reexportación en `config/rights/sources_rights.json`. Se han excluido automáticamente los registros dependientes de fuentes restringidas o pendientes.
 
@@ -15,4 +15,8 @@ Versión: `2026.12.23-v3` · Presupuesto de adquisición/servicio: `0 €`
 - **Open Penalty (elaboración propia con enlaces a referencias públicas)** (`curated_shootout_facts`, versión `2026-12-15`): Open Penalty. Referencias de Wikipedia por partido en reference_url. Textos de terceros excluidos. · URL: https://en.wikipedia.org/wiki/UEFA_Euro_2020_knockout_stage
 - **Open Penalty (elaboración propia a partir de listas documentales de Wikipedia)** (`curated_historical_shootout_lists`, versión `2026-12-18`): Open Penalty. Referencia: colaboradores de Wikipedia, listas de tandas de penaltis (CC BY-SA 4.0), revisión fijada en reference_url. · URL: https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_penalty_shoot-outs
 - **Autores de Wikimedia Commons (cada foto acredita al suyo)** (`wikimedia_commons_player_photos`, versión `2026-12-23`): Autor, licencia y enlace al original junto a cada foto y en data/people_photos.json · URL: https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia
+- **Joseph Mohr (European Club Football Dataset, recopilado de ESPN)** (`espn_commentary_european_clubs`, versión `29`): Joseph Mohr (European Club Football Dataset, recopilado de ESPN), Kaggle josephvm/european-club-football-dataset, versión 29 · URL: https://www.kaggle.com/datasets/josephvm/european-club-football-dataset
+- **excel4soccer (ESPN Soccer Data, recopilado de la API de ESPN)** (`espn_commentary_2024`, versión `730`): excel4soccer (ESPN Soccer Data, recopilado de la API de ESPN), Kaggle excel4soccer/espn-soccer-data, versión 730 · URL: https://www.kaggle.com/datasets/excel4soccer/espn-soccer-data
+- **Alin Secareanu (Football Events, recopilado de BBC, ESPN y Onefootball)** (`football_events_commentary`, versión `1`): Alin Secareanu (Football Events, recopilado de BBC, ESPN y Onefootball), Kaggle secareanualin/football-events, versión 1 · URL: https://www.kaggle.com/datasets/secareanualin/football-events
+- **Shubham Maurya (English Premier League Penalty Dataset, 2016/17)** (`premier_2016_manual`, versión `1`): Shubham Maurya (English Premier League Penalty Dataset, 2016/17), Kaggle mauryashubham/english-premier-league-penalty-dataset-201617, versión 1 · URL: https://www.kaggle.com/datasets/mauryashubham/english-premier-league-penalty-dataset-201617
 Cambios sobre [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): selección, normalización, cruces, correcciones e inferencias. Las demás fuentes conservan sus condiciones.

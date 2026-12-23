@@ -23,10 +23,10 @@ keeper,string,"Nombre del portero, el mismo que en su ficha.",vacío si desconoc
 keeper_role,enum,Papel de quien estaba bajo palos.,no nulo,gk: portero | emergency_gk: jugador de campo en portería | unknown: desconocido
 keeper_method,enum,Cómo se identificó al portero.,no nulo,"lineup+event: alineación y evento del portero | lineup: alineación y cambios | emergency+event: jugador de campo, por el evento | documented_starter+schoch_subs: titular documentado y sin cambio de portero antes del tiro | documented_sub+schoch_subs: suplente documentado que ya había entrado | unknown: sin identificar"
 keeper_status,enum,Solidez de esa identificación.,no nulo,"corroborated_event: confirmada por un evento del tiro | emergency_event: confirmada por un evento, jugador de campo | inferred_intervals: deducida de quién estaba en el campo | insufficient_source: sin fuente"
-foot,enum,Pie con el que se lanza.,vacío fuera de 2017/18,left: izquierdo | right: derecho
-provider_side,enum,Lado del balón según el proveedor. La perspectiva no está validada de forma independiente.,vacío fuera de 2017/18,left: izquierda | center: centro | right: derecha
-height,enum,Altura del balón según el proveedor.,vacío fuera de 2017/18,low: baja | center: media | high: alta
-target,enum,Destino del balón según el proveedor.,vacío fuera de 2017/18,goal: entre los tres palos | post: al palo | out: fuera
+foot,enum,Pie con el que se lanza.,vacío si ninguna fuente lo describe,left: izquierdo | right: derecho
+provider_side,enum,"Lado de la portería al que va el balón, visto por el lanzador. Wyscout en 2017/18; en las demás temporadas, la narración del partido o la anotación en vídeo que cita la evidencia.",vacío si ninguna fuente lo describe o si dos fuentes se contradicen,left: izquierda | center: centro | right: derecha
+height,enum,Altura del balón. La narración solo distingue abajo y arriba: «media» existe únicamente en 2017/18.,vacío si ninguna fuente lo describe; la narración no la da en los tiros al centro raso o a media altura,low: baja | center: media | high: alta
+target,enum,Destino del balón.,vacío si ninguna fuente lo describe,goal: entre los tres palos | post: al palo | out: fuera
 keeper_direction,enum,Lado hacia el que se lanza el portero. Ninguna fuente lo da todavía: la columna está vacía.,siempre vacío en esta versión,left: izquierda | center: centro | right: derecha
 execution_type,enum,Tipo de ejecución.,no nulo,direct_shot: tiro directo | indirect_pass: pase a un compañero (no cuenta en la conversión)
 is_valid,boolean,1 si cuenta como tiro directo válido; 0 si queda fuera del cómputo.,no nulo,1: cuenta | 0: no cuenta

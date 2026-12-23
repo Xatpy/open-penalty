@@ -314,7 +314,7 @@ export function viewDatos() {
         <li><strong>Paradas por intento:</strong> paradas acreditadas / tiros directos válidos con portero y resultado clasificable (incluye madera y fuera). Nunca se calcula como <code>100% − conversión</code>.</li>
         <li><strong>Paradas entre goles y paradas:</strong> paradas / (goles + paradas).</li>
         <li><strong>Incertidumbre:</strong> se acompaña del intervalo de Wilson al 95 % y advertencia cuando <code>n &lt; 10</code>.</li>
-        <li><strong>Perspectiva:</strong> las zonas 2017/18 proceden de Wyscout y conservan etiqueta de proveedor hasta completar la validación visual asimétrica.</li>
+        <li><strong>Dirección del tiro:</strong> en 2017/18 la da Wyscout. En las demás temporadas sale de la narración de cada partido, que dice el lado, si fue abajo o arriba y el pie. Izquierda y derecha son las del lanzador. Donde se pueden comparar las dos fuentes, nunca se contradicen entre izquierda y derecha; sí a veces entre un lado y el centro. Si dos narraciones no dicen lo mismo, el tiro queda sin dirección.</li>
       </ul>
     </section>
 
