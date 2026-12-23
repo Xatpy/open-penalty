@@ -1,5 +1,10 @@
 # Historial de cambios · Open Penalty
 
+## 2026.12.23-v3
+- 2008 fichas de jugador llevan una foto con licencia libre de Wikimedia Commons, con autor, licencia, año y enlace al original (`data/people_photos.json` y `data/photos/`). El resto muestra una silueta.
+- Diseño nuevo de la web, con la letra Archivo (SIL OFL 1.1, `fonts/OFL.txt`) servida desde el propio sitio. Las direcciones de las páginas no cambian.
+- Alberto Costa y Tino Costa son la misma persona y comparten ficha (`OP00216`). El ID `sc:alberto-costa` sigue funcionando (`former_ids`). En `attempts.csv` cambian el nombre y el ID del lanzador en sus tres penaltis de Ligue 1 2009/10.
+
 ## 2026.12.23-v2
 - `attempts.csv` añade tres columnas al final: `fixture_id`, `taker_identity_basis` y `misses_underrecorded`. Las anteriores conservan nombre y posición.
 - `data_dictionary.csv` describe todas las columnas y todos los valores posibles (columna nueva `values`).

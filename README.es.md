@@ -1,4 +1,4 @@
-# Open Penalty · Distribución pública (2026.12.23-v2)
+# Open Penalty · Distribución pública (2026.12.23-v3)
 
 - **Presupuesto y acceso:** 0 € · Consulta y descarga abiertas sin registro ni claves de API.
 - **Alcance de esta versión pública:**
@@ -13,5 +13,5 @@
   - Perspectiva geométrica de las etiquetas de zona del proveedor pendiente de validación visual asimétrica.
   - No es una plataforma en tiempo real ni actualizada jornada a jornada.
 - **Cómo usarlo en local:** descomprime el ZIP y ejecuta `python3 -m http.server 8080` dentro de la carpeta extraída; abre `http://localhost:8080/`.
-- **Privacidad y rectificación:** únicamente incluye hechos deportivos mínimos (sin fechas de nacimiento ni retratos). Para proponer una corrección con referencia verificable, utiliza GitHub Issues o el generador JSON local en la ficha de cualquier lanzamiento.
+- **Privacidad y rectificación:** los datos son hechos deportivos mínimos, sin fechas de nacimiento. 2008 de 2339 fichas llevan una foto con licencia libre de Wikimedia Commons, con su autor y licencia en `data/people_photos.json`; la licencia cubre los derechos de autor, no los de imagen. Cualquier foto se retira si la persona lo pide o si no es ella. Para proponer una corrección con referencia verificable, utiliza GitHub Issues o el generador JSON local en la ficha de cualquier lanzamiento.
 - **Créditos y licencias:** consultar `data/CREDITS_AND_LICENSES.md` y `data/data_dictionary.csv`.

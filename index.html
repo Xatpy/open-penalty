@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#121614">
+  <meta name="theme-color" content="#ffd21f">
   <title>Open Penalty · Archivo abierto de penaltis de fútbol</title>
   <meta name="description" content="Archivo abierto de penaltis de fútbol: más de 10.000 lanzamientos de las cinco grandes ligas y 108 tandas de grandes torneos, con la fuente de cada dato.">
   <script>
     try { var t = localStorage.getItem("op-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
+  <link rel="preload" href="./fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -17,13 +18,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#inicio">
-        <span class="brand-mark" aria-hidden="true">OP</span>
-        <span class="brand-text">
-          <strong>OPEN PENALTY</strong>
-          <small>Archivo abierto de penaltis</small>
-        </span>
-      </a>
+      <a class="brand" href="#inicio">Open Penalty</a>
       <nav class="main-nav" aria-label="Principal">
         <ul>
           <li><a href="#inicio" data-nav="inicio">Inicio</a></li>
@@ -51,8 +46,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>Open Penalty</strong> · Datos abiertos de penaltis · Sin cuentas, sin anuncios, sin seguimiento.
-        <a href="#datos">Fuentes y licencias</a>
+        Sin cuentas, sin anuncios y sin seguimiento. <a href="#datos">Fuentes, licencias y descargas</a>
       </div>
       <div id="footer-version" class="muted"></div>
     </div>

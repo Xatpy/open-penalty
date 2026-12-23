@@ -1,4 +1,4 @@
-# Open Penalty · Public Release (2026.12.23-v2)
+# Open Penalty · Public Release (2026.12.23-v3)
 
 - **Budget & access:** 0 EUR · Free consultation and download without registration or API keys.
 - **Scope of this public release:**
@@ -8,4 +8,5 @@
   - **Records excluded by rights:** 0. Outcomes flagged as inferred (`goal_inferred`, `not_scored_inferred`) are deduced from the score, not observed directly.
 - **Known limitations:** in 42 older seasons the source barely logs missed penalties (rows flagged `misses_underrecorded = 1`; do not use them for conversion rates); 0 goalkeeper dive-direction observations (`keeper_direction`); provider shot zones remain labeled as provider zones pending independent visual orientation validation.
 - **Run locally:** unzip and run `python3 -m http.server 8080`, then open `http://localhost:8080/`.
+- **Photos:** 2008 of 2339 player records carry a freely licensed photo from Wikimedia Commons; author and licence of each are in `data/people_photos.json`. The licence covers copyright, not personality rights. Photos are withdrawn on request.
 - **Credits & licenses:** see `data/CREDITS_AND_LICENSES.md` and `data/data_dictionary.csv`.

@@ -1,6 +1,6 @@
 // Starts the app and shows the view that matches the address (hash).
 import {
-  DATA_ROOT, state, esc, fmtN, fetchJson, StaleView, startRender, isCurrent, renderNotFound, parseHash,
+  DATA_ROOT, state, esc, fetchJson, StaleView, startRender, isCurrent, renderNotFound, parseHash,
 } from "./core.js";
 import { revealCurrent } from "./components.js";
 import { viewInicio, viewExplorar, viewPersona, viewDuelo, viewPartido, viewIntento } from "./views-league.js";
@@ -106,9 +106,6 @@ async function boot() {
     const banner = document.getElementById("mode-banner");
     if (manifest.mode === "demo-local") {
       banner.textContent = `Demo local · Corte ${manifest.version} · Incluye fuentes de trabajo pendientes de autorización para redistribución masiva (para difusión pública, usar dist/public-site-v1/).`;
-    } else {
-      banner.classList.add("public-mode");
-      banner.textContent = `Datos abiertos y descargables · ${fmtN(manifest.records_exported)} penaltis de liga · versión ${manifest.version}`;
     }
     document.getElementById("footer-version").textContent = `Versión ${manifest.version}`;
 

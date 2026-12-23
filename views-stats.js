@@ -1,13 +1,13 @@
 // Rankings and data page.
 import {
-  DATA_ROOT, state, esc, fmtN, fmtPct, fmtCi, wilson, isDirectValid, whileCurrent, loadAllRecords,
+  DATA_ROOT, state, esc, fmtN, fmtPct, fmtCi, wilson, isDirectValid, whileCurrent, loadAllRecords, loadPhotos,
 } from "./core.js";
-import { leagueSummary, renderLeagueDotChart, renderSeasonLineChart, bindChartTips } from "./components.js";
+import { leagueSummary, renderLeagueDotChart, renderSeasonLineChart, renderFace, bindChartTips } from "./components.js";
 
 export async function viewRankings(params) {
   const main = document.getElementById("main-content");
   main.innerHTML = `<div class="loading-box">Calculando rankings y comparativa…</div>`;
-  const all = await whileCurrent(loadAllRecords());
+  const [all, photos] = await whileCurrent(Promise.all([loadAllRecords(), loadPhotos()]));
 
   const tab = params.get("tab") || "comparativa";
   const compFilter = params.get("comp") || "";
@@ -115,16 +115,12 @@ export async function viewRankings(params) {
   const tabUrl = (t) => `#rankings?tab=${t}&comp=${encodeURIComponent(compFilter)}&min=${minN}`;
 
   main.innerHTML = `
-    <h1>Rankings y comparativa entre ligas</h1>
-    <p class="lead">
-      ${fmtN(all.length)} penaltis de las cinco grandes ligas. Cada porcentaje lleva su número de tiros y su intervalo de confianza del 95 %.
-      Los rankings de jugadores solo incluyen a quienes tienen ficha de persona.
-    </p>
+    <h1>Rankings</h1>
 
     <nav class="tabs" aria-label="Secciones de rankings">
       <a class="tab-btn" ${tab === "comparativa" ? 'aria-current="page"' : ""} href="${tabUrl("comparativa")}">Ligas</a>
-      <a class="tab-btn" ${tab === "porteros" ? 'aria-current="page"' : ""} href="${tabUrl("porteros")}">Top porteros (${topKeepers.length})</a>
-      <a class="tab-btn" ${tab === "lanzadores" ? 'aria-current="page"' : ""} href="${tabUrl("lanzadores")}">Top lanzadores (${topTakers.length})</a>
+      <a class="tab-btn" ${tab === "porteros" ? 'aria-current="page"' : ""} href="${tabUrl("porteros")}">Porteros</a>
+      <a class="tab-btn" ${tab === "lanzadores" ? 'aria-current="page"' : ""} href="${tabUrl("lanzadores")}">Lanzadores</a>
     </nav>
 
     ${tab === "comparativa" ? `
@@ -143,7 +139,7 @@ export async function viewRankings(params) {
               ${leagueRows.map(({ c, tot, w, first, last, n, flagged, flaggedRows }) => `
                 <tr>
                   <th scope="row"><a href="#explorar?comp=${encodeURIComponent(c)}">${esc(c)}</a></th>
-                  <td data-label="Temporadas fiables">${esc(first)}–${esc(last)} <span class="muted">(${n})</span></td>
+                  <td data-label="Temporadas">${esc(first)}–${esc(last)} <span class="muted">(${n})</span></td>
                   <td class="num" data-label="Goles / tiros">${fmtN(tot.goals)} / ${fmtN(tot.direct_valid)}</td>
                   <td class="num" data-label="Conversión"><strong>${w ? fmtPct(w.pct) : "—"}</strong></td>
                   <td class="num" data-label="IC 95 %">${fmtCi(w)}</td>
@@ -202,46 +198,46 @@ export async function viewRankings(params) {
         </details>
       </section>
     ` : `
-      <section class="card">
-        <form id="rank-filters" class="filters-grid">
+      <form id="rank-filters" class="card"><div class="filters-grid" style="margin:0;">
           <div class="filter-field">
             <label for="rf-comp">Competición</label>
             <select id="rf-comp" name="comp">
-              <option value="">Todas las cargadas</option>
+              <option value="">Todas</option>
               ${comps.map((c) => `<option value="${esc(c)}" ${compFilter === c ? "selected" : ""}>${esc(c)}</option>`).join("")}
             </select>
           </div>
           <div class="filter-field">
-            <label for="rf-min">Mínimo de penaltis (n)</label>
+            <label for="rf-min">Mínimo de penaltis</label>
             <select id="rf-min" name="min">
-              ${[3, 5, 8, 10, 15, 20, 30].map((v) => `<option value="${v}" ${minN === v ? "selected" : ""}>n ≥ ${v}</option>`).join("")}
+              ${[3, 5, 8, 10, 15, 20, 30].map((v) => `<option value="${v}" ${minN === v ? "selected" : ""}>${v} o más</option>`).join("")}
             </select>
           </div>
           <div class="filter-field" style="display:flex;align-items:flex-end;">
             <button type="submit" class="btn btn-primary">Aplicar</button>
           </div>
-        </form>
+        </div></form>
+      <section class="card">
 
         ${tab === "porteros" ? `
-          <h2>Top porteros por % de paradas confirmadas o inferidas (n ≥ ${minN})</h2>
-          <p class="muted" style="font-size:0.86rem;margin-top:0;">
+          <h2>Los porteros que más paran</h2>
+          <p class="note">
             Paradas, confirmadas o inferidas, entre los tiros cuyo desenlace se conoce con detalle: gol, parada, palo o fuera.
             En LaLiga 2018–2023 hay fallos que no se sabe si fueron parada, palo o fuera. No entran en el porcentaje: están en «Sin desglose», y al lado se indica entre qué valores quedaría si ninguno o todos fueran paradas.
             Con menos de 10 tiros, el orden puede cambiar mucho con un solo resultado.
           </p>
           <div class="table-wrap" role="region" aria-label="Ranking de porteros" tabindex="0">
-            <table>
+            <table class="rank">
               <thead>
                 <tr>
-                  <th scope="col">#</th><th scope="col">Portero</th><th scope="col">Tiros (n)</th><th scope="col">Paradas</th><th scope="col">% Paradas (IC 95 %)</th>
-                  <th scope="col">% vs Goles+Par.</th><th scope="col">Mad/Fue</th><th scope="col">Sin desglose</th><th scope="col">Ligas</th>
+                  <th scope="col">#</th><th scope="col">Portero</th><th scope="col">Tiros</th><th scope="col">Paradas</th><th scope="col" class="num">% Paradas (IC 95 %)</th>
+                  <th scope="col" class="num">Entre goles y paradas</th><th scope="col">Madera/Fuera</th><th scope="col">Sin desglose</th><th scope="col">Ligas</th>
                 </tr>
               </thead>
               <tbody>
                 ${topKeepers.map((k, idx) => `
                   <tr>
                     <td class="rank-num">${idx + 1}</td>
-                    <td><a href="#persona/${encodeURIComponent(k.id)}?rol=keeper">${esc(k.name)}</a></td>
+                    <td><span class="with-face">${renderFace(photos[k.id])}<a href="#persona/${encodeURIComponent(k.id)}?rol=keeper">${esc(k.name)}</a></span></td>
                     <td>${k.n}</td>
                     <td><strong>${k.saves}</strong></td>
                     <td class="num"><strong>${fmtPct(k.wSave.pct)}</strong> <span class="muted">(${fmtCi(k.wSave)})</span></td>
@@ -255,18 +251,18 @@ export async function viewRankings(params) {
             </table>
           </div>
         ` : `
-          <h2>Top lanzadores por % de conversión (n ≥ ${minN})</h2>
+          <h2>Los lanzadores que menos fallan</h2>
           <p class="note">Solo cuentan las temporadas en que la fuente registra también los fallos (${underrecorded.size} temporadas antiguas excluidas). Las fichas de Premier League 2002–2017, Bundesliga, Serie A y Ligue 1 se han unido por nombre.</p>
           <div class="table-wrap" role="region" aria-label="Ranking de lanzadores" tabindex="0">
-            <table>
+            <table class="rank">
               <thead>
-                <tr><th scope="col">#</th><th scope="col">Lanzador</th><th scope="col">Tiros (n)</th><th scope="col">Goles</th><th scope="col">Fallos</th><th scope="col">% Conversión (IC 95 %)</th><th scope="col">Ligas</th></tr>
+                <tr><th scope="col">#</th><th scope="col">Lanzador</th><th scope="col">Tiros</th><th scope="col">Goles</th><th scope="col">Fallos</th><th scope="col" class="num">% Conversión (IC 95 %)</th><th scope="col">Ligas</th></tr>
               </thead>
               <tbody>
                 ${topTakers.map((t, idx) => `
                   <tr>
                     <td class="rank-num">${idx + 1}</td>
-                    <td><a href="#persona/${encodeURIComponent(t.id)}?rol=taker">${esc(t.name)}</a></td>
+                    <td><span class="with-face">${renderFace(photos[t.id])}<a href="#persona/${encodeURIComponent(t.id)}?rol=taker">${esc(t.name)}</a></span></td>
                     <td>${t.n}</td>
                     <td><strong>${t.goals}</strong></td>
                     <td>${t.misses}</td>
@@ -297,16 +293,13 @@ export function viewDatos() {
   const m = state.manifest;
   const main = document.getElementById("main-content");
   main.innerHTML = `
-    <h1>Datos abiertos, cobertura y metodología</h1>
-    <p class="lead">
-      Versión <span class="mono">${esc(m.version)}</span> · Modo <strong>${esc(m.mode)}</strong> · Presupuesto <strong>0 €</strong>.
-      Todas las descargas corresponden exactamente al mismo corte que muestran las pantallas.
-    </p>
+    <h1>Datos abiertos</h1>
+    <p class="lead">Las descargas contienen exactamente lo mismo que ves en la web. Versión <span class="mono">${esc(m.version)}</span>.</p>
 
     <section class="card">
-      <h2>Descargas directas sin registro</h2>
+      <h2>Descargas</h2>
       <div class="btn-row">
-        <a class="btn btn-primary" href="${DATA_ROOT}/attempts.csv" download>attempts.csv (${m.records_exported} filas)</a>
+        <a class="btn btn-primary" href="${DATA_ROOT}/attempts.csv" download>attempts.csv (${fmtN(m.records_exported)} filas)</a>
         <a class="btn" href="${DATA_ROOT}/coverage.csv" download>coverage.csv</a>
         <a class="btn" href="${DATA_ROOT}/data_dictionary.csv" download>data_dictionary.csv</a>
         <a class="btn" href="${DATA_ROOT}/manifest.json" download>manifest.json (SHA-256)</a>
@@ -315,7 +308,7 @@ export function viewDatos() {
     </section>
 
     <section class="card">
-      <h2>Definiciones estadísticas</h2>
+      <h2>Cómo se calcula</h2>
       <ul>
         <li><strong>Conversión registrada:</strong> goles directos válidos / tiros directos válidos con desenlace conocido. Excluye pases indirectos y desconocidos.</li>
         <li><strong>Paradas por intento:</strong> paradas acreditadas / tiros directos válidos con portero y resultado clasificable (incluye madera y fuera). Nunca se calcula como <code>100% − conversión</code>.</li>

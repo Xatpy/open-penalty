@@ -1,23 +1,28 @@
 // Home, explorer, person, head to head, match and shot.
 import {
-  state, SIDE_ES, HEIGHT_ES, TARGET_ES, EVIDENCE_METHOD_ES, NAME_BASED_IDENTITY, OUTCOME_LABELS, GITHUB_REPO,
+  DATA_ROOT, state, fetchOptional, SIDE_ES, HEIGHT_ES, TARGET_ES, EVIDENCE_METHOD_ES, NAME_BASED_IDENTITY, OUTCOME_LABELS, GITHUB_REPO,
   esc, normText, outcomeBadge, fmtN, fmtPct, fmtCi, dateHtml, clockText, OUTCOME_METHOD_ES, KEEPER_METHOD_ES,
   FIELD_ES, human, displaySide, summarize, downloadFilteredCsv, whileCurrent, renderNotFound, loadEdition,
-  loadEditions, loadAllRecords, editionsOfEvent, matchHref,
+  loadEditions, loadAllRecords, loadPhotos, editionsOfEvent, matchHref,
 } from "./core.js";
 import {
-  leagueSummary, renderLeagueDotChart, bindChartTips, renderGoalMap, renderAttemptsTable, bindPerspectiveButtons,
+  leagueSummary, renderLeagueDotChart, bindChartTips, renderGoalMap, renderAttemptsTable, renderPhoto, renderFace,
+  renderDotHistory, renderShootoutBoard, bindPerspectiveButtons,
 } from "./components.js";
 
 export async function viewInicio() {
   const m = state.manifest;
-  const ov = m.overall_metrics;
   const isPublic = m.mode === "public-release";
   const main = document.getElementById("main-content");
   const aggs = m.historical_aggregates || [];
   const leagues = leagueSummary(aggs);
-  const seasonsCount = new Set(Object.values(m.editions).map((e) => `${e.competition}|${e.season}`)).size;
-  const so = state.shootouts;
+  const [so, photos] = await whileCurrent(Promise.all([
+    state.shootouts || fetchOptional(`${DATA_ROOT}/shootouts_all.json`), loadPhotos(),
+  ]));
+  state.shootouts ||= so;
+  const last = so && [...so.shootouts].sort((a, b) => a.local_date.localeCompare(b.local_date)).at(-1);
+  const faces = state.people.filter((p) => p.taker_records && photos[p.person_id])
+    .sort((a, b) => b.taker_records - a.taker_records).slice(0, 12);
   const covNote = isPublic
     ? `<p>La temporada 2017/18 procede de Wyscout Open Data (<strong>CC BY 4.0</strong>). El histórico de las cinco ligas se basa en football-data de David Schoch (<strong>ODC-By 1.0</strong>). En LaLiga y Premier League 2018/19–2024/25, Open Penalty añade el portero y el desenlace documentados, con enlace a la fuente.</p>
        <p>En el resto de temporadas la ficha del lanzador se deduce de su nombre y no se conoce el portero. En las temporadas más antiguas la fuente apenas anota los penaltis fallados: se publican, pero no cuentan en las tasas de conversión. Cuando el resultado aparece como «inferido» se ha deducido del marcador.</p>
@@ -25,53 +30,44 @@ export async function viewInicio() {
     : `<p>El archivo histórico español es parcial en 2000/01–2002/03 y sesgado hacia goles en 2003/04. Consulta la cobertura antes de comparar épocas en <a href="#datos">Datos</a>.</p>`;
 
   main.innerHTML = `
-    <section class="hero">
-      <h1>Archivo abierto de penaltis de fútbol</h1>
-      <p class="lead">${fmtN(m.records_exported)} penaltis de las cinco grandes ligas y ${so ? fmtN(so.shootouts.length) : "108"} tandas de Mundiales, Eurocopas y Copas América. Busca a un jugador, compara ligas o abre cualquier lanzamiento para ver de dónde sale cada dato.</p>
-    </section>
-
-    <section class="card search-card" aria-labelledby="search-label">
-      <label id="search-label" for="global-search">Busca un lanzador, un portero o un club</label>
-      <div class="search-row">
+    <section class="hero"${faces.length ? "" : ' style="padding-bottom:3rem;margin-bottom:3rem;"'}>
+      <h1><span>${fmtN(m.records_exported)} penaltis,</span> <span>uno a uno</span></h1>
+      <div class="search-box">
+        <label for="global-search">Busca un lanzador, un portero o un club</label>
         <input id="global-search" class="search-input" type="search" autocomplete="off" spellcheck="false"
-               placeholder="Por ejemplo: Messi, Oblak, Sergio Ramos" aria-describedby="search-hint" aria-controls="global-search-results">
+               placeholder="Messi, Oblak, Athletic…" aria-controls="global-search-results">
+        <div id="global-search-results" class="search-results" role="region" aria-live="polite" aria-label="Resultados de búsqueda"></div>
       </div>
-      <p id="search-hint" class="search-hint">No hace falta escribir tildes. Escribe al menos dos letras.</p>
-      <div id="global-search-results" class="search-results" role="region" aria-live="polite" aria-label="Resultados de búsqueda"></div>
     </section>
 
-    <div class="grid grid-4 stack">
-      <div class="kpi">
-        <div class="kpi-label">Penaltis de liga</div>
-        <div class="kpi-value">${fmtN(m.records_exported)}</div>
-        <div class="kpi-sub">${fmtN(seasonsCount)} temporadas de 5 ligas</div>
+    ${faces.length ? `
+    <ul class="faces" aria-label="Jugadores con más penaltis lanzados">
+      ${faces.map((p) => `<li><a href="#persona/${encodeURIComponent(p.person_id)}">
+        <img src="${DATA_ROOT}/photos/${encodeURIComponent(photos[p.person_id].file)}" width="${photos[p.person_id].width}" height="${photos[p.person_id].height}" alt="" decoding="async">
+        <b>${fmtN(p.taker_records)}</b> <span>${esc(p.name)}</span></a></li>`).join("")}
+    </ul>
+    <div class="faces-title">
+      <p>Los que más penaltis han lanzado en las cinco grandes ligas, según este archivo. <a href="#rankings?tab=lanzadores">Quién los mete mejor</a></p>
+      <p class="muted small">Autor y licencia de cada foto, en la ficha del jugador.</p>
+    </div>` : ""}
+
+    ${last ? `
+    <section class="card" aria-labelledby="h-last">
+      <div class="card-head">
+        <h2 id="h-last">La última tanda: ${esc(last.competition)}, ${esc(last.stage.toLowerCase())}</h2>
+        <a href="#tandas">Ver las ${fmtN(so.shootouts.length)} tandas</a>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">Tandas de penaltis</div>
-        <div class="kpi-value">${so ? fmtN(so.shootouts.length) : "108"}</div>
-        <div class="kpi-sub">${so ? fmtN(so.kicks.length) : "1.054"} tiros · 1976–2026</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Con portero identificado</div>
-        <div class="kpi-value">${fmtN(ov.coverage.keeper_identified.known)}</div>
-        <div class="kpi-sub">LaLiga y Premier 2017/18–2024/25 y las otras ligas en 2017/18</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Personas con ficha</div>
-        <div class="kpi-value">${fmtN(m.people_count)}</div>
-        <div class="kpi-sub">Lanzadores y porteros</div>
-      </div>
-    </div>
+      ${renderShootoutBoard(last, (k) => `#tandas?id=${encodeURIComponent(last.shootout_id)}&turn=${k.global_turn}`)}
+      <p class="note">${dateHtml(last.local_date)}. Pulsa un tiro para ver quién lo lanzó y quién estaba en la portería.</p>
+    </section>` : ""}
 
     ${leagues.length ? `
     <section class="card" aria-labelledby="h-conv">
       <div class="card-head">
-        <div>
-          <h2 id="h-conv">¿En qué liga se marcan más penaltis?</h2>
-          <p class="note" style="margin:0;">Porcentaje de penaltis convertidos en las temporadas con datos fiables de fallos. La línea gris es el intervalo de confianza del 95 %: si dos líneas se solapan, la diferencia puede deberse al azar.</p>
-        </div>
-        <a class="btn btn-sm" href="#rankings">Ver comparativa completa</a>
+        <h2 id="h-conv">¿En qué liga se marcan más?</h2>
+        <a href="#rankings">Comparar temporada a temporada</a>
       </div>
+      <p class="note">Porcentaje de penaltis que acaban en gol. La línea gris es el margen de error (intervalo del 95 %): si dos se solapan, la diferencia puede ser azar.</p>
       ${renderLeagueDotChart(leagues)}
       <details style="margin-top:0.5rem;">
         <summary class="note">Ver los mismos datos en tabla</summary>
@@ -85,28 +81,18 @@ export async function viewInicio() {
       </details>
     </section>` : ""}
 
-    <h2>Qué puedes hacer</h2>
-    <div class="feature-grid">
-      <a class="feature" href="#explorar"><strong>Explorar lanzamientos</strong><span>Filtra por liga, temporada y resultado, y descarga la selección en CSV.</span><span class="go">Abrir el explorador</span></a>
-      <a class="feature" href="#rankings"><strong>Rankings y ligas</strong><span>Mejores lanzadores y porteros, y conversión por liga y temporada.</span><span class="go">Ver rankings</span></a>
-      <a class="feature" href="#tandas"><strong>Tandas de penaltis</strong><span>Sigue cada tanda tiro a tiro: Mundiales, Eurocopas y Copas América.</span><span class="go">Ver tandas</span></a>
-      <a class="feature" href="#duelo"><strong>Cara a cara</strong><span>Enfrenta a un lanzador con un portero y mira sus duelos reales.</span><span class="go">Comparar</span></a>
-    </div>
-
     <section class="card" aria-labelledby="h-ex">
-      <h2 id="h-ex">Para empezar</h2>
-      <ul class="example-list">
-        <li><a href="#intento/es%3A2018%2F19%3A362%3A2"><span>Sergio Ramos contra Bounou · Girona 1–4 Real Madrid <small>(26 ago 2018)</small></span></a></li>
-        <li><a href="#persona/OP00129"><span>Lionel Messi · todos sus penaltis en LaLiga</span></a></li>
-        <li><a href="#persona/OP00175"><span>Cristiano Ronaldo · LaLiga, Premier League y Serie A</span></a></li>
-        <li><a href="#explorar?comp=Serie+A&season=2019%2F20"><span>Serie A 2019/20 · el récord de 187 penaltis</span></a></li>
-        <li><a href="#intento/wy%3A178487325"><span>Un jugador de campo bajo palos en un penalti</span></a></li>
-        <li><a href="#tandas?id=wc2018%3A2058004"><span>Tanda del Mundial 2018, tiro a tiro</span></a></li>
+      <h2 id="h-ex">Para curiosear</h2>
+      <ul class="link-list">
+        <li><a href="#intento/wy%3A178487325">Un jugador de campo bajo palos <span>Penalti de liga, 2017/18</span></a></li>
+        <li><a href="#explorar?comp=Serie+A&season=2019%2F20">La temporada de los 187 penaltis <span>Serie A 2019/20</span></a></li>
+        <li><a href="#intento/es%3A2018%2F19%3A362%3A2">Sergio Ramos contra Bounou <span>Girona 1–4 Real Madrid, 2018</span></a></li>
+        <li><a href="#duelo">Enfrenta a un lanzador con un portero <span>Cara a cara</span></a></li>
       </ul>
     </section>
 
     <details class="disclosure">
-      <summary>Sobre los datos: fuentes, cobertura y licencias</summary>
+      <summary>De dónde salen los datos</summary>
       <div class="disclosure-body">${covNote}</div>
     </details>
   `;
@@ -128,19 +114,14 @@ export async function viewInicio() {
       })
       .slice(0, 12);
     if (!hits.length) {
-      box.innerHTML = `<p class="note" style="margin:0;">Sin coincidencias para «${esc(input.value)}». Prueba con el apellido o sin tildes.</p>`;
+      box.innerHTML = `<p>Sin coincidencias para «${esc(input.value)}». Prueba con el apellido o sin tildes.</p>`;
       return;
     }
     box.innerHTML = hits.map((p) => `
       <a class="search-hit" href="#persona/${encodeURIComponent(p.person_id)}">
-        <div>
-          <strong>${esc(p.name)}</strong>
-          <div class="muted small">${esc(p.clubs.slice(0, 4).join(", "))}${p.clubs.length > 4 ? "…" : ""} · ${esc(p.seasons[0])}–${esc(p.seasons[p.seasons.length - 1])}</div>
-        </div>
-        <div class="btn-row">
-          ${p.taker_records ? `<span class="badge badge-neutral">${fmtN(p.taker_records)} como lanzador</span>` : ""}
-          ${p.keeper_records ? `<span class="badge badge-neutral">${fmtN(p.keeper_records)} como portero</span>` : ""}
-        </div>
+        ${renderFace(photos[p.person_id])}
+        <span><strong>${esc(p.name)}</strong><br><span class="muted small">${esc(p.clubs.slice(0, 3).join(", "))}${p.clubs.length > 3 ? "…" : ""}</span></span>
+        <span class="muted small">${[p.taker_records && `${fmtN(p.taker_records)} lanzados`, p.keeper_records && `${fmtN(p.keeper_records)} bajo palos`].filter(Boolean).join("<br>")}</span>
       </a>
     `).join("");
   });
@@ -185,8 +166,7 @@ export async function viewExplorar(params) {
   const allSeasons = [...new Set(Object.values(state.manifest.editions).map((e) => e.season))].sort().reverse();
 
   main.innerHTML = `
-    <h1>Explorador de lanzamientos</h1>
-    <p class="lead">Elige liga, temporada o resultado. Cada fila enlaza a la ficha del penalti con su fuente.</p>
+    <h1>${esc([comp, season].filter(Boolean).join(" ")) || "Todos los lanzamientos"}</h1>
     <form id="explorer-form" class="card" aria-label="Filtros">
       <div class="filters-grid">
         <div class="filter-field">
@@ -227,8 +207,8 @@ export async function viewExplorar(params) {
       </div>
     </form>
 
-    <div class="grid grid-4" style="margin-bottom:1rem;">
-      <div class="kpi"><div class="kpi-label">Lanzamientos</div><div class="kpi-value">${fmtN(stats.physical)}</div><div class="kpi-sub">${fmtN(stats.valid)} tiros directos${stats.passes ? ` · ${stats.passes} pase(s) indirecto(s)` : ""}</div></div>
+    <div class="grid grid-4">
+      <div class="kpi"><div class="kpi-label">${stats.physical === 1 ? "Lanzamiento" : "Lanzamientos"}</div><div class="kpi-value">${fmtN(stats.physical)}</div><div class="kpi-sub">${fmtN(stats.valid)} tiros directos${stats.passes ? ` · ${stats.passes} pase(s) indirecto(s)` : ""}</div></div>
       <div class="kpi"><div class="kpi-label">Conversión</div><div class="kpi-value">${stats.conv ? fmtPct(stats.conv.pct) : "Sin datos"}</div><div class="kpi-sub">${fmtN(stats.goals)} goles de ${fmtN(stats.known)}${stats.conv ? ` · IC 95 % ${fmtCi(stats.conv)}` : ""}</div></div>
       <div class="kpi"><div class="kpi-label">Con portero identificado</div><div class="kpi-value">${fmtN(stats.withKeeper)}</div><div class="kpi-sub">de ${fmtN(stats.valid)} · ${fmtN(stats.savesConfirmed + stats.savesInferred)} paradas</div></div>
       <div class="kpi"><div class="kpi-label">Resultado desconocido</div><div class="kpi-value">${fmtN(stats.unknown)}</div><div class="kpi-sub">No cuentan en la conversión</div></div>
@@ -245,7 +225,7 @@ export async function viewExplorar(params) {
     ${renderGoalMap(filtered, { cellFilter: cell })}
 
     <section class="card" aria-labelledby="h-results">
-      <h2 id="h-results">Resultados (${fmtN(filtered.length)})</h2>
+      <h2 id="h-results">${filtered.length === 1 ? "1 resultado" : `${fmtN(filtered.length)} resultados`}</h2>
       ${renderAttemptsTable(filtered, 120, "Lanzamientos filtrados")}
     </section>
   `;
@@ -294,7 +274,7 @@ export async function viewPersona(personId, params) {
     return;
   }
   main.innerHTML = `<div class="loading-box">Cargando historial de ${esc(person.name)}…</div>`;
-  const rows = await whileCurrent(loadEditions(person.editions));
+  const [rows, photos] = await whileCurrent(Promise.all([loadEditions(person.editions), loadPhotos()]));
   const asTaker = rows.filter((r) => r.taker_person_id === personId);
   const asKeeper = rows.filter((r) => r.keeper_person_id === personId);
   const defaultTab = params.get("rol") || (asTaker.length ? "taker" : "keeper");
@@ -302,26 +282,35 @@ export async function viewPersona(personId, params) {
   const stats = summarize(activeRows);
 
   main.innerHTML = `
-    <nav class="breadcrumb" aria-label="Migas de pan"><a href="#inicio">Inicio</a> › <a href="#explorar">Explorar</a></nav>
+    <div class="person-head">
+    <div>
     <h1>${esc(person.name)}</h1>
     <p class="lead">
-      ${esc(person.clubs.join(", "))} · ${esc(person.seasons[0])}–${esc(person.seasons[person.seasons.length - 1])} (${person.seasons.length} temporada${person.seasons.length === 1 ? "" : "s"})
-      <span class="muted small" style="display:block;">ID ${esc(person.person_id)}</span>
+      ${esc(person.clubs.join(", "))}<br>${person.seasons.length === 1 ? esc(person.seasons[0]) : `${esc(person.seasons[0])}–${esc(person.seasons[person.seasons.length - 1])}, ${person.seasons.length} temporadas`}
     </p>
-
     <nav class="tabs" aria-label="Rol">
       ${asTaker.length ? `<a class="tab-btn" ${defaultTab === "taker" ? 'aria-current="page"' : ""} href="#persona/${encodeURIComponent(personId)}?rol=taker">Como lanzador (${asTaker.length})</a>` : ""}
       ${asKeeper.length ? `<a class="tab-btn" ${defaultTab === "keeper" ? 'aria-current="page"' : ""} href="#persona/${encodeURIComponent(personId)}?rol=keeper">Como portero (${asKeeper.length})</a>` : ""}
     </nav>
 
-    ${(() => {
-      const byName = asTaker.filter((r) => (r.evidence || []).some((ev) => ev.field === "taker" && NAME_BASED_IDENTITY.has(ev.method)));
-      if (!byName.length) return "";
-      const comps = [...new Set(byName.map((r) => r.competition))].join(", ");
-      return `<div class="alert alert-info"><strong>Identidad por nombre en ${byName.length === asTaker.length ? "todo el historial" : `${fmtN(byName.length)} de ${fmtN(asTaker.length)} penaltis`}</strong> (${esc(comps)}).
-        La fuente de esas temporadas no trae un identificador de jugador: se han unido por el nombre completo de la lista de goleadores y por el nombre abreviado dentro de cada liga.
-        Puede haber algún error con jugadores homónimos; la ficha de cada penalti explica cómo se atribuyó.</div>`;
-    })()}
+    ${defaultTab === "keeper" ? `
+      <div class="grid grid-4">
+        <div class="kpi"><div class="kpi-label">Paradas acreditadas</div><div class="kpi-value">${stats.saves}</div><div class="kpi-sub">${stats.savesConfirmed} confirmadas · ${stats.savesInferred} inferidas</div></div>
+        <div class="kpi"><div class="kpi-label">Penaltis afrontados</div><div class="kpi-value">${stats.valid}</div><div class="kpi-sub">${stats.known} con desenlace conocido</div></div>
+        <div class="kpi"><div class="kpi-label">Paradas entre goles y paradas</div><div class="kpi-value">${stats.saveVsGoal ? fmtPct(stats.saveVsGoal.pct) : "—"}</div><div class="kpi-sub">${stats.saveVsGoal ? `IC 95 % ${fmtCi(stats.saveVsGoal)}` : "Sin datos"}</div></div>
+        <div class="kpi"><div class="kpi-label">Goles, madera y fuera</div><div class="kpi-value">${stats.goals}/${stats.woodwork}/${stats.offTarget}</div><div class="kpi-sub">${stats.unclassified ? `${stats.unclassified} fallos sin desglose` : "Todos los fallos clasificados"}</div></div>
+      </div>
+    ` : `
+      <div class="grid grid-4">
+        <div class="kpi"><div class="kpi-label">Conversión</div><div class="kpi-value">${stats.conv ? fmtPct(stats.conv.pct) : "—"}</div><div class="kpi-sub">${stats.conv ? `IC 95 % ${fmtCi(stats.conv)}` : "Sin datos"}</div></div>
+        <div class="kpi"><div class="kpi-label">Goles</div><div class="kpi-value">${stats.goals}</div><div class="kpi-sub">${stats.known - stats.goals === 1 ? "1 fallo" : `${stats.known - stats.goals} fallos`}${stats.unknown ? ` · ${stats.unknown} sin resultado` : ""}</div></div>
+        <div class="kpi"><div class="kpi-label">Tiros directos</div><div class="kpi-value">${stats.valid}</div><div class="kpi-sub">${stats.passes ? `${stats.passes} pase indirecto aparte` : "Tandas aparte"}</div></div>
+        <div class="kpi"><div class="kpi-label">Con portero identificado</div><div class="kpi-value">${stats.withKeeper}</div><div class="kpi-sub">de ${stats.valid}</div></div>
+      </div>
+    `}
+    </div>
+    ${renderPhoto(person, photos[personId], { report: true })}
+    </div>
 
     ${(() => {
       if (defaultTab !== "taker") return "";
@@ -333,24 +322,9 @@ export async function viewPersona(personId, params) {
         ${rel.known ? `Contando solo temporadas fiables: ${fmtPct(rel.conv.pct)} (${rel.goals} de ${rel.known}${rel.known < 10 ? ", muestra pequeña" : ""}).` : "No tiene penaltis en temporadas fiables."}</div>`;
     })()}
 
-    ${stats.known < 10 ? `<div class="alert"><strong>Muestra pequeña (n = ${stats.known} con resultado conocido):</strong> Se muestran recuentos exactos; evita inferir preferencias estables con menos de 10 observaciones.</div>` : ""}
+    ${stats.known < 10 ? `<div class="alert"><strong>Muestra pequeña:</strong> ${stats.known} con resultado conocido. Con menos de 10, el porcentaje dice poco.</div>` : ""}
 
-    ${defaultTab === "keeper" ? `
-      <div class="grid grid-4" style="margin-bottom:1rem;">
-        <div class="kpi"><div class="kpi-label">Penaltis afrontados</div><div class="kpi-value">${stats.valid}</div><div class="kpi-sub">${stats.known} desenlaces conocidos</div></div>
-        <div class="kpi"><div class="kpi-label">Paradas acreditadas</div><div class="kpi-value">${stats.saves}</div><div class="kpi-sub">${stats.savesConfirmed} confirmadas · ${stats.savesInferred} inferidas</div></div>
-        <div class="kpi"><div class="kpi-label">Goles / Madera / Fuera</div><div class="kpi-value">${stats.goals} / ${stats.woodwork} / ${stats.offTarget}</div><div class="kpi-sub">${stats.unclassified ? `${stats.unclassified} fallos sin desglose · ` : ""}Paradas sobre tiros a puerta: ${stats.saveVsGoal ? fmtPct(stats.saveVsGoal.pct) : "—"}</div></div>
-        <div class="kpi"><div class="kpi-label">Movimiento del portero</div><div class="kpi-value">${stats.withKeeperDir}/${stats.valid}</div><div class="kpi-sub">Sin observaciones de estirada en este corte</div></div>
-      </div>
-      ${stats.withKeeperDir === 0 ? `<div class="alert alert-info"><strong>Cobertura de movimiento 0/${stats.valid}:</strong> Los datos actuales identifican la presencia bajo palos y, en 2017/18, la zona del balón, pero no registran hacia qué lado se lanzó el portero. La dirección del balón recibido nunca sustituye a la estirada.</div>` : ""}
-    ` : `
-      <div class="grid grid-4" style="margin-bottom:1rem;">
-        <div class="kpi"><div class="kpi-label">Tiros directos válidos</div><div class="kpi-value">${stats.valid}</div><div class="kpi-sub">${stats.passes ? `${stats.passes} pase indirecto excluido · ` : ""}${stats.unknown} desconocido(s)</div></div>
-        <div class="kpi"><div class="kpi-label">Goles registrados</div><div class="kpi-value">${stats.goals}</div><div class="kpi-sub">Conversión: ${stats.conv ? `${fmtPct(stats.conv.pct)} (IC 95 % ${fmtCi(stats.conv)})` : "sin datos"}</div></div>
-        <div class="kpi"><div class="kpi-label">Con zona reportada</div><div class="kpi-value">${stats.withZone}/${stats.valid}</div><div class="kpi-sub">Solo 2017/18 dispone de zonas</div></div>
-        <div class="kpi"><div class="kpi-label">Con portero identificado</div><div class="kpi-value">${stats.withKeeper}/${stats.valid}</div><div class="kpi-sub">Cobertura documental según temporada</div></div>
-      </div>
-    `}
+    ${renderDotHistory(activeRows, (r) => (defaultTab === "keeper" ? r.taker : `${r.home} ${r.home_goals}–${r.away_goals} ${r.away}`))}
 
     ${renderGoalMap(activeRows, { title: defaultTab === "keeper" ? "Zonas del balón recibido (no es la estirada del portero)" : "Zonas de lanzamiento reportadas" })}
 
@@ -361,6 +335,17 @@ export async function viewPersona(personId, params) {
       </div>
       ${renderAttemptsTable(activeRows, 250, `Penaltis de ${person.name}`)}
     </section>
+
+    ${defaultTab === "keeper" && stats.withKeeperDir === 0 ? `<p class="note"><strong>Hacia dónde se lanzó el portero no consta</strong> en ninguna fuente de este archivo. La zona del balón, cuando la hay, no equivale a la estirada.</p>` : ""}
+    ${(() => {
+      const byName = asTaker.filter((r) => (r.evidence || []).some((ev) => ev.field === "taker" && NAME_BASED_IDENTITY.has(ev.method)));
+      if (!byName.length) return "";
+      const comps = [...new Set(byName.map((r) => r.competition))].join(", ");
+      return `<p class="note"><strong>Identidad por nombre en ${byName.length === asTaker.length ? "todo el historial" : `${fmtN(byName.length)} de ${fmtN(asTaker.length)} penaltis`}</strong> (${esc(comps)}).
+        La fuente de esas temporadas no trae un identificador de jugador: se han unido por el nombre completo de la lista de goleadores y por el nombre abreviado dentro de cada liga.
+        Puede haber algún error con jugadores homónimos; la ficha de cada penalti explica cómo se atribuyó.</p>`;
+    })()}
+    <p class="note">Identificador de la ficha: <span class="mono">${esc(person.person_id)}</span></p>
   `;
 
   document.getElementById("btn-dl-person")?.addEventListener("click", () => {
@@ -373,9 +358,10 @@ export async function viewDuelo(params) {
   const main = document.getElementById("main-content");
   const takers = state.people.filter((p) => p.taker_records > 0);
   const keepers = state.people.filter((p) => p.keeper_records > 0);
-  const pick = (list, wanted) => (wanted ? list.find((p) => p.person_id === wanted || (p.former_ids || []).includes(wanted)) : list[0]);
-  const tObj = pick(takers, params.get("taker"));
-  const kObj = pick(keepers, params.get("keeper"));
+  // Opens on a pair that did meet: Benzema and Dituro, four times.
+  const pick = (list, wanted, usual) => (wanted ? list.find((p) => p.person_id === wanted || (p.former_ids || []).includes(wanted)) : list.find((p) => p.person_id === usual) || list[0]);
+  const tObj = pick(takers, params.get("taker"), "OP00361");
+  const kObj = pick(keepers, params.get("keeper"), "OP00587");
   const tId = tObj?.person_id || "";
   const kId = kObj?.person_id || "";
   const byName = (list) => [...list].sort((a, b) => a.name.localeCompare(b.name, "es"));
@@ -385,7 +371,7 @@ export async function viewDuelo(params) {
     ? `<div class="alert"><strong>No se puede comparar.</strong> No existe el ${missing.join(" ni el ")}. Elige a alguien de la lista.</div>` : "";
   if (tId && kId) {
     main.innerHTML = `<div class="loading-box">Cargando los penaltis de ${esc(tObj.name)} y ${esc(kObj.name)}…</div>`;
-    const rows = await whileCurrent(loadEditions([...tObj.editions, ...kObj.editions]));
+    const [rows, photos] = await whileCurrent(Promise.all([loadEditions([...tObj.editions, ...kObj.editions]), loadPhotos()]));
     const tRows = rows.filter((r) => r.taker_person_id === tId);
     const kRows = rows.filter((r) => r.keeper_person_id === kId);
     const direct = rows.filter((r) => r.taker_person_id === tId && r.keeper_person_id === kId);
@@ -394,21 +380,23 @@ export async function viewDuelo(params) {
 
     comparisonHtml = `
       <section class="card">
-        <h2>Enfrentamientos reales: ${esc(tObj.name)} vs ${esc(kObj.name)}</h2>
+        <h2>${esc(tObj.name)} contra ${esc(kObj.name)}</h2>
         ${direct.length === 0
-          ? `<div class="alert alert-info"><strong>Sin enfrentamientos registrados en la muestra disponible.</strong> Los números de abajo son de cada uno contra cualquier rival, no de un duelo entre ellos.</div>`
-          : `<p><strong>${direct.length} enfrentamiento(s) directo(s) registrado(s):</strong></p>${renderAttemptsTable(direct, 50)}`
+          ? `<div class="alert alert-info"><strong>No consta ningún penalti entre ellos.</strong> Los números de abajo son de cada uno contra cualquier rival, no de un duelo entre ellos.</div>`
+          : `<p>${direct.length === 1 ? "Un penalti registrado" : `${direct.length} penaltis registrados`} entre ellos.</p>${renderAttemptsTable(direct, 50)}`
         }
       </section>
       <div class="grid grid-2">
         <div class="card">
+          ${renderPhoto(tObj, photos[tId])}
           <h3>${esc(tObj.name)} contra cualquier portero</h3>
-          <p>${ts.valid} tiros directos válidos · ${ts.goals} goles (${ts.conv ? fmtPct(ts.conv.pct) : "—"}) · ${ts.withZone} con zona.</p>
+          <p>${ts.valid} tiros directos válidos · ${ts.goals} goles (${ts.conv ? fmtPct(ts.conv.pct) : "—"}).</p>
           <a class="btn btn-sm" href="#persona/${encodeURIComponent(tId)}?rol=taker">Abrir ficha completa</a>
         </div>
         <div class="card">
+          ${renderPhoto(kObj, photos[kId])}
           <h3>${esc(kObj.name)} contra cualquier lanzador</h3>
-          <p>${ks.valid} tiros afrontados · ${ks.saves} paradas (${ks.savesConfirmed} conf., ${ks.savesInferred} inf.) · Movimiento: ${ks.withKeeperDir}/${ks.valid}.</p>
+          <p>${ks.valid} tiros afrontados · ${ks.saves} paradas (${ks.savesConfirmed} conf., ${ks.savesInferred} inf.).</p>
           <a class="btn btn-sm" href="#persona/${encodeURIComponent(kId)}?rol=keeper">Abrir ficha completa</a>
         </div>
       </div>
@@ -416,8 +404,8 @@ export async function viewDuelo(params) {
   }
 
   main.innerHTML = `
-    <h1>Comparador cara a cara</h1>
-    <p class="lead">Elige un lanzador y un portero para ver los penaltis en que se enfrentaron de verdad. Debajo, por separado, los números de cada uno contra cualquier rival.</p>
+    <h1>Cara a cara</h1>
+    <p class="lead">Elige un lanzador y un portero para ver los penaltis en que se enfrentaron de verdad.</p>
     <form id="duelo-form" class="card">
       <div class="grid grid-2">
         <div class="filter-field">
@@ -471,16 +459,16 @@ export async function viewPartido(fixtureId, params) {
 export async function viewIntento(eventKey) {
   const main = document.getElementById("main-content");
   main.innerHTML = `<div class="loading-box">Cargando ficha del lanzamiento…</div>`;
-  const candidates = await whileCurrent(loadEditions(editionsOfEvent(eventKey)));
+  const [candidates, photos] = await whileCurrent(Promise.all([loadEditions(editionsOfEvent(eventKey)), loadPhotos()]));
   const r = candidates.find((x) => x.event_key === eventKey || x.execution_id === eventKey);
   if (!r) {
     renderNotFound("Lanzamiento no encontrado", `No hay ningún penalti con la clave <span class="mono">${esc(eventKey)}</span>.`);
     return;
   }
 
-  const keeperCell = r.keeper_person_id
-    ? `<a href="#persona/${encodeURIComponent(r.keeper_person_id)}?rol=keeper">${esc(r.keeper)}</a> <span class="muted">(${esc(r.defending_team)})</span>`
-    : `<span class="muted">No identificado</span> <span class="muted">(${esc(r.defending_team)})</span>`;
+  const keeperCell = `<span class="with-face">${renderFace(photos[r.keeper_person_id])}<span>${r.keeper_person_id
+    ? `<a href="#persona/${encodeURIComponent(r.keeper_person_id)}?rol=keeper">${esc(r.keeper)}</a>`
+    : '<span class="muted">No identificado</span>'}<br><span class="muted">${esc(r.defending_team)}</span></span></span>`;
   const zoneCell = r.provider_side
     ? `${SIDE_ES[displaySide(r.provider_side, state.perspective)] || r.provider_side} · altura ${(HEIGHT_ES[r.height] || r.height || "—").toLowerCase()}${r.target ? ` · ${esc(TARGET_ES[r.target] || r.target)}` : ""}`
     : `<span class="muted">Sin datos</span>`;
@@ -497,7 +485,7 @@ export async function viewIntento(eventKey) {
         <h2 id="h-shot">El lanzamiento</h2>
         <table class="kv">
           <tbody>
-            <tr><th scope="row">Lanzador</th><td>${r.taker_person_id ? `<a href="#persona/${encodeURIComponent(r.taker_person_id)}?rol=taker">${esc(r.taker)}</a>` : esc(r.taker)} <span class="muted">(${esc(r.team)})</span></td></tr>
+            <tr><th scope="row">Lanzador</th><td><span class="with-face">${renderFace(photos[r.taker_person_id])}<span>${r.taker_person_id ? `<a href="#persona/${encodeURIComponent(r.taker_person_id)}?rol=taker">${esc(r.taker)}</a>` : esc(r.taker)}<br><span class="muted">${esc(r.team)}</span></span></span></td></tr>
             <tr><th scope="row">Portero</th><td>${keeperCell}</td></tr>
             <tr><th scope="row">Minuto</th><td>${esc(clockText(r))}</td></tr>
             <tr><th scope="row">Resultado</th><td>${outcomeBadge(r.outcome)}</td></tr>

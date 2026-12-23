@@ -1,10 +1,10 @@
 {
-  "version": "2026.12.23-v2",
+  "version": "2026.12.23-v3",
   "mode": "public-release",
   "budget_eur": 0,
   "records_exported": 10600,
   "records_excluded_by_rights": 0,
-  "people_count": 2340,
+  "people_count": 2339,
   "editions_count": 113,
   "overall_metrics": {
     "counts": {
@@ -2423,8 +2423,8 @@
       "records": 83,
       "with_keeper": 0,
       "with_zone": 0,
-      "sha256": "279233b74cd4e5a5b89881172f9dc0a2d78a6a2e2924f5ceaf16c2ba6cfd252b",
-      "bytes": 99920
+      "sha256": "df8541f71a825d81727d8d2f785bcf3a0a3d507e6b8e82ecd0cbde141e04f550",
+      "bytes": 99884
     },
     "ligue-1_2010-11": {
       "path": "editions/ligue-1_2010-11.json",
@@ -3029,8 +3029,8 @@
   },
   "files": {
     "people_index.json": {
-      "sha256": "eed46e2fce6f1541d21cf7398141627de6ccb0dc75f605ebb01d162af340ec2d",
-      "bytes": 548299
+      "sha256": "a60a028135f7b73b0f00c4ed677ddab0b727c91fe5e458bb033b0257f82a1f0b",
+      "bytes": 548187
     },
     "coverage.json": {
       "sha256": "7eb1e0592482253ae5bcaeeb85a85929851380bc92ec06f87258776a7fa0b225",
@@ -3041,16 +3041,20 @@
       "bytes": 5631
     },
     "attempts.csv": {
-      "sha256": "87ebad602522c1f697c4d590f36f7b886d6e69f6b4c983710a2c16f5b09c4833",
-      "bytes": 3202725
+      "sha256": "18489188f58e7670ea1d42e71d4d903ccedd63448aedc5ad89013ae71eaa61bc",
+      "bytes": 3202689
     },
     "data_dictionary.csv": {
       "sha256": "d4a5fb5f3c212f183145edcc82b62b50dd150e6dcf5cda09d61c35be4464daf6",
       "bytes": 6380
     },
     "CREDITS_AND_LICENSES.md": {
-      "sha256": "c625dca8c929b7bf3dce5a97d7534f64d45c47348a8b3ebf841efc42754a6204",
-      "bytes": 3093
+      "sha256": "fbd8321d0357c454b43ba30643e245dac312c0ac5be5cad324e490ae88b506fe",
+      "bytes": 3386
+    },
+    "people_photos.json": {
+      "sha256": "5d4a9debd8486dc5eb8d35fe38c5bd7b820ac4619d83c3ce38bfcb1b0003caf1",
+      "bytes": 631618
     },
     "shootouts_all.csv": {
       "sha256": "8b4094bb11ed219121483fa307e10b98d6989080bf25a1c3af10b2aeff3036fa",
@@ -3076,6 +3080,10 @@
       "sha256": "442e55cbda4a7ba0b6d9632fd2f6e245fa6dc7c14cd54b06f76706ba6008da38",
       "bytes": 37574
     }
+  },
+  "photos": {
+    "people_with_photo": 2008,
+    "files": 2008
   },
   "shootout_sources": {
     "wc2018": [
