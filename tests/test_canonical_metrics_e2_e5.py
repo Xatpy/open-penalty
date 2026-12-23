@@ -8,6 +8,7 @@ import unittest
 from contextlib import closing
 from pathlib import Path
 
+from pipeline.zones import ZONE_SOURCES
 from pipeline.audit import diff_snapshots
 from pipeline.canonical import build_canonical_v2, drop_canonical_v2, verify_v1_v2_parity, withdraw_source
 from pipeline.corrections import create_proposal, transition_proposal
@@ -592,7 +593,7 @@ class SchochLeaguesTests(unittest.TestCase):
         for obs in per_exec.values():
             self.assertTrue(any(f == "outcome" and s in schoch for f, s in obs))
             self.assertTrue(any(f == "taker" and s in schoch for f, s in obs))
-            self.assertTrue(all(s in schoch | goals for _, s in obs))
+            self.assertTrue(all(s in (ZONE_SOURCES if f == "ball_zone" else schoch | goals) for f, s in obs))
         methods = dict(self.rows("""
             SELECT outcome_method, count(*) FROM v2_attempts_view
             WHERE substr(event_key,1,3) IN ('de:','it:','fr:') OR (event_key LIKE 'en:%' AND season < '2018/19')

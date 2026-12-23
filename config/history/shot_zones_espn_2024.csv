@@ -1,0 +1,514 @@
+event_key,source_match_id,source_date,source_minute,source_player,source_zone,side,height,foot,target,evidence_url
+de:2024/25:103:3,711635,2025-02-23,13,FC Heidenheim 1846 2. Marvin Pieringer,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711635
+de:2024/25:103:7,711635,2025-02-23,64,FC Heidenheim 1846 2. Benjamin Sesko,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711635
+de:2024/25:109:4,711636,2025-02-21,39,André Silva,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711636
+de:2024/25:111:2,711625,2025-02-16,45,Hugo Ekitiké,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711625
+de:2024/25:114:5,711623,2025-02-15,63,"FC Union Berlin 1, Borussia Mönchengladbach 2. Andrej Ilic",bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711623
+de:2024/25:115:0,711627,2025-02-15,45,Vincenzo Grifo,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711627
+de:2024/25:116:12,711629,2025-02-15,87,Mohammed Amoura,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711629
+de:2024/25:120:0,711619,2025-02-09,3,Steven Skrzybski,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711619
+de:2024/25:127:14,711615,2025-02-07,90,Harry Kane,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711615
+de:2024/25:127:4,711615,2025-02-07,56,Harry Kane,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711615
+de:2024/25:136:1,711610,2025-01-31,12,Marvin Ducksch,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711610
+de:2024/25:138:0,711601,2025-01-26,26,Hugo Ekitiké,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711601
+de:2024/25:139:15,711595,2025-01-25,86,Tim Kleindienst,centre of the goal,center,,left,goal,https://www.espn.com/soccer/commentary/_/gameId/711595
+de:2024/25:147:1,711591,2025-01-19,5,"FC Union Berlin 1, 1. FSV Mainz 05 1. Nadiem Amiri",bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711591
+de:2024/25:147:2,711591,2025-01-19,24,"FC Union Berlin 2, 1. FSV Mainz 05 1. Robert Skov",top right corner,right,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/711591
+de:2024/25:148:3,711590,2025-01-18,62,Florian Wirtz,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711590
+de:2024/25:149:0,711592,2025-01-18,25,"FC Heidenheim 1846 0, FC St. Pauli Hamburg 1. Johannes Eggestein",bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711592
+de:2024/25:152:5,711585,2025-01-18,45,Nick Woltemade,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711585
+de:2024/25:153:9,711593,2025-01-18,61,Myron Boadu,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711593
+de:2024/25:156:2,711581,2025-01-15,26,Harry Kane,top left corner,left,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711581
+de:2024/25:162:0,711580,2025-01-14,3,Jonas Wind,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711580
+de:2024/25:166:5,711573,2025-01-11,68,Harry Kane,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711573
+de:2024/25:172:12,711572,2025-01-10,79,Serhou Guirassy,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711572
+de:2024/25:175:1,711558,2024-12-21,33,Florian Wirtz,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711558
+de:2024/25:178:2,711562,2024-12-21,58,Andrej Kramaric,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711562
+de:2024/25:179:3,711561,2024-12-21,53,Johannes Eggestein,top centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711561
+de:2024/25:184:16,711549,2024-12-15,85,"FC Heidenheim 1846 1, VfB Stuttgart 3. Nick Woltemade",high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711549
+de:2024/25:193:5,711547,2024-12-07,71,Kevin Stöger,centre of the goal,center,,left,goal,https://www.espn.com/soccer/commentary/_/gameId/711547
+de:2024/25:197:10,711543,2024-12-07,69,André Silva,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711543
+de:2024/25:204:2,711536,2024-11-30,38,Phillip Tietz,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711536
+de:2024/25:208:6,711539,2024-11-29,45,Fiete Arp,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711539
+de:2024/25:210:3,711527,2024-11-24,37,FSV Mainz 05 2. Jonathan Burkardt,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711527
+de:2024/25:217:12,711526,2024-11-22,90,Harry Kane,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711526
+de:2024/25:217:2,711526,2024-11-22,63,Harry Kane,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711526
+de:2024/25:219:0,711514,2024-11-10,22,Ermedin Demirovic,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711514
+de:2024/25:223:4,711519,2024-11-09,40,"FSV Mainz 05 1, Borussia Dortmund 1. Serhou Guirassy",bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711519
+de:2024/25:226:1,711520,2024-11-08,21,Vincenzo Grifo,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711520
+de:2024/25:22:0,711716,2025-05-04,25,Shuto Machino,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711716
+de:2024/25:230:0,711510,2024-11-02,15,FC Union Berlin 0. Harry Kane,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711510
+de:2024/25:248:0,711493,2024-10-19,9,Victor Boniface,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711493
+de:2024/25:248:1,711493,2024-10-19,16,Omar Marmoush,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711493
+de:2024/25:249:10,711491,2024-10-19,75,FC Heidenheim 1846 1. Tim Kleindienst,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/711491
+de:2024/25:249:11,711491,2024-10-19,80,FC Heidenheim 1846 2. Marvin Pieringer,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711491
+de:2024/25:252:14,711487,2024-10-19,89,Lukas Daschner,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711487
+de:2024/25:254:16,711478,2024-10-06,90,Ermedin Demirovic,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711478
+de:2024/25:258:2,711484,2024-10-05,26,"FC Union Berlin 1, Borussia Dortmund 0. Kevin Vogt",top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711484
+de:2024/25:259:8,711483,2024-10-05,69,Fiete Arp,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711483
+de:2024/25:260:15,711477,2024-10-05,88,Jonas Wind,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711477
+de:2024/25:264:1,711475,2024-09-29,30,Shuto Machino,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711475
+de:2024/25:268:2,711474,2024-09-28,27,Jeffrey Gouweleeuw,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711474
+de:2024/25:269:2,711473,2024-09-28,41,Vincenzo Grifo,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711473
+de:2024/25:26:5,711717,2025-05-03,60,Nick Woltemade,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711717
+de:2024/25:270:2,711472,2024-09-28,32,Enzo Millot,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/711472
+de:2024/25:271:4,711469,2024-09-27,62,Emre Can,top left corner,left,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711469
+de:2024/25:281:0,711453,2024-09-15,8,"FSV Mainz 05 0, SV Werder Bremen 1. Marvin Ducksch",top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711453
+de:2024/25:283:18,711458,2024-09-14,90,Harry Kane,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711458
+de:2024/25:285:9,711455,2024-09-14,74,Loïs Openda,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711455
+de:2024/25:287:10,711457,2024-09-14,72,Florian Wirtz,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711457
+de:2024/25:288:13,711454,2024-09-14,82,Omar Marmoush,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711454
+de:2024/25:289:12,711452,2024-09-13,74,FC Heidenheim 1846 2. Maximilian Breunig,top right corner,right,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/711452
+de:2024/25:289:19,711452,2024-09-13,90,FC Heidenheim 1846 2. Emre Can,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711452
+de:2024/25:290:1,711449,2024-09-01,38,Harry Kane,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711449
+de:2024/25:290:13,711449,2024-09-01,90,Lucas Höler,too high,,high,right,out,https://www.espn.com/soccer/commentary/_/gameId/711449
+de:2024/25:291:0,711441,2024-09-01,9,"FC Heidenheim 1846 1, FC Augsburg 0. Paul Wanner",bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/711441
+de:2024/25:295:3,711442,2024-08-31,43,FSV Mainz 05 1. Nadiem Amiri,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711442
+de:2024/25:2:0,711730,2025-05-17,14,"FC Heidenheim 1846 0, SV Werder Bremen 1. Romano Schmid",bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711730
+de:2024/25:300:3,711434,2024-08-25,47,Lovro Majer,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/711434
+de:2024/25:306:1,711435,2024-08-24,6,Andrej Kramaric,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711435
+de:2024/25:307:12,711729,2024-08-23,90,Florian Wirtz,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711729
+de:2024/25:30:9,711703,2025-04-27,68,Matús Bero,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711703
+de:2024/25:35:2,711705,2025-04-26,34,Serhou Guirassy,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711705
+de:2024/25:39:7,711700,2025-04-20,56,Kevin Stöger,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/711700
+de:2024/25:3:0,711732,2025-05-17,3,Serhou Guirassy,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711732
+de:2024/25:44:8,711697,2025-04-19,74,Benjamin Sesko,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711697
+de:2024/25:71:7,711667,2025-03-29,71,Andrej Kramaric,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711667
+de:2024/25:72:0,711670,2025-03-29,16,FC Heidenheim 1846 1. Marvin Pieringer,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711670
+de:2024/25:7:11,711731,2025-05-17,63,"FSV Mainz 05 2, Bayer 04 Leverkusen 2. Jonathan Burkardt",bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711731
+de:2024/25:7:8,711731,2025-05-17,49,"FSV Mainz 05 1, Bayer 04 Leverkusen 1. Patrik Schick",bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/711731
+de:2024/25:81:1,711661,2025-03-15,7,Alassane Pléa,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711661
+de:2024/25:81:5,711661,2025-03-15,45,André Silva,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711661
+de:2024/25:84:16,711652,2025-03-09,90,Hugo Ekitiké,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711652
+de:2024/25:87:2,711651,2025-03-08,22,Serge Gnabry,left post,left,,right,post,https://www.espn.com/soccer/commentary/_/gameId/711651
+de:2024/25:90:9,711656,2025-03-08,70,Mohammed Amoura,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/711656
+en:2024/25:101:0,704553,2025-03-09,22,Cole Palmer,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704553
+en:2024/25:102:14,704558,2025-03-09,84,Son Heung-Min,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704558
+en:2024/25:105:13,704550,2025-03-08,90,João Pedro,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704550
+en:2024/25:107:16,704556,2025-03-08,88,Mohamed Salah,high centre of the goal,center,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704556
+en:2024/25:107:8,704556,2025-03-08,55,Mohamed Salah,top left corner,left,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704556
+en:2024/25:116:0,704542,2025-02-25,12,João Pedro,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704542
+en:2024/25:120:3,704533,2025-02-23,33,Alexander Isak,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704533
+en:2024/25:131:4,704521,2025-02-16,37,Mohamed Salah,high centre of the goal,center,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704521
+en:2024/25:146:0,704511,2025-02-01,30,Mohamed Salah,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704511
+en:2024/25:14:3,704641,2025-05-18,27,Bryan Mbeumo,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704641
+en:2024/25:150:12,704518,2025-02-01,69,Chris Wood,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704518
+en:2024/25:153:3,704505,2025-01-26,66,Bryan Mbeumo,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704505
+en:2024/25:157:3,704506,2025-01-25,42,Iliman Ndiaye,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704506
+en:2024/25:159:2,704501,2025-01-25,26,Alexander Isak,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704501
+en:2024/25:164:2,704497,2025-01-19,23,Bruno Fernandes,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704497
+en:2024/25:169:11,704491,2025-01-18,89,Jean-Philippe Mateta,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704491
+en:2024/25:179:4,704487,2025-01-14,50,Justin Kluivert,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704487
+en:2024/25:182:7,704475,2025-01-05,70,Mohamed Salah,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704475
+en:2024/25:183:17,704471,2025-01-05,90,Raúl Jiménez,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704471
+en:2024/25:183:8,704471,2025-01-05,69,Raúl Jiménez,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704471
+en:2024/25:183:9,704471,2025-01-05,71,Liam Delap,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704471
+en:2024/25:184:5,704477,2025-01-04,61,João Pedro,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704477
+en:2024/25:188:8,704473,2025-01-04,69,Bryan Mbeumo,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704473
+en:2024/25:193:2,704459,2024-12-30,36,Ollie Watkins,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704459
+en:2024/25:194:0,704461,2024-12-30,12,Liam Delap,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704461
+en:2024/25:199:3,704463,2024-12-29,43,Son Heung-Min,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704463
+en:2024/25:1:3,704650,2025-05-25,72,Erling Haaland,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704650
+en:2024/25:210:4,704451,2024-12-26,53,Erling Haaland,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704451
+en:2024/25:215:7,704440,2024-12-22,61,Justin Kluivert,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704440
+en:2024/25:221:10,704430,2024-12-16,87,Lucas Paquetá,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704430
+en:2024/25:224:9,704434,2024-12-15,88,Bruno Fernandes,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704434
+en:2024/25:232:15,704420,2024-12-08,84,Cole Palmer,high centre of the goal,center,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704420
+en:2024/25:232:9,704420,2024-12-08,61,Cole Palmer,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704420
+en:2024/25:242:2,704409,2024-12-04,28,Ollie Watkins,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704409
+en:2024/25:250:9,704406,2024-12-01,78,Mohamed Salah,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704406
+en:2024/25:254:10,704400,2024-11-30,45,Bukayo Saka,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704400
+en:2024/25:254:2,704400,2024-11-30,34,Martin Ødegaard,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704400
+en:2024/25:257:3,704399,2024-11-30,49,Chris Wood,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704399
+en:2024/25:258:1,704403,2024-11-30,3,Justin Kluivert,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704403
+en:2024/25:258:13,704403,2024-11-30,74,Justin Kluivert,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704403
+en:2024/25:258:4,704403,2024-11-30,18,Justin Kluivert,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704403
+en:2024/25:262:16,704397,2024-11-24,83,Mohamed Salah,top left corner,left,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704397
+en:2024/25:262:5,704397,2024-11-24,42,Adam Armstrong,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704397
+en:2024/25:265:2,704394,2024-11-23,45,Youri Tielemans,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704394
+en:2024/25:269:19,704392,2024-11-23,90,Jordan Ayew,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704392
+en:2024/25:281:5,704378,2024-11-03,70,Bruno Fernandes,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704378
+en:2024/25:293:13,704366,2024-10-27,90,Jarrod Bowen,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704366
+en:2024/25:297:7,704364,2024-10-26,51,Bryan Mbeumo,high centre of the goal,center,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704364
+en:2024/25:29:2,704638,2025-05-10,29,Danny Welbeck,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704638
+en:2024/25:301:3,704354,2024-10-20,29,Mohamed Salah,centre of the goal,center,,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704354
+en:2024/25:303:10,704351,2024-10-19,79,Justin Kluivert,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704351
+en:2024/25:304:2,704356,2024-10-19,27,Andreas Pereira,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704356
+en:2024/25:305:18,704349,2024-10-19,74,Jamie Vardy,top left corner,left,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704349
+en:2024/25:30:2,704624,2025-05-05,60,Eberechi Eze,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704624
+en:2024/25:313:1,704340,2024-10-05,35,Anthony Gordon,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704340
+en:2024/25:315:2,704346,2024-10-05,20,Bryan Mbeumo,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704346
+en:2024/25:31:15,704623,2025-05-04,90,Cole Palmer,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704623
+en:2024/25:323:6,704337,2024-09-28,61,Mohamed Salah,centre of the goal,center,,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704337
+en:2024/25:326:3,704332,2024-09-28,28,Cole Palmer,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704332
+en:2024/25:328:4,704333,2024-09-28,51,Raúl Jiménez,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704333
+en:2024/25:329:4,704336,2024-09-28,58,Anthony Gordon,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704336
+en:2024/25:32:8,704622,2025-05-04,89,Alexander Isak,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704622
+en:2024/25:331:0,704320,2024-09-22,13,Chris Wood,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704320
+en:2024/25:342:6,704310,2024-09-14,38,Evanilson,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704310
+en:2024/25:345:13,704312,2024-09-14,90,Jean-Philippe Mateta,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704312
+en:2024/25:349:1,704316,2024-09-14,33,Cameron Archer,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704316
+en:2024/25:367:1,704295,2024-08-24,12,Erling Haaland,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704295
+en:2024/25:373:3,704285,2024-08-17,37,Lucas Paquetá,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704285
+en:2024/25:45:5,704614,2025-04-26,45,Alexander Isak,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704614
+en:2024/25:46:10,704613,2025-04-26,72,Jamie Vardy,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704613
+en:2024/25:49:1,704615,2025-04-22,18,Marcus Rashford,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704615
+en:2024/25:5:15,704658,2025-05-25,87,Christian Eriksen,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704658
+en:2024/25:60:1,704560,2025-04-16,36,Eberechi Eze,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704560
+en:2024/25:67:2,704597,2025-04-12,31,João Pedro,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704597
+en:2024/25:67:6,704597,2025-04-12,55,João Pedro,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704597
+en:2024/25:68:17,704592,2025-04-12,90,Marco Asensio,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704592
+en:2024/25:68:7,704592,2025-04-12,69,Marco Asensio,centre of the goal,center,,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704592
+en:2024/25:75:15,704587,2025-04-06,90,Mathys Tel,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704587
+en:2024/25:80:5,704584,2025-04-05,49,Iliman Ndiaye,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704584
+en:2024/25:87:2,704578,2025-04-02,66,Bryan Mbeumo,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704578
+en:2024/25:8:0,704657,2025-05-25,17,Dominic Solanke,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704657
+en:2024/25:8:16,704657,2025-05-25,88,Matt O'Riley,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704657
+en:2024/25:98:1,704561,2025-03-15,11,Erling Haaland,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704561
+es:2024/25:0:13,705035,2025-05-25,90,Dani Olmo,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/705035
+es:2024/25:101:2,704922,2025-03-27,21,Dani Olmo,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704922
+es:2024/25:103:4,704935,2025-03-16,45,Ante Budimir,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704935
+es:2024/25:105:3,704938,2025-03-16,45,Mikel Vesga,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704938
+es:2024/25:106:8,704933,2025-03-16,64,Isco,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704933
+es:2024/25:109:10,704934,2025-03-15,90,Vedat Muriqi,top left corner,left,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704934
+es:2024/25:109:2,704934,2025-03-15,62,Vedat Muriqi,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704934
+es:2024/25:110:10,704937,2025-03-15,83,Marcos Alonso,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704937
+es:2024/25:111:16,704932,2025-03-14,90,Fábio Silva,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704932
+es:2024/25:112:13,704928,2025-03-10,88,Cristhian Stuani,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704928
+es:2024/25:115:19,704925,2025-03-09,90,Isco,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704925
+es:2024/25:117:12,704924,2025-03-09,75,Alexander Sørloth,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704924
+es:2024/25:121:4,704915,2025-03-02,45,Ante Budimir,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704915
+es:2024/25:126:4,704917,2025-03-01,54,Isco,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704917
+es:2024/25:128:3,704912,2025-03-01,51,Marcos Alonso,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704912
+es:2024/25:12:0,705022,2025-05-18,10,Marcos Alonso,high centre of the goal,center,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/705022
+es:2024/25:132:4,704903,2025-02-23,77,Isco,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704903
+es:2024/25:139:2,704902,2025-02-21,69,Iago Aspas,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704902
+es:2024/25:140:1,704891,2025-02-17,28,Robert Lewandowski,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704891
+es:2024/25:141:4,704896,2025-02-16,33,Giovani Lo Celso,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704896
+es:2024/25:146:12,704890,2025-02-15,68,Iago Aspas,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704890
+es:2024/25:147:6,704895,2025-02-15,58,Ante Budimir,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704895
+es:2024/25:148:1,704893,2025-02-15,10,Dani Raba,top right corner,right,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704893
+es:2024/25:148:10,704893,2025-02-15,50,Joan Jordán,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704893
+es:2024/25:148:6,704893,2025-02-15,37,Dani Raba,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704893
+es:2024/25:150:6,704884,2025-02-10,81,Vedat Muriqi,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704884
+es:2024/25:152:5,704887,2025-02-09,53,Javi Puado,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704887
+es:2024/25:154:2,704880,2025-02-09,44,Mauro Arambarri,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704880
+es:2024/25:155:1,704886,2025-02-08,35,Julián Alvarez,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704886
+es:2024/25:157:0,704881,2025-02-08,42,Oihan Sancet,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704881
+es:2024/25:160:3,704873,2025-02-03,45,Abel Ruiz,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704873
+es:2024/25:169:18,704874,2025-01-31,90,Miguel de la Fuente,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704874
+es:2024/25:170:0,704860,2025-01-27,6,Kike García,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704860
+es:2024/25:175:14,704868,2025-01-25,90,Kylian Mbappé,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704868
+es:2024/25:177:1,704862,2025-01-25,29,Gerard Moreno,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704862
+es:2024/25:17:2,705026,2025-05-18,20,Mikel Oyarzabal,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/705026
+es:2024/25:183:1,704856,2025-01-19,18,Kylian Mbappé,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704856
+es:2024/25:186:0,704855,2025-01-18,11,Kike García,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704855
+es:2024/25:187:14,704853,2025-01-18,90,Antoine Griezmann,wide to the right,right,,left,out,https://www.espn.com/soccer/commentary/_/gameId/704853
+es:2024/25:188:0,704852,2025-01-18,3,Isaac Romero,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704852
+es:2024/25:18:0,705027,2025-05-18,18,Kike García,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/705027
+es:2024/25:192:3,704843,2025-01-12,56,Fábio Silva,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704843
+es:2024/25:198:2,704778,2025-01-03,55,Jude Bellingham,right post,right,,right,post,https://www.espn.com/soccer/commentary/_/gameId/704778
+es:2024/25:199:2,704837,2024-12-22,37,Isco,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704837
+es:2024/25:200:19,704834,2024-12-22,90,Gerard Moreno,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704834
+es:2024/25:200:2,704834,2024-12-22,33,Dani Raba,centre of the goal,center,,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704834
+es:2024/25:200:3,704834,2024-12-22,45,Thierno Barry,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704834
+es:2024/25:203:12,704835,2024-12-22,88,Joan Jordán,top left corner,left,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704835
+es:2024/25:203:5,704835,2024-12-22,70,Luis Rioja,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704835
+es:2024/25:207:5,704832,2024-12-21,53,Cyle Larin,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704832
+es:2024/25:228:6,704818,2024-12-07,68,Giovani Lo Celso,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704818
+es:2024/25:231:6,704841,2024-12-04,68,Kylian Mbappé,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704841
+es:2024/25:232:7,704844,2024-12-03,56,Raphinha,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704844
+es:2024/25:234:2,704805,2024-12-01,31,Mikel Oyarzabal,centre of the goal,center,,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704805
+es:2024/25:236:1,704804,2024-12-01,30,Jude Bellingham,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704804
+es:2024/25:239:13,704808,2024-11-30,83,Iago Aspas,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704808
+es:2024/25:23:7,705013,2025-05-15,61,Isco,top left corner,left,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/705013
+es:2024/25:242:0,704802,2024-11-29,32,Luis Rioja,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704802
+es:2024/25:246:2,704797,2024-11-24,21,Ante Budimir,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704797
+es:2024/25:246:25,704797,2024-11-24,90,Gerard Moreno,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704797
+es:2024/25:249:13,704795,2024-11-23,83,Fábio Silva,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704795
+es:2024/25:250:0,704791,2024-11-23,7,Jon Guridi,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704791
+es:2024/25:250:12,704791,2024-11-23,76,Antoine Griezmann,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704791
+es:2024/25:258:7,704781,2024-11-09,82,Miguel de la Fuente,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704781
+es:2024/25:259:13,704787,2024-11-09,81,Dani Parejo,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704787
+es:2024/25:25:7,705010,2025-05-14,79,Joan Jordán,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/705010
+es:2024/25:264:4,704772,2024-11-03,68,Mikel Oyarzabal,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704772
+es:2024/25:267:6,704775,2024-11-02,62,Cristhian Stuani,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704775
+es:2024/25:268:2,704776,2024-11-02,19,Ante Budimir,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704776
+es:2024/25:273:18,704760,2024-10-27,90,Mauro Arambarri,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704760
+es:2024/25:278:6,704768,2024-10-26,60,Mamadou Sylla,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704768
+es:2024/25:280:4,704758,2024-10-21,14,Pepelu,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704758
+es:2024/25:281:0,704753,2024-10-20,24,Robert Lewandowski,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704753
+es:2024/25:282:12,704755,2024-10-20,87,Mauro Arambarri,top left corner,left,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704755
+es:2024/25:289:1,704750,2024-10-18,17,Mamadou Sylla,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704750
+es:2024/25:289:6,704750,2024-10-18,72,Selim Amallah,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704750
+es:2024/25:291:1,704748,2024-10-06,50,Dodi Lukébakio,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704748
+es:2024/25:293:0,704742,2024-10-06,28,Alex Berenguer,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704742
+es:2024/25:293:19,704742,2024-10-06,90,Cristhian Stuani,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704742
+es:2024/25:293:8,704742,2024-10-06,58,Ander Herrera,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704742
+es:2024/25:300:5,704731,2024-09-30,51,Álex Baena,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704731
+es:2024/25:302:1,704736,2024-09-29,45,Abde Ezzalzouli,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704736
+es:2024/25:305:11,704739,2024-09-28,72,Ante Budimir,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704739
+es:2024/25:308:8,704733,2024-09-28,58,Luis Milla,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704733
+es:2024/25:320:12,704711,2024-09-22,67,Robert Lewandowski,left post,left,,right,post,https://www.espn.com/soccer/commentary/_/gameId/704711
+es:2024/25:321:3,704719,2024-09-22,25,Iago Aspas,centre of the goal,center,,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704719
+es:2024/25:322:14,704713,2024-09-22,83,Borja Mayoral,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704713
+es:2024/25:323:20,704717,2024-09-21,90,Kylian Mbappé,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704717
+es:2024/25:325:2,704712,2024-09-21,39,Ante Budimir,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704712
+es:2024/25:329:9,704686,2024-09-18,61,Giovani Lo Celso,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704686
+es:2024/25:32:0,705002,2025-05-11,5,Kylian Mbappé,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/705002
+es:2024/25:330:0,704723,2024-09-17,36,Abdón Prats,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704723
+es:2024/25:336:3,704704,2024-09-14,58,Vinícius Júnior,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704704
+es:2024/25:336:6,704704,2024-09-14,75,Kylian Mbappé,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704704
+es:2024/25:338:10,704701,2024-09-14,63,Javi Puado,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704701
+es:2024/25:341:8,704699,2024-09-01,76,Kylian Mbappé,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704699
+es:2024/25:343:9,704697,2024-09-01,73,Abel Ruiz,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704697
+es:2024/25:345:15,704690,2024-09-01,90,Luka Romero,wide to the right,right,,left,out,https://www.espn.com/soccer/commentary/_/gameId/704690
+es:2024/25:351:6,704683,2024-08-29,69,Vinícius Júnior,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704683
+es:2024/25:354:4,704687,2024-08-28,45,Asier Villalibre,top right corner,right,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704687
+es:2024/25:359:22,704688,2024-08-26,90,Dani Parejo,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704688
+es:2024/25:362:2,704675,2024-08-25,54,Dani Raba,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704675
+es:2024/25:366:3,704672,2024-08-24,42,Oihan Sancet,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704672
+es:2024/25:369:4,704673,2024-08-23,45,Iago Aspas,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704673
+es:2024/25:374:5,704668,2024-08-17,49,Robert Lewandowski,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704668
+es:2024/25:37:3,705003,2025-05-10,45,Nemanja Gudelj,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/705003
+es:2024/25:38:1,705005,2025-05-10,8,Pepelu,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/705005
+es:2024/25:38:5,705005,2025-05-10,37,Hugo Duro,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/705005
+es:2024/25:3:1,705030,2025-05-24,56,Carlos Vicente,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/705030
+es:2024/25:46:2,704999,2025-05-03,45,Sandro Ramírez,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704999
+es:2024/25:47:14,704991,2025-05-03,81,Aimar Oroz,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704991
+es:2024/25:58:16,704987,2025-04-23,87,Iago Aspas,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704987
+es:2024/25:64:1,704978,2025-04-20,19,Mikel Oyarzabal,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704978
+es:2024/25:65:6,704975,2025-04-20,60,Ante Budimir,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704975
+es:2024/25:65:9,704975,2025-04-20,66,Mamadou Sylla,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704975
+es:2024/25:68:19,704970,2025-04-19,90,Raphinha,top right corner,right,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704970
+es:2024/25:71:0,704969,2025-04-14,21,Mamadou Sylla,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704969
+es:2024/25:71:1,704969,2025-04-14,25,Julián Alvarez,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704969
+es:2024/25:71:10,704969,2025-04-14,71,Julián Alvarez,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704969
+es:2024/25:72:2,704968,2025-04-13,37,Pedro Díaz,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704968
+es:2024/25:72:8,704968,2025-04-13,58,Oihan Sancet,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704968
+es:2024/25:7:8,705032,2025-05-24,65,Javi Puado,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/705032
+es:2024/25:81:13,704950,2025-04-07,87,Dani Raba,top right corner,right,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/704950
+es:2024/25:84:2,704955,2025-04-06,25,Julián Alvarez,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704955
+es:2024/25:88:1,704953,2025-04-05,13,Vinícius Júnior,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704953
+es:2024/25:8:0,705034,2025-05-24,38,Kylian Mbappé,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/705034
+es:2024/25:90:9,704952,2025-04-04,72,Javi Puado,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704952
+es:2024/25:97:0,704946,2025-03-29,32,Kylian Mbappé,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704946
+es:2024/25:98:2,704940,2025-03-29,14,Joan Jordán,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704940
+es:2024/25:99:9,704948,2025-03-29,71,Javi Puado,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/704948
+fr:2024/25:100:0,706638,2025-03-01,3,Neil El Aynaoui,top left corner,left,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706638
+fr:2024/25:104:2,706631,2025-02-23,56,Vincent Sierro,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706631
+fr:2024/25:107:6,706628,2025-02-23,60,Moses Simon,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706628
+fr:2024/25:107:7,706628,2025-02-23,65,Neil El Aynaoui,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706628
+fr:2024/25:108:8,706624,2025-02-22,77,Jubal,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706624
+fr:2024/25:109:1,706625,2025-02-22,7,Himad Abdelli,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706625
+fr:2024/25:109:17,706625,2025-02-22,90,Bamba Dieng,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706625
+fr:2024/25:111:1,706626,2025-02-21,10,Arnaud Kalimuendo,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706626
+fr:2024/25:112:2,706620,2025-02-16,44,Chuba Akpom,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706620
+fr:2024/25:115:8,706619,2025-02-16,64,Oumar Diakité,too high,,high,right,out,https://www.espn.com/soccer/commentary/_/gameId/706619
+fr:2024/25:118:11,706617,2025-02-15,64,Mika Biereth,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706617
+fr:2024/25:119:4,706616,2025-02-15,50,Mason Greenwood,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706616
+fr:2024/25:127:3,706608,2025-02-08,10,Gaëtan Laborde,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/706608
+fr:2024/25:130:7,706598,2025-02-02,72,Alexandre Lacazette,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706598
+fr:2024/25:134:0,706602,2025-02-02,18,Gaëtan Laborde,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/706602
+fr:2024/25:135:0,706601,2025-02-01,6,Zuriko Davitashvili,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706601
+fr:2024/25:135:1,706601,2025-02-01,32,Jonathan David,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706601
+fr:2024/25:136:5,706603,2025-02-01,45,Jubal,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706603
+fr:2024/25:148:8,706585,2025-01-19,68,Mason Greenwood,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706585
+fr:2024/25:157:1,706574,2025-01-12,23,Ousmane Dembélé,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706574
+fr:2024/25:159:6,706572,2025-01-12,61,Téji Savanier,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706572
+fr:2024/25:161:0,706576,2025-01-11,32,Arnaud Kalimuendo,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706576
+fr:2024/25:162:4,706575,2025-01-11,44,Gaëtan Laborde,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/706575
+fr:2024/25:164:4,706577,2025-01-10,58,Jonathan David,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706577
+fr:2024/25:167:4,706566,2025-01-05,45,Habib Diarra,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706566
+fr:2024/25:168:6,706567,2025-01-05,73,Zakaria Aboukhlal,centre of the goal,center,,left,goal,https://www.espn.com/soccer/commentary/_/gameId/706567
+fr:2024/25:171:3,706565,2025-01-04,70,Matthis Abline,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706565
+fr:2024/25:174:4,706563,2024-12-18,53,Eliesse Ben Seghir,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706563
+fr:2024/25:175:1,706559,2024-12-15,14,Vitinha,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706559
+fr:2024/25:17:4,706714,2025-05-10,59,Gonçalo Ramos,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706714
+fr:2024/25:184:2,706550,2024-12-08,65,Mason Greenwood,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706550
+fr:2024/25:189:0,706551,2024-12-07,55,Gaëtan Laborde,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/706551
+fr:2024/25:192:1,706544,2024-12-06,7,Jonathan David,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706544
+fr:2024/25:193:7,706535,2024-12-01,89,Mason Greenwood,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706535
+fr:2024/25:195:1,706538,2024-12-01,39,Vincent Sierro,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706538
+fr:2024/25:196:7,706536,2024-12-01,69,Alexandre Lacazette,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706536
+fr:2024/25:197:3,706534,2024-12-01,44,Jonathan David,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706534
+fr:2024/25:197:8,706534,2024-12-01,54,Jonathan David,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706534
+fr:2024/25:199:0,706537,2024-11-30,12,Kenny Lala,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706537
+fr:2024/25:199:8,706537,2024-11-30,52,Ludovic Ajorque,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/706537
+fr:2024/25:200:1,706540,2024-11-30,39,Arnaud Kalimuendo,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706540
+fr:2024/25:200:11,706540,2024-11-30,67,Arnaud Kalimuendo,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706540
+fr:2024/25:213:0,706519,2024-11-10,6,Arnaud Nordin,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706519
+fr:2024/25:213:7,706519,2024-11-10,60,Arnaud Nordin,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706519
+fr:2024/25:217:0,706522,2024-11-09,21,Przemyslaw Frankowski,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706522
+fr:2024/25:217:2,706522,2024-11-09,36,Moses Simon,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706522
+fr:2024/25:218:8,706520,2024-11-09,79,Eliesse Ben Seghir,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706520
+fr:2024/25:219:7,706524,2024-11-08,65,Mason Greenwood,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706524
+fr:2024/25:221:5,706515,2024-11-03,73,Abdoulaye Touré,top left corner,left,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706515
+fr:2024/25:222:9,706507,2024-11-03,65,Lassine Sinayoko,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706507
+fr:2024/25:233:1,706504,2024-10-27,45,Georges Mikautadze,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706504
+fr:2024/25:234:15,706503,2024-10-26,90,Jonathan David,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706503
+fr:2024/25:235:0,706499,2024-10-26,4,Romain Faivre,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/706499
+fr:2024/25:236:1,706506,2024-10-26,16,Zuriko Davitashvili,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706506
+fr:2024/25:236:12,706506,2024-10-26,69,Ibrahima Niane,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706506
+fr:2024/25:239:3,706496,2024-10-20,36,Jubal,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706496
+fr:2024/25:241:5,706492,2024-10-20,60,Himad Abdelli,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706492
+fr:2024/25:245:1,706495,2024-10-19,54,Romain Del Castillo,top right corner,right,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/706495
+fr:2024/25:248:8,706488,2024-10-06,60,Habib Diarra,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706488
+fr:2024/25:250:22,706485,2024-10-06,90,Teddy Teuma,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/706485
+fr:2024/25:257:5,706476,2024-09-29,67,Ibrahim Sissoko,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706476
+fr:2024/25:261:15,706473,2024-09-28,90,Angel Gomes,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706473
+fr:2024/25:263:15,706477,2024-09-27,75,Arnaud Kalimuendo,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706477
+fr:2024/25:264:2,706472,2024-09-27,37,Jubal,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706472
+fr:2024/25:265:4,706465,2024-09-22,45,Alexandre Lacazette,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706465
+fr:2024/25:267:1,706462,2024-09-22,24,Himad Abdelli,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706462
+fr:2024/25:268:3,706463,2024-09-22,35,Zakaria Aboukhlal,too high,,high,left,out,https://www.espn.com/soccer/commentary/_/gameId/706463
+fr:2024/25:271:1,706470,2024-09-21,24,Arnaud Kalimuendo,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706470
+fr:2024/25:272:17,706464,2024-09-21,84,Jonathan David,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706464
+fr:2024/25:273:18,706468,2024-09-20,86,Pablo Rosario,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706468
+fr:2024/25:279:2,706457,2024-09-14,29,Romain Del Castillo,centre of the goal,center,,left,goal,https://www.espn.com/soccer/commentary/_/gameId/706457
+fr:2024/25:283:2,706448,2024-09-01,33,Vitinha,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706448
+fr:2024/25:284:17,706446,2024-09-01,90,Abdoulaye Touré,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706446
+fr:2024/25:285:15,706444,2024-09-01,67,Himad Abdelli,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706444
+fr:2024/25:287:17,706449,2024-09-01,90,Przemyslaw Frankowski,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706449
+fr:2024/25:289:4,706450,2024-08-31,45,Moses Simon,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706450
+fr:2024/25:290:15,706445,2024-08-31,84,Kenny Lala,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706445
+fr:2024/25:290:2,706445,2024-08-31,32,Romain Del Castillo,top left corner,left,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/706445
+fr:2024/25:297:5,706442,2024-08-24,57,Abdoulaye Touré,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706442
+fr:2024/25:301:6,706433,2024-08-18,71,Georges Mikautadze,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706433
+fr:2024/25:303:6,706431,2024-08-18,67,Téji Savanier,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706431
+fr:2024/25:308:11,706428,2024-08-17,69,Elye Wahi,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706428
+fr:2024/25:308:2,706428,2024-08-17,9,Romain Del Castillo,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/706428
+fr:2024/25:308:6,706428,2024-08-17,31,Mason Greenwood,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706428
+fr:2024/25:309:15,706429,2024-08-16,90,Randal Kolo Muani,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706429
+fr:2024/25:3:0,706730,2025-05-17,18,Moses Simon,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706730
+fr:2024/25:43:4,706695,2025-04-20,45,Neil El Aynaoui,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706695
+fr:2024/25:46:0,706687,2025-04-19,8,Mason Greenwood,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706687
+fr:2024/25:49:1,706694,2025-04-18,13,Arnaud Kalimuendo,wide to the right,right,,right,out,https://www.espn.com/soccer/commentary/_/gameId/706694
+fr:2024/25:4:3,706723,2025-05-17,28,Badredine Bouanani,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/706723
+fr:2024/25:50:2,706678,2025-04-13,54,Georges Mikautadze,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706678
+fr:2024/25:56:10,706681,2025-04-12,82,Denis Zakaria,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706681
+fr:2024/25:5:2,706731,2025-05-17,55,Alexandre Lacazette,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706731
+fr:2024/25:62:4,706675,2025-04-06,45,Irvin Cardona,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706675
+fr:2024/25:63:4,706674,2025-04-05,38,Alexandre Lacazette,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706674
+fr:2024/25:64:6,706670,2025-04-05,63,Denis Zakaria,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706670
+fr:2024/25:68:0,706666,2025-03-30,13,Abdoulaye Touré,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706666
+fr:2024/25:68:3,706666,2025-03-30,27,Abdoulaye Touré,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706666
+fr:2024/25:6:1,706726,2025-05-17,21,Mason Greenwood,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706726
+fr:2024/25:6:2,706726,2025-05-17,27,Mason Greenwood,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706726
+fr:2024/25:72:0,706668,2025-03-29,5,Mika Biereth,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706668
+fr:2024/25:73:2,706662,2025-03-29,43,Gonçalo Ramos,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706662
+fr:2024/25:75:17,706661,2025-03-28,90,Georges Mikautadze,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706661
+fr:2024/25:7:9,706728,2025-05-17,86,Chuba Akpom,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706728
+fr:2024/25:80:0,706659,2025-03-16,22,Alexandre Lacazette,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706659
+fr:2024/25:80:1,706659,2025-03-16,31,Abdoulaye Touré,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706659
+fr:2024/25:82:13,706651,2025-03-15,88,Maghnes Akliouche,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/706651
+fr:2024/25:86:4,706649,2025-03-09,45,Abdoulaye Touré,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706649
+fr:2024/25:8:12,706724,2025-05-17,80,Gonçalo Ramos,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706724
+fr:2024/25:96:15,706635,2025-03-02,87,Arnaud Kalimuendo,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706635
+fr:2024/25:98:0,706637,2025-03-02,15,Kenny Lala,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706637
+fr:2024/25:9:1,706725,2025-05-17,43,Abdoulaye Touré,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706725
+fr:2024/25:9:17,706725,2025-05-17,90,Abdoulaye Touré,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/706725
+it:2024/25:101:0,712386,2025-03-09,29,Mateo Retegui,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712386
+it:2024/25:106:10,712384,2025-03-08,73,Christian Pulisic,top left corner,left,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712384
+it:2024/25:107:16,712390,2025-03-08,90,Christian Gytkjær,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712390
+it:2024/25:111:16,712376,2025-03-02,90,Pedro,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712376
+it:2024/25:114:6,712380,2025-03-02,48,Riccardo Orsolini,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712380
+it:2024/25:116:0,712382,2025-03-01,38,Florian Thauvin,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712382
+it:2024/25:119:9,712379,2025-02-28,73,Lucas Beltrán,right post,right,,right,post,https://www.espn.com/soccer/commentary/_/gameId/712379
+it:2024/25:127:3,712364,2025-02-22,32,Christian Pulisic,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712364
+it:2024/25:129:1,712366,2025-02-22,37,Ange-Yoan Bonny,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712366
+it:2024/25:130:1,712363,2025-02-21,32,Lorenzo Lucca,top left corner,left,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712363
+it:2024/25:140:10,712356,2025-02-14,70,Dan Ndoye,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712356
+it:2024/25:141:6,712350,2025-02-10,44,Rolando Mandragora,top left corner,left,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712350
+it:2024/25:145:15,712351,2025-02-09,86,Stefano Sensi,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712351
+it:2024/25:146:4,712347,2025-02-09,57,Paulo Dybala,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712347
+it:2024/25:150:16,712352,2025-02-07,89,Randal Kolo Muani,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712352
+it:2024/25:158:12,712337,2025-02-01,74,Mateo Retegui,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712337
+it:2024/25:15:13,712481,2025-05-18,90,Pedro,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712481
+it:2024/25:161:1,712339,2025-01-31,34,Emanuele Valeri,high centre of the goal,center,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712339
+it:2024/25:162:2,712328,2025-01-27,31,Andrea Pinamonti,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712328
+it:2024/25:165:9,712330,2025-01-26,61,Mehdi Taremi,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712330
+it:2024/25:166:5,712324,2025-01-26,50,Lorenzo Pellegrini,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712324
+it:2024/25:166:8,712324,2025-01-26,64,Artem Dovbyk,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712324
+it:2024/25:167:4,712327,2025-01-26,38,Christian Pulisic,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712327
+it:2024/25:169:5,712326,2025-01-25,69,Romelu Lukaku,centre of the goal,center,,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712326
+it:2024/25:176:1,712313,2025-01-19,20,Joel Pohjanpalo,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712313
+it:2024/25:176:6,712313,2025-01-19,56,Hernani,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712313
+it:2024/25:185:9,712303,2025-01-13,74,Lucas Beltrán,top left corner,left,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712303
+it:2024/25:187:17,712311,2025-01-12,90,Artem Dovbyk,centre of the goal,center,,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712311
+it:2024/25:187:3,712311,2025-01-12,65,Lewis Ferguson,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712311
+it:2024/25:198:0,712295,2025-01-05,6,Gianluca Caprari,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712295
+it:2024/25:200:2,712299,2025-01-04,54,Romelu Lukaku,centre of the goal,center,,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712299
+it:2024/25:203:1,712292,2024-12-30,31,Nico Paz,centre of the goal,center,,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712292
+it:2024/25:206:1,712290,2024-12-29,37,Romelu Lukaku,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712290
+it:2024/25:209:8,712288,2024-12-28,78,Hakan Çalhanoglu,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712288
+it:2024/25:210:3,712286,2024-12-28,54,Sebastiano Esposito,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712286
+it:2024/25:211:7,712291,2024-12-28,56,Hernani,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712291
+it:2024/25:213:1,712274,2024-12-23,8,Moise Kean,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712274
+it:2024/25:215:5,712273,2024-12-22,57,Sebastiano Esposito,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712273
+it:2024/25:217:0,712280,2024-12-22,8,Paulo Dybala,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712280
+it:2024/25:217:11,712280,2024-12-22,74,Leandro Paredes,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712280
+it:2024/25:218:1,712278,2024-12-21,45,Valentín Castellanos,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712278
+it:2024/25:220:0,712281,2024-12-21,8,Santiago Castro,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712281
+it:2024/25:222:4,712263,2024-12-16,41,Hakan Çalhanoglu,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712263
+it:2024/25:227:1,712264,2024-12-15,14,Nikola Krstovic,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712264
+it:2024/25:228:16,712267,2024-12-14,90,Dusan Vlahovic,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712267
+it:2024/25:229:0,712268,2024-12-14,22,Florian Thauvin,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712268
+it:2024/25:237:3,712253,2024-12-07,40,Nikola Krstovic,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712253
+it:2024/25:23:6,712465,2025-05-11,49,Kristjan Asllani,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712465
+it:2024/25:247:0,712245,2024-11-30,21,Dan Ndoye,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712245
+it:2024/25:247:8,712245,2024-11-30,69,Riccardo Orsolini,high centre of the goal,center,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712245
+it:2024/25:249:3,712252,2024-11-30,54,Gianluca Caprari,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712252
+it:2024/25:257:0,712237,2024-11-24,8,Razvan Marin,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712237
+it:2024/25:257:14,712237,2024-11-24,88,Roberto Piccoli,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712237
+it:2024/25:261:4,712225,2024-11-10,74,Hakan Çalhanoglu,left post,left,,right,post,https://www.espn.com/soccer/commentary/_/gameId/712225
+it:2024/25:271:15,712222,2024-11-04,76,Mattia Zaccagni,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712222
+it:2024/25:282:0,712206,2024-10-31,28,Valentín Castellanos,top left corner,left,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712206
+it:2024/25:287:19,712203,2024-10-30,86,Joel Pohjanpalo,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712203
+it:2024/25:287:5,712203,2024-10-30,41,Joel Pohjanpalo,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712203
+it:2024/25:291:1,712198,2024-10-27,17,Lucas Beltrán,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712198
+it:2024/25:292:0,712197,2024-10-27,15,Piotr Zielinski,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712197
+it:2024/25:292:4,712197,2024-10-27,37,Piotr Zielinski,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712197
+it:2024/25:295:15,712193,2024-10-27,83,Ange-Yoan Bonny,bar,,high,right,post,https://www.espn.com/soccer/commentary/_/gameId/712193
+it:2024/25:2:0,712489,2025-05-25,18,Leandro Paredes,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712489
+it:2024/25:305:4,712185,2024-10-20,63,Khvicha Kvaratskhelia,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712185
+it:2024/25:310:1,712175,2024-10-06,22,Moise Kean,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712175
+it:2024/25:310:6,712175,2024-10-06,45,Theo Hernández,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712175
+it:2024/25:310:7,712175,2024-10-06,56,Tammy Abraham,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712175
+it:2024/25:313:6,712180,2024-10-06,51,Valentín Castellanos,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712180
+it:2024/25:314:0,712174,2024-10-06,15,Dusan Vlahovic,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712174
+it:2024/25:314:15,712174,2024-10-06,88,Razvan Marin,top left corner,left,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712174
+it:2024/25:315:17,712178,2024-10-05,87,Nikola Vlasic,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712178
+it:2024/25:316:8,712177,2024-10-05,74,Mateo Retegui,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712177
+it:2024/25:319:2,712182,2024-10-04,53,Romelu Lukaku,centre of the goal,center,,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712182
+it:2024/25:320:16,712169,2024-09-30,87,Hernani,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712169
+it:2024/25:324:5,712164,2024-09-29,53,Darko Lazovic,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712164
+it:2024/25:327:2,712166,2024-09-28,48,Dusan Vlahovic,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712166
+it:2024/25:330:18,712153,2024-09-24,90,Ademola Lookman,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712153
+it:2024/25:332:5,712161,2024-09-22,49,Paulo Dybala,top right corner,right,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712161
+it:2024/25:334:17,712155,2024-09-22,90,Albert Gudmundsson,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712155
+it:2024/25:334:6,712155,2024-09-22,49,Albert Gudmundsson,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712155
+it:2024/25:337:3,712162,2024-09-21,58,Joel Pohjanpalo,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712162
+it:2024/25:338:4,712156,2024-09-20,22,Antonio Sanabria,left post,left,,right,post,https://www.espn.com/soccer/commentary/_/gameId/712156
+it:2024/25:347:2,712149,2024-09-14,25,Christian Pulisic,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712149
+it:2024/25:347:4,712149,2024-09-14,29,Tammy Abraham,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712149
+it:2024/25:351:15,712141,2024-09-01,90,Patrick Cutrone,wide to the left,left,,right,out,https://www.espn.com/soccer/commentary/_/gameId/712141
+it:2024/25:353:11,712135,2024-09-01,64,Casper Tengstedt,high centre of the goal,center,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712135
+it:2024/25:355:1,712140,2024-08-31,19,Ange-Yoan Bonny,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712140
+it:2024/25:35:0,712455,2025-05-03,9,Kristjan Asllani,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712455
+it:2024/25:360:4,712125,2024-08-26,53,Dusan Vlahovic,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712125
+it:2024/25:362:5,712130,2024-08-25,61,Lorenzo Colombo,high centre of the goal,center,high,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712130
+it:2024/25:365:16,712131,2024-08-25,90,Mario Pasalic,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712131
+it:2024/25:367:5,712126,2024-08-24,70,Hakan Çalhanoglu,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712126
+it:2024/25:371:4,712120,2024-08-19,57,Mateo Retegui,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712120
+it:2024/25:373:3,712119,2024-08-18,44,Mattia Zaccagni,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712119
+it:2024/25:374:2,712113,2024-08-18,57,Riccardo Orsolini,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712113
+it:2024/25:374:4,712113,2024-08-18,68,Florian Thauvin,bottom left corner,left,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712113
+it:2024/25:378:15,712116,2024-08-17,90,Junior Messias,centre of the goal,center,,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712116
+it:2024/25:39:9,712460,2025-05-02,77,Nikola Vlasic,bottom right corner,right,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712460
+it:2024/25:3:11,712491,2025-05-25,73,Manuel Locatelli,top right corner,right,high,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712491
+it:2024/25:43:0,712448,2025-04-27,29,Jesper Karlsson,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712448
+it:2024/25:43:5,712448,2025-04-27,69,Mateo Retegui,centre of the goal,center,,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712448
+it:2024/25:74:2,712419,2025-04-06,62,Ché Adams,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712419
+it:2024/25:82:7,712411,2025-03-30,69,Santiago Giménez,bottom right corner,right,low,left,goal,https://www.espn.com/soccer/commentary/_/gameId/712411
+it:2024/25:99:10,712396,2025-03-14,68,Nikola Krstovic,bottom left corner,left,low,right,goal,https://www.espn.com/soccer/commentary/_/gameId/712396

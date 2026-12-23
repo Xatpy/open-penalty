@@ -342,3 +342,30 @@ Petición del promotor: un aspecto más actual, porque el anterior «canta demas
 - **Límites:** sin prueba con lector de pantalla. El encuadre de las caras es automático: en fotos de cuerpo entero la cara sale pequeña. En el móvil, las tablas de rankings, torneos y «Tiro a tiro» se desplazan de lado. Las fotos se publican sin revisión humana una a una.
 - **Publicación:** autorizada por el promotor el 2026-12-23. Commit `35db900` en `main`; CI en verde ([ejecución 51448988587](https://github.com/Xatpy/open-penalty/actions/runs/51448988587)).
 - **Despliegue:** `028cfa5` en `gh-pages`, versión 2026.12.23-v3, con la puerta P0 superada antes de subir. En https://xatpy.github.io/open-penalty/ los 2.149 ficheros coinciden por SHA-256 con los de `dist/public-site-v1`, y pasan los 15 recorridos con clics sobre la web publicada.
+
+## Sesión 19 · 2026-12-23 · A dónde va cada penalti
+
+Petición del promotor: faltaba la dirección de casi todos los tiros («de los 111 de Cristiano solo hay 4»), que es lo más importante de la web.
+
+- **Antes y después:** de 541 a **6.896 tiros de liga con lado (del 5 % al 65 %)**. Cristiano Ronaldo, de 4 a 99 de 111; Messi, de 4 a 65 de 72; Lewandowski, de 7 a 48 de 53.
+- **Fuentes:** cuatro recopilaciones públicas, a 0 €, con versión y SHA-256 fijados en `scripts/build_shot_zones.py`. Tres llevan la narración de ESPN («converts the penalty with a right footed shot to the bottom left corner»); la cuarta la anotó su autor viendo los vídeos. Un CSV por fuente en `config/history/`. Se guardan hechos y enlace, no el texto.
+- **Regla de cruce:** mismo día (±1), nombre del lanzador, los dos clubes, minuto (±5) y mismo resultado (gol o no gol). Uno a uno, de mejor a peor; los empates se descartan. Es reproducible con `--check`, que corre en la CI: allí comprueba cada fila contra la regla, y donde están los archivos originales (`data/raw/zones/`, 340 MB, fuera del repositorio) exige además igualdad byte a byte.
+- **Orientación comprobada:** la narración no alimenta 2017/18, así que se compara con Wyscout. En los 291 tiros que ambas sitúan a izquierda o derecha coinciden siempre. En otros 32 una dice centro y la otra un lado. El fichero hecho en vídeo, que declara la vista del lanzador, coincide en 63 de 70 laterales; por eso solo rellena huecos. El pie es coherente en todos los lanzadores salvo cuatro, con uno o dos tiros distintos cada uno.
+- **Contradicciones:** cuando dos narraciones discrepan (4 tiros) no se publica lado. En 2017/18 se conserva siempre Wyscout: sus 541 filas no cambian.
+- **Qué cambia en `attempts.csv`:** `provider_side` (6.355 filas), `height` (5.545), `foot` (6.499) y `target` (6.495), que estaban vacías. Ni resultados, ni nombres, ni ID, ni recuentos. Versión `2026.12.23-v4`.
+- **Cobertura:**
+
+| Temporadas | Con lado | Tiros |
+|---|---:|---:|
+| Hasta 2006/07 | 4 | 1.453 |
+| 2007/08–2010/11 | 684 | 1.514 |
+| 2011/12–2016/17 | 2.802 | 3.005 |
+| 2017/18 (Wyscout) | 541 | 541 |
+| 2018/19–2021/22 | 2.356 | 2.448 |
+| 2022/23–2023/24 | 0 | 1.125 |
+| 2024/25 | 509 | 514 |
+
+- **Web:** «Dónde los tira» va justo debajo de las cifras de la ficha, con el reparto izquierda, centro y derecha en grande y la portería debajo. Los tiros sin altura no entran en la cuadrícula: van aparte, o en tres columnas si son los únicos. La fila «Media» solo aparece si hay datos (únicamente Wyscout la distingue).
+- **Derechos:** el promotor autorizó publicar las cuatro fuentes el 2026-12-23, informado de que son datos recopilados de ESPN, de que la licencia la declara el recopilador y de que Football Events no declara ninguna. El uso comercial sigue pendiente. Cada una se autoriza o retira por separado; al faltar una, el tiro se queda y usa las demás. La puerta P0 comprueba que cada zona es la que dicen sus fuentes autorizadas.
+- **Pruebas:** `check_tests` 107/107 (10 nuevas en `tests/test_shot_zones.py`; L05 admite ahora la zona como campo con fuente propia), `check_web` 14 rutas y 15 recorridos, con y sin las fuentes autorizadas, `validate` con `parity_ok` y 29 CSV, los cuatro `--check`, P0 y simulacro de revocación. Capturas a 1366 y 390 px en claro y oscuro. SQLite sin cambios (`53cb19c0b0cb`).
+- **Límites:** 1.125 tiros de 2022–2024 y casi todos los anteriores a 2007/08 siguen sin dirección. La narración no da la altura de muchos tiros al centro ni distingue la altura media. No hay coordenadas exactas. La narración también dice si 1.400 fallos «sin desglose» fueron parada, palo o fuera; no se ha usado, porque cambiaría resultados y el ranking de porteros.

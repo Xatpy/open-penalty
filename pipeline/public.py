@@ -1,5 +1,6 @@
 """Public data contract. Never copy a mixed historical row to the public site."""
 from .rights import EVENTS, LEAGUE, SPORT, allowed
+from .zones import ZONE_FIELDS, ZONE_SOURCES, resolve
 
 SCHOCH_ID = "schoch_football_data_6ba5e7e"
 
@@ -99,26 +100,34 @@ def public_attempts(db, observations, mapping, columns):
     return rows
 
 
-def public_history_attempts(all_rows, observations, mapping, columns):
+def public_history_attempts(all_rows, observations, mapping, columns, zones):
     """Historical league rows (Schoch ODC-By base + documented keepers/outcomes), row by row.
 
     A row is published only if every source behind its observations allows row display and
     re-export, and at least one observation comes from the Schoch base that supplies the
     fixture, clock and taker facts. Evidence keeps field, source, method and reference URL.
+
+    Shot zones are the exception: each zone source is allowed or withdrawn by itself, and without
+    it the row stays, with whatever the other zone sources say.
     """
     if set(columns) != FIELD_SOURCES.keys():
         raise ValueError("Columna pública sin contrato de procedencia")
+    zones_allowed = {s for s in ZONE_SOURCES if allowed(mapping, [s])}
     rows = []
     for r in all_rows:
         if r["event_key"].startswith("wy:"):
             continue
-        obs = observations.get(r["execution_id"], [])
+        obs = [o for o in observations.get(r["execution_id"], [])
+               if o["source_id"] not in ZONE_SOURCES or o["source_id"] in zones_allowed]
         deps = sorted({o["source_id"] for o in obs})
         if not obs or not any(mapping.get(d, {}).get("id") == SCHOCH_ID for d in deps):
             continue
         if not allowed(mapping, deps):
             continue
-        r = {**r, "taker_identity_basis": r["identity_basis"], "misses_underrecorded": 0}
+        zone = resolve({s: z for s, z in zones.get(r["event_key"], {}).items() if s in zones_allowed})
+        zone = zone or dict.fromkeys(ZONE_FIELDS)
+        r = {**r, "taker_identity_basis": r["identity_basis"], "misses_underrecorded": 0,
+             "provider_side": zone["side"], "height": zone["height"], "foot": zone["foot"], "target": zone["target"]}
         row = {c: r[c] for c in columns}
         row["evidence"] = [
             dict(field=o["field_name"], source_id=o["source_id"], method=o["method"],

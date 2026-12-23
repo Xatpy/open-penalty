@@ -15,10 +15,11 @@ from .metrics import compute_metrics, export_filtered_csv
 from .rights import EVENTS, SPORT, allowed, artifact_map, load_registry
 from .public import FIELD_SOURCES, public_attempts, public_history_attempts
 from .sources import digest
+from .zones import load_zones
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "data/open-penalty.sqlite"
-EXPORT_VERSION = "2026.12.23-v3"
+EXPORT_VERSION = "2026.12.23-v4"
 
 MISS_BIAS_PCT = 90.0
 
@@ -126,7 +127,8 @@ def export_bundle(
             selected_rows = []
             if mode == "public-release":
                 selected_rows = public_attempts(db, obs_by_exec, mapping, PUBLIC_ATTEMPT_COLUMNS)
-                selected_rows += public_history_attempts(all_rows, obs_by_exec, mapping, PUBLIC_ATTEMPT_COLUMNS)
+                selected_rows += public_history_attempts(all_rows, obs_by_exec, mapping, PUBLIC_ATTEMPT_COLUMNS,
+                                                         load_zones(root))
                 order = {r["execution_id"]: i for i, r in enumerate(all_rows)}
                 selected_rows.sort(key=lambda r: order[r["execution_id"]])
             else:
@@ -165,7 +167,7 @@ def export_bundle(
                 obs_list = obs_by_exec.get(eid, [])
                 out_sources = [o["source_id"] for o in obs_list if o["field_name"] == "outcome"]
                 if mode == "public-release":
-                    deps = [o["source_id"] for o in obs_list if o["field_name"] in ("outcome", "keeper", "ball_zone")]
+                    deps = [o["source_id"] for o in obs_list if o["field_name"] in ("outcome", "keeper")]
                     if r["season"] == "2017/18":
                         deps.extend(EVENTS)
                     if not out_sources or not allowed(mapping, deps, ("mostrar_agregados",)):

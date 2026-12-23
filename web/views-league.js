@@ -6,7 +6,7 @@ import {
   loadEditions, loadAllRecords, loadPhotos, editionsOfEvent, matchHref,
 } from "./core.js";
 import {
-  leagueSummary, renderLeagueDotChart, bindChartTips, renderGoalMap, renderAttemptsTable, renderPhoto, renderFace,
+  leagueSummary, renderLeagueDotChart, bindChartTips, renderGoalMap, sideCounts, renderAttemptsTable, renderPhoto, renderFace,
   renderDotHistory, renderShootoutBoard, bindPerspectiveButtons,
 } from "./components.js";
 
@@ -152,7 +152,7 @@ export async function viewExplorar(params) {
     if (onlyKeeper && !r.keeper_person_id) return false;
     if (cell) {
       const s = displaySide(r.provider_side, state.perspective);
-      if (`${r.height}_${s}` !== cell || r.target === "post" || r.target === "out") return false;
+      if (`${r.height || "none"}_${s}` !== cell || r.target === "post" || r.target === "out") return false;
     }
     if (qNorm) {
       const hay = normText(`${r.taker} ${r.keeper || ""} ${r.home} ${r.away} ${r.team} ${r.event_key}`);
@@ -305,7 +305,13 @@ export async function viewPersona(personId, params) {
         <div class="kpi"><div class="kpi-label">Conversión</div><div class="kpi-value">${stats.conv ? fmtPct(stats.conv.pct) : "—"}</div><div class="kpi-sub">${stats.conv ? `IC 95 % ${fmtCi(stats.conv)}` : "Sin datos"}</div></div>
         <div class="kpi"><div class="kpi-label">Goles</div><div class="kpi-value">${stats.goals}</div><div class="kpi-sub">${stats.known - stats.goals === 1 ? "1 fallo" : `${stats.known - stats.goals} fallos`}${stats.unknown ? ` · ${stats.unknown} sin resultado` : ""}</div></div>
         <div class="kpi"><div class="kpi-label">Tiros directos</div><div class="kpi-value">${stats.valid}</div><div class="kpi-sub">${stats.passes ? `${stats.passes} pase indirecto aparte` : "Tandas aparte"}</div></div>
-        <div class="kpi"><div class="kpi-label">Con portero identificado</div><div class="kpi-value">${stats.withKeeper}</div><div class="kpi-sub">de ${stats.valid}</div></div>
+        ${(() => {
+          const n = sideCounts(asTaker);
+          if (!n.total) return `<div class="kpi"><div class="kpi-label">Con portero identificado</div><div class="kpi-value">${stats.withKeeper}</div><div class="kpi-sub">de ${stats.valid}</div></div>`;
+          const best = Math.max(n.left, n.center, n.right);
+          const tied = ["left", "center", "right"].filter((s) => n[s] === best);
+          return `<div class="kpi"><div class="kpi-label">${tied.map((s) => ({ left: "A la izquierda", center: "Al centro", right: "A la derecha" }[s])).join(" / ")}</div><div class="kpi-value">${Math.round((100 * best) / n.total)}&nbsp;%</div><div class="kpi-sub">Donde más tira: ${best} de ${n.total}${state.perspective === "keeper" ? ", visto por el portero" : ""}</div></div>`;
+        })()}
       </div>
     `}
     </div>
@@ -324,9 +330,9 @@ export async function viewPersona(personId, params) {
 
     ${stats.known < 10 ? `<div class="alert"><strong>Muestra pequeña:</strong> ${stats.known} con resultado conocido. Con menos de 10, el porcentaje dice poco.</div>` : ""}
 
-    ${renderDotHistory(activeRows, (r) => (defaultTab === "keeper" ? r.taker : `${r.home} ${r.home_goals}–${r.away_goals} ${r.away}`))}
+    ${renderGoalMap(activeRows, { title: defaultTab === "keeper" ? "Dónde le tiran (no hacia dónde se lanza)" : "Dónde los tira" })}
 
-    ${renderGoalMap(activeRows, { title: defaultTab === "keeper" ? "Zonas del balón recibido (no es la estirada del portero)" : "Zonas de lanzamiento reportadas" })}
+    ${renderDotHistory(activeRows, (r) => (defaultTab === "keeper" ? r.taker : `${r.home} ${r.home_goals}–${r.away_goals} ${r.away}`))}
 
     <section class="card">
       <div class="btn-row" style="justify-content:space-between; margin-bottom:0.5rem;">
@@ -470,7 +476,7 @@ export async function viewIntento(eventKey) {
     ? `<a href="#persona/${encodeURIComponent(r.keeper_person_id)}?rol=keeper">${esc(r.keeper)}</a>`
     : '<span class="muted">No identificado</span>'}<br><span class="muted">${esc(r.defending_team)}</span></span></span>`;
   const zoneCell = r.provider_side
-    ? `${SIDE_ES[displaySide(r.provider_side, state.perspective)] || r.provider_side} · altura ${(HEIGHT_ES[r.height] || r.height || "—").toLowerCase()}${r.target ? ` · ${esc(TARGET_ES[r.target] || r.target)}` : ""}`
+    ? `${SIDE_ES[displaySide(r.provider_side, state.perspective)] || r.provider_side} ${r.height ? `· altura ${(HEIGHT_ES[r.height] || r.height).toLowerCase()}` : ""}${r.target ? ` · ${esc(TARGET_ES[r.target] || r.target)}` : ""}`
     : `<span class="muted">Sin datos</span>`;
   main.innerHTML = `
     <nav class="breadcrumb" aria-label="Migas de pan">

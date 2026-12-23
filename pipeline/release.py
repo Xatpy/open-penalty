@@ -17,6 +17,7 @@ from .sources import digest
 from .tournaments_shootouts import ALL_SHOOTOUT_CSV_COLS, export_all_shootouts
 from .tournament_penalties import CSV_COLS as TOURNAMENT_PENALTY_COLS, export_tournament_penalties
 from .wc2018_shootouts import export_wc2018_shootouts
+from .zones import ZONE_FIELDS, ZONE_SOURCES, load_zones, resolve
 
 LEAGUE_ROWS = 10600
 WEB_MODULES = ("app.js", "core.js", "components.js", "views-league.js", "views-stats.js", "views-tournaments.js")
@@ -32,6 +33,7 @@ def photos_allowed(registry: dict) -> bool:
 
 def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: dict, all_so_summary: dict, tp_summary: dict) -> None:
     flagged = sum(a["misses_underrecorded"] for a in data_manifest["historical_aggregates"])
+    with_zone = sum(e["with_zone"] for e in data_manifest["editions"].values())
     readme_es = f"""# Open Penalty · Distribución pública ({EXPORT_VERSION})
 
 - **Presupuesto y acceso:** 0 € · Consulta y descarga abiertas sin registro ni claves de API.
@@ -66,6 +68,9 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
     changes_md = f"""# Historial de cambios · Open Penalty
 
 ## {EXPORT_VERSION}
+- {with_zone} de {data_manifest['records_exported']} penaltis de liga dicen a qué lado fue el balón. Se rellenan `provider_side`, `height`, `foot` y `target` fuera de 2017/18, y la evidencia de cada tiro enlaza su fuente. Los nombres y el orden de las columnas no cambian.
+
+## 2026.12.23-v3
 - {data_manifest['photos']['people_with_photo']} fichas de jugador llevan una foto con licencia libre de Wikimedia Commons, con autor, licencia, año y enlace al original (`data/people_photos.json` y `data/photos/`). El resto muestra una silueta.
 - Diseño nuevo de la web, con la letra Archivo (SIL OFL 1.1, `fonts/OFL.txt`) servida desde el propio sitio. Las direcciones de las páginas no cambian.
 - Alberto Costa y Tino Costa son la misma persona y comparten ficha (`OP00216`). El ID `sc:alberto-costa` sigue funcionando (`former_ids`). En `attempts.csv` cambian el nombre y el ID del lanzador en sus tres penaltis de Ligue 1 2009/10.
@@ -330,6 +335,21 @@ def check_collections(site_dir, manifest, meta, registry_path=None) -> list[str]
     reject("filas históricas sin evidencia de Schoch",
            [r["event_key"] for r in partitions
             if not r["event_key"].startswith("wy:") and not {e["source_id"] for e in r["evidence"]} & schoch])
+
+    # Where the shots went: exactly what the allowed zone sources say, and nothing from the others
+    zone_files = {s for s in ZONE_SOURCES if allowed(artifact_map(registry), [s])}
+    described = load_zones(ROOT)
+
+    def zone_of(key):
+        found = resolve({s: z for s, z in described.get(key, {}).items() if s in zone_files}) or {}
+        return [found.get(f) for f in ZONE_FIELDS]
+
+    reject("tiros cuya zona no es la de sus fuentes",
+           [r["event_key"] for r in partitions if not r["event_key"].startswith("wy:")
+            and [r["provider_side"], r["height"], r["foot"], r["target"]] != zone_of(r["event_key"])])
+    reject("tiros que citan una fuente de zonas sin permiso",
+           [r["event_key"] for r in partitions
+            if {e["source_id"] for e in r["evidence"]} & (ZONE_SOURCES.keys() - zone_files)])
 
     # Shoot-outs
     for name, count, groups, goals in (("shootouts_wc2018", 39, 4, 26), ("shootouts_all", 1054, 108, 770)):

@@ -1,0 +1,143 @@
+"""Where each shot went: the words of the source, the tie to our rows and what happens on withdrawal."""
+import copy
+import csv
+import importlib.util
+import json
+import tempfile
+import unittest
+from collections import Counter
+from contextlib import closing
+from pathlib import Path
+
+from pipeline.export_static import _ensure_v2_connection, export_bundle
+from pipeline.zones import ZONE_SOURCES, classify, load_zones, resolve
+
+ROOT = Path(__file__).resolve().parents[1]
+DB = ROOT / "data/open-penalty.sqlite"
+EUROPEAN, SEASON_2024, EVENTS, MANUAL = ZONE_SOURCES
+ROWS = ("mostrar_filas", "reexportar", "mostrar_agregados")
+
+spec = importlib.util.spec_from_file_location("build_shot_zones", ROOT / "scripts/build_shot_zones.py")
+script = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(script)
+
+
+def zone(side, height="low", foot="right", target="goal"):
+    return dict(side=side, height=height, foot=foot, target=target)
+
+
+class Words(unittest.TestCase):
+    def test_every_class_of_zone(self):
+        for words, expected in {
+            "bottom left corner": ("left", "low", "goal"), "top right corner": ("right", "high", "goal"),
+            "centre of the goal": ("center", "", "goal"), "high centre of the goal": ("center", "high", "goal"),
+            "left post": ("left", "", "post"), "bar": ("", "high", "post"), "too high": ("", "high", "out"),
+            "wide to the right": ("right", "", "out"), "high and wide to the left": ("left", "high", "out"),
+        }.items():
+            self.assertEqual(classify(words, False), expected, words)
+        self.assertEqual(classify("kick left", True), ("left", "", "goal"))
+        self.assertEqual(classify("kick left", False), ("left", "", ""))  # saved or wide: it does not say
+        with self.assertRaises(ValueError):
+            classify("somewhere", True)
+
+    def test_commentary(self):
+        shot = dict(match="1", date="2024-08-19", home="A", away="B", minute=9, url="https://x")
+        saved = script.commentary("Penalty saved. Serhou Guirassy (Borussia Dortmund) right footed shot saved in the "
+                                  "bottom left corner by Nikola Vasilj (FC St. Pauli Hamburg).", **shot)
+        self.assertEqual((saved["player"], saved["scored"], saved["zone"], saved["foot"]),
+                         ("Serhou Guirassy", False, "bottom left corner", "right"))
+        post = script.commentary("Penalty missed! Still  Dijon 1, Rennes 3. Gregory Thil (Dijon) hits the left post "
+                                 "with a right footed shot.", **shot)
+        self.assertEqual((post["player"], post["zone"], post["foot"]), ("Gregory Thil", "left post", "right"))
+        self.assertIsNone(script.commentary("Penalty saved. The keeper was brilliant.", **shot))
+
+    def test_broken_accents(self):
+        for broken in ("Carlos TÃ©vez", "Carlos TA©vez"):
+            self.assertEqual(script.repair(broken), "Carlos Tévez")
+        self.assertEqual(script.repair("André Ayew"), "André Ayew")
+
+
+class Tie(unittest.TestCase):
+    row = dict(event_key="k", local_date="2015-05-10", home="Real Madrid", away="Valencia CF",
+               taker="Cristiano Ronaldo", base_minute=40, outcome="goal_inferred")
+    shot = dict(date="2015-05-10", home="Real Madrid", away="Valencia", minute=40, player="Cristiano Ronaldo", scored=True)
+
+    def score(self, **changes):
+        return script.pair_score({**self.shot, **changes}, self.row, 1)
+
+    def test_all_the_conditions(self):
+        self.assertIsNotNone(self.score())
+        self.assertIsNotNone(self.score(date="2015-05-11", minute=42))
+        for wrong in (dict(date="2015-05-12"), dict(minute=46), dict(player="Karim Benzema"), dict(scored=False),
+                      dict(away="Sevilla")):
+            self.assertIsNone(self.score(**wrong), wrong)
+
+    def test_one_to_one(self):
+        early, late = self.row, {**self.row, "event_key": "late", "base_minute": 44}
+        pairs = script.tie([{**self.shot, "minute": 44}, self.shot], {"2015-05-10": [early, late]}, 1)
+        self.assertEqual({(r["event_key"], s["minute"]) for r, s in pairs}, {("k", 40), ("late", 44)})
+
+
+class Resolve(unittest.TestCase):
+    def test_disagreement(self):
+        self.assertIsNone(resolve({EUROPEAN: zone("left"), EVENTS: zone("center")}))
+        self.assertEqual(resolve({EVENTS: zone("left"), MANUAL: zone("right")})["side"], "left")
+        self.assertEqual(resolve({MANUAL: zone("right", "")}), dict(side="right", height=None, foot="right", target="goal"))
+        self.assertIsNone(resolve({}))
+
+
+@unittest.skipUnless(DB.exists(), "sin base")
+class Archive(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.zones = load_zones(ROOT)
+        with tempfile.TemporaryDirectory() as tmp, closing(_ensure_v2_connection(DB, Path(tmp), ROOT)) as db:
+            cls.rows = {k: (side, person) for k, side, person in db.execute(
+                "SELECT event_key, provider_side, taker_person_id FROM v2_attempts_view")}
+
+    def test_left_and_right_are_the_same_as_in_wyscout(self):
+        """The commentary against 2017/18, which it does not feed: no shot changes from left to right."""
+        seen = Counter((self.rows[k][0], resolve(z)["side"]) for k, z in self.zones.items() if k.startswith("wy:"))
+        self.assertEqual(seen["left", "left"] + seen["right", "right"], 291)
+        self.assertEqual(seen["left", "right"] + seen["right", "left"], 0)
+
+    def test_the_hand_made_file_uses_the_view_of_the_taker(self):
+        seen = Counter()
+        for sources in self.zones.values():
+            told = resolve({s: z for s, z in sources.items() if s != MANUAL})
+            if MANUAL in sources and told:
+                seen[sources[MANUAL]["side"], told["side"]] += 1
+        self.assertEqual(seen["left", "left"] + seen["right", "right"], 63)
+        self.assertEqual(seen["left", "right"] + seen["right", "left"], 7)
+
+    def test_coverage(self):
+        self.assertGreater(sum(bool(side) for side, _ in self.rows.values()), 6800)
+        ronaldo = [side for side, person in self.rows.values() if person == "OP00175"]
+        self.assertEqual((len(ronaldo), sum(map(bool, ronaldo))), (111, 99))
+
+    def test_each_source_is_allowed_by_itself(self):
+        """Without permission the row stays and loses only what that source says."""
+        registry = json.loads((ROOT / "config/rights/sources_rights.json").read_text(encoding="utf-8"))
+        permitted = {}
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, allowed in (("none", ()), ("one", (EUROPEAN,))):
+                policy = copy.deepcopy(registry)
+                for source in policy["sources"]:
+                    if source["artefactos"][0] in ZONE_SOURCES:
+                        value = "permitida" if source["artefactos"][0] in allowed else "pendiente"
+                        source["operaciones"].update(dict.fromkeys(ROWS, value))
+                path = Path(tmp) / f"{name}.json"
+                path.write_text(json.dumps(policy), encoding="utf-8")
+                manifest = export_bundle(DB, Path(tmp) / name, "public-release", ROOT, path)
+                self.assertEqual(manifest["records_exported"], 10600)
+                self.assertEqual(len(manifest["historical_aggregates"]), 113)
+                with (Path(tmp) / name / "attempts.csv").open(encoding="utf-8", newline="") as f:
+                    permitted[name] = {r["event_key"]: r["provider_side"] for r in csv.DictReader(f)}
+        self.assertTrue(all(k.startswith("wy:") for k, side in permitted["none"].items() if side))
+        for key, side in permitted["one"].items():
+            if not key.startswith("wy:"):
+                self.assertEqual(side, self.zones.get(key, {}).get(EUROPEAN, {}).get("side", ""), key)
+
+
+if __name__ == "__main__":
+    unittest.main()

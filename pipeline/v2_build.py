@@ -10,6 +10,7 @@ from pathlib import Path
 from .history import inspect_score, read_goals, tokens
 from .keepers import MatchClock
 from .reconcile import clock
+from .zones import ZONE_SOURCES, load_zones, resolve
 
 COMPETITION_META = {
     "LaLiga": ("es-primera-m", "España", "male", "club_league", "Europe/Madrid"),
@@ -76,7 +77,7 @@ def _decided(decision, is_valid, excl_reason):
 
 
 class ModelBuilder:
-    STEPS = ("editions", "teams", "fixtures", "people", "documents", "laliga", "pilot", "premier", "leagues", "merged_records")
+    STEPS = ("editions", "teams", "fixtures", "people", "documents", "laliga", "pilot", "premier", "leagues", "zones", "merged_records")
 
     def __init__(self, db: sqlite3.Connection, root: Path, league_people: bool, person_merges: bool):
         self.db, self.root, self.raw_dir = db, root, root / "data/raw"
@@ -754,6 +755,31 @@ class ModelBuilder:
                             self._add_review(exec_id, "low", "keeper", "keeper_not_sourced")
                     if events != spec["events"]:
                         raise ValueError(f"Penaltis {comp} {season}: {events} != {spec['events']}")
+
+    def zones(self) -> None:
+        """Side, height and foot from the shot descriptions (config/history/shot_zones_*.csv).
+
+        Wyscout keeps its own zones in 2017/18; there the other sources only serve to compare.
+        """
+        for key, sources in load_zones(self.root).items():
+            found = self.db.execute("SELECT execution_id, provider_side FROM v2_executions WHERE legacy_event_key=?",
+                                    (key,)).fetchone()
+            if found is None:
+                raise ValueError(f"Zona de un penalti desconocido: {key}")
+            if key.startswith("wy:"):
+                continue
+            exec_id = found[0]
+            zone = resolve(sources)
+            if zone is None:
+                self._add_review(exec_id, "medium", "ball_zone", "sources_disagree_on_side")
+            else:
+                self.db.execute(
+                    "UPDATE v2_executions SET provider_side=?, canonical_ball_side=?, height=?, foot=?, target=? "
+                    "WHERE execution_id=?",
+                    (zone["side"], zone["side"], zone["height"], zone["foot"], zone["target"], exec_id))
+            for source, row in sources.items():
+                self._add_obs(exec_id, "ball_zone", source, row["source_zone"], row["side"] or None,
+                              ZONE_SOURCES[source], perspective="taker", url=row["evidence_url"])
 
     def merged_records(self) -> None:
         """Retired ids and full names."""

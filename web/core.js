@@ -15,9 +15,10 @@ export const state = {
 const SIDE_FLIP = { left: "right", right: "left", center: "center" };
 export const SIDE_ES = { left: "Izquierda", center: "Centro", right: "Derecha" };
 export const HEIGHT_ES = { high: "Alta", center: "Media", low: "Baja" };
-export const TARGET_ES = { goal: "a puerta", post: "al poste", out: "fuera" };
+export const TARGET_ES = { goal: "a puerta", post: "al palo", out: "fuera" };
 export const EVIDENCE_METHOD_ES = {
-  wyscout: "Dato de Wyscout", provider_tag: "Etiqueta del proveedor",
+  wyscout: "Dato de Wyscout", goal_log: "Nombre según el registro de goles", provider_tag: "Etiqueta del proveedor",
+  match_commentary: "Narración minuto a minuto del partido", manual_video: "Anotado a mano viendo el vídeo",
   shortName: "Nombre corto del proveedor", record_name: "Nombre de la ficha en Open Penalty", name: "Nombre del proveedor",
   goals_csv_fullname: "Nombre completo según la lista de goleadores de la misma fuente",
   goals_csv_club_season: "Único goleador de ese club y temporada con ese apellido e inicial",
