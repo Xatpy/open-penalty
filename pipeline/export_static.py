@@ -4,7 +4,7 @@ import csv
 import json
 import sqlite3
 import tempfile
-from collections import defaultdict
+from collections import Counter, defaultdict
 from contextlib import closing
 from pathlib import Path
 
@@ -128,6 +128,15 @@ def export_bundle(
             all_rows = [dict(r) for r in db.execute(
                 "SELECT * FROM v2_attempts_view ORDER BY local_date, fixture_id, period, base_minute, added_minute, ordinal, event_key"
             )]
+            # Retired person ids (merged records) so old links keep resolving
+            former_ids: dict[str, list[str]] = defaultdict(list)
+            for fr in db.execute(
+                "SELECT person_id, external_id FROM v2_person_external_ids "
+                "WHERE source_system='open_penalty_former_id' ORDER BY external_id"
+            ):
+                former_ids[fr["person_id"]].append(fr["external_id"])
+            display_names = {d["person_id"]: d["display_name"] for d in db.execute(
+                "SELECT person_id, display_name FROM v2_people")}
 
             # Fetch field observations per execution for provenance cards & rights filtering
             obs_by_exec: dict[str, list[dict]] = defaultdict(list)
@@ -269,6 +278,10 @@ def export_bundle(
 
     # Build lightweight search indexes for people & clubs
     people_idx: dict[str, dict] = {}
+    # A person's index name is their record name when some published row carries it, else the
+    # name most used in their published rows (Wyscout 2017/18 rows may only publish the source
+    # short name, e.g. "M. Depay" next to "Memphis Depay").
+    names_seen: dict[str, Counter] = defaultdict(Counter)
     for r in selected_rows:
         ed_key = f"{r['competition'].lower().replace(' ', '-')}_{r['season'].replace('/', '-')}"
         tpid = r.get("taker_person_id")
@@ -283,6 +296,7 @@ def export_bundle(
                 "taker_records": 0,
                 "keeper_records": 0,
             })
+            names_seen[tpid][r["taker"]] += 1
             p["roles"].add("taker")
             p["clubs"].add(r["team"])
             p["seasons"].add(r["season"])
@@ -301,12 +315,17 @@ def export_bundle(
                 "taker_records": 0,
                 "keeper_records": 0,
             })
+            names_seen[kpid][r["keeper"]] += 1
             p["roles"].add("keeper")
             p["clubs"].add(r["defending_team"])
             p["seasons"].add(r["season"])
             p["editions"].add(ed_key)
             p["keeper_records"] += 1
 
+    for pid, p in people_idx.items():
+        seen = names_seen[pid]
+        p["name"] = (display_names.get(pid) if display_names.get(pid) in seen
+                     else max(seen.items(), key=lambda kv: (kv[1], kv[0]))[0])
     people_list = [
         {
             "person_id": p["person_id"],
@@ -317,6 +336,7 @@ def export_bundle(
             "editions": sorted(p["editions"]),
             "taker_records": p["taker_records"],
             "keeper_records": p["keeper_records"],
+            **({"former_ids": former_ids[p["person_id"]]} if former_ids.get(p["person_id"]) else {}),
         }
         for p in sorted(people_idx.values(), key=lambda x: (-(x["taker_records"] + x["keeper_records"]), x["name"], x["person_id"]))
     ]

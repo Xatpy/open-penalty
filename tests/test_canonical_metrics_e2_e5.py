@@ -490,6 +490,40 @@ class SchochLeaguesTests(unittest.TestCase):
                              capture_output=True, text=True, cwd=ROOT)
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
 
+    def test_L10_laliga_and_wyscout_records_merged(self):
+        import csv as _csv
+        with (ROOT / "config/history/person_merges.csv").open(encoding="utf-8", newline="") as f:
+            merges = list(_csv.DictReader(f))
+        self.assertEqual(len(merges), 16)
+        for m in merges:
+            # The retired Wyscout record is gone everywhere; the OP record carries its Wyscout id.
+            self.assertEqual(self.rows("SELECT count(*) FROM v2_people WHERE person_id=?", m["former_id"])[0][0], 0)
+            self.assertEqual(self.rows(
+                "SELECT count(*) FROM v2_executions WHERE taker_person_id=? OR keeper_person_id=?",
+                m["former_id"], m["former_id"])[0][0], 0)
+            self.assertEqual(self.rows("SELECT wyscout_id FROM v2_people WHERE person_id=?", m["person_id"])[0][0],
+                             int(m["wyscout_id"]))
+            self.assertEqual(self.rows(
+                "SELECT person_id FROM v2_person_external_ids WHERE source_system='open_penalty_former_id' AND external_id=?",
+                m["former_id"])[0][0], m["person_id"])
+        comps = {c for (c,) in self.rows(
+            "SELECT DISTINCT competition FROM v2_attempts_view WHERE taker_person_id='OP00461'")}
+        self.assertEqual(comps, {"LaLiga", "Bundesliga"})  # Lewandowski
+        comps = {c for (c,) in self.rows(
+            "SELECT DISTINCT competition FROM v2_attempts_view WHERE taker_person_id='OP00455'")}
+        self.assertEqual(comps, {"LaLiga", "Serie A", "Ligue 1"})  # Cavani
+        # Agüero: one record for Atlético and every Manchester City season, 2017/18 included.
+        self.assertIn("2017/18", {s for (s,) in self.rows(
+            "SELECT DISTINCT season FROM v2_attempts_view WHERE taker_person_id='OP00205'")})
+        # Look-alike names stay apart (Jesé / Jay Rodriguez, Moi / Maxi / Mario Gómez).
+        self.assertEqual(self.rows("SELECT count(*) FROM v2_people WHERE person_id IN ('wy:player:8958','wy:player:14731')")[0][0], 2)
+
+    def test_L11_person_merges_csv_is_reproducible(self):
+        import subprocess, sys
+        out = subprocess.run([sys.executable, str(ROOT / "scripts/build_person_merges.py"), "--check"],
+                             capture_output=True, text=True, cwd=ROOT)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+
     def test_L05_outcomes_trace_to_schoch(self):
         schoch = {s["schoch"] for lg in self.cfg["leagues"] for s in lg["seasons"]}
         goals = {lg["goals"]["schoch"] for lg in self.cfg["leagues"]}

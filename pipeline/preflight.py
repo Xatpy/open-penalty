@@ -45,8 +45,8 @@ def audit_csv(root=ROOT):
     actual = {p.relative_to(root).as_posix() for p in history.glob("*.csv")}
     if actual != required:
         raise ValueError(f"CSV ausentes o sin registrar: {actual ^ required}")
-    if len(actual) != 22:
-        raise ValueError("Se esperaban 22 CSV históricos")
+    if len(actual) != 23:
+        raise ValueError("Se esperaban 23 CSV históricos")
     report = {}
     for rel in sorted(actual):
         path = root / rel

@@ -1,0 +1,17 @@
+person_id,display_name,primary_role,wyscout_id,former_id,wyscout_name,wyscout_full_name,rule,note
+OP00159,Gonzalo Higuaín,taker,3323,wy:player:3323,G. Higuaín,Gonzalo Gerardo Higuaín,wyscout_full_name,
+OP00205,Sergio Agüero,taker,8325,wy:player:8325,S. Agüero,Sergio Leonel Agüero del Castillo,wyscout_full_name,
+OP00210,Radamel Falcao,taker,3450,wy:player:3450,R. Falcao,Radamel Falcao García Zárate,wyscout_full_name,
+OP00262,Neymar,taker,40810,wy:player:40810,Neymar,Neymar da Silva Santos Junior,single_word_confirmed,"Barcelona 2013-17, PSG desde 2017/18 (Neymar da Silva Santos Junior)"
+OP00281,Luis Alberto,taker,3484,wy:player:3484,Luis Alberto,Luis Alberto Romero Alconchel,wyscout_full_name,
+OP00289,Jonathas,taker,20728,wy:player:20728,Jonathas,Jonathas Cristian de Jesus,single_word_confirmed,Elche 2014/15 y Hannover 96 2017-19 (Jonathas Cristian de Jesus)
+OP00370,Gaël Kakuta,taker,26384,wy:player:26384,G. Kakuta,Gaël Kakuta,wyscout_full_name,
+OP00378,Karl Toko Ekambi,taker,26638,wy:player:26638,K. Toko Ekambi,Karl Toko Ekambi,wyscout_full_name,
+OP00406,Nabil Fekir,taker,28115,wy:player:28115,N. Fekir,Nabil Fekir,wyscout_full_name,
+OP00408,Joselu,taker,3327,wy:player:3327,Joselu,José Luis Sanmartín Mato,single_word_confirmed,"Newcastle 2017/18; Alavés, Espanyol y Real Madrid después (José Luis Sanmartín Mato)"
+OP00413,Pablo de Blasis,taker,86517,wy:player:86517,P. De Blasis,Pablo Ezequiel De Blasis,wyscout_full_name,
+OP00436,Memphis Depay,taker,118,wy:player:118,M. Depay,Memphis Depay,wyscout_full_name,
+OP00450,Eden Hazard,taker,25707,wy:player:25707,E. Hazard,Eden Hazard,wyscout_full_name,
+OP00455,Edinson Cavani,taker,21174,wy:player:21174,E. Cavani,Edinson Roberto Cavani Gómez,wyscout_full_name,
+OP00461,Robert Lewandowski,taker,14817,wy:player:14817,R. Lewandowski,Robert Lewandowski,wyscout_full_name,
+OP00483,İlkay Gündoğan,taker,14808,wy:player:14808,İ. Gündoğan,İlkay Gündoğan,wyscout_full_name,

@@ -84,10 +84,12 @@ def drop_canonical_v2(db: sqlite3.Connection) -> None:
         db.execute(f"DROP TABLE IF EXISTS {table}")
 
 
-def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT, league_people: bool = True) -> dict:
+def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT, league_people: bool = True,
+                       person_merges: bool = True) -> dict:
     """Populate additive v2_* canonical tables from v1 tables + versioned keeper configs (idempotent).
 
     league_people=False skips config/history/league_takers.csv (used by the script that generates it).
+    person_merges=False skips config/history/person_merges.csv (used by scripts/build_person_merges.py).
     """
     from .preflight import prepare_all, keeper_documents, verify_snapshot_inputs
     prepare_all(root)
@@ -267,6 +269,22 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT, league_people:
                 pid = wy_person_to_v2.get(wy_id, row["person_id"]) if wy_id else row["person_id"]
                 _add_person(pid, row["display_name"], wy_id, "GK")
                 _grant_role(pid, "keeper")
+
+    # One record per player: an OP record and the Wyscout 2017/18 record of the same player
+    # (config/history/person_merges.csv, scripts/build_person_merges.py). The OP id stays; the
+    # Wyscout id becomes its external id and wy:player:N is kept as a former id.
+    merges_path = root / "config/history/person_merges.csv"
+    if person_merges and merges_path.exists():
+        with merges_path.open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                wy_id = int(row["wyscout_id"])
+                if wy_id in wy_person_to_v2:
+                    raise ValueError(f"person_merges: Wyscout {wy_id} ya tiene ficha {wy_person_to_v2[wy_id]}")
+                if row["former_id"] != f"wy:player:{wy_id}":
+                    raise ValueError(f"person_merges: former_id incoherente en {row['person_id']}")
+                _add_person(row["person_id"], row["display_name"], wy_id, row["primary_role"])
+                db.execute("INSERT INTO v2_person_external_ids VALUES (?,?,?)",
+                           ("open_penalty_former_id", row["former_id"], row["person_id"]))
 
     # Add remaining Wyscout players (other 4 leagues takers & keepers) without duplicating anyone
     for wy_id, name in db.execute("SELECT id, name FROM players ORDER BY id"):

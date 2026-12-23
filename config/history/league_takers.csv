@@ -514,7 +514,7 @@ de:2012/13:184:0,sc:thomas-muller,Thomas Müller,goals_csv_fullname,Thomas Müll
 de:2012/13:190:13,sc:de:badelj-m,M. Badelj,schoch_name_only,,
 de:2012/13:190:9,sc:klaas-jan-huntelaar,Klaas-Jan Huntelaar,schoch_name_league,,
 de:2012/13:201:0,sc:jens-langeneke,Jens Langeneke,goals_csv_fullname,Jens Langeneke,46253
-de:2012/13:204:3,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,46234
+de:2012/13:204:3,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,46234
 de:2012/13:206:12,sc:alexander-meier,Alexander Meier,goals_csv_fullname,Alexander Meier,46250
 de:2012/13:207:1,sc:mohammed-abdellaoue,Mohammed Abdellaoue,goals_csv_fullname,Mohammed Abdellaoue,46240
 de:2012/13:209:0,sc:bernd-nehrig,Bernd Nehrig,goals_csv_fullname,Bernd Nehrig,46226
@@ -524,7 +524,7 @@ de:2012/13:210:8,sc:jan-schlaudraff,Jan Schlaudraff,goals_csv_fullname,Jan Schla
 de:2012/13:212:8,sc:david-alaba,David Alaba,goals_csv_fullname,David Alaba,46206
 de:2012/13:223:5,wy:player:14989,D. Caligiuri,goals_csv_fullname,Daniel Caligiuri,46182
 de:2012/13:225:8,wy:player:15808,Roberto Firmino,goals_csv_fullname,Roberto Firmino,46188
-de:2012/13:22:6,wy:player:14817,R. Lewandowski,schoch_name_league,,
+de:2012/13:22:6,OP00461,Robert Lewandowski,schoch_name_league,,
 de:2012/13:230:10,sc:de:diego,Diego,goals_csv_fullname,Diego,46167
 de:2012/13:230:6,sc:jens-langeneke,Jens Langeneke,goals_csv_fullname,Jens Langeneke,46166
 de:2012/13:23:1,sc:de:kiessling-s,S. Kiessling,schoch_name_only,,
@@ -566,7 +566,7 @@ de:2013/14:113:10,sc:de:bicakcic-e,E. Bicakcic,schoch_name_only,,
 de:2013/14:113:12,sc:hiroshi-kiyotake,Hiroshi Kiyotake,schoch_name_league,,
 de:2013/14:113:5,sc:de:kumbela-d,D. Kumbela,schoch_name_only,,
 de:2013/14:114:7,wy:player:15812,S. Salihović,goals_csv_fullname,Sejad Salihović,47451
-de:2013/14:123:3,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,47436
+de:2013/14:123:3,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,47436
 de:2013/14:125:19,wy:player:15808,Roberto Firmino,schoch_name_league,,
 de:2013/14:130:0,sc:adrian-ramos,Adrián Ramos,schoch_name_league,,
 de:2013/14:134:4,wy:player:14922,R. Rodríguez,goals_csv_fullname,Ricardo Rodríguez,47399
@@ -580,9 +580,9 @@ de:2013/14:172:2,sc:adrian-ramos,Adrián Ramos,goals_csv_fullname,Adrián Ramos,
 de:2013/14:176:1,sc:jefferson-farfan,Jefferson Farfán,goals_csv_fullname,Jefferson Farfán,47252
 de:2013/14:176:5,sc:max-kruse,Max Kruse,goals_csv_fullname,Max Kruse,47254
 de:2013/14:184:2,sc:jefferson-farfan,Jefferson Farfán,goals_csv_fullname,Jefferson Farfán,47245
-de:2013/14:187:11,wy:player:14817,R. Lewandowski,schoch_name_league,,
+de:2013/14:187:11,OP00461,Robert Lewandowski,schoch_name_league,,
 de:2013/14:187:7,sc:eric-maxim-choupo-moting,Eric Maxim Choupo-Moting,goals_csv_fullname,Eric Maxim Choupo-Moting,47241
-de:2013/14:187:9,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,47242
+de:2013/14:187:9,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,47242
 de:2013/14:189:0,wy:player:15812,S. Salihović,goals_csv_fullname,Sejad Salihović,47232
 de:2013/14:189:2,wy:player:15812,S. Salihović,goals_csv_fullname,Sejad Salihović,47233
 de:2013/14:189:6,wy:player:14706,A. Hunt,goals_csv_fullname,Aaron Hunt,47234
@@ -623,7 +623,7 @@ de:2013/14:292:7,sc:filip-daems,Filip Daems,goals_csv_fullname,Filip Daems,46897
 de:2013/14:294:2,sc:rafael-van-der-vaart,Rafael van der Vaart,goals_csv_fullname,Rafael van der Vaart,46889
 de:2013/14:299:2,sc:rafael-van-der-vaart,Rafael van der Vaart,goals_csv_fullname,Rafael van der Vaart,46874
 de:2013/14:302:7,sc:de:schmid-j,J. Schmid,schoch_name_only,,
-de:2013/14:303:10,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,46859
+de:2013/14:303:10,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,46859
 de:2013/14:305:4,sc:alexander-meier,Alexander Meier,goals_csv_fullname,Alexander Meier,46862
 de:2013/14:307:5,sc:thomas-muller,Thomas Müller,schoch_name_league,,
 de:2013/14:307:7,sc:david-alaba,David Alaba,goals_csv_fullname,David Alaba,46845
@@ -698,7 +698,7 @@ de:2014/15:283:7,sc:eric-maxim-choupo-moting,Eric Maxim Choupo-Moting,goals_csv_
 de:2014/15:286:13,sc:de:ronny,Ronny,goals_csv_fullname,Ronny,47870
 de:2014/15:290:2,sc:admir-mehmedi,Admir Mehmedi,schoch_name_league,,
 de:2014/15:300:13,sc:ja-cheol-koo,Ja-cheol Koo,schoch_name_league,,
-de:2014/15:3:0,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,48632
+de:2014/15:3:0,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,48632
 de:2014/15:41:2,sc:hakan-calhanoglu,Hakan Çalhanoğlu,schoch_name_league,,
 de:2014/15:42:0,wy:player:25867,P. Aubameyang,goals_csv_fullname,Pierre-Emerick Aubameyang,48547
 de:2014/15:43:2,sc:lars-stindl,Lars Stindl,goals_csv_fullname,Lars Stindl,48545
@@ -727,10 +727,10 @@ de:2015/16:136:8,wy:player:15107,Raffael,goals_csv_fullname,Raffael,49134
 de:2015/16:140:3,sc:de:chicharito,Chicharito,schoch_fullname,,
 de:2015/16:144:13,sc:claudio-pizarro,Claudio Pizarro,goals_csv_fullname,Claudio Pizarro,49119
 de:2015/16:149:1,sc:anthony-modeste,Anthony Modeste,goals_csv_fullname,Anthony Modeste,49090
-de:2015/16:14:0,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,49471
+de:2015/16:14:0,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,49471
 de:2015/16:14:2,sc:moritz-hartmann,Moritz Hartmann,goals_csv_fullname,Moritz Hartmann,49473
 de:2015/16:150:0,sc:moritz-hartmann,Moritz Hartmann,goals_csv_fullname,Moritz Hartmann,49086
-de:2015/16:154:3,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,49083
+de:2015/16:154:3,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,49083
 de:2015/16:161:0,sc:thomas-muller,Thomas Müller,goals_csv_fullname,Thomas Müller,49070
 de:2015/16:164:5,wy:player:25867,P. Aubameyang,schoch_name_league,,
 de:2015/16:171:1,sc:de:ujah-a,A. Ujah,schoch_name_only,,
@@ -807,7 +807,7 @@ de:2016/17:100:12,sc:de:toprak-o,O. Toprak,schoch_name_only,,
 de:2016/17:103:2,wy:player:144766,N. Bentaleb,goals_csv_fullname,Nabil Bentaleb,50079
 de:2016/17:105:17,wy:player:14789,A. Schürrle,goals_csv_fullname,André Schürrle,50065
 de:2016/17:108:4,sc:max-kruse,Max Kruse,goals_csv_fullname,Max Kruse,50076
-de:2016/17:114:1,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,50036
+de:2016/17:114:1,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,50036
 de:2016/17:117:3,wy:player:15775,P. Verhaegh,goals_csv_fullname,Paul Verhaegh,50044
 de:2016/17:120:4,wy:player:25622,T. Hazard,schoch_name_league,,
 de:2016/17:121:14,wy:player:14706,A. Hunt,schoch_name_league,,
@@ -817,14 +817,14 @@ de:2016/17:126:14,wy:player:69411,A. Kramarić,schoch_name_league,,
 de:2016/17:136:5,sc:de:samperio-j,J. Samperio,schoch_name_only,,
 de:2016/17:137:5,sc:makoto-hasebe,Makoto Hasebe,goals_csv_fullname,Makoto Hasebe,49975
 de:2016/17:138:7,sc:max-kruse,Max Kruse,goals_csv_fullname,Max Kruse,49972
-de:2016/17:13:18,wy:player:86517,P. De Blasis,schoch_name_only,,
+de:2016/17:13:18,OP00413,Pablo de Blasis,schoch_name_only,,
 de:2016/17:140:7,sc:anthony-modeste,Anthony Modeste,goals_csv_fullname,Anthony Modeste,49964
 de:2016/17:149:6,sc:almog-cohen,Almog Cohen,goals_csv_fullname,Almog Cohen,49938
-de:2016/17:14:1,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,50324
+de:2016/17:14:1,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,50324
 de:2016/17:14:3,wy:player:173214,T. Werner,goals_csv_fullname,Timo Werner,50325
 de:2016/17:151:12,sc:sidney-sam,Sidney Sam,goals_csv_fullname,Sidney Sam,49943
 de:2016/17:156:2,sc:hakan-calhanoglu,Hakan Çalhanoğlu,goals_csv_fullname,Hakan Çalhanoğlu,49923
-de:2016/17:165:3,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,49899
+de:2016/17:165:3,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,49899
 de:2016/17:166:1,wy:player:15503,F. Niederlechner,goals_csv_fullname,Florian Niederlechner,49904
 de:2016/17:172:7,sc:de:djourou-j,J. Djourou,schoch_name_only,,
 de:2016/17:175:8,sc:alexander-meier,Alexander Meier,schoch_name_league,,
@@ -868,7 +868,7 @@ de:2016/17:291:3,sc:aron-johannsson,Aron Jóhannsson,schoch_name_league,,
 de:2016/17:295:12,wy:player:14734,N. Petersen,goals_csv_fullname,Nils Petersen,49556
 de:2016/17:303:10,wy:player:25867,P. Aubameyang,goals_csv_fullname,Pierre-Emerick Aubameyang,49532
 de:2016/17:304:5,sc:alexander-meier,Alexander Meier,schoch_name_league,,
-de:2016/17:307:9,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,49523
+de:2016/17:307:9,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,49523
 de:2016/17:39:3,sc:kevin-volland,Kevin Volland,goals_csv_fullname,Kevin Volland,50271
 de:2016/17:40:1,wy:player:15024,M. Reus,goals_csv_fullname,Marco Reus,50265
 de:2016/17:41:3,wy:player:15399,D. Brosinski,goals_csv_fullname,Daniel Brosinski,50249
@@ -879,7 +879,7 @@ de:2016/17:4:13,wy:player:15024,M. Reus,goals_csv_fullname,Marco Reus,50380
 de:2016/17:4:17,wy:player:25867,P. Aubameyang,goals_csv_fullname,Pierre-Emerick Aubameyang,50381
 de:2016/17:51:2,wy:player:15775,P. Verhaegh,goals_csv_fullname,Paul Verhaegh,50226
 de:2016/17:56:2,sc:mario-vrancic,Mario Vrančić,goals_csv_fullname,Mario Vrančić,50213
-de:2016/17:58:11,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,50208
+de:2016/17:58:11,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,50208
 de:2016/17:60:2,wy:player:69411,A. Kramarić,goals_csv_fullname,Andrej Kramarić,50202
 de:2016/17:63:10,wy:player:14731,M. Gómez,goals_csv_fullname,Mario Gómez,50200
 de:2016/17:64:10,sc:marco-fabian,Marco Fabián,goals_csv_fullname,Marco Fabián,50188
@@ -910,7 +910,7 @@ de:2018/19:129:1,wy:player:37948,A. Finnbogason,goals_csv_fullname,Alfreð Finnb
 de:2018/19:12:3,OP00499,Dodi Lukébakio,schoch_name_league,,
 de:2018/19:135:0,wy:player:69411,A. Kramarić,goals_csv_fullname,Andrej Kramarić,51786
 de:2018/19:136:1,sc:marcel-halstenberg,Marcel Halstenberg,schoch_name_league,,
-de:2018/19:138:5,wy:player:14817,R. Lewandowski,schoch_name_league,,
+de:2018/19:138:5,OP00461,Robert Lewandowski,schoch_name_league,,
 de:2018/19:139:11,wy:player:25512,S. Haller,goals_csv_fullname,Sébastien Haller,51768
 de:2018/19:13:13,wy:player:7904,S. Kalou,schoch_name_league,,
 de:2018/19:13:4,wy:player:65180,M. Gregoritsch,goals_csv_fullname,Michael Gregoritsch,52163
@@ -936,7 +936,7 @@ de:2018/19:217:5,sc:ihlas-bebou,Ihlas Bebou,goals_csv_fullname,Ihlas Bebou,51531
 de:2018/19:219:3,wy:player:25622,T. Hazard,goals_csv_fullname,Thorgan Hazard,51524
 de:2018/19:221:6,sc:vincenzo-grifo,Vincenzo Grifo,goals_csv_fullname,Vincenzo Grifo,51514
 de:2018/19:224:3,wy:player:144766,N. Bentaleb,goals_csv_fullname,Nabil Bentaleb,51507
-de:2018/19:22:3,wy:player:20728,Jonathas,goals_csv_fullname,Jonathas,52138
+de:2018/19:22:3,OP00289,Jonathas,goals_csv_fullname,Jonathas,52138
 de:2018/19:231:13,wy:player:7904,S. Kalou,goals_csv_fullname,Salomon Kalou,51478
 de:2018/19:232:4,sc:wout-weghorst,Wout Weghorst,goals_csv_fullname,Wout Weghorst,51485
 de:2018/19:234:5,wy:player:37948,A. Finnbogason,goals_csv_fullname,Alfreð Finnbogason,51480
@@ -954,7 +954,7 @@ de:2018/19:267:12,sc:rouwen-hennings,Rouwen Hennings,schoch_name_league,,
 de:2018/19:269:6,wy:player:14705,N. Füllkrug,goals_csv_fullname,Niclas Füllkrug,51361
 de:2018/19:271:10,sc:max-kruse,Max Kruse,goals_csv_fullname,Max Kruse,51356
 de:2018/19:272:1,wy:player:51132,E. Forsberg,goals_csv_fullname,Emil Forsberg,51352
-de:2018/19:274:4,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,51349
+de:2018/19:274:4,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,51349
 de:2018/19:277:2,wy:player:25622,T. Hazard,goals_csv_fullname,Thorgan Hazard,51331
 de:2018/19:279:1,wy:player:14734,N. Petersen,schoch_name_league,,
 de:2018/19:27:10,sc:de:leibold-t,T. Leibold,schoch_name_only,,
@@ -968,7 +968,7 @@ de:2018/19:301:0,wy:player:25622,T. Hazard,schoch_name_league,,
 de:2018/19:301:3,sc:jonas-hofmann,Jonas Hofmann,goals_csv_fullname,Jonas Hofmann,51265
 de:2018/19:303:8,sc:de:ishak-m,M. Ishak,schoch_name_only,,
 de:2018/19:305:15,wy:player:144766,N. Bentaleb,goals_csv_fullname,Nabil Bentaleb,51260
-de:2018/19:307:12,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,51252
+de:2018/19:307:12,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,51252
 de:2018/19:30:1,wy:player:14989,D. Caligiuri,goals_csv_fullname,Daniel Caligiuri,52100
 de:2018/19:32:3,sc:max-kruse,Max Kruse,goals_csv_fullname,Max Kruse,52107
 de:2018/19:34:11,wy:player:51132,E. Forsberg,goals_csv_fullname,Emil Forsberg,52112
@@ -989,7 +989,7 @@ de:2018/19:86:1,wy:player:15024,M. Reus,goals_csv_fullname,Marco Reus,51922
 de:2018/19:89:4,sc:max-kruse,Max Kruse,goals_csv_fullname,Max Kruse,51918
 de:2018/19:8:1,sc:milot-rashica,Milot Rashica,goals_csv_fullname,Milot Rashica,52196
 de:2018/19:8:6,sc:de:bruma,Bruma,schoch_fullname,,
-de:2018/19:92:15,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,51907
+de:2018/19:92:15,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,51907
 de:2018/19:93:0,sc:hanno-behrens,Hanno Behrens,schoch_name_league,,
 de:2018/19:97:4,OP00499,Dodi Lukébakio,goals_csv_fullname,Dodi Lukébakio,51898
 de:2019/20:106:8,wy:player:25410,A. Pléa,schoch_name_league,,
@@ -1001,7 +1001,7 @@ de:2019/20:123:3,sc:luca-waldschmidt,Luca Waldschmidt,goals_csv_fullname,Luca Wa
 de:2019/20:131:5,wy:player:15024,M. Reus,goals_csv_fullname,Marco Reus,52793
 de:2019/20:137:11,wy:player:86489,L. Alario,goals_csv_fullname,Lucas Alario,52778
 de:2019/20:143:12,sc:abdelhamid-sabiri,Abdelhamid Sabiri,goals_csv_fullname,Abdelhamid Sabiri,52767
-de:2019/20:147:5,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,52741
+de:2019/20:147:5,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,52741
 de:2019/20:162:1,wy:player:14734,N. Petersen,goals_csv_fullname,Nils Petersen,52705
 de:2019/20:162:5,sc:vincenzo-grifo,Vincenzo Grifo,goals_csv_fullname,Vincenzo Grifo,52706
 de:2019/20:164:6,sc:lars-stindl,Lars Stindl,goals_csv_fullname,Lars Stindl,52681
@@ -1043,11 +1043,11 @@ de:2019/20:276:1,sc:sebastian-andersson,Sebastian Andersson,goals_csv_fullname,S
 de:2019/20:276:4,sc:davy-klaassen,Davy Klaassen,schoch_name_league,,
 de:2019/20:27:2,wy:player:14989,D. Caligiuri,goals_csv_fullname,Daniel Caligiuri,53115
 de:2019/20:290:0,sc:wout-weghorst,Wout Weghorst,goals_csv_fullname,Wout Weghorst,52282
-de:2019/20:292:0,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,52276
+de:2019/20:292:0,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,52276
 de:2019/20:296:1,sc:luca-waldschmidt,Luca Waldschmidt,goals_csv_fullname,Luca Waldschmidt,52273
 de:2019/20:2:6,wy:player:69411,A. Kramarić,goals_csv_fullname,Andrej Kramarić,53181
 de:2019/20:304:11,sc:luca-waldschmidt,Luca Waldschmidt,goals_csv_fullname,Luca Waldschmidt,52247
-de:2019/20:307:5,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,52226
+de:2019/20:307:5,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,52226
 de:2019/20:33:1,sc:milot-rashica,Milot Rashica,schoch_name_league,,
 de:2019/20:34:2,sc:wout-weghorst,Wout Weghorst,goals_csv_fullname,Wout Weghorst,53105
 de:2019/20:36:2,wy:player:15503,F. Niederlechner,schoch_name_league,,
@@ -1059,10 +1059,10 @@ de:2019/20:58:17,sc:mark-uth,Mark Uth,schoch_name_league,,
 de:2019/20:59:16,sc:krzysztof-piatek,Krzysztof Piątek,goals_csv_fullname,Krzysztof Piątek,53025
 de:2019/20:64:1,sc:mark-uth,Mark Uth,schoch_name_league,,
 de:2019/20:68:3,sc:kai-havertz,Kai Havertz,goals_csv_fullname,Kai Havertz,52986
-de:2019/20:74:2,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,52971
+de:2019/20:74:2,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,52971
 de:2019/20:75:0,sc:mark-uth,Mark Uth,goals_csv_fullname,Mark Uth,52967
 de:2019/20:76:9,sc:ramy-bensebaini,Ramy Bensebaïni,goals_csv_fullname,Ramy Bensebaïni,52965
-de:2019/20:7:10,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,53173
+de:2019/20:7:10,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,53173
 de:2019/20:99:14,sc:krzysztof-piatek,Krzysztof Piątek,goals_csv_fullname,Krzysztof Piątek,52900
 de:2019/20:9:0,sc:florian-kainz,Florian Kainz,goals_csv_fullname,Florian Kainz,53155
 de:2020/21:104:0,sc:max-kruse,Max Kruse,goals_csv_fullname,Max Kruse,53828
@@ -1074,7 +1074,7 @@ de:2020/21:128:15,wy:player:14989,D. Caligiuri,goals_csv_fullname,Daniel Caligiu
 de:2020/21:128:4,OP00512,Dani Olmo,goals_csv_fullname,Dani Olmo,53758
 de:2020/21:12:13,sc:robin-quaison,Robin Quaison,goals_csv_fullname,Robin Quaison,54093
 de:2020/21:133:1,sc:moussa-niakhate,Moussa Niakhaté,goals_csv_fullname,Moussa Niakhaté,53743
-de:2020/21:136:0,wy:player:14817,R. Lewandowski,schoch_name_league,,
+de:2020/21:136:0,OP00461,Robert Lewandowski,schoch_name_league,,
 de:2020/21:142:2,sc:erling-haaland,Erling Haaland,schoch_name_league,,
 de:2020/21:143:17,OP00486,André Silva,schoch_name_league,,
 de:2020/21:146:1,wy:player:69411,A. Kramarić,goals_csv_fullname,Andrej Kramarić,53704
@@ -1084,7 +1084,7 @@ de:2020/21:148:1,wy:player:134399,D. Selke,goals_csv_fullname,Davie Selke,53695
 de:2020/21:148:4,sc:matheus-cunha,Matheus Cunha,schoch_name_league,,
 de:2020/21:151:6,sc:marcus-ingvartsen,Marcus Ingvartsen,schoch_name_league,,
 de:2020/21:153:3,sc:nicolas-gonzalez,Nicolás González,schoch_name_league,,
-de:2020/21:156:0,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,53667
+de:2020/21:156:0,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,53667
 de:2020/21:156:9,wy:player:37948,A. Finnbogason,schoch_name_league,,
 de:2020/21:162:0,sc:krzysztof-piatek,Krzysztof Piątek,schoch_name_league,,
 de:2020/21:166:0,sc:lars-stindl,Lars Stindl,goals_csv_fullname,Lars Stindl,53639
@@ -1095,11 +1095,11 @@ de:2020/21:174:0,sc:nicolas-gonzalez,Nicolás González,goals_csv_fullname,Nicol
 de:2020/21:176:7,sc:wout-weghorst,Wout Weghorst,goals_csv_fullname,Wout Weghorst,53613
 de:2020/21:178:1,OP00486,André Silva,goals_csv_fullname,André Silva,53618
 de:2020/21:178:4,OP00486,André Silva,goals_csv_fullname,André Silva,53619
-de:2020/21:181:0,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,53598
-de:2020/21:182:11,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,53596
+de:2020/21:181:0,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,53598
+de:2020/21:182:11,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,53596
 de:2020/21:184:1,wy:player:51132,E. Forsberg,schoch_name_league,,
 de:2020/21:189:5,sc:vincenzo-grifo,Vincenzo Grifo,goals_csv_fullname,Vincenzo Grifo,53575
-de:2020/21:18:1,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,54070
+de:2020/21:18:1,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,54070
 de:2020/21:192:12,wy:player:14734,N. Petersen,schoch_name_league,,
 de:2020/21:194:0,sc:lars-stindl,Lars Stindl,goals_csv_fullname,Lars Stindl,53558
 de:2020/21:19:0,sc:klaas-jan-huntelaar,Klaas-Jan Huntelaar,schoch_name_league,,
@@ -1126,7 +1126,7 @@ de:2020/21:246:11,sc:wout-weghorst,Wout Weghorst,schoch_name_league,,
 de:2020/21:246:16,sc:de:dabbur-m,M. Dabbur,schoch_name_only,,
 de:2020/21:248:7,sc:max-kruse,Max Kruse,goals_csv_fullname,Max Kruse,53379
 de:2020/21:249:2,sc:matheus-cunha,Matheus Cunha,goals_csv_fullname,Matheus Cunha,53385
-de:2020/21:24:10,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,54058
+de:2020/21:24:10,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,54058
 de:2020/21:250:0,wy:player:15399,D. Brosinski,goals_csv_fullname,Daniel Brosinski,53381
 de:2020/21:250:3,sc:jean-philippe-mateta,Jean-Philippe Mateta,schoch_name_league,,
 de:2020/21:251:10,sc:marcel-sabitzer,Marcel Sabitzer,goals_csv_fullname,Marcel Sabitzer,53374
@@ -1142,7 +1142,7 @@ de:2020/21:271:3,sc:sebastian-andersson,Sebastian Andersson,goals_csv_fullname,S
 de:2020/21:273:2,OP00486,André Silva,schoch_name_league,,
 de:2020/21:274:8,sc:jonas-hofmann,Jonas Hofmann,goals_csv_fullname,Jonas Hofmann,53310
 de:2020/21:279:1,wy:player:14705,N. Füllkrug,goals_csv_fullname,Niclas Füllkrug,53299
-de:2020/21:281:17,wy:player:14817,R. Lewandowski,schoch_name_league,,
+de:2020/21:281:17,OP00461,Robert Lewandowski,schoch_name_league,,
 de:2020/21:283:11,sc:marcel-halstenberg,Marcel Halstenberg,goals_csv_fullname,Marcel Halstenberg,53289
 de:2020/21:284:6,sc:lars-stindl,Lars Stindl,goals_csv_fullname,Lars Stindl,53281
 de:2020/21:291:17,wy:player:69411,A. Kramarić,schoch_name_league,,
@@ -1151,7 +1151,7 @@ de:2020/21:298:1,OP00486,André Silva,goals_csv_fullname,André Silva,53241
 de:2020/21:300:0,wy:player:51132,E. Forsberg,goals_csv_fullname,Emil Forsberg,53237
 de:2020/21:301:4,sc:erling-haaland,Erling Haaland,goals_csv_fullname,Erling Haaland,53235
 de:2020/21:302:3,wy:player:69411,A. Kramarić,schoch_name_league,,
-de:2020/21:307:4,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,53207
+de:2020/21:307:4,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,53207
 de:2020/21:32:2,sc:ramy-bensebaini,Ramy Bensebaïni,goals_csv_fullname,Ramy Bensebaïni,54029
 de:2020/21:33:6,wy:player:51132,E. Forsberg,goals_csv_fullname,Emil Forsberg,54026
 de:2020/21:37:12,sc:vincenzo-grifo,Vincenzo Grifo,goals_csv_fullname,Vincenzo Grifo,54016
@@ -1174,7 +1174,7 @@ de:2020/21:87:3,sc:ondrej-duda,Ondrej Duda,schoch_name_league,,
 de:2020/21:87:4,sc:max-kruse,Max Kruse,goals_csv_fullname,Max Kruse,53871
 de:2020/21:8:5,sc:fabian-klos,Fabian Klos,goals_csv_fullname,Fabian Klos,54131
 de:2020/21:91:0,sc:lars-stindl,Lars Stindl,schoch_name_league,,
-de:2020/21:95:5,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,53849
+de:2020/21:95:5,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,53849
 de:2020/21:98:13,OP00499,Dodi Lukébakio,goals_csv_fullname,Dodi Lukébakio,53843
 de:2021/22:101:9,sc:christopher-nkunku,Christopher Nkunku,goals_csv_fullname,Christopher Nkunku,54785
 de:2021/22:102:16,sc:emre-can,Emre Can,goals_csv_fullname,Emre Can,54782
@@ -1200,14 +1200,14 @@ de:2021/22:173:1,sc:patrik-schick,Patrik Schick,goals_csv_fullname,Patrik Schick
 de:2021/22:175:13,sc:omar-marmoush,Omar Marmoush,schoch_name_league,,
 de:2021/22:179:7,sc:vincenzo-grifo,Vincenzo Grifo,schoch_name_league,,
 de:2021/22:180:0,sc:sebastian-polter,Sebastian Polter,goals_csv_fullname,Sebastian Polter,54545
-de:2021/22:184:11,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,54519
+de:2021/22:184:11,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,54519
 de:2021/22:187:14,wy:player:14989,D. Caligiuri,goals_csv_fullname,Daniel Caligiuri,54512
 de:2021/22:191:16,sc:dominik-szoboszlai,Dominik Szoboszlai,schoch_name_league,,
 de:2021/22:192:5,sc:max-kruse,Max Kruse,goals_csv_fullname,Max Kruse,54483
 de:2021/22:198:3,sc:emre-can,Emre Can,goals_csv_fullname,Emre Can,54459
 de:2021/22:203:7,sc:fabian-klos,Fabian Klos,goals_csv_fullname,Fabian Klos,54446
 de:2021/22:215:12,sc:de:riemann-m,M. Riemann,schoch_name_only,,
-de:2021/22:221:1,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,54387
+de:2021/22:221:1,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,54387
 de:2021/22:223:17,wy:player:86489,L. Alario,schoch_name_league,,
 de:2021/22:225:11,sc:vincenzo-grifo,Vincenzo Grifo,goals_csv_fullname,Vincenzo Grifo,54397
 de:2021/22:227:1,sc:goncalo-paciencia,Gonçalo Paciência,schoch_name_league,,
@@ -1229,7 +1229,7 @@ de:2021/22:25:8,sc:anthony-modeste,Anthony Modeste,goals_csv_fullname,Anthony Mo
 de:2021/22:260:9,wy:player:51132,E. Forsberg,goals_csv_fullname,Emil Forsberg,54279
 de:2021/22:264:9,sc:max-kruse,Max Kruse,goals_csv_fullname,Max Kruse,54267
 de:2021/22:271:4,sc:branimir-hrgota,Branimir Hrgota,goals_csv_fullname,Branimir Hrgota,54247
-de:2021/22:275:0,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,54232
+de:2021/22:275:0,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,54232
 de:2021/22:277:13,sc:erling-haaland,Erling Haaland,goals_csv_fullname,Erling Haaland,54225
 de:2021/22:279:14,sc:wout-weghorst,Wout Weghorst,goals_csv_fullname,Wout Weghorst,54231
 de:2021/22:292:5,sc:lars-stindl,Lars Stindl,schoch_name_league,,
@@ -1244,13 +1244,13 @@ de:2021/22:35:0,sc:ramy-bensebaini,Ramy Bensebaïni,goals_csv_fullname,Ramy Bens
 de:2021/22:35:4,sc:vincenzo-grifo,Vincenzo Grifo,goals_csv_fullname,Vincenzo Grifo,54967
 de:2021/22:37:2,sc:max-kruse,Max Kruse,goals_csv_fullname,Max Kruse,54953
 de:2021/22:49:3,sc:de:diaby-m,M. Diaby,schoch_name_only,,
-de:2021/22:52:12,wy:player:14817,R. Lewandowski,goals_csv_fullname,Robert Lewandowski,54915
+de:2021/22:52:12,OP00461,Robert Lewandowski,goals_csv_fullname,Robert Lewandowski,54915
 de:2021/22:53:1,wy:player:25410,A. Pléa,goals_csv_fullname,Alassane Pléa,54909
 de:2021/22:56:0,sc:jeffrey-gouweleeuw,Jeffrey Gouweleeuw,goals_csv_fullname,Jeffrey Gouweleeuw,54903
 de:2021/22:5:0,sc:ishak-belfodil,Ishak Belfodil,goals_csv_fullname,Ishak Belfodil,55073
 de:2021/22:5:7,sc:erling-haaland,Erling Haaland,goals_csv_fullname,Erling Haaland,55074
 de:2021/22:60:0,sc:sasa-kalajdzic,Saša Kalajdžić,goals_csv_fullname,Saša Kalajdžić,54885
-de:2021/22:69:3,wy:player:14817,R. Lewandowski,schoch_name_league,,
+de:2021/22:69:3,OP00461,Robert Lewandowski,schoch_name_league,,
 de:2021/22:6:4,wy:player:25410,A. Pléa,goals_csv_fullname,Alassane Pléa,55069
 de:2021/22:70:5,sc:moussa-niakhate,Moussa Niakhaté,goals_csv_fullname,Moussa Niakhaté,54868
 de:2021/22:70:7,sc:jonathan-burkardt,Jonathan Burkardt,goals_csv_fullname,Jonathan Burkardt,54869
@@ -3148,7 +3148,7 @@ fr:2010/11:96:7,sc:bruno-grougi,Bruno Grougi,goals_csv_fullname,Bruno Grougi,172
 fr:2010/11:97:1,sc:yohan-cabaye,Yohan Cabaye,schoch_name_league,,
 fr:2011/12:105:4,sc:andre-luiz,Andre Luiz,goals_csv_fullname,Andre Luiz,18183
 fr:2011/12:108:1,OP00365,Loïc Rémy,goals_csv_fullname,Loïc Rémy,18178
-fr:2011/12:108:11,wy:player:26384,G. Kakuta,goals_csv_fullname,Gaël Kakuta,18180
+fr:2011/12:108:11,OP00370,Gaël Kakuta,goals_csv_fullname,Gaël Kakuta,18180
 fr:2011/12:10:4,sc:fr:eduardo,Eduardo,goals_csv_fullname,Eduardo,18403
 fr:2011/12:110:10,sc:olivier-giroud,Olivier Giroud,goals_csv_fullname,Olivier Giroud,18172
 fr:2011/12:118:1,sc:cedric-mongongu,Cédric Mongongu,goals_csv_fullname,Cédric Mongongu,18157
@@ -3371,7 +3371,7 @@ fr:2013/14:194:3,sc:romain-alessandrini,Romain Alessandrini,goals_csv_fullname,R
 fr:2013/14:196:0,sc:cedric-mongongu,Cédric Mongongu,goals_csv_fullname,Cédric Mongongu,19856
 fr:2013/14:199:9,sc:mevlut-erdinc,Mevlüt Erdinç,goals_csv_fullname,Mevlüt Erdinç,19855
 fr:2013/14:1:7,wy:player:25860,M. Gradel,schoch_name_league,,
-fr:2013/14:200:11,wy:player:3450,R. Falcao,schoch_name_league,,
+fr:2013/14:200:11,OP00210,Radamel Falcao,schoch_name_league,,
 fr:2013/14:203:2,sc:fr:jussie,Jussiê,goals_csv_fullname,Jussiê,19842
 fr:2013/14:203:6,sc:fr:enza-yamissi-e,E. Enza Yamissi,schoch_name_only,,
 fr:2013/14:209:1,OP00182,Zlatan Ibrahimović,goals_csv_fullname,Zlatan Ibrahimović,19827
@@ -3395,7 +3395,7 @@ fr:2013/14:268:7,sc:nelson-oliveira,Nélson Oliveira,schoch_name_league,,
 fr:2013/14:26:1,sc:maor-melikson,Maor Melikson,schoch_name_league,,
 fr:2013/14:27:12,sc:cedric-mongongu,Cédric Mongongu,schoch_name_league,,
 fr:2013/14:284:9,wy:player:25999,R. Cabella,schoch_name_league,,
-fr:2013/14:287:11,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,19636
+fr:2013/14:287:11,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,19636
 fr:2013/14:289:13,OP00398,Martin Braithwaite,goals_csv_fullname,Martin Braithwaite,19632
 fr:2013/14:290:1,wy:player:25572,A. Ayew,goals_csv_fullname,André Ayew,19626
 fr:2013/14:290:7,OP00182,Zlatan Ibrahimović,goals_csv_fullname,Zlatan Ibrahimović,19628
@@ -3403,13 +3403,13 @@ fr:2013/14:291:3,sc:henri-saivet,Henri Saivet,goals_csv_fullname,Henri Saivet,19
 fr:2013/14:292:8,wy:player:25999,R. Cabella,goals_csv_fullname,Rémy Cabella,19618
 fr:2013/14:299:2,wy:player:25776,W. Khazri,goals_csv_fullname,Wahbi Khazri,19597
 fr:2013/14:301:1,wy:player:25999,R. Cabella,goals_csv_fullname,Rémy Cabella,19592
-fr:2013/14:308:7,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,19578
+fr:2013/14:308:7,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,19578
 fr:2013/14:30:11,wy:player:7904,S. Kalou,schoch_name_league,,
 fr:2013/14:30:6,sc:fr:jussie,Jussiê,goals_csv_fullname,Jussiê,20276
 fr:2013/14:318:2,sc:faouzi-ghoulam,Faouzi Ghoulam,goals_csv_fullname,Faouzi Ghoulam,19558
 fr:2013/14:321:2,sc:dario-cvitanich,Darío Cvitanich,goals_csv_fullname,Darío Cvitanich,19547
 fr:2013/14:323:0,sc:cheick-diabate,Cheick Diabaté,goals_csv_fullname,Cheick Diabaté,19537
-fr:2013/14:332:2,wy:player:3450,R. Falcao,goals_csv_fullname,Radamel Falcao,19521
+fr:2013/14:332:2,OP00210,Radamel Falcao,goals_csv_fullname,Radamel Falcao,19521
 fr:2013/14:334:10,sc:mustapha-yatabare,Mustapha Yatabaré,goals_csv_fullname,Mustapha Yatabaré,19515
 fr:2013/14:334:11,sc:mustapha-yatabare,Mustapha Yatabaré,schoch_name_league,,
 fr:2013/14:336:10,sc:maor-melikson,Maor Melikson,goals_csv_fullname,Maor Melikson,19520
@@ -3417,7 +3417,7 @@ fr:2013/14:34:11,wy:player:25999,R. Cabella,goals_csv_fullname,Rémy Cabella,202
 fr:2013/14:352:0,wy:player:7904,S. Kalou,goals_csv_fullname,Salomon Kalou,19482
 fr:2013/14:356:6,wy:player:25407,C. Grenier,schoch_name_league,,
 fr:2013/14:357:0,sc:nelson-oliveira,Nélson Oliveira,goals_csv_fullname,Nélson Oliveira,19473
-fr:2013/14:362:0,wy:player:3450,R. Falcao,goals_csv_fullname,Radamel Falcao,19461
+fr:2013/14:362:0,OP00210,Radamel Falcao,goals_csv_fullname,Radamel Falcao,19461
 fr:2013/14:369:1,sc:ryad-boudebouz,Ryad Boudebouz,goals_csv_fullname,Ryad Boudebouz,19444
 fr:2013/14:370:6,sc:mustapha-yatabare,Mustapha Yatabaré,schoch_name_league,,
 fr:2013/14:373:3,sc:maor-melikson,Maor Melikson,goals_csv_fullname,Maor Melikson,19436
@@ -3478,7 +3478,7 @@ fr:2014/15:1:3,wy:player:134513,A. Martial,schoch_name_league,,
 fr:2014/15:200:7,sc:adamo-coulibaly,Adamo Coulibaly,schoch_name_league,,
 fr:2014/15:203:1,sc:fr:basa-m,M. Basa,schoch_name_only,,
 fr:2014/15:210:0,wy:player:25413,A. Lacazette,goals_csv_fullname,Alexandre Lacazette,20761
-fr:2014/15:210:10,wy:player:28115,N. Fekir,schoch_name_league,,
+fr:2014/15:210:10,OP00406,Nabil Fekir,schoch_name_league,,
 fr:2014/15:214:15,wy:player:25413,A. Lacazette,schoch_name_league,,
 fr:2014/15:217:2,sc:mathieu-duhamel,Mathieu Duhamel,goals_csv_fullname,Mathieu Duhamel,20736
 fr:2014/15:217:4,sc:eric-bautheac,Éric Bauthéac,goals_csv_fullname,Éric Bauthéac,20738
@@ -3509,7 +3509,7 @@ fr:2014/15:278:4,sc:lucas-moura,Lucas Moura,schoch_name_league,,
 fr:2014/15:278:5,sc:lucas-moura,Lucas Moura,goals_csv_fullname,Lucas Moura,20584
 fr:2014/15:281:0,sc:cheick-diabate,Cheick Diabaté,goals_csv_fullname,Cheick Diabaté,20573
 fr:2014/15:283:0,sc:joao-moutinho,João Moutinho,goals_csv_fullname,João Moutinho,20566
-fr:2014/15:289:7,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,20561
+fr:2014/15:289:7,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,20561
 fr:2014/15:297:9,OP00429,Daniel Wass,goals_csv_fullname,Daniel Wass,20545
 fr:2014/15:29:13,OP00182,Zlatan Ibrahimović,goals_csv_fullname,Zlatan Ibrahimović,21212
 fr:2014/15:2:7,wy:player:25716,N. Roux,goals_csv_fullname,Nolan Roux,21282
@@ -3536,17 +3536,17 @@ fr:2014/15:360:6,wy:player:25605,E. Sala,goals_csv_fullname,Emiliano Sala,20405
 fr:2014/15:364:1,wy:player:25741,Y. N'Gbakoto,schoch_name_only,,
 fr:2014/15:369:7,sc:divock-origi,Divock Origi,goals_csv_fullname,Divock Origi,20380
 fr:2014/15:370:1,sc:vincent-aboubakar,Vincent Aboubakar,goals_csv_fullname,Vincent Aboubakar,20377
-fr:2014/15:370:13,wy:player:3450,R. Falcao,goals_csv_fullname,Radamel Falcao,20378
+fr:2014/15:370:13,OP00210,Radamel Falcao,goals_csv_fullname,Radamel Falcao,20378
 fr:2014/15:371:6,wy:player:25413,A. Lacazette,goals_csv_fullname,Alexandre Lacazette,20376
 fr:2014/15:372:1,sc:mevlut-erdinc,Mevlüt Erdinç,goals_csv_fullname,Mevlüt Erdinç,20366
 fr:2014/15:377:7,sc:andre-pierre-gignac,André-Pierre Gignac,goals_csv_fullname,André-Pierre Gignac,20360
 fr:2014/15:377:9,sc:junior-tallo,Junior Tallo,goals_csv_fullname,Junior Tallo,20361
 fr:2014/15:379:1,OP00182,Zlatan Ibrahimović,schoch_name_league,,
 fr:2014/15:38:2,wy:player:25413,A. Lacazette,goals_csv_fullname,Alexandre Lacazette,21190
-fr:2014/15:49:13,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,21159
+fr:2014/15:49:13,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,21159
 fr:2014/15:51:5,wy:player:25860,M. Gradel,goals_csv_fullname,Max Gradel,21143
 fr:2014/15:57:3,sc:bouna-sarr,Bouna Sarr,goals_csv_fullname,Bouna Sarr,21130
-fr:2014/15:59:7,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,21126
+fr:2014/15:59:7,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,21126
 fr:2014/15:67:7,sc:sofiane-boufal,Sofiane Boufal,goals_csv_fullname,Sofiane Boufal,21116
 fr:2014/15:70:0,sc:lucas-barrios,Lucas Barrios,schoch_name_league,,
 fr:2014/15:72:9,wy:player:25605,E. Sala,goals_csv_fullname,Emiliano Sala,21104
@@ -3651,7 +3651,7 @@ fr:2015/16:70:4,wy:player:207143,Fabinho,goals_csv_fullname,Fabinho,22067
 fr:2015/16:73:10,wy:player:25413,A. Lacazette,schoch_name_league,,
 fr:2015/16:75:16,wy:player:26120,T. Mangani,goals_csv_fullname,Thomas Mangani,22053
 fr:2015/16:7:0,wy:player:25745,A. Delort,goals_csv_fullname,Andy Delort,22251
-fr:2015/16:82:14,wy:player:21174,E. Cavani,schoch_name_league,,
+fr:2015/16:82:14,OP00455,Edinson Cavani,schoch_name_league,,
 fr:2015/16:84:13,OP00398,Martin Braithwaite,goals_csv_fullname,Martin Braithwaite,22021
 fr:2015/16:84:4,OP00328,Wissam Ben Yedder,goals_csv_fullname,Wissam Ben Yedder,22020
 fr:2015/16:8:10,sc:grejohn-kyei,Grejohn Kyei,goals_csv_fullname,Grejohn Kyei,22255
@@ -3659,7 +3659,7 @@ fr:2015/16:95:2,sc:cheick-diabate,Cheick Diabaté,goals_csv_fullname,Cheick Diab
 fr:2016/17:103:6,wy:player:207143,Fabinho,goals_csv_fullname,Fabinho,22976
 fr:2016/17:104:10,OP00398,Martin Braithwaite,schoch_name_league,,
 fr:2016/17:110:6,wy:player:26120,T. Mangani,goals_csv_fullname,Thomas Mangani,22959
-fr:2016/17:111:9,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,22955
+fr:2016/17:111:9,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,22955
 fr:2016/17:113:13,sc:lucas-lima,Lucas Lima,schoch_name_league,,
 fr:2016/17:118:7,wy:player:25923,N. de Préville,goals_csv_fullname,Nicolas de Préville,22932
 fr:2016/17:11:5,sc:adama-diakhaby,Adama Diakhaby,goals_csv_fullname,Adama Diakhaby,23248
@@ -3671,7 +3671,7 @@ fr:2016/17:141:12,OP00398,Martin Braithwaite,goals_csv_fullname,Martin Braithwai
 fr:2016/17:147:7,sc:cheick-diabate,Cheick Diabaté,goals_csv_fullname,Cheick Diabaté,22854
 fr:2016/17:149:4,wy:player:25413,A. Lacazette,goals_csv_fullname,Alexandre Lacazette,22851
 fr:2016/17:156:6,OP00398,Martin Braithwaite,goals_csv_fullname,Martin Braithwaite,22830
-fr:2016/17:164:4,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,22812
+fr:2016/17:164:4,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,22812
 fr:2016/17:165:1,wy:player:25716,N. Roux,goals_csv_fullname,Nolan Roux,22809
 fr:2016/17:165:10,wy:player:25716,N. Roux,goals_csv_fullname,Nolan Roux,22811
 fr:2016/17:168:13,sc:majeed-waris,Majeed Waris,schoch_name_league,,
@@ -3685,36 +3685,36 @@ fr:2016/17:180:8,wy:player:300485,Malcom,schoch_fullname,,
 fr:2016/17:185:2,wy:player:15004,I. Santini,goals_csv_fullname,Ivan Santini,22752
 fr:2016/17:185:3,wy:player:25413,A. Lacazette,goals_csv_fullname,Alexandre Lacazette,22753
 fr:2016/17:188:8,sc:majeed-waris,Majeed Waris,schoch_name_league,,
-fr:2016/17:194:2,wy:player:3450,R. Falcao,goals_csv_fullname,Radamel Falcao,22729
+fr:2016/17:194:2,OP00210,Radamel Falcao,goals_csv_fullname,Radamel Falcao,22729
 fr:2016/17:196:2,wy:player:27354,Júlio Tavares,goals_csv_fullname,Júlio Tavares,22719
 fr:2016/17:198:0,sc:lucas-lima,Lucas Lima,goals_csv_fullname,Lucas Lima,22732
 fr:2016/17:201:0,sc:fr:eder,Éder,schoch_name_league,,
-fr:2016/17:202:7,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,22736
+fr:2016/17:202:7,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,22736
 fr:2016/17:204:7,wy:player:25413,A. Lacazette,schoch_name_league,,
 fr:2016/17:206:1,wy:player:8326,M. Balotelli,goals_csv_fullname,Mario Balotelli,22707
 fr:2016/17:206:3,wy:player:27354,Júlio Tavares,goals_csv_fullname,Júlio Tavares,22708
-fr:2016/17:221:8,wy:player:3450,R. Falcao,goals_csv_fullname,Radamel Falcao,22668
+fr:2016/17:221:8,OP00210,Radamel Falcao,goals_csv_fullname,Radamel Falcao,22668
 fr:2016/17:228:8,sc:diego-rolan,Diego Rolán,schoch_name_league,,
 fr:2016/17:229:2,sc:famara-diedhiou,Famara Diédhiou,goals_csv_fullname,Famara Diédhiou,22643
-fr:2016/17:232:2,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,22632
+fr:2016/17:232:2,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,22632
 fr:2016/17:236:2,wy:player:25413,A. Lacazette,goals_csv_fullname,Alexandre Lacazette,22625
-fr:2016/17:242:1,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,22603
+fr:2016/17:242:1,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,22603
 fr:2016/17:244:1,sc:famara-diedhiou,Famara Diédhiou,schoch_name_league,,
 fr:2016/17:245:6,sc:benjamin-moukandjo,Benjamin Moukandjo,goals_csv_fullname,Benjamin Moukandjo,22595
-fr:2016/17:24:4,wy:player:28115,N. Fekir,goals_csv_fullname,Nabil Fekir,23187
+fr:2016/17:24:4,OP00406,Nabil Fekir,goals_csv_fullname,Nabil Fekir,23187
 fr:2016/17:254:7,sc:jeremy-menez,Jérémy Ménez,schoch_name_league,,
 fr:2016/17:256:0,sc:yann-jouffre,Yann Jouffre,goals_csv_fullname,Yann Jouffre,22573
 fr:2016/17:259:8,sc:fr:jese,Jesé,goals_csv_fullname,Jesé,22567
 fr:2016/17:264:1,wy:player:15004,I. Santini,goals_csv_fullname,Ivan Santini,22557
 fr:2016/17:266:2,OP00398,Martin Braithwaite,goals_csv_fullname,Martin Braithwaite,22555
 fr:2016/17:268:3,wy:player:25413,A. Lacazette,goals_csv_fullname,Alexandre Lacazette,22552
-fr:2016/17:270:1,wy:player:3450,R. Falcao,goals_csv_fullname,Radamel Falcao,22537
+fr:2016/17:270:1,OP00210,Radamel Falcao,goals_csv_fullname,Radamel Falcao,22537
 fr:2016/17:270:11,wy:player:207143,Fabinho,goals_csv_fullname,Fabinho,22540
 fr:2016/17:27:2,sc:yannis-salibur,Yannis Salibur,goals_csv_fullname,Yannis Salibur,23175
 fr:2016/17:280:0,wy:player:25413,A. Lacazette,goals_csv_fullname,Alexandre Lacazette,22514
 fr:2016/17:283:2,wy:player:25410,A. Pléa,goals_csv_fullname,Alassane Pléa,22509
 fr:2016/17:290:1,wy:player:25413,A. Lacazette,goals_csv_fullname,Alexandre Lacazette,22492
-fr:2016/17:291:2,wy:player:3450,R. Falcao,goals_csv_fullname,Radamel Falcao,22485
+fr:2016/17:291:2,OP00210,Radamel Falcao,goals_csv_fullname,Radamel Falcao,22485
 fr:2016/17:291:4,sc:ryad-boudebouz,Ryad Boudebouz,goals_csv_fullname,Ryad Boudebouz,22487
 fr:2016/17:293:13,wy:player:25716,N. Roux,schoch_name_league,,
 fr:2016/17:300:10,wy:player:8326,M. Balotelli,schoch_name_league,,
@@ -3724,7 +3724,7 @@ fr:2016/17:309:5,wy:player:15004,I. Santini,goals_csv_fullname,Ivan Santini,2243
 fr:2016/17:311:5,sc:kamil-grosicki,Kamil Grosicki,schoch_name_league,,
 fr:2016/17:312:5,sc:bafetimbi-gomis,Bafétimbi Gomis,goals_csv_fullname,Bafétimbi Gomis,22431
 fr:2016/17:318:3,sc:mevlut-erdinc,Mevlüt Erdinç,schoch_name_league,,
-fr:2016/17:31:9,wy:player:21174,E. Cavani,schoch_name_league,,
+fr:2016/17:31:9,OP00455,Edinson Cavani,schoch_name_league,,
 fr:2016/17:321:4,sc:yann-bodiger,Yann Bodiger,goals_csv_fullname,Yann Bodiger,22413
 fr:2016/17:322:12,sc:kamil-grosicki,Kamil Grosicki,goals_csv_fullname,Kamil Grosicki,22411
 fr:2016/17:322:3,sc:bafetimbi-gomis,Bafétimbi Gomis,goals_csv_fullname,Bafétimbi Gomis,22409
@@ -3732,9 +3732,9 @@ fr:2016/17:323:4,wy:player:25411,J. Briand,goals_csv_fullname,Jimmy Briand,22394
 fr:2016/17:324:7,sc:isaac-kiese-thelin,Isaac Kiese Thelin,goals_csv_fullname,Isaac Kiese Thelin,22403
 fr:2016/17:325:3,wy:player:25605,E. Sala,schoch_name_league,,
 fr:2016/17:326:11,wy:player:25410,A. Pléa,schoch_name_league,,
-fr:2016/17:327:4,wy:player:28115,N. Fekir,goals_csv_fullname,Nabil Fekir,22396
+fr:2016/17:327:4,OP00406,Nabil Fekir,goals_csv_fullname,Nabil Fekir,22396
 fr:2016/17:32:1,sc:adam-ounas,Adam Ounas,goals_csv_fullname,Adam Ounas,23164
-fr:2016/17:330:1,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,22389
+fr:2016/17:330:1,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,22389
 fr:2016/17:333:1,wy:player:85438,R. Berič,schoch_name_only,,
 fr:2016/17:333:13,sc:romain-hamouma,Romain Hamouma,schoch_name_league,,
 fr:2016/17:334:1,sc:ryad-boudebouz,Ryad Boudebouz,goals_csv_fullname,Ryad Boudebouz,22382
@@ -3743,7 +3743,7 @@ fr:2016/17:336:12,sc:frederic-sammaritano,Frédéric Sammaritano,schoch_name_lea
 fr:2016/17:337:8,sc:benjamin-moukandjo,Benjamin Moukandjo,goals_csv_fullname,Benjamin Moukandjo,22376
 fr:2016/17:338:5,wy:player:25411,J. Briand,goals_csv_fullname,Jimmy Briand,22379
 fr:2016/17:338:9,OP00398,Martin Braithwaite,goals_csv_fullname,Martin Braithwaite,22380
-fr:2016/17:341:2,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,22367
+fr:2016/17:341:2,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,22367
 fr:2016/17:342:0,wy:player:8326,M. Balotelli,goals_csv_fullname,Mario Balotelli,22361
 fr:2016/17:342:7,sc:bafetimbi-gomis,Bafétimbi Gomis,goals_csv_fullname,Bafétimbi Gomis,22363
 fr:2016/17:344:13,sc:mevlut-erdinc,Mevlüt Erdinç,goals_csv_fullname,Mevlüt Erdinç,22358
@@ -3787,13 +3787,13 @@ fr:2018/19:112:5,wy:player:25411,J. Briand,goals_csv_fullname,Jimmy Briand,24963
 fr:2018/19:113:3,wy:player:26100,N. Sliti,goals_csv_fullname,Naïm Sliti,24961
 fr:2018/19:115:3,sc:moussa-dembele,Moussa Dembélé,goals_csv_fullname,Moussa Dembélé,24954
 fr:2018/19:117:3,wy:player:25770,F. Thauvin,goals_csv_fullname,Florian Thauvin,24949
-fr:2018/19:118:3,wy:player:28115,N. Fekir,goals_csv_fullname,Nabil Fekir,24945
+fr:2018/19:118:3,OP00406,Nabil Fekir,goals_csv_fullname,Nabil Fekir,24945
 fr:2018/19:119:9,sc:valentin-rongier,Valentin Rongier,schoch_name_league,,
 fr:2018/19:11:3,sc:m-baye-niang,M'Baye Niang,goals_csv_fullname,M'Baye Niang,25252
-fr:2018/19:122:10,wy:player:3450,R. Falcao,goals_csv_fullname,Radamel Falcao,24935
+fr:2018/19:122:10,OP00210,Radamel Falcao,goals_csv_fullname,Radamel Falcao,24935
 fr:2018/19:123:1,wy:player:97582,M. Konaté,goals_csv_fullname,Moussa Konaté,24936
 fr:2018/19:124:3,OP00495,Kylian Mbappé,goals_csv_fullname,Kylian Mbappé,24930
-fr:2018/19:125:7,wy:player:118,M. Depay,schoch_name_league,,
+fr:2018/19:125:7,OP00436,Memphis Depay,schoch_name_league,,
 fr:2018/19:129:3,sc:arber-zeneli,Arber Zeneli,goals_csv_fullname,Arber Zeneli,24918
 fr:2018/19:143:2,sc:stephane-bahoken,Stéphane Bahoken,goals_csv_fullname,Stéphane Bahoken,24892
 fr:2018/19:147:11,sc:valentin-rongier,Valentin Rongier,goals_csv_fullname,Valentin Rongier,24884
@@ -3802,13 +3802,13 @@ fr:2018/19:150:10,OP00365,Loïc Rémy,schoch_name_league,,
 fr:2018/19:151:10,sc:hatem-ben-arfa,Hatem Ben Arfa,goals_csv_fullname,Hatem Ben Arfa,24878
 fr:2018/19:152:4,sc:majeed-waris,Majeed Waris,goals_csv_fullname,Majeed Waris,24868
 fr:2018/19:154:12,wy:player:25745,A. Delort,goals_csv_fullname,Andy Delort,24866
-fr:2018/19:157:4,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,24858
-fr:2018/19:160:3,wy:player:28115,N. Fekir,goals_csv_fullname,Nabil Fekir,24853
+fr:2018/19:157:4,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,24858
+fr:2018/19:160:3,OP00406,Nabil Fekir,goals_csv_fullname,Nabil Fekir,24853
 fr:2018/19:169:0,sc:stephane-bahoken,Stéphane Bahoken,schoch_name_league,,
 fr:2018/19:169:2,wy:player:25860,M. Gradel,schoch_name_league,,
 fr:2018/19:176:4,wy:player:247671,N. Pépé,schoch_name_league,,
 fr:2018/19:177:12,sc:stephane-bahoken,Stéphane Bahoken,schoch_name_league,,
-fr:2018/19:178:5,wy:player:28115,N. Fekir,goals_csv_fullname,Nabil Fekir,24812
+fr:2018/19:178:5,OP00406,Nabil Fekir,goals_csv_fullname,Nabil Fekir,24812
 fr:2018/19:185:10,sc:remi-walter,Rémi Walter,schoch_name_league,,
 fr:2018/19:187:1,wy:player:247671,N. Pépé,schoch_name_league,,
 fr:2018/19:188:1,wy:player:25776,W. Khazri,goals_csv_fullname,Wahbi Khazri,24782
@@ -3817,7 +3817,7 @@ fr:2018/19:191:9,wy:player:50812,J. Durmaz,goals_csv_fullname,Jimmy Durmaz,24778
 fr:2018/19:193:1,sc:fr:reine-adelaide-j,J. Reine-Adelaide,schoch_name_only,,
 fr:2018/19:196:1,sc:yaya-sanogo,Yaya Sanogo,goals_csv_fullname,Yaya Sanogo,24767
 fr:2018/19:199:0,sc:allan-saint-maximin,Allan Saint-Maximin,goals_csv_fullname,Allan Saint-Maximin,24762
-fr:2018/19:200:2,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,24758
+fr:2018/19:200:2,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,24758
 fr:2018/19:209:4,wy:player:25860,M. Gradel,goals_csv_fullname,Max Gradel,24728
 fr:2018/19:209:6,wy:player:25860,M. Gradel,goals_csv_fullname,Max Gradel,24729
 fr:2018/19:20:1,sc:moussa-dembele,Moussa Dembélé,schoch_name_league,,
@@ -3828,18 +3828,18 @@ fr:2018/19:217:10,sc:wylan-cyprien,Wylan Cyprien,goals_csv_fullname,Wylan Cyprie
 fr:2018/19:21:8,wy:player:247671,N. Pépé,goals_csv_fullname,Nicolas Pépé,25204
 fr:2018/19:220:11,wy:player:247671,N. Pépé,schoch_name_league,,
 fr:2018/19:224:1,wy:player:26498,K. Lala,goals_csv_fullname,Kenny Lala,24696
-fr:2018/19:224:7,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,24697
+fr:2018/19:224:7,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,24697
 fr:2018/19:226:3,wy:player:25770,F. Thauvin,goals_csv_fullname,Florian Thauvin,24692
 fr:2018/19:227:6,wy:player:334552,F. Kamano,goals_csv_fullname,François Kamano,24679
-fr:2018/19:233:0,wy:player:3450,R. Falcao,goals_csv_fullname,Radamel Falcao,24674
-fr:2018/19:233:11,wy:player:3450,R. Falcao,schoch_name_league,,
+fr:2018/19:233:0,OP00210,Radamel Falcao,goals_csv_fullname,Radamel Falcao,24674
+fr:2018/19:233:11,OP00210,Radamel Falcao,schoch_name_league,,
 fr:2018/19:236:5,wy:player:26065,J. Martin,goals_csv_fullname,Jonas Martin,24667
 fr:2018/19:236:8,wy:player:26065,J. Martin,goals_csv_fullname,Jonas Martin,24668
-fr:2018/19:242:6,wy:player:118,M. Depay,schoch_name_league,,
+fr:2018/19:242:6,OP00436,Memphis Depay,schoch_name_league,,
 fr:2018/19:244:10,wy:player:25714,D. Payet,schoch_name_league,,
 fr:2018/19:246:9,wy:player:228981,B. Bourigeaud,goals_csv_fullname,Benjamin Bourigeaud,24639
 fr:2018/19:251:9,sc:marcus-thuram,Marcus Thuram,goals_csv_fullname,Marcus Thuram,24634
-fr:2018/19:254:5,wy:player:40810,Neymar,goals_csv_fullname,Neymar,24626
+fr:2018/19:254:5,OP00262,Neymar,goals_csv_fullname,Neymar,24626
 fr:2018/19:256:8,wy:player:25407,C. Grenier,schoch_name_league,,
 fr:2018/19:260:0,sc:fr:bozok-u,U. Bozok,schoch_name_only,,
 fr:2018/19:262:11,sc:marcus-thuram,Marcus Thuram,goals_csv_fullname,Marcus Thuram,24612
@@ -3855,7 +3855,7 @@ fr:2018/19:287:0,wy:player:247671,N. Pépé,goals_csv_fullname,Nicolas Pépé,24
 fr:2018/19:287:10,sc:mehdi-abeid,Mehdi Abeid,goals_csv_fullname,Mehdi Abeid,24539
 fr:2018/19:289:12,sc:youri-tielemans,Youri Tielemans,goals_csv_fullname,Youri Tielemans,24548
 fr:2018/19:28:13,sc:fr:atal-y,Y. Atal,schoch_name_only,,
-fr:2018/19:294:1,wy:player:40810,Neymar,goals_csv_fullname,Neymar,24525
+fr:2018/19:294:1,OP00262,Neymar,goals_csv_fullname,Neymar,24525
 fr:2018/19:297:4,wy:player:334552,F. Kamano,goals_csv_fullname,François Kamano,24519
 fr:2018/19:301:1,wy:player:26120,T. Mangani,schoch_name_league,,
 fr:2018/19:302:2,wy:player:25999,R. Cabella,goals_csv_fullname,Rémy Cabella,24507
@@ -3863,13 +3863,13 @@ fr:2018/19:304:3,wy:player:247671,N. Pépé,goals_csv_fullname,Nicolas Pépé,24
 fr:2018/19:304:9,wy:player:276944,J. Bamba,goals_csv_fullname,Jonathan Bamba,24502
 fr:2018/19:305:5,wy:player:25745,A. Delort,schoch_name_league,,
 fr:2018/19:306:9,sc:m-baye-niang,M'Baye Niang,goals_csv_fullname,M'Baye Niang,24496
-fr:2018/19:307:10,wy:player:28115,N. Fekir,schoch_name_league,,
+fr:2018/19:307:10,OP00406,Nabil Fekir,schoch_name_league,,
 fr:2018/19:310:1,sc:casimir-ninga,Casimir Ninga,goals_csv_fullname,Casimir Ninga,24490
-fr:2018/19:314:3,wy:player:40810,Neymar,goals_csv_fullname,Neymar,24481
+fr:2018/19:314:3,OP00262,Neymar,goals_csv_fullname,Neymar,24481
 fr:2018/19:317:2,wy:player:25714,D. Payet,goals_csv_fullname,Dimitri Payet,24475
 fr:2018/19:318:2,sc:fr:bozok-u,U. Bozok,schoch_name_only,,
 fr:2018/19:31:11,sc:arber-zeneli,Arber Zeneli,goals_csv_fullname,Arber Zeneli,25183
-fr:2018/19:324:10,wy:player:28115,N. Fekir,goals_csv_fullname,Nabil Fekir,24452
+fr:2018/19:324:10,OP00406,Nabil Fekir,goals_csv_fullname,Nabil Fekir,24452
 fr:2018/19:325:7,sc:marcus-thuram,Marcus Thuram,goals_csv_fullname,Marcus Thuram,24445
 fr:2018/19:327:7,wy:player:25776,W. Khazri,goals_csv_fullname,Wahbi Khazri,24434
 fr:2018/19:32:8,sc:fr:tait-f,F. Tait,schoch_name_only,,
@@ -3877,7 +3877,7 @@ fr:2018/19:340:1,wy:player:247671,N. Pépé,goals_csv_fullname,Nicolas Pépé,24
 fr:2018/19:340:12,wy:player:97582,M. Konaté,schoch_name_league,,
 fr:2018/19:340:4,wy:player:247671,N. Pépé,goals_csv_fullname,Nicolas Pépé,24405
 fr:2018/19:341:3,sc:claudio-beauvue,Claudio Beauvue,goals_csv_fullname,Claudio Beauvue,24401
-fr:2018/19:342:3,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,24397
+fr:2018/19:342:3,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,24397
 fr:2018/19:343:1,wy:player:228981,B. Bourigeaud,schoch_name_league,,
 fr:2018/19:350:3,OP00365,Loïc Rémy,schoch_name_league,,
 fr:2018/19:352:10,sc:teji-savanier,Téji Savanier,goals_csv_fullname,Téji Savanier,24371
@@ -3888,19 +3888,19 @@ fr:2018/19:357:12,wy:player:25605,E. Sala,goals_csv_fullname,Emiliano Sala,24351
 fr:2018/19:358:2,wy:player:25860,M. Gradel,schoch_name_league,,
 fr:2018/19:358:7,wy:player:25860,M. Gradel,goals_csv_fullname,Max Gradel,24356
 fr:2018/19:362:2,wy:player:26120,T. Mangani,goals_csv_fullname,Thomas Mangani,24342
-fr:2018/19:367:5,wy:player:3450,R. Falcao,schoch_name_league,,
+fr:2018/19:367:5,OP00210,Radamel Falcao,schoch_name_league,,
 fr:2018/19:369:8,wy:player:97582,M. Konaté,goals_csv_fullname,Moussa Konaté,24324
 fr:2018/19:36:6,sc:kalifa-coulibaly,Kalifa Coulibaly,goals_csv_fullname,Kalifa Coulibaly,25160
 fr:2018/19:370:2,sc:yacine-bammou,Yacine Bammou,goals_csv_fullname,Yacine Bammou,24325
-fr:2018/19:372:3,wy:player:40810,Neymar,goals_csv_fullname,Neymar,24319
+fr:2018/19:372:3,OP00262,Neymar,goals_csv_fullname,Neymar,24319
 fr:2018/19:377:4,sc:marcus-thuram,Marcus Thuram,goals_csv_fullname,Marcus Thuram,24308
 fr:2018/19:378:11,sc:fr:said-w,W. Said,schoch_name_only,,
 fr:2018/19:37:5,wy:player:50812,J. Durmaz,goals_csv_fullname,Jimmy Durmaz,25163
 fr:2018/19:37:9,sc:ismaila-sarr,Ismaïla Sarr,goals_csv_fullname,Ismaïla Sarr,25165
 fr:2018/19:383:2,wy:player:25714,D. Payet,goals_csv_fullname,Dimitri Payet,24284
 fr:2018/19:3:1,sc:lebo-mothiba,Lebo Mothiba,goals_csv_fullname,Lebo Mothiba,25240
-fr:2018/19:42:10,wy:player:21174,E. Cavani,schoch_name_league,,
-fr:2018/19:42:2,wy:player:40810,Neymar,goals_csv_fullname,Neymar,25152
+fr:2018/19:42:10,OP00455,Edinson Cavani,schoch_name_league,,
+fr:2018/19:42:2,OP00262,Neymar,goals_csv_fullname,Neymar,25152
 fr:2018/19:43:4,wy:player:26065,J. Martin,schoch_name_league,,
 fr:2018/19:47:7,wy:player:25860,M. Gradel,schoch_name_league,,
 fr:2018/19:4:5,sc:mickael-le-bihan,Mickaël Le Bihan,goals_csv_fullname,Mickaël Le Bihan,25242
@@ -3918,18 +3918,18 @@ fr:2018/19:90:6,wy:player:247671,N. Pépé,goals_csv_fullname,Nicolas Pépé,250
 fr:2018/19:94:11,wy:player:26120,T. Mangani,goals_csv_fullname,Thomas Mangani,25008
 fr:2018/19:94:4,wy:player:26120,T. Mangani,goals_csv_fullname,Thomas Mangani,25007
 fr:2018/19:96:19,OP00495,Kylian Mbappé,schoch_name_league,,
-fr:2018/19:99:7,wy:player:28115,N. Fekir,schoch_name_league,,
+fr:2018/19:99:7,OP00406,Nabil Fekir,schoch_name_league,,
 fr:2019/20:100:10,sc:moussa-dembele,Moussa Dembélé,schoch_name_league,,
 fr:2019/20:100:5,sc:mathieu-cafaro,Mathieu Cafaro,goals_csv_fullname,Mathieu Cafaro,25721
-fr:2019/20:102:7,wy:player:40810,Neymar,schoch_name_league,,
+fr:2019/20:102:7,OP00262,Neymar,schoch_name_league,,
 fr:2019/20:109:4,sc:fr:charbonier-g,G. Charbonier,schoch_name_only,,
 fr:2019/20:110:5,sc:habib-diallo,Habib Diallo,schoch_name_league,,
 fr:2019/20:111:11,sc:victor-osimhen,Victor Osimhen,schoch_name_league,,
 fr:2019/20:111:2,sc:jonathan-ikone,Jonathan Ikoné,goals_csv_fullname,Jonathan Ikoné,25673
 fr:2019/20:116:3,sc:wylan-cyprien,Wylan Cyprien,goals_csv_fullname,Wylan Cyprien,25651
-fr:2019/20:120:1,wy:player:118,M. Depay,goals_csv_fullname,Memphis Depay,25639
+fr:2019/20:120:1,OP00436,Memphis Depay,goals_csv_fullname,Memphis Depay,25639
 fr:2019/20:121:8,wy:player:276944,J. Bamba,schoch_name_league,,
-fr:2019/20:122:8,wy:player:40810,Neymar,goals_csv_fullname,Neymar,25637
+fr:2019/20:122:8,OP00262,Neymar,goals_csv_fullname,Neymar,25637
 fr:2019/20:123:0,sc:denis-bouanga,Denis Bouanga,goals_csv_fullname,Denis Bouanga,25623
 fr:2019/20:126:0,OP00328,Wissam Ben Yedder,goals_csv_fullname,Wissam Ben Yedder,25633
 fr:2019/20:126:2,sc:yaya-sanogo,Yaya Sanogo,goals_csv_fullname,Yaya Sanogo,25634
@@ -3981,7 +3981,7 @@ fr:2019/20:262:1,sc:habib-diallo,Habib Diallo,goals_csv_fullname,Habib Diallo,25
 fr:2019/20:265:0,sc:wylan-cyprien,Wylan Cyprien,goals_csv_fullname,Wylan Cyprien,25294
 fr:2019/20:265:6,sc:renaud-ripart,Renaud Ripart,goals_csv_fullname,Renaud Ripart,25296
 fr:2019/20:267:0,sc:dario-benedetto,Darío Benedetto,schoch_name_league,,
-fr:2019/20:269:0,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,25279
+fr:2019/20:269:0,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,25279
 fr:2019/20:272:3,wy:player:27354,Júlio Tavares,goals_csv_fullname,Júlio Tavares,25267
 fr:2019/20:273:4,wy:player:25745,A. Delort,schoch_name_league,,
 fr:2019/20:276:4,sc:fr:charbonier-g,G. Charbonier,schoch_name_only,,
@@ -3996,13 +3996,13 @@ fr:2019/20:54:1,sc:fr:battocchio-c,C. Battocchio,schoch_name_only,,
 fr:2019/20:64:9,sc:victor-osimhen,Victor Osimhen,goals_csv_fullname,Victor Osimhen,25800
 fr:2019/20:66:3,sc:el-bilal-toure,El Bilal Touré,goals_csv_fullname,El Bilal Touré,25802
 fr:2019/20:68:10,,,ambiguous_name,,
-fr:2019/20:69:5,wy:player:40810,Neymar,goals_csv_fullname,Neymar,25780
+fr:2019/20:69:5,OP00262,Neymar,goals_csv_fullname,Neymar,25780
 fr:2019/20:73:2,wy:player:25776,W. Khazri,goals_csv_fullname,Wahbi Khazri,25766
 fr:2019/20:75:2,wy:player:263490,S. Guirassy,goals_csv_fullname,Serhou Guirassy,25772
-fr:2019/20:79:2,wy:player:40810,Neymar,goals_csv_fullname,Neymar,25753
+fr:2019/20:79:2,OP00262,Neymar,goals_csv_fullname,Neymar,25753
 fr:2019/20:7:2,sc:fr:mendy-a,A. Mendy,schoch_name_only,,
 fr:2019/20:81:4,wy:player:97582,M. Konaté,schoch_name_league,,
-fr:2019/20:82:5,wy:player:40810,Neymar,goals_csv_fullname,Neymar,25749
+fr:2019/20:82:5,OP00262,Neymar,goals_csv_fullname,Neymar,25749
 fr:2019/20:89:4,sc:wylan-cyprien,Wylan Cyprien,schoch_name_league,,
 fr:2019/20:8:11,wy:player:263490,S. Guirassy,goals_csv_fullname,Serhou Guirassy,25938
 fr:2019/20:95:2,sc:teji-savanier,Téji Savanier,goals_csv_fullname,Téji Savanier,25702
@@ -4020,21 +4020,21 @@ fr:2020/21:124:0,sc:amine-gouiri,Amine Gouiri,goals_csv_fullname,Amine Gouiri,26
 fr:2020/21:125:7,sc:renaud-ripart,Renaud Ripart,goals_csv_fullname,Renaud Ripart,26665
 fr:2020/21:128:2,sc:amine-gouiri,Amine Gouiri,goals_csv_fullname,Amine Gouiri,26655
 fr:2020/21:132:3,sc:teji-savanier,Téji Savanier,schoch_name_league,,
-fr:2020/21:135:3,wy:player:118,M. Depay,goals_csv_fullname,Memphis Depay,26640
+fr:2020/21:135:3,OP00436,Memphis Depay,goals_csv_fullname,Memphis Depay,26640
 fr:2020/21:141:1,sc:imran-louza,Imrân Louza,goals_csv_fullname,Imrân Louza,26623
 fr:2020/21:141:2,wy:player:26120,T. Mangani,goals_csv_fullname,Thomas Mangani,26624
 fr:2020/21:143:1,sc:terem-moffi,Terem Moffi,goals_csv_fullname,Terem Moffi,26618
 fr:2020/21:143:6,OP00328,Wissam Ben Yedder,goals_csv_fullname,Wissam Ben Yedder,26619
-fr:2020/21:145:2,wy:player:26384,G. Kakuta,schoch_name_league,,
+fr:2020/21:145:2,OP00370,Gaël Kakuta,schoch_name_league,,
 fr:2020/21:150:20,wy:player:97582,M. Konaté,goals_csv_fullname,Moussa Konaté,26593
 fr:2020/21:157:1,OP00328,Wissam Ben Yedder,goals_csv_fullname,Wissam Ben Yedder,26579
-fr:2020/21:169:4,wy:player:40810,Neymar,goals_csv_fullname,Neymar,26549
-fr:2020/21:169:6,wy:player:40810,Neymar,goals_csv_fullname,Neymar,26550
+fr:2020/21:169:4,OP00262,Neymar,goals_csv_fullname,Neymar,26549
+fr:2020/21:169:6,OP00262,Neymar,goals_csv_fullname,Neymar,26550
 fr:2020/21:16:2,sc:yoane-wissa,Yoane Wissa,goals_csv_fullname,Yoane Wissa,26962
 fr:2020/21:171:6,sc:renaud-ripart,Renaud Ripart,goals_csv_fullname,Renaud Ripart,26540
 fr:2020/21:172:12,sc:fr:vagner,Vagner,goals_csv_fullname,Vagner,26547
 fr:2020/21:17:0,sc:ui-jo-hwang,Ui-jo Hwang,goals_csv_fullname,Ui-jo Hwang,26955
-fr:2020/21:189:0,wy:player:26384,G. Kakuta,schoch_name_league,,
+fr:2020/21:189:0,OP00370,Gaël Kakuta,schoch_name_league,,
 fr:2020/21:189:2,sc:imran-louza,Imrân Louza,goals_csv_fullname,Imrân Louza,26492
 fr:2020/21:191:0,sc:ryad-boudebouz,Ryad Boudebouz,schoch_name_league,,
 fr:2020/21:192:3,wy:player:25407,C. Grenier,goals_csv_fullname,Clément Grenier,26491
@@ -4042,7 +4042,7 @@ fr:2020/21:194:2,wy:player:25770,F. Thauvin,schoch_name_league,,
 fr:2020/21:195:6,OP00328,Wissam Ben Yedder,goals_csv_fullname,Wissam Ben Yedder,26482
 fr:2020/21:198:1,sc:amine-gouiri,Amine Gouiri,goals_csv_fullname,Amine Gouiri,26461
 fr:2020/21:204:1,sc:boulaye-dia,Boulaye Dia,goals_csv_fullname,Boulaye Dia,26472
-fr:2020/21:207:4,wy:player:118,M. Depay,goals_csv_fullname,Memphis Depay,26448
+fr:2020/21:207:4,OP00436,Memphis Depay,goals_csv_fullname,Memphis Depay,26448
 fr:2020/21:20:18,sc:arkadiusz-milik,Arkadiusz Milik,schoch_name_league,,
 fr:2020/21:214:18,sc:majeed-waris,Majeed Waris,goals_csv_fullname,Majeed Waris,26442
 fr:2020/21:214:3,wy:player:26498,K. Lala,goals_csv_fullname,Kenny Lala,26440
@@ -4055,20 +4055,20 @@ fr:2020/21:224:14,sc:fr:charbonier-g,G. Charbonier,schoch_name_only,,
 fr:2020/21:224:3,sc:florian-sotoca,Florian Sotoca,goals_csv_fullname,Florian Sotoca,26399
 fr:2020/21:228:6,sc:ryad-boudebouz,Ryad Boudebouz,schoch_name_league,,
 fr:2020/21:228:9,sc:renaud-ripart,Renaud Ripart,goals_csv_fullname,Renaud Ripart,26387
-fr:2020/21:233:0,wy:player:118,M. Depay,goals_csv_fullname,Memphis Depay,26373
+fr:2020/21:233:0,OP00436,Memphis Depay,goals_csv_fullname,Memphis Depay,26373
 fr:2020/21:238:16,sc:romain-faivre,Romain Faivre,schoch_name_league,,
-fr:2020/21:238:7,wy:player:118,M. Depay,goals_csv_fullname,Memphis Depay,26358
+fr:2020/21:238:7,OP00436,Memphis Depay,goals_csv_fullname,Memphis Depay,26358
 fr:2020/21:239:4,OP00495,Kylian Mbappé,goals_csv_fullname,Kylian Mbappé,26364
-fr:2020/21:23:1,wy:player:40810,Neymar,goals_csv_fullname,Neymar,26982
+fr:2020/21:23:1,OP00262,Neymar,goals_csv_fullname,Neymar,26982
 fr:2020/21:242:4,sc:aaron-leya-iseka,Aaron Leya Iseka,goals_csv_fullname,Aaron Leya Iseka,26345
 fr:2020/21:245:8,sc:boulaye-dia,Boulaye Dia,goals_csv_fullname,Boulaye Dia,26351
 fr:2020/21:248:2,sc:pierre-yves-hamel,Pierre-Yves Hamel,goals_csv_fullname,Pierre-Yves Hamel,26329
 fr:2020/21:249:1,sc:moses-simon,Moses Simon,goals_csv_fullname,Moses Simon,26331
-fr:2020/21:24:1,wy:player:40810,Neymar,schoch_name_league,,
+fr:2020/21:24:1,OP00262,Neymar,schoch_name_league,,
 fr:2020/21:250:1,sc:dylan-bronn,Dylan Bronn,goals_csv_fullname,Dylan Bronn,26333
 fr:2020/21:250:3,sc:dylan-bronn,Dylan Bronn,schoch_name_league,,
 fr:2020/21:251:1,sc:steve-mounie,Steve Mounié,schoch_name_league,,
-fr:2020/21:253:4,wy:player:26384,G. Kakuta,goals_csv_fullname,Gaël Kakuta,26322
+fr:2020/21:253:4,OP00370,Gaël Kakuta,goals_csv_fullname,Gaël Kakuta,26322
 fr:2020/21:254:13,OP00328,Wissam Ben Yedder,goals_csv_fullname,Wissam Ben Yedder,26318
 fr:2020/21:256:0,sc:fr:boulaya-f,F. Boulaya,schoch_name_only,,
 fr:2020/21:259:0,wy:player:28990,D. Liénard,goals_csv_fullname,Dimitri Liénard,26308
@@ -4077,7 +4077,7 @@ fr:2020/21:266:2,wy:player:25776,W. Khazri,goals_csv_fullname,Wahbi Khazri,26292
 fr:2020/21:267:12,sc:amine-gouiri,Amine Gouiri,goals_csv_fullname,Amine Gouiri,26291
 fr:2020/21:269:0,sc:teji-savanier,Téji Savanier,schoch_name_league,,
 fr:2020/21:26:7,sc:renaud-ripart,Renaud Ripart,goals_csv_fullname,Renaud Ripart,26940
-fr:2020/21:273:2,wy:player:40810,Neymar,goals_csv_fullname,Neymar,26272
+fr:2020/21:273:2,OP00262,Neymar,goals_csv_fullname,Neymar,26272
 fr:2020/21:274:6,sc:dario-benedetto,Darío Benedetto,goals_csv_fullname,Darío Benedetto,26269
 fr:2020/21:276:12,sc:abdoulaye-toure,Abdoulaye Touré,goals_csv_fullname,Abdoulaye Touré,26264
 fr:2020/21:280:2,wy:player:26498,K. Lala,goals_csv_fullname,Kenny Lala,26252
@@ -4113,7 +4113,7 @@ fr:2020/21:324:3,sc:houssem-aouar,Houssem Aouar,goals_csv_fullname,Houssem Aouar
 fr:2020/21:326:2,sc:ibrahima-niane,Ibrahima Niane,goals_csv_fullname,Ibrahima Niane,26108
 fr:2020/21:32:3,sc:imran-louza,Imrân Louza,goals_csv_fullname,Imrân Louza,26928
 fr:2020/21:331:5,sc:imran-louza,Imrân Louza,schoch_name_league,,
-fr:2020/21:332:2,wy:player:26384,G. Kakuta,goals_csv_fullname,Gaël Kakuta,26097
+fr:2020/21:332:2,OP00370,Gaël Kakuta,goals_csv_fullname,Gaël Kakuta,26097
 fr:2020/21:336:14,sc:ludovic-ajorque,Ludovic Ajorque,goals_csv_fullname,Ludovic Ajorque,26083
 fr:2020/21:337:16,sc:teji-savanier,Téji Savanier,goals_csv_fullname,Téji Savanier,26078
 fr:2020/21:339:0,sc:steve-mounie,Steve Mounié,goals_csv_fullname,Steve Mounié,26070
@@ -4122,18 +4122,18 @@ fr:2020/21:343:6,sc:fr:yilmaz-b,B. Yilmaz,schoch_name_only,,
 fr:2020/21:346:3,sc:boulaye-dia,Boulaye Dia,goals_csv_fullname,Boulaye Dia,26049
 fr:2020/21:34:16,OP00328,Wissam Ben Yedder,goals_csv_fullname,Wissam Ben Yedder,26922
 fr:2020/21:350:1,OP00495,Kylian Mbappé,goals_csv_fullname,Kylian Mbappé,26040
-fr:2020/21:352:9,wy:player:26384,G. Kakuta,goals_csv_fullname,Gaël Kakuta,26035
-fr:2020/21:356:17,wy:player:118,M. Depay,goals_csv_fullname,Memphis Depay,26030
+fr:2020/21:352:9,OP00370,Gaël Kakuta,goals_csv_fullname,Gaël Kakuta,26035
+fr:2020/21:356:17,OP00436,Memphis Depay,goals_csv_fullname,Memphis Depay,26030
 fr:2020/21:356:2,sc:teji-savanier,Téji Savanier,goals_csv_fullname,Téji Savanier,26028
 fr:2020/21:360:20,sc:yoane-wissa,Yoane Wissa,schoch_name_league,,
-fr:2020/21:360:3,wy:player:26384,G. Kakuta,goals_csv_fullname,Gaël Kakuta,26014
+fr:2020/21:360:3,OP00370,Gaël Kakuta,goals_csv_fullname,Gaël Kakuta,26014
 fr:2020/21:362:2,sc:stephane-bahoken,Stéphane Bahoken,schoch_name_league,,
 fr:2020/21:364:5,sc:denis-bouanga,Denis Bouanga,goals_csv_fullname,Denis Bouanga,26007
 fr:2020/21:371:3,sc:imran-louza,Imrân Louza,goals_csv_fullname,Imrân Louza,25993
 fr:2020/21:374:5,sc:kasper-dolberg,Kasper Dolberg,goals_csv_fullname,Kasper Dolberg,25986
-fr:2020/21:376:2,wy:player:118,M. Depay,goals_csv_fullname,Memphis Depay,25979
-fr:2020/21:376:9,wy:player:118,M. Depay,goals_csv_fullname,Memphis Depay,25982
-fr:2020/21:377:1,wy:player:26384,G. Kakuta,goals_csv_fullname,Gaël Kakuta,25975
+fr:2020/21:376:2,OP00436,Memphis Depay,goals_csv_fullname,Memphis Depay,25979
+fr:2020/21:376:9,OP00436,Memphis Depay,goals_csv_fullname,Memphis Depay,25982
+fr:2020/21:377:1,OP00370,Gaël Kakuta,goals_csv_fullname,Gaël Kakuta,25975
 fr:2020/21:378:4,sc:adrian-grbic,Adrian Grbić,goals_csv_fullname,Adrian Grbić,25969
 fr:2020/21:37:4,sc:yoane-wissa,Yoane Wissa,goals_csv_fullname,Yoane Wissa,26910
 fr:2020/21:39:7,sc:kalifa-coulibaly,Kalifa Coulibaly,goals_csv_fullname,Kalifa Coulibaly,26902
@@ -4143,18 +4143,18 @@ fr:2020/21:48:5,sc:zinedine-ferhat,Zinedine Ferhat,goals_csv_fullname,Zinedine F
 fr:2020/21:49:0,sc:yassine-benzia,Yassine Benzia,goals_csv_fullname,Yassine Benzia,26876
 fr:2020/21:4:2,wy:player:25745,A. Delort,schoch_name_league,,
 fr:2020/21:51:17,wy:player:206314,M. Icardi,goals_csv_fullname,Mauro Icardi,26863
-fr:2020/21:54:1,wy:player:118,M. Depay,goals_csv_fullname,Memphis Depay,26851
+fr:2020/21:54:1,OP00436,Memphis Depay,goals_csv_fullname,Memphis Depay,26851
 fr:2020/21:56:7,sc:yassine-benzia,Yassine Benzia,goals_csv_fullname,Yassine Benzia,26844
 fr:2020/21:57:2,sc:renaud-ripart,Renaud Ripart,goals_csv_fullname,Renaud Ripart,26845
 fr:2020/21:57:8,wy:player:28990,D. Liénard,schoch_name_league,,
-fr:2020/21:58:10,wy:player:26384,G. Kakuta,goals_csv_fullname,Gaël Kakuta,26842
+fr:2020/21:58:10,OP00370,Gaël Kakuta,goals_csv_fullname,Gaël Kakuta,26842
 fr:2020/21:60:12,OP00495,Kylian Mbappé,goals_csv_fullname,Kylian Mbappé,26838
 fr:2020/21:65:15,OP00328,Wissam Ben Yedder,goals_csv_fullname,Wissam Ben Yedder,26822
 fr:2020/21:65:3,OP00328,Wissam Ben Yedder,schoch_name_league,,
 fr:2020/21:66:0,sc:ui-jo-hwang,Ui-jo Hwang,goals_csv_fullname,Ui-jo Hwang,26815
 fr:2020/21:66:10,wy:player:25776,W. Khazri,goals_csv_fullname,Wahbi Khazri,26818
 fr:2020/21:66:2,wy:player:25776,W. Khazri,goals_csv_fullname,Wahbi Khazri,26816
-fr:2020/21:68:0,wy:player:26384,G. Kakuta,goals_csv_fullname,Gaël Kakuta,26810
+fr:2020/21:68:0,OP00370,Gaël Kakuta,goals_csv_fullname,Gaël Kakuta,26810
 fr:2020/21:68:13,sc:simon-banza,Simon Banza,goals_csv_fullname,Simon Banza,26814
 fr:2020/21:73:1,sc:aaron-leya-iseka,Aaron Leya Iseka,schoch_name_league,,
 fr:2020/21:75:18,sc:renaud-ripart,Renaud Ripart,schoch_name_league,,
@@ -4168,7 +4168,7 @@ fr:2020/21:8:1,sc:fr:yilmaz-b,B. Yilmaz,schoch_name_only,,
 fr:2020/21:92:1,sc:martin-terrier,Martin Terrier,goals_csv_fullname,Martin Terrier,26743
 fr:2020/21:93:0,sc:fr:jovetic-s,S. Jovetic,schoch_name_only,,
 fr:2020/21:98:3,sc:fr:vagner,Vagner,goals_csv_fullname,Vagner,26729
-fr:2020/21:9:0,wy:player:40810,Neymar,schoch_name_league,,
+fr:2020/21:9:0,OP00262,Neymar,schoch_name_league,,
 fr:2021/22:100:14,OP00328,Wissam Ben Yedder,goals_csv_fullname,Wissam Ben Yedder,27768
 fr:2021/22:103:8,sc:ryad-boudebouz,Ryad Boudebouz,goals_csv_fullname,Ryad Boudebouz,27760
 fr:2021/22:105:18,sc:moussa-dembele,Moussa Dembélé,goals_csv_fullname,Moussa Dembélé,27753
@@ -4181,8 +4181,8 @@ fr:2021/22:133:6,wy:player:27955,G. Laborde,goals_csv_fullname,Gaëtan Laborde,2
 fr:2021/22:138:4,sc:youcef-belaili,Youcef Belaïli,schoch_name_league,,
 fr:2021/22:139:14,wy:player:27955,G. Laborde,goals_csv_fullname,Gaëtan Laborde,27692
 fr:2021/22:141:6,sc:ludovic-blas,Ludovic Blas,schoch_name_league,,
-fr:2021/22:141:9,wy:player:40810,Neymar,schoch_name_league,,
-fr:2021/22:145:1,wy:player:26384,G. Kakuta,goals_csv_fullname,Gaël Kakuta,27667
+fr:2021/22:141:9,OP00262,Neymar,schoch_name_league,,
+fr:2021/22:145:1,OP00370,Gaël Kakuta,goals_csv_fullname,Gaël Kakuta,27667
 fr:2021/22:14:2,OP00328,Wissam Ben Yedder,goals_csv_fullname,Wissam Ben Yedder,28011
 fr:2021/22:151:0,sc:moussa-dembele,Moussa Dembélé,goals_csv_fullname,Moussa Dembélé,27653
 fr:2021/22:159:3,sc:hugo-ekitike,Hugo Ekitike,schoch_name_league,,
@@ -4218,16 +4218,16 @@ fr:2021/22:253:1,sc:jonathan-david,Jonathan David,goals_csv_fullname,Jonathan Da
 fr:2021/22:254:15,sc:lucas-paqueta,Lucas Paqueta,schoch_fullname,,
 fr:2021/22:257:5,sc:romain-faivre,Romain Faivre,goals_csv_fullname,Romain Faivre,27370
 fr:2021/22:267:17,wy:player:25411,J. Briand,schoch_name_league,,
-fr:2021/22:26:1,wy:player:40810,Neymar,goals_csv_fullname,Neymar,27997
+fr:2021/22:26:1,OP00262,Neymar,goals_csv_fullname,Neymar,27997
 fr:2021/22:26:3,sc:florian-tardieu,Florian Tardieu,goals_csv_fullname,Florian Tardieu,27999
 fr:2021/22:270:0,sc:sofiane-boufal,Sofiane Boufal,goals_csv_fullname,Sofiane Boufal,27332
-fr:2021/22:271:1,wy:player:26638,K. Toko Ekambi,goals_csv_fullname,Karl Toko Ekambi,27329
+fr:2021/22:271:1,OP00378,Karl Toko Ekambi,goals_csv_fullname,Karl Toko Ekambi,27329
 fr:2021/22:276:17,sc:teji-savanier,Téji Savanier,goals_csv_fullname,Téji Savanier,27321
 fr:2021/22:281:10,wy:player:25745,A. Delort,goals_csv_fullname,Andy Delort,27305
 fr:2021/22:285:0,sc:armand-lauriente,Armand Laurienté,goals_csv_fullname,Armand Laurienté,27288
 fr:2021/22:289:7,wy:player:25776,W. Khazri,schoch_name_league,,
 fr:2021/22:28:9,sc:mohamed-bayo,Mohamed Bayo,goals_csv_fullname,Mohamed Bayo,27984
-fr:2021/22:292:4,wy:player:26638,K. Toko Ekambi,goals_csv_fullname,Karl Toko Ekambi,27271
+fr:2021/22:292:4,OP00378,Karl Toko Ekambi,goals_csv_fullname,Karl Toko Ekambi,27271
 fr:2021/22:294:11,OP00495,Kylian Mbappé,goals_csv_fullname,Kylian Mbappé,27269
 fr:2021/22:295:15,wy:player:25776,W. Khazri,schoch_name_league,,
 fr:2021/22:297:6,OP00328,Wissam Ben Yedder,goals_csv_fullname,Wissam Ben Yedder,27253
@@ -4242,7 +4242,7 @@ fr:2021/22:313:4,sc:jonathan-david,Jonathan David,goals_csv_fullname,Jonathan Da
 fr:2021/22:315:4,sc:amine-gouiri,Amine Gouiri,schoch_name_league,,
 fr:2021/22:320:10,OP00328,Wissam Ben Yedder,goals_csv_fullname,Wissam Ben Yedder,27182
 fr:2021/22:323:8,sc:alexis-flips,Alexis Flips,goals_csv_fullname,Alexis Flips,27196
-fr:2021/22:325:4,wy:player:40810,Neymar,goals_csv_fullname,Neymar,27178
+fr:2021/22:325:4,OP00262,Neymar,goals_csv_fullname,Neymar,27178
 fr:2021/22:329:1,sc:ludovic-blas,Ludovic Blas,goals_csv_fullname,Ludovic Blas,27171
 fr:2021/22:331:13,sc:amine-gouiri,Amine Gouiri,schoch_name_league,,
 fr:2021/22:331:9,OP00328,Wissam Ben Yedder,goals_csv_fullname,Wissam Ben Yedder,27165
@@ -4276,7 +4276,7 @@ fr:2021/22:66:12,sc:florian-tardieu,Florian Tardieu,goals_csv_fullname,Florian T
 fr:2021/22:70:3,wy:player:25745,A. Delort,goals_csv_fullname,Andy Delort,27863
 fr:2021/22:73:15,sc:martin-terrier,Martin Terrier,schoch_name_league,,
 fr:2021/22:74:2,sc:cengiz-under,Cengiz Ünder,goals_csv_fullname,Cengiz Ünder,27851
-fr:2021/22:81:9,wy:player:40810,Neymar,goals_csv_fullname,Neymar,27830
+fr:2021/22:81:9,OP00262,Neymar,goals_csv_fullname,Neymar,27830
 fr:2021/22:82:11,sc:moussa-doumbia,Moussa Doumbia,schoch_name_league,,
 fr:2021/22:82:12,sc:jens-lys-cajuste,Jens-Lys Cajuste,goals_csv_fullname,Jens-Lys Cajuste,27826
 fr:2021/22:83:6,sc:terem-moffi,Terem Moffi,goals_csv_fullname,Terem Moffi,27816
@@ -4383,7 +4383,7 @@ fr:2022/23:333:3,wy:player:247671,N. Pépé,goals_csv_fullname,Nicolas Pépé,28
 fr:2022/23:336:2,sc:florian-tardieu,Florian Tardieu,goals_csv_fullname,Florian Tardieu,28210
 fr:2022/23:340:15,sc:folarin-balogun,Folarin Balogun,goals_csv_fullname,Folarin Balogun,28226
 fr:2022/23:340:6,sc:sofiane-boufal,Sofiane Boufal,goals_csv_fullname,Sofiane Boufal,28224
-fr:2022/23:341:8,wy:player:40810,Neymar,goals_csv_fullname,Neymar,28208
+fr:2022/23:341:8,OP00262,Neymar,goals_csv_fullname,Neymar,28208
 fr:2022/23:344:2,sc:terem-moffi,Terem Moffi,goals_csv_fullname,Terem Moffi,28192
 fr:2022/23:350:19,sc:jonathan-david,Jonathan David,schoch_name_league,,
 fr:2022/23:352:2,wy:player:26120,T. Mangani,schoch_name_league,,
@@ -4398,7 +4398,7 @@ fr:2022/23:366:3,sc:kamory-doumbia,Kamory Doumbia,goals_csv_fullname,Kamory Doum
 fr:2022/23:366:5,sc:folarin-balogun,Folarin Balogun,goals_csv_fullname,Folarin Balogun,28129
 fr:2022/23:366:9,sc:komnen-andric,Komnen Andrić,goals_csv_fullname,Komnen Andrić,28130
 fr:2022/23:367:0,OP00495,Kylian Mbappé,schoch_name_league,,
-fr:2022/23:367:2,wy:player:40810,Neymar,goals_csv_fullname,Neymar,28115
+fr:2022/23:367:2,OP00262,Neymar,goals_csv_fullname,Neymar,28115
 fr:2022/23:368:5,sc:fr:disasi-a,A. Disasi,schoch_name_only,,
 fr:2022/23:36:1,sc:grejohn-kyei,Grejohn Kyei,goals_csv_fullname,Grejohn Kyei,29041
 fr:2022/23:36:16,wy:player:25413,A. Lacazette,schoch_name_league,,
@@ -5110,7 +5110,7 @@ it:2007/08:92:2,sc:robert-acquafresca,Robert Acquafresca,goals_csv_fullname,Robe
 it:2007/08:98:13,sc:igor-budan,Igor Budan,goals_csv_fullname,Igor Budan,14734
 it:2007/08:9:1,OP00195,David Trezeguet,goals_csv_fullname,David Trezeguet,14952
 it:2007/08:9:11,sc:alessandro-del-piero,Alessandro Del Piero,goals_csv_fullname,Alessandro Del Piero,14955
-it:2008/09:103:2,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,15648
+it:2008/09:103:2,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,15648
 it:2008/09:106:0,sc:andrea-pirlo,Andrea Pirlo,goals_csv_fullname,Andrea Pirlo,15655
 it:2008/09:120:8,wy:player:8326,M. Balotelli,goals_csv_fullname,Mario Balotelli,15615
 it:2008/09:121:11,sc:sergio-pellissier,Sergio Pellissier,schoch_name_league,,
@@ -5206,7 +5206,7 @@ it:2008/09:89:9,OP00337,Stevan Jovetić,goals_csv_fullname,Stevan Jovetić,15694
 it:2008/09:96:2,OP00182,Zlatan Ibrahimović,goals_csv_fullname,Zlatan Ibrahimović,15684
 it:2008/09:97:15,sc:fabio-caserta,Fabio Caserta,goals_csv_fullname,Fabio Caserta,15680
 it:2008/09:9:3,sc:robert-acquafresca,Robert Acquafresca,schoch_fullname,,
-it:2009/10:0:10,wy:player:21174,E. Cavani,schoch_name_league,,
+it:2009/10:0:10,OP00455,Edinson Cavani,schoch_name_league,,
 it:2009/10:101:11,wy:player:20478,A. Matri,goals_csv_fullname,Alessandro Matri,16668
 it:2009/10:101:5,sc:it:zapater,Zapater,goals_csv_fullname,Zapater,16663
 it:2009/10:103:13,sc:abdelkader-ghezzal,Abdelkader Ghezzal,goals_csv_fullname,Abdelkader Ghezzal,16688
@@ -5240,7 +5240,7 @@ it:2009/10:191:1,wy:player:20536,G. Pazzini,goals_csv_fullname,Giampaolo Pazzini
 it:2009/10:192:2,sc:it:barreto,Barreto,goals_csv_fullname,Barreto,16452
 it:2009/10:192:4,sc:it:barreto,Barreto,goals_csv_fullname,Barreto,16453
 it:2009/10:192:9,OP00109,Diego Milito,goals_csv_fullname,Diego Milito,16455
-it:2009/10:199:5,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,16443
+it:2009/10:199:5,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,16443
 it:2009/10:19:0,sc:it:barreto,Barreto,schoch_name_league,,
 it:2009/10:204:13,sc:klaas-jan-huntelaar,Klaas-Jan Huntelaar,goals_csv_fullname,Klaas-Jan Huntelaar,16423
 it:2009/10:204:2,sc:it:ronaldinho,Ronaldinho,goals_csv_fullname,Ronaldinho,16419
@@ -5313,13 +5313,13 @@ it:2010/11:112:9,sc:luis-jimenez,Luis Jiménez,goals_csv_fullname,Luis Jiménez,
 it:2010/11:113:1,sc:francesco-totti,Francesco Totti,goals_csv_fullname,Francesco Totti,17599
 it:2010/11:116:12,sc:antonio-di-natale,Antonio Di Natale,goals_csv_fullname,Antonio Di Natale,17609
 it:2010/11:126:6,sc:hernan-crespo,Hernán Crespo,goals_csv_fullname,Hernán Crespo,17571
-it:2010/11:141:6,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,17533
+it:2010/11:141:6,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,17533
 it:2010/11:143:6,OP00039,Samuel Eto'o,goals_csv_fullname,Samuel Eto'o,17524
 it:2010/11:144:0,sc:alessandro-diamanti,Alessandro Diamanti,goals_csv_fullname,Alessandro Diamanti,17505
 it:2010/11:147:5,sc:gaetano-d-agostino,Gaetano D'Agostino,schoch_name_league,,
 it:2010/11:165:0,sc:rodrigo-palacio,Rodrigo Palacio,goals_csv_fullname,Rodrigo Palacio,17470
 it:2010/11:166:11,OP00039,Samuel Eto'o,goals_csv_fullname,Samuel Eto'o,17469
-it:2010/11:167:5,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,17475
+it:2010/11:167:5,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,17475
 it:2010/11:171:7,sc:libor-kozak,Libor Kozák,goals_csv_fullname,Libor Kozák,17453
 it:2010/11:179:2,sc:francesco-totti,Francesco Totti,goals_csv_fullname,Francesco Totti,17436
 it:2010/11:17:7,sc:marco-di-vaio,Marco Di Vaio,schoch_name_league,,
@@ -5372,7 +5372,7 @@ it:2010/11:376:4,sc:antonio-cassano,Antonio Cassano,goals_csv_fullname,Antonio C
 it:2010/11:3:10,sc:mauro-zarate,Mauro Zárate,goals_csv_fullname,Mauro Zárate,17908
 it:2010/11:40:1,sc:alessandro-del-piero,Alessandro Del Piero,goals_csv_fullname,Alessandro Del Piero,17794
 it:2010/11:45:2,sc:mauro-zarate,Mauro Zárate,goals_csv_fullname,Mauro Zárate,17778
-it:2010/11:46:0,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,17787
+it:2010/11:46:0,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,17787
 it:2010/11:46:7,sc:cesare-bovo,Cesare Bovo,goals_csv_fullname,Cesare Bovo,17789
 it:2010/11:47:5,sc:nicola-pozzi,Nicola Pozzi,goals_csv_fullname,Nicola Pozzi,17792
 it:2010/11:57:3,sc:antonio-cassano,Antonio Cassano,goals_csv_fullname,Antonio Cassano,17750
@@ -5381,16 +5381,16 @@ it:2010/11:59:4,OP00096,Mauricio Pinilla,goals_csv_fullname,Mauricio Pinilla,177
 it:2010/11:62:8,sc:marek-hamsik,Marek Hamšík,schoch_name_league,,
 it:2010/11:68:3,sc:francesco-totti,Francesco Totti,goals_csv_fullname,Francesco Totti,17716
 it:2010/11:6:7,sc:it:bogdani-e,E. Bogdani,schoch_name_only,,
-it:2010/11:77:12,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,17696
+it:2010/11:77:12,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,17696
 it:2010/11:78:14,sc:antonio-cassano,Antonio Cassano,goals_csv_fullname,Antonio Cassano,17690
 it:2010/11:79:9,sc:andrea-caracciolo,Andrea Caracciolo,goals_csv_fullname,Andrea Caracciolo,17687
-it:2010/11:80:2,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,17681
+it:2010/11:80:2,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,17681
 it:2010/11:85:4,sc:abdelkader-ghezzal,Abdelkader Ghezzal,goals_csv_fullname,Abdelkader Ghezzal,17675
 it:2010/11:86:6,sc:antonio-di-natale,Antonio Di Natale,goals_csv_fullname,Antonio Di Natale,17673
 it:2010/11:87:1,sc:francesco-totti,Francesco Totti,goals_csv_fullname,Francesco Totti,17666
 it:2010/11:91:12,sc:francesco-totti,Francesco Totti,schoch_name_league,,
 it:2010/11:98:5,sc:luis-jimenez,Luis Jiménez,goals_csv_fullname,Luis Jiménez,17645
-it:2011/12:101:9,wy:player:21174,E. Cavani,schoch_name_league,,
+it:2011/12:101:9,OP00455,Edinson Cavani,schoch_name_league,,
 it:2011/12:104:1,OP00109,Diego Milito,schoch_name_league,,
 it:2011/12:106:1,sc:david-di-michele,David Di Michele,goals_csv_fullname,David Di Michele,18613
 it:2011/12:107:3,OP00096,Mauricio Pinilla,goals_csv_fullname,Mauricio Pinilla,18604
@@ -5413,7 +5413,7 @@ it:2011/12:143:0,sc:francesco-lodi,Francesco Lodi,goals_csv_fullname,Francesco L
 it:2011/12:14:0,sc:marco-rigoni,Marco Rigoni,goals_csv_fullname,Marco Rigoni,18840
 it:2011/12:14:7,sc:marco-rigoni,Marco Rigoni,goals_csv_fullname,Marco Rigoni,18841
 it:2011/12:151:11,sc:david-di-michele,David Di Michele,goals_csv_fullname,David Di Michele,18492
-it:2011/12:158:1,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,18477
+it:2011/12:158:1,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,18477
 it:2011/12:15:0,sc:fabrizio-miccoli,Fabrizio Miccoli,goals_csv_fullname,Fabrizio Miccoli,18843
 it:2011/12:15:3,sc:sergio-pellissier,Sergio Pellissier,goals_csv_fullname,Sergio Pellissier,18845
 it:2011/12:160:0,sc:francesco-lodi,Francesco Lodi,goals_csv_fullname,Francesco Lodi,18471
@@ -5428,7 +5428,7 @@ it:2011/12:188:10,sc:emanuele-calaio,Emanuele Calaiò,goals_csv_fullname,Emanuel
 it:2011/12:18:4,sc:francesco-lodi,Francesco Lodi,goals_csv_fullname,Francesco Lodi,18835
 it:2011/12:194:8,sc:rodrigo-palacio,Rodrigo Palacio,goals_csv_fullname,Rodrigo Palacio,18379
 it:2011/12:196:12,sc:francesco-lodi,Francesco Lodi,schoch_name_league,,
-it:2011/12:201:4,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,18359
+it:2011/12:201:4,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,18359
 it:2011/12:203:10,sc:antonio-candreva,Antonio Candreva,schoch_name_league,,
 it:2011/12:203:3,sc:adrian-mutu,Adrian Mutu,goals_csv_fullname,Adrian Mutu,18341
 it:2011/12:204:5,sc:david-di-michele,David Di Michele,goals_csv_fullname,David Di Michele,18345
@@ -5463,7 +5463,7 @@ it:2011/12:276:6,sc:sebastian-giovinco,Sebastian Giovinco,goals_csv_fullname,Seb
 it:2011/12:277:0,sc:german-denis,Germán Denis,goals_csv_fullname,Germán Denis,18170
 it:2011/12:277:3,sc:gaetano-d-agostino,Gaetano D'Agostino,goals_csv_fullname,Gaetano D'Agostino,18171
 it:2011/12:283:1,OP00182,Zlatan Ibrahimović,goals_csv_fullname,Zlatan Ibrahimović,18150
-it:2011/12:28:0,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,18812
+it:2011/12:28:0,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,18812
 it:2011/12:292:5,sc:marco-di-vaio,Marco Di Vaio,schoch_name_league,,
 it:2011/12:295:5,sc:marco-rigoni,Marco Rigoni,goals_csv_fullname,Marco Rigoni,18133
 it:2011/12:300:0,OP00096,Mauricio Pinilla,goals_csv_fullname,Mauricio Pinilla,18109
@@ -5537,16 +5537,16 @@ it:2012/13:200:16,wy:player:20536,G. Pazzini,goals_csv_fullname,Giampaolo Pazzin
 it:2012/13:201:5,sc:german-denis,Germán Denis,goals_csv_fullname,Germán Denis,19365
 it:2012/13:204:11,OP00337,Stevan Jovetić,goals_csv_fullname,Stevan Jovetić,19370
 it:2012/13:204:14,sc:gonzalo-rodriguez,Gonzalo Rodríguez,goals_csv_fullname,Gonzalo Rodríguez,19371
-it:2012/13:206:8,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,19374
+it:2012/13:206:8,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,19374
 it:2012/13:208:0,OP00096,Mauricio Pinilla,goals_csv_fullname,Mauricio Pinilla,19358
 it:2012/13:212:3,OP00087,Enzo Maresca,goals_csv_fullname,Enzo Maresca,19330
 it:2012/13:216:14,sc:jaime-valdes,Jaime Valdés,goals_csv_fullname,Jaime Valdés,19348
 it:2012/13:217:19,sc:alberto-aquilani,Alberto Aquilani,schoch_name_league,,
 it:2012/13:217:2,sc:david-pizarro,David Pizarro,goals_csv_fullname,David Pizarro,19326
 it:2012/13:221:6,sc:nicola-pozzi,Nicola Pozzi,schoch_name_league,,
-it:2012/13:22:9,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,19829
+it:2012/13:22:9,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,19829
 it:2012/13:231:1,sc:alberto-paloschi,Alberto Paloschi,goals_csv_fullname,Alberto Paloschi,19270
-it:2012/13:237:5,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,19264
+it:2012/13:237:5,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,19264
 it:2012/13:240:0,sc:cristian-ledesma,Cristian Ledesma,schoch_name_league,,
 it:2012/13:243:2,sc:it:robinho,Robinho,goals_csv_fullname,Robinho,19248
 it:2012/13:247:8,sc:gonzalo-rodriguez,Gonzalo Rodríguez,goals_csv_fullname,Gonzalo Rodríguez,19245
@@ -5570,17 +5570,17 @@ it:2012/13:292:2,sc:it:fernandez-m,M. Fernandez,schoch_name_only,,
 it:2012/13:305:14,sc:eder-citadin,Éder Citadin,goals_csv_fullname,Éder Citadin,19079
 it:2012/13:305:3,sc:it:amauri,Amauri,goals_csv_fullname,Amauri,19077
 it:2012/13:30:1,sc:ricardo-alvarez,Ricardo Álvarez,goals_csv_fullname,Ricardo Álvarez,19812
-it:2012/13:30:3,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,19813
+it:2012/13:30:3,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,19813
 it:2012/13:315:6,sc:it:nene,Nenê,goals_csv_fullname,Nenê,19057
 it:2012/13:320:0,OP00109,Diego Milito,goals_csv_fullname,Diego Milito,19038
 it:2012/13:321:3,sc:rolando-bianchi,Rolando Bianchi,goals_csv_fullname,Rolando Bianchi,19017
 it:2012/13:322:15,OP00096,Mauricio Pinilla,goals_csv_fullname,Mauricio Pinilla,19028
 it:2012/13:324:4,sc:cristian-ledesma,Cristian Ledesma,goals_csv_fullname,Cristian Ledesma,19030
-it:2012/13:326:7,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,19037
+it:2012/13:326:7,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,19037
 it:2012/13:328:11,sc:daniel-osvaldo,Daniel Osvaldo,goals_csv_fullname,Daniel Osvaldo,19014
 it:2012/13:328:3,sc:arturo-vidal,Arturo Vidal,goals_csv_fullname,Arturo Vidal,19012
 it:2012/13:334:13,sc:marco-borriello,Marco Borriello,goals_csv_fullname,Marco Borriello,19000
-it:2012/13:337:12,wy:player:21174,E. Cavani,schoch_name_league,,
+it:2012/13:337:12,OP00455,Edinson Cavani,schoch_name_league,,
 it:2012/13:344:6,sc:alessandro-diamanti,Alessandro Diamanti,schoch_name_league,,
 it:2012/13:346:7,sc:antonio-di-natale,Antonio Di Natale,goals_csv_fullname,Antonio Di Natale,18991
 it:2012/13:347:14,sc:nicola-pozzi,Nicola Pozzi,goals_csv_fullname,Nicola Pozzi,18983
@@ -5591,7 +5591,7 @@ it:2012/13:349:3,sc:jaime-valdes,Jaime Valdés,schoch_name_league,,
 it:2012/13:34:2,sc:arturo-vidal,Arturo Vidal,goals_csv_fullname,Arturo Vidal,19801
 it:2012/13:353:11,sc:mirko-vucinic,Mirko Vučinić,goals_csv_fullname,Mirko Vučinić,18956
 it:2012/13:355:10,sc:ze-love,Ze Love,schoch_fullname,,
-it:2012/13:356:1,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,18958
+it:2012/13:356:1,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,18958
 it:2012/13:357:13,sc:sergio-pellissier,Sergio Pellissier,goals_csv_fullname,Sergio Pellissier,18951
 it:2012/13:367:2,sc:arturo-vidal,Arturo Vidal,goals_csv_fullname,Arturo Vidal,18918
 it:2012/13:368:1,wy:player:20536,G. Pazzini,goals_csv_fullname,Giampaolo Pazzini,18914
@@ -5607,7 +5607,7 @@ it:2012/13:6:12,wy:player:8326,M. Balotelli,goals_csv_fullname,Mario Balotelli,1
 it:2012/13:70:3,sc:it:hernanes,Hernanes,schoch_name_league,,
 it:2012/13:70:6,sc:francesco-totti,Francesco Totti,goals_csv_fullname,Francesco Totti,19717
 it:2012/13:71:8,sc:german-denis,Germán Denis,goals_csv_fullname,Germán Denis,19711
-it:2012/13:72:6,wy:player:21174,E. Cavani,schoch_name_league,,
+it:2012/13:72:6,OP00455,Edinson Cavani,schoch_name_league,,
 it:2012/13:77:10,sc:adem-ljajic,Adem Ljajić,goals_csv_fullname,Adem Ljajić,19697
 it:2012/13:77:13,sc:david-pizarro,David Pizarro,goals_csv_fullname,David Pizarro,19698
 it:2012/13:79:7,sc:mirko-vucinic,Mirko Vučinić,goals_csv_fullname,Mirko Vučinić,19688
@@ -5617,7 +5617,7 @@ it:2012/13:84:4,OP00096,Mauricio Pinilla,goals_csv_fullname,Mauricio Pinilla,196
 it:2012/13:85:2,sc:alessandro-rosina,Alessandro Rosina,goals_csv_fullname,Alessandro Rosina,19675
 it:2012/13:90:6,sc:antonio-di-natale,Antonio Di Natale,schoch_name_league,,
 it:2012/13:94:0,wy:player:8326,M. Balotelli,goals_csv_fullname,Mario Balotelli,19654
-it:2012/13:96:1,wy:player:21174,E. Cavani,goals_csv_fullname,Édinson Cavani,19642
+it:2012/13:96:1,OP00455,Edinson Cavani,goals_csv_fullname,Édinson Cavani,19642
 it:2012/13:9:1,sc:eder-citadin,Éder Citadin,goals_csv_fullname,Éder Citadin,19854
 it:2013/14:0:16,wy:player:20947,A. Cerci,schoch_name_league,,
 it:2013/14:0:2,OP00127,Giuseppe Rossi,goals_csv_fullname,Giuseppe Rossi,20921
@@ -5654,7 +5654,7 @@ it:2013/14:178:2,sc:antonio-candreva,Antonio Candreva,goals_csv_fullname,Antonio
 it:2013/14:17:2,sc:german-denis,Germán Denis,goals_csv_fullname,Germán Denis,20870
 it:2013/14:180:6,wy:player:8326,M. Balotelli,goals_csv_fullname,Mario Balotelli,20443
 it:2013/14:184:1,sc:it:amauri,Amauri,schoch_name_league,,
-it:2013/14:185:7,wy:player:3323,G. Higuaín,goals_csv_fullname,Gonzalo Higuaín,20435
+it:2013/14:185:7,OP00159,Gonzalo Higuaín,goals_csv_fullname,Gonzalo Higuaín,20435
 it:2013/14:187:1,sc:antonio-di-natale,Antonio Di Natale,goals_csv_fullname,Antonio Di Natale,20424
 it:2013/14:187:9,sc:antonio-candreva,Antonio Candreva,goals_csv_fullname,Antonio Candreva,20425
 it:2013/14:188:5,sc:arturo-vidal,Arturo Vidal,goals_csv_fullname,Arturo Vidal,20421
@@ -5670,7 +5670,7 @@ it:2013/14:207:11,sc:mirko-vucinic,Mirko Vučinić,goals_csv_fullname,Mirko Vuč
 it:2013/14:209:4,OP00096,Mauricio Pinilla,schoch_name_league,,
 it:2013/14:20:1,wy:player:122,D. Mertens,goals_csv_fullname,Dries Mertens,20857
 it:2013/14:20:6,sc:marek-hamsik,Marek Hamšík,schoch_name_league,,
-it:2013/14:218:3,wy:player:3323,G. Higuaín,goals_csv_fullname,Gonzalo Higuaín,20338
+it:2013/14:218:3,OP00159,Gonzalo Higuaín,goals_csv_fullname,Gonzalo Higuaín,20338
 it:2013/14:21:2,wy:player:209400,D. Berardi,goals_csv_fullname,Domenico Berardi,20850
 it:2013/14:21:8,sc:gonzalo-rodriguez,Gonzalo Rodríguez,goals_csv_fullname,Gonzalo Rodríguez,20853
 it:2013/14:220:6,sc:kevin-strootman,Kevin Strootman,goals_csv_fullname,Kevin Strootman,20332
@@ -5691,8 +5691,8 @@ it:2013/14:287:20,wy:player:20947,A. Cerci,goals_csv_fullname,Alessio Cerci,2017
 it:2013/14:288:1,sc:antonio-di-natale,Antonio Di Natale,goals_csv_fullname,Antonio Di Natale,20179
 it:2013/14:290:6,sc:antonio-candreva,Antonio Candreva,goals_csv_fullname,Antonio Candreva,20155
 it:2013/14:294:1,sc:arturo-vidal,Arturo Vidal,goals_csv_fullname,Arturo Vidal,20146
-it:2013/14:297:0,wy:player:3323,G. Higuaín,goals_csv_fullname,Gonzalo Higuaín,20140
-it:2013/14:297:1,wy:player:3323,G. Higuaín,goals_csv_fullname,Gonzalo Higuaín,20141
+it:2013/14:297:0,OP00159,Gonzalo Higuaín,goals_csv_fullname,Gonzalo Higuaín,20140
+it:2013/14:297:1,OP00159,Gonzalo Higuaín,goals_csv_fullname,Gonzalo Higuaín,20141
 it:2013/14:29:1,sc:antonio-di-natale,Antonio Di Natale,schoch_name_league,,
 it:2013/14:300:2,wy:player:20947,A. Cerci,schoch_name_league,,
 it:2013/14:301:10,OP00127,Giuseppe Rossi,goals_csv_fullname,Giuseppe Rossi,20109
@@ -5736,7 +5736,7 @@ it:2013/14:53:14,wy:player:20478,A. Matri,goals_csv_fullname,Alessandro Matri,20
 it:2013/14:54:10,sc:alberto-paloschi,Alberto Paloschi,goals_csv_fullname,Alberto Paloschi,20753
 it:2013/14:54:4,sc:it:paulinho,Paulinho,goals_csv_fullname,Paulinho,20751
 it:2013/14:55:3,wy:player:20422,Maxi López,schoch_name_league,,
-it:2013/14:56:9,wy:player:3323,G. Higuaín,goals_csv_fullname,Gonzalo Higuaín,20771
+it:2013/14:56:9,OP00159,Gonzalo Higuaín,goals_csv_fullname,Gonzalo Higuaín,20771
 it:2013/14:59:2,sc:agim-ibraimi,Agim Ibraimi,goals_csv_fullname,Agim Ibraimi,20741
 it:2013/14:63:6,sc:gonzalo-rodriguez,Gonzalo Rodríguez,goals_csv_fullname,Gonzalo Rodríguez,20732
 it:2013/14:65:14,OP00096,Mauricio Pinilla,goals_csv_fullname,Mauricio Pinilla,20725
@@ -5769,7 +5769,7 @@ it:2014/15:170:0,sc:jeremy-menez,Jérémy Ménez,goals_csv_fullname,Jérémy Mé
 it:2014/15:174:3,wy:player:20479,F. Quagliarella,goals_csv_fullname,Fabio Quagliarella,21466
 it:2014/15:177:20,wy:player:209400,D. Berardi,schoch_name_league,,
 it:2014/15:178:2,sc:massimo-maccarone,Massimo Maccarone,goals_csv_fullname,Massimo Maccarone,21447
-it:2014/15:180:8,wy:player:3323,G. Higuaín,goals_csv_fullname,Gonzalo Higuaín,21444
+it:2014/15:180:8,OP00159,Gonzalo Higuaín,goals_csv_fullname,Gonzalo Higuaín,21444
 it:2014/15:181:2,sc:riccardo-saponara,Riccardo Saponara,goals_csv_fullname,Riccardo Saponara,21440
 it:2014/15:191:17,sc:franco-brienza,Franco Brienza,goals_csv_fullname,Franco Brienza,21399
 it:2014/15:191:5,sc:franco-brienza,Franco Brienza,goals_csv_fullname,Franco Brienza,21398
@@ -5804,12 +5804,12 @@ it:2014/15:277:15,sc:danilo-avelar,Danilo Avelar,schoch_name_league,,
 it:2014/15:285:1,sc:angelo-palombo,Angelo Palombo,goals_csv_fullname,Angelo Palombo,21156
 it:2014/15:285:3,sc:gonzalo-rodriguez,Gonzalo Rodríguez,schoch_name_league,,
 it:2014/15:290:9,sc:luca-toni,Luca Toni,goals_csv_fullname,Luca Toni,21149
-it:2014/15:293:15,wy:player:3323,G. Higuaín,schoch_name_league,,
+it:2014/15:293:15,OP00159,Gonzalo Higuaín,schoch_name_league,,
 it:2014/15:297:8,wy:player:206314,M. Icardi,goals_csv_fullname,Mauro Icardi,21143
 it:2014/15:299:5,wy:player:209400,D. Berardi,schoch_name_league,,
 it:2014/15:29:4,sc:claudio-marchisio,Claudio Marchisio,goals_csv_fullname,Claudio Marchisio,21842
 it:2014/15:301:3,wy:player:206314,M. Icardi,goals_csv_fullname,Mauro Icardi,21117
-it:2014/15:303:15,wy:player:3323,G. Higuaín,goals_csv_fullname,Gonzalo Higuaín,21128
+it:2014/15:303:15,OP00159,Gonzalo Higuaín,goals_csv_fullname,Gonzalo Higuaín,21128
 it:2014/15:304:12,OP00096,Mauricio Pinilla,schoch_name_league,,
 it:2014/15:309:3,sc:danilo-avelar,Danilo Avelar,goals_csv_fullname,Danilo Avelar,21104
 it:2014/15:313:7,sc:danilo-avelar,Danilo Avelar,goals_csv_fullname,Danilo Avelar,21086
@@ -5832,14 +5832,14 @@ it:2014/15:35:11,wy:player:21234,A. Belotti,schoch_name_league,,
 it:2014/15:360:3,sc:luca-toni,Luca Toni,goals_csv_fullname,Luca Toni,20971
 it:2014/15:361:6,sc:jeremy-menez,Jérémy Ménez,goals_csv_fullname,Jérémy Ménez,20964
 it:2014/15:363:14,sc:andrea-cossu,Andrea Cossu,goals_csv_fullname,Andrea Cossu,20949
-it:2014/15:366:2,wy:player:3323,G. Higuaín,schoch_name_league,,
+it:2014/15:366:2,OP00159,Gonzalo Higuaín,schoch_name_league,,
 it:2014/15:36:13,sc:antonio-di-natale,Antonio Di Natale,goals_csv_fullname,Antonio Di Natale,21816
 it:2014/15:372:0,sc:marcelo-larrondo,Marcelo Larrondo,schoch_name_league,,
 it:2014/15:376:15,sc:antonio-candreva,Antonio Candreva,schoch_name_league,,
 it:2014/15:376:8,sc:jeremy-menez,Jérémy Ménez,goals_csv_fullname,Jérémy Ménez,20930
 it:2014/15:37:10,sc:sergio-pellissier,Sergio Pellissier,goals_csv_fullname,Sergio Pellissier,21807
 it:2014/15:38:11,sc:francesco-totti,Francesco Totti,goals_csv_fullname,Francesco Totti,21803
-it:2014/15:42:1,wy:player:3323,G. Higuaín,schoch_name_league,,
+it:2014/15:42:1,OP00159,Gonzalo Higuaín,schoch_name_league,,
 it:2014/15:43:0,wy:player:20820,J. Iličić,goals_csv_fullname,Josip Iličič,21784
 it:2014/15:51:4,sc:franco-brienza,Franco Brienza,goals_csv_fullname,Franco Brienza,21749
 it:2014/15:52:16,sc:iago-falque,Iago Falque,schoch_name_league,,
@@ -5847,10 +5847,10 @@ it:2014/15:54:0,sc:gonzalo-rodriguez,Gonzalo Rodríguez,goals_csv_fullname,Gonza
 it:2014/15:54:7,sc:gonzalo-rodriguez,Gonzalo Rodríguez,schoch_name_league,,
 it:2014/15:59:6,wy:player:206314,M. Icardi,goals_csv_fullname,Mauro Icardi,21745
 it:2014/15:5:9,sc:simone-zaza,Simone Zaza,schoch_name_league,,
-it:2014/15:60:11,wy:player:3323,G. Higuaín,goals_csv_fullname,Gonzalo Higuaín,21743
+it:2014/15:60:11,OP00159,Gonzalo Higuaín,goals_csv_fullname,Gonzalo Higuaín,21743
 it:2014/15:62:3,wy:player:3475,D. Perotti,schoch_name_league,,
 it:2014/15:66:0,sc:antonio-nocerino,Antonio Nocerino,goals_csv_fullname,Antonio Nocerino,21729
-it:2014/15:6:13,wy:player:3323,G. Higuaín,schoch_name_league,,
+it:2014/15:6:13,OP00159,Gonzalo Higuaín,schoch_name_league,,
 it:2014/15:70:7,sc:alessandro-diamanti,Alessandro Diamanti,schoch_name_league,,
 it:2014/15:73:0,sc:francesco-totti,Francesco Totti,goals_csv_fullname,Francesco Totti,21695
 it:2014/15:73:1,sc:german-denis,Germán Denis,goals_csv_fullname,Germán Denis,21696
@@ -5885,7 +5885,7 @@ it:2015/16:137:9,sc:daniel-ciofani,Daniel Ciofani,goals_csv_fullname,Daniel Ciof
 it:2015/16:139:13,sc:antonio-candreva,Antonio Candreva,goals_csv_fullname,Antonio Candreva,22572
 it:2015/16:13:1,sc:gianpaolo-bellini,Gianpaolo Bellini,goals_csv_fullname,Gianpaolo Bellini,22884
 it:2015/16:143:10,sc:valter-birsa,Valter Birsa,goals_csv_fullname,Valter Birsa,22554
-it:2015/16:146:9,wy:player:3323,G. Higuaín,goals_csv_fullname,Gonzalo Higuaín,22551
+it:2015/16:146:9,OP00159,Gonzalo Higuaín,goals_csv_fullname,Gonzalo Higuaín,22551
 it:2015/16:14:0,sc:jerry-mbakogu,Jerry Mbakogu,schoch_name_league,,
 it:2015/16:14:7,sc:jerry-mbakogu,Jerry Mbakogu,schoch_name_league,,
 it:2015/16:151:5,sc:riccardo-saponara,Riccardo Saponara,schoch_name_league,,
@@ -5907,7 +5907,7 @@ it:2015/16:188:0,sc:diego-falcinelli,Diego Falcinelli,goals_csv_fullname,Diego F
 it:2015/16:189:1,wy:player:21384,C. Immobile,goals_csv_fullname,Ciro Immobile,22434
 it:2015/16:18:6,OP00273,Carlos Bacca,goals_csv_fullname,Carlos Bacca,22871
 it:2015/16:193:2,sc:mattia-destro,Mattia Destro,schoch_name_league,,
-it:2015/16:195:2,wy:player:3323,G. Higuaín,goals_csv_fullname,Gonzalo Higuaín,22422
+it:2015/16:195:2,OP00159,Gonzalo Higuaín,goals_csv_fullname,Gonzalo Higuaín,22422
 it:2015/16:197:10,wy:player:209400,D. Berardi,schoch_name_league,,
 it:2015/16:201:3,wy:player:20479,F. Quagliarella,goals_csv_fullname,Fabio Quagliarella,22406
 it:2015/16:211:9,sc:antonio-candreva,Antonio Candreva,schoch_name_league,,
@@ -5980,7 +5980,7 @@ it:2015/16:77:5,en:bdf:90994,Bruno Fernandes,schoch_name_league,,
 it:2015/16:82:10,wy:player:21234,A. Belotti,goals_csv_fullname,Andrea Belotti,22693
 it:2015/16:85:1,sc:valter-birsa,Valter Birsa,schoch_name_league,,
 it:2015/16:87:11,OP00096,Mauricio Pinilla,schoch_name_league,,
-it:2015/16:91:0,wy:player:3323,G. Higuaín,goals_csv_fullname,Gonzalo Higuaín,22686
+it:2015/16:91:0,OP00159,Gonzalo Higuaín,goals_csv_fullname,Gonzalo Higuaín,22686
 it:2015/16:93:13,OP00206,Jonathan de Guzmán,goals_csv_fullname,Jonathan de Guzmán,22673
 it:2015/16:94:2,wy:player:20947,A. Cerci,goals_csv_fullname,Alessio Cerci,22681
 it:2015/16:94:3,wy:player:20947,A. Cerci,schoch_name_league,,
@@ -6124,7 +6124,7 @@ it:2016/17:97:15,sc:massimo-maccarone,Massimo Maccarone,goals_csv_fullname,Massi
 it:2016/17:97:5,wy:player:21385,L. Insigne,goals_csv_fullname,Lorenzo Insigne,23717
 it:2018/19:101:8,sc:lautaro-martinez,Lautaro Martínez,goals_csv_fullname,Lautaro Martínez,25822
 it:2018/19:104:0,sc:francesco-caputo,Francesco Caputo,goals_csv_fullname,Francesco Caputo,25805
-it:2018/19:105:1,wy:player:3484,Luis Alberto,schoch_name_league,,
+it:2018/19:105:1,OP00281,Luis Alberto,schoch_name_league,,
 it:2018/19:107:4,wy:player:90268,E. Pulgar,goals_csv_fullname,Erick Pulgar,25798
 it:2018/19:108:10,sc:andrea-petagna,Andrea Petagna,goals_csv_fullname,Andrea Petagna,25795
 it:2018/19:108:7,wy:player:3475,D. Perotti,goals_csv_fullname,Diego Perotti,25794
@@ -6185,7 +6185,7 @@ it:2018/19:254:3,sc:francesco-caputo,Francesco Caputo,schoch_name_league,,
 it:2018/19:256:4,wy:player:3710,K. Babacar,schoch_name_league,,
 it:2018/19:25:11,wy:player:20479,F. Quagliarella,schoch_name_league,,
 it:2018/19:25:6,sc:francesco-caputo,Francesco Caputo,schoch_name_league,,
-it:2018/19:260:2,wy:player:3323,G. Higuaín,schoch_name_league,,
+it:2018/19:260:2,OP00159,Gonzalo Higuaín,schoch_name_league,,
 it:2018/19:263:4,sc:riccardo-meggiorini,Riccardo Meggiorini,goals_csv_fullname,Riccardo Meggiorini,25388
 it:2018/19:264:8,wy:player:213948,R. de Paul,schoch_name_league,,
 it:2018/19:265:5,wy:player:206314,M. Icardi,goals_csv_fullname,Mauro Icardi,25383
@@ -6324,7 +6324,7 @@ it:2019/20:23:2,wy:player:21384,C. Immobile,schoch_name_league,,
 it:2019/20:241:0,wy:player:20479,F. Quagliarella,goals_csv_fullname,Fabio Quagliarella,26477
 it:2019/20:242:5,wy:player:3475,D. Perotti,goals_csv_fullname,Diego Perotti,26475
 it:2019/20:245:2,wy:player:21384,C. Immobile,goals_csv_fullname,Ciro Immobile,26467
-it:2019/20:245:3,wy:player:3484,Luis Alberto,goals_csv_fullname,Luis Alberto,26468
+it:2019/20:245:3,OP00281,Luis Alberto,goals_csv_fullname,Luis Alberto,26468
 it:2019/20:247:8,OP00175,Cristiano Ronaldo,goals_csv_fullname,Cristiano Ronaldo,26462
 it:2019/20:251:3,sc:andrea-petagna,Andrea Petagna,goals_csv_fullname,Andrea Petagna,26452
 it:2019/20:252:1,wy:player:116171,João Pedro,goals_csv_fullname,João Pedro,26448
@@ -6740,7 +6740,7 @@ it:2022/23:13:13,sc:it:gytkjaer-c,C. Gytkjaer,schoch_name_only,,
 it:2022/23:13:17,sc:lorenzo-colombo,Lorenzo Colombo,goals_csv_fullname,Lorenzo Colombo,30426
 it:2022/23:142:16,sc:daniel-ciofani,Daniel Ciofani,goals_csv_fullname,Daniel Ciofani,30096
 it:2022/23:151:0,OP00315,Antonio Sanabria,goals_csv_fullname,Antonio Sanabria,30073
-it:2022/23:155:15,wy:player:3484,Luis Alberto,schoch_name_league,,
+it:2022/23:155:15,OP00281,Luis Alberto,schoch_name_league,,
 it:2022/23:155:5,wy:player:21384,C. Immobile,goals_csv_fullname,Ciro Immobile,30069
 it:2022/23:157:1,wy:player:7905,R. Lukaku,goals_csv_fullname,Romelu Lukaku,30059
 it:2022/23:159:11,sc:abdelhamid-sabiri,Abdelhamid Sabiri,goals_csv_fullname,Abdelhamid Sabiri,30056
@@ -6752,7 +6752,7 @@ it:2022/23:172:19,sc:matteo-pessina,Matteo Pessina,goals_csv_fullname,Matteo Pes
 it:2022/23:175:0,sc:riccardo-orsolini,Riccardo Orsolini,goals_csv_fullname,Riccardo Orsolini,30021
 it:2022/23:177:3,sc:khvicha-kvaratskhelia,Khvicha Kvaratskhelia,goals_csv_fullname,Khvicha Kvaratskhelia,30017
 it:2022/23:185:10,sc:armand-lauriente,Armand Laurienté,goals_csv_fullname,Armand Laurienté,30000
-it:2022/23:191:9,wy:player:3484,Luis Alberto,goals_csv_fullname,Luis Alberto,29980
+it:2022/23:191:9,OP00281,Luis Alberto,goals_csv_fullname,Luis Alberto,29980
 it:2022/23:193:2,sc:david-okereke,David Okereke,goals_csv_fullname,David Okereke,29975
 it:2022/23:194:2,sc:angel-di-maria,Ángel Di María,goals_csv_fullname,Ángel Di María,29970
 it:2022/23:1:0,sc:olivier-giroud,Olivier Giroud,goals_csv_fullname,Olivier Giroud,30444

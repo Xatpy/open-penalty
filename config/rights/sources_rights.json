@@ -298,6 +298,7 @@
         "config/history/england.json",
         "config/history/england_people.csv",
         "config/history/league_takers.csv",
+        "config/history/person_merges.csv",
         "config/identity_links",
         "config/pilot_adjudications"
       ],
