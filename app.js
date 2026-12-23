@@ -812,6 +812,13 @@ async function viewPersona(personId, params) {
   const main = document.getElementById("main-content");
   const person = state.people.find((p) => p.person_id === personId);
   if (!person) {
+    // Merged records keep their old ids as former_ids: send old links to the current record.
+    const merged = state.people.find((p) => (p.former_ids || []).includes(personId));
+    if (merged) {
+      const qs = params.toString();
+      location.replace(`#persona/${encodeURIComponent(merged.person_id)}${qs ? `?${qs}` : ""}`);
+      return;
+    }
     main.innerHTML = `<div class="alert">Persona no encontrada: <span class="mono">${esc(personId)}</span>. <a href="#inicio">Volver al inicio</a></div>`;
     return;
   }
