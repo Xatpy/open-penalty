@@ -313,3 +313,31 @@ Mismos 10.600 tiros de liga y 108 tandas. Auditoría previa y ocho mejoras aprob
 - **Pruebas:** `check_tests` 88/88 (antes 75), `check_web` 14 rutas y 12 recorridos, `validate` con `parity_ok` y 25 CSV, los dos `--check`, P0 8/8 y simulacro de revocación. La división del modelo da las mismas 164.753 filas en los tres modos de construcción y los ficheros de `data/` idénticos byte a byte. Capturas a 1366 y 390 px en claro y oscuro. SQLite sin cambios (`53cb19c0b0cb`).
 - **Publicación autorizada por el promotor:** commit `c8ecc52` en `main` (34 ficheros), con las comprobaciones repetidas antes de subirlo. CI alojada en verde con el workflow nuevo, reconstruyendo todo desde las fuentes ([ejecución 51410947441](https://github.com/Xatpy/open-penalty/actions/runs/51410947441), 2 min 47 s). Después, puerta P0 8/8 y despliegue `eb677aa` en `gh-pages`. Verificado en https://xatpy.github.io/open-penalty/: los 138 ficheros servidos son idénticos a `dist/public-site-v1` y los 12 recorridos con clics pasan en la web publicada.
 - **Límites:** «Mancosu M.» (`it:2023/24:285:2`) sigue sin ficha. 101 tiros se atribuyen solo por nombre abreviado y varios porteros de Wyscout conservan la inicial. El porcentaje de paradas de los porteros con fallos sin desglose sigue siendo una estimación a la baja: se conocen todos los goles, pero no todas las paradas. No se ha probado con lector de pantalla.
+
+## Sesión 17 · 2026-12-23 · Fotos de los jugadores
+
+Petición del promotor: que cada jugador tenga una fotografía, con miniaturas en nuestra web y silueta si falta. Los 10.600 tiros, las fichas y los ID no cambian: `attempts.csv` y `people_index.json` son idénticos byte a byte a los publicados.
+
+- **Fuente:** Wikidata para identificar y Wikimedia Commons para la foto, a 0 €. Fuente `wikimedia_commons_player_photos` en el registro de derechos.
+- **Identificación:** el nombre solo nunca basta. De 2.340 fichas, 2.266 quedan identificadas y **2.009 (86 %) tienen foto**: 1.373 por nombre, club y temporada; 385 por fecha de nacimiento; 133 por nombre y categoría de club en Wikipedia; 90 por nombre abreviado único en la plantilla; 28 por nombre y club sin fechas. Los empates quedan sin foto.
+- **Derechos:** se guardan autor, licencia, enlace, año y SHA-256 de cada una. 15 fotos descartadas: 10 sin autor y 5 solo con GFDL. La distribución deja de prometer «sin retratos».
+- **Reproducible:** `scripts/build_person_photos.py --check` repite las decisiones sin red y corre en la CI. `config/photos/review.csv` retira fotos con su motivo.
+- **Puerta P0:** rechaza fotos sin autor, sin licencia libre, sin ficha o sin permiso. Si se retira la fuente, el sitio se construye sin fotos (comprobado).
+- **Web:** foto con crédito y enlace «¿No es esta persona?» en la ficha, y foto en el cara a cara.
+- **Pruebas:** `check_tests` 97/97, `check_web` 14 rutas y 13 recorridos, `validate` con `parity_ok`, P0 y simulacro de revocación. Capturas a 1366 y 390 px en claro y oscuro. SQLite sin cambios (`53cb19c0b0cb`). `test_I04` fallaba a veces porque el ZIP de prueba llevaba la hora actual; ahora usa una fecha fija.
+- **Límites:** las miniaturas pesan 67 MB y se guardan en Git. Muchas fotos son de otra época o de otro equipo; en algunas el jugador sale pequeño o de espaldas. La licencia no cubre los derechos de imagen. Falta la revisión humana (`scripts/build_photo_review.py`). «Tino Costa» y «Alberto Costa» se unen en la sesión 18.
+
+## Sesión 18 · 2026-12-23 · Diseño nuevo de la web
+
+Petición del promotor: un aspecto más actual, porque el anterior «canta demasiado a IA». Las direcciones de las páginas siguen igual y los datos solo cambian por la fusión de una ficha.
+
+- **Qué se quita:** tarjetas con borde, botones y etiquetas en píldora, logotipo «OP», avisos con borde de color, fila de cajas de cifras, bloque «Qué puedes hacer» y textos de relleno.
+- **Qué lo sustituye:** la página se ordena con tipografía y espacio. Letra Archivo (SIL OFL 1.1) servida desde `web/fonts/`, sin llamadas a terceros. Amarillo como color de marca; verde y rojo solo significan gol y fallo, siempre con una forma o una palabra.
+- **Portada:** buscador con caras, los 12 jugadores con más penaltis y la última tanda dibujada tiro a tiro.
+- **Fichas:** nombre, foto y cifras juntos, y todos los penaltis de la persona como puntos por temporada (relleno = gol, aspa = fallo). La tabla da los mismos datos en texto. Los avisos van detrás de las cifras a las que se refieren.
+- **Tandas:** se abren con el marcador; cada tiro es un enlace a su turno. La comparativa por torneo pasa al final.
+- **Rankings, ficha del tiro y buscador:** con cara junto al nombre; el crédito está en la ficha de la persona. **Cara a cara** se abre con una pareja que sí se enfrentó (Benzema y Dituro, cuatro veces).
+- **Fusión pedida por el promotor:** `sc:alberto-costa` se une a `OP00216` («Tino Costa»). Evidencia: Wikidata Q366556 (Alberto Facundo «Tino» Costa, Montpellier 2008–2010 y Valencia 2010–2013), guardada en `config/photos/candidates.json`; decisión en `CONFIRMED_SAME` de `scripts/build_league_people.py`. Antes: 2.340 fichas y 2.009 con foto; después: 2.339 y 2.008. En `attempts.csv` solo cambian el ID y el nombre del lanzador en tres filas de Ligue 1 2009/10. El ID antiguo queda en `former_ids`.
+- **Pruebas:** `check_tests` 97/97, `check_web` 14 rutas y 15 recorridos (dos nuevos: los puntos cuentan lo mismo que la tabla, y la letra se carga), `validate` con `parity_ok`, los tres `--check`, P0 y simulacro de revocación. Capturas completas a 1366 y 390 px en claro y oscuro, con auditoría de contraste, tamaño de los enlaces y desbordes. SQLite sin cambios (`53cb19c0b0cb`).
+- **Límites:** sin prueba con lector de pantalla. El encuadre de las caras es automático: en fotos de cuerpo entero la cara sale pequeña. En el móvil, las tablas de rankings, torneos y «Tiro a tiro» se desplazan de lado. Las fotos se publican sin revisión humana una a una.
+- **Publicación:** commit, push y despliegue autorizados por el promotor el 2026-12-23 (versión 2026.12.23-v3).

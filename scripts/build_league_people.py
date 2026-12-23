@@ -105,6 +105,7 @@ CONFIRMED_SAME = {
     ("sc:andrew-johnson", "sc:andy-johnson"): "Dos grafías de la misma fuente, mismo club y temporada (Crystal Palace 2004/05)",
     ("sc:fr:juninho", "sc:juninho-pernambucano"): "Mismo club y temporada (Olympique Lyonnais 2007/08)",
     ("sc:alessandro-faiolhe-amantino-mancini", "sc:it:mancini"): "Mismo club y temporada (Roma 2005/06)",
+    ("sc:alberto-costa", "OP00216"): "Alberto Facundo «Tino» Costa: Montpellier 2009/10 y Valencia 2011/12, consecutivos (Wikidata Q366556)",
     ("sc:daniel-osvaldo", "OP00200"): "Pablo Daniel Osvaldo: Espanyol 2010/11 y Roma 2012/13",
     ("sc:en:krkic-b", "OP00207"): "Bojan Krkić: Barcelona 2010/11 y Stoke City 2014-17",
     ("sc:fr:jese", "OP00341"): "Jesé Rodríguez: PSG y Las Palmas en 2016/17 (cesión en enero)",

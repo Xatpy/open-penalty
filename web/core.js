@@ -81,7 +81,7 @@ export function fmtN(n) {
 }
 export function fmtPct(p, digits = 1) {
   if (p === null || p === undefined || p === "" || Number.isNaN(Number(p))) return "—";
-  return `${Number(p).toLocaleString("es-ES", { minimumFractionDigits: digits, maximumFractionDigits: digits })} %`;
+  return `${Number(p).toLocaleString("es-ES", { minimumFractionDigits: digits, maximumFractionDigits: digits })}\u00a0%`; // no line break before the sign
 }
 export function fmtCi(w) {
   return w ? `${Number(w.low).toLocaleString("es-ES", { minimumFractionDigits: 1 })}–${fmtPct(w.high)}` : "—";
@@ -220,6 +220,13 @@ export async function fetchJson(path) {
   const res = await fetch(path);
   if (!res.ok) throw new Error(`Error ${res.status} al cargar ${path}`);
   return res.json();
+}
+
+// Photo credits are only needed on the pages that show a face: loaded once, and never fatal.
+let photosRequest = null;
+export function loadPhotos() {
+  photosRequest ||= fetchOptional(`${DATA_ROOT}/people_photos.json`).then((p) => p || {});
+  return photosRequest;
 }
 
 export async function fetchOptional(path) {

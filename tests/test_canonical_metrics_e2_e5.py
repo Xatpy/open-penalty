@@ -378,6 +378,7 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
         first_screen_files = [
             web_dir / "index.html",
             web_dir / "styles.css",
+            web_dir / "fonts/archivo-latin.woff2",
             *(web_dir / name for name in WEB_MODULES),
             demo_dir / "manifest.json",
             demo_dir / "people_index.json",
@@ -547,6 +548,7 @@ class SchochLeaguesTests(unittest.TestCase):
             "SELECT DISTINCT competition || ' ' || season FROM v2_attempts_view WHERE taker_person_id=?", pid)}
         self.assertTrue({"Bundesliga 2014/15", "Serie A 2019/20"} <= seasons("wy:player:21384"))  # Immobile
         self.assertTrue({"LaLiga 2009/10", "Serie A 2006/07"} <= seasons("OP00177"))  # Kaká
+        self.assertEqual(seasons("OP00216"), {"Ligue 1 2009/10", "LaLiga 2011/12"})  # Tino (Alberto) Costa
         # Same name, different players: two Nenê, two Ederson, two João Pedro, two Palmer.
         for pid in ("OP00086", "sc:it:nene", "sc:fr:ederson", "wy:player:71654", "wy:player:116171",
                     "en:bdf:27706", "en:bdf:24952", "en:bdf:84151"):

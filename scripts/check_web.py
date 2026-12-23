@@ -12,20 +12,20 @@ from pathlib import Path
 SITE = Path(sys.argv[1] if len(sys.argv) > 1 else "dist/public-site-v1").resolve()
 CHROME = os.environ.get("CHROME") or shutil.which("google-chrome") or shutil.which("chromium") or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 ROUTES = {
-    "inicio": "Archivo abierto",
-    "explorar?comp=LaLiga&season=2017%2F18": "Explorador de lanzamientos",
-    "rankings?tab=porteros": "Top porteros",
+    "inicio": "La última tanda",
+    "explorar?comp=LaLiga&season=2017%2F18": "LaLiga 2017/18</h1>",
+    "rankings?tab=porteros": "Los porteros que más paran",
     "rankings": "Las cinco grandes ligas",
-    "explorar?comp=Serie%20A&season=2019%2F20": "Explorador de lanzamientos",
-    "tandas": "Comparativa por torneo",
+    "explorar?comp=Serie%20A&season=2019%2F20": "Serie A 2019/20</h1>",
+    "tandas": "Por torneo",
     "tandas?comp=UEFA%20Euro%201976": "Turno 1 de 9",
     "tandas?torneo=Mundial%20femenino": "Mundial femenino 2023",
     "tandas?id=wc2018%3A2058004&turn=2": "Turno 2",
-    "torneos?comp=Mundial%202018&fase=eliminatoria": "Penaltis en juego",
+    "torneos?comp=Mundial%202018&fase=eliminatoria": "Penaltis en los torneos",
     "persona/OP00129": "Messi",
     "intento/wy%3A247586643": "Movimiento portero",
-    "duelo": "Comparador cara a cara",
-    "datos": "Datos abiertos, cobertura",
+    "duelo": "Karim Benzema contra Matías Dituro",
+    "datos": "Cobertura por competición y temporada",
 }
 
 

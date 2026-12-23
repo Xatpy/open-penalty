@@ -9,7 +9,8 @@ import zipfile
 from pathlib import Path
 
 from .export_static import EXPORT_VERSION, export_bundle
-from .rights import CURATED, CURATED_HISTORY, EVENTS, LEAGUE, load_registry, require_release_policy
+from .rights import CURATED, CURATED_HISTORY, EVENTS, LEAGUE, allowed, artifact_map, load_registry, require_release_policy
+from .photos import FREE_LICENSE, PHOTOS_CSV, PUBLIC_JSON, export_photos
 from .preflight import prepare_all
 from .public import FIELD_SOURCES, SCHOCH_ID
 from .sources import digest
@@ -19,9 +20,14 @@ from .wc2018_shootouts import export_wc2018_shootouts
 
 LEAGUE_ROWS = 10600
 WEB_MODULES = ("app.js", "core.js", "components.js", "views-league.js", "views-stats.js", "views-tournaments.js")
+WEB_FONTS = ("fonts/archivo-latin.woff2", "fonts/archivo-latin-ext.woff2", "fonts/OFL.txt")
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "data/open-penalty.sqlite"
 DEFAULT_RAW = ROOT / "data/raw"
+
+
+def photos_allowed(registry: dict) -> bool:
+    return allowed(artifact_map(registry), [PHOTOS_CSV])
 
 
 def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: dict, all_so_summary: dict, tp_summary: dict) -> None:
@@ -41,7 +47,7 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
   - Perspectiva geométrica de las etiquetas de zona del proveedor pendiente de validación visual asimétrica.
   - No es una plataforma en tiempo real ni actualizada jornada a jornada.
 - **Cómo usarlo en local:** descomprime el ZIP y ejecuta `python3 -m http.server 8080` dentro de la carpeta extraída; abre `http://localhost:8080/`.
-- **Privacidad y rectificación:** únicamente incluye hechos deportivos mínimos (sin fechas de nacimiento ni retratos). Para proponer una corrección con referencia verificable, utiliza GitHub Issues o el generador JSON local en la ficha de cualquier lanzamiento.
+- **Privacidad y rectificación:** los datos son hechos deportivos mínimos, sin fechas de nacimiento. {data_manifest['photos']['people_with_photo']} de {data_manifest['people_count']} fichas llevan una foto con licencia libre de Wikimedia Commons, con su autor y licencia en `data/people_photos.json`; la licencia cubre los derechos de autor, no los de imagen. Cualquier foto se retira si la persona lo pide o si no es ella. Para proponer una corrección con referencia verificable, utiliza GitHub Issues o el generador JSON local en la ficha de cualquier lanzamiento.
 - **Créditos y licencias:** consultar `data/CREDITS_AND_LICENSES.md` y `data/data_dictionary.csv`.
 """
     readme_en = f"""# Open Penalty · Public Release ({EXPORT_VERSION})
@@ -54,11 +60,17 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
   - **Records excluded by rights:** {data_manifest['records_excluded_by_rights']}. Outcomes flagged as inferred (`goal_inferred`, `not_scored_inferred`) are deduced from the score, not observed directly.
 - **Known limitations:** in {flagged} older seasons the source barely logs missed penalties (rows flagged `misses_underrecorded = 1`; do not use them for conversion rates); 0 goalkeeper dive-direction observations (`keeper_direction`); provider shot zones remain labeled as provider zones pending independent visual orientation validation.
 - **Run locally:** unzip and run `python3 -m http.server 8080`, then open `http://localhost:8080/`.
+- **Photos:** {data_manifest['photos']['people_with_photo']} of {data_manifest['people_count']} player records carry a freely licensed photo from Wikimedia Commons; author and licence of each are in `data/people_photos.json`. The licence covers copyright, not personality rights. Photos are withdrawn on request.
 - **Credits & licenses:** see `data/CREDITS_AND_LICENSES.md` and `data/data_dictionary.csv`.
 """
     changes_md = f"""# Historial de cambios · Open Penalty
 
 ## {EXPORT_VERSION}
+- {data_manifest['photos']['people_with_photo']} fichas de jugador llevan una foto con licencia libre de Wikimedia Commons, con autor, licencia, año y enlace al original (`data/people_photos.json` y `data/photos/`). El resto muestra una silueta.
+- Diseño nuevo de la web, con la letra Archivo (SIL OFL 1.1, `fonts/OFL.txt`) servida desde el propio sitio. Las direcciones de las páginas no cambian.
+- Alberto Costa y Tino Costa son la misma persona y comparten ficha (`OP00216`). El ID `sc:alberto-costa` sigue funcionando (`former_ids`). En `attempts.csv` cambian el nombre y el ID del lanzador en sus tres penaltis de Ligue 1 2009/10.
+
+## 2026.12.23-v2
 - `attempts.csv` añade tres columnas al final: `fixture_id`, `taker_identity_basis` y `misses_underrecorded`. Las anteriores conservan nombre y posición.
 - `data_dictionary.csv` describe todas las columnas y todos los valores posibles (columna nueva `values`).
 - Un solo nombre por persona y por club en todas las temporadas; 222 fichas pasan de inicial o apellido a nombre completo.
@@ -97,7 +109,15 @@ def _build_candidate(
                                           history_path=root / CURATED_HISTORY)
     tp_summary = export_tournament_penalties(data_dir, raw_dir=raw_dir)
 
-    for path in sorted([*data_dir.glob("shootouts_*"), *data_dir.glob("tournament_penalties.*")]):
+    # Photos are optional: withdrawing their source leaves a site without them, not a blocked site.
+    if photos_allowed(load_registry(reg_path)):
+        ids = {p["person_id"] for p in json.loads((data_dir / "people_index.json").read_text(encoding="utf-8"))}
+        data_manifest["photos"] = export_photos(data_dir, root, ids)
+    else:
+        (data_dir / PUBLIC_JSON).write_text("{}\n", encoding="utf-8")
+        data_manifest["photos"] = {"people_with_photo": 0, "files": 0}
+
+    for path in sorted([*data_dir.glob("shootouts_*"), *data_dir.glob("tournament_penalties.*"), data_dir / PUBLIC_JSON]):
         data_manifest["files"][path.name] = {"sha256": digest(path), "bytes": path.stat().st_size}
     data_manifest["shootout_sources"] = {"wc2018": EVENTS, "curated": [CURATED], "historical": [CURATED_HISTORY]}
     data_manifest["tournament_penalty_sources"] = EVENTS
@@ -111,7 +131,8 @@ def _build_candidate(
     )
     (out_site_dir / "index.html").write_text(html_pub, encoding="utf-8")
     shutil.copy2(root / "web/styles.css", out_site_dir / "styles.css")
-    for name in WEB_MODULES:
+    (out_site_dir / "fonts").mkdir()
+    for name in (*WEB_MODULES, *WEB_FONTS):
         shutil.copy2(root / "web" / name, out_site_dir / name)
 
     # 4. Write transparency docs (README.es.md, README.en.md, CHANGES.md)
@@ -225,11 +246,11 @@ def run_p0_gate(site_dir: Path, sentinel: str | None = None, min_league_records:
 
 LEAGUE_COUNTS = {"LaLiga": 2392, "Premier League": 1936, "Serie A": 2539, "Ligue 1": 2086, "Bundesliga": 1647}
 WYSCOUT_ROWS = 541
-SITE_FILES = {"index.html", "styles.css", *WEB_MODULES, "README.es.md", "README.en.md", "CHANGES.md"}
+SITE_FILES = {"index.html", "styles.css", *WEB_MODULES, *WEB_FONTS, "README.es.md", "README.en.md", "CHANGES.md"}
 DATA_FILES = {"manifest.json", "people_index.json", "coverage.csv", "coverage.json", "attempts.csv",
               "CREDITS_AND_LICENSES.md", "data_dictionary.csv",
               "shootouts_wc2018.json", "shootouts_all.json", "shootouts_wc2018.csv", "shootouts_all.csv",
-              "tournament_penalties.json", "tournament_penalties.csv"}
+              "tournament_penalties.json", "tournament_penalties.csv", PUBLIC_JSON}
 
 
 def check_collections(site_dir, manifest, meta, registry_path=None) -> list[str]:
@@ -271,6 +292,8 @@ def check_collections(site_dir, manifest, meta, registry_path=None) -> list[str]
     # Files and headline counts
     expected_files = SITE_FILES | {f"data/{name}" for name in DATA_FILES} | {
         "data/" + entry["path"] for entry in manifest["editions"].values()}
+    pictures = json.loads((data / PUBLIC_JSON).read_text(encoding="utf-8"))
+    expected_files |= {f"data/photos/{p['file']}" for p in pictures.values()}
     reject("ficheros que faltan", expected_files - meta["files"].keys())
     reject("ficheros que sobran", meta["files"].keys() - expected_files)
     expect("ediciones", len(manifest["editions"]), 113)
@@ -283,6 +306,15 @@ def check_collections(site_dir, manifest, meta, registry_path=None) -> list[str]
 
     # Season files hold the same rows, with evidence
     registry = load_registry(registry_path or ROOT / "config/rights/sources_rights.json")
+    if pictures and not photos_allowed(registry):
+        problems.append(f"fotos publicadas sin permiso en el registro de derechos: {len(pictures)}")
+    reject("fotos sin autor", [pid for pid, p in pictures.items() if not p["author"].strip()])
+    reject("fotos sin licencia libre", [pid for pid, p in pictures.items() if not FREE_LICENSE.fullmatch(p["license"])])
+    reject("fotos sin enlace al original",
+           [pid for pid, p in pictures.items() if not p["source_url"].startswith("https://commons.wikimedia.org/wiki/File:")])
+    index = {p["person_id"] for p in json.loads((data / "people_index.json").read_text(encoding="utf-8"))}
+    reject("fotos de personas sin ficha", pictures.keys() - index)
+    expect("fotos declaradas", manifest["photos"]["people_with_photo"], len(pictures))
     schoch = set(next(s for s in registry["sources"] if s["id"] == SCHOCH_ID)["artefactos"])
     partitions = []
     for entry in manifest["editions"].values():

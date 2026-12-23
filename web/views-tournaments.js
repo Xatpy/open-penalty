@@ -3,7 +3,7 @@ import {
   DATA_ROOT, state, SIDE_ES, HEIGHT_ES, esc, outcomeBadge, fmtN, fmtPct, fmtCi, dateHtml, clockText,
   KEEPER_METHOD_ES, human, wilson, displaySide, fetchOptional, whileCurrent, renderNotFound,
 } from "./core.js";
-import { renderGoalMap, bindPerspectiveButtons } from "./components.js";
+import { renderGoalMap, renderShootoutBoard, bindPerspectiveButtons } from "./components.js";
 
 export async function viewTorneos(params) {
   const main = document.getElementById("main-content");
@@ -36,26 +36,22 @@ export async function viewTorneos(params) {
   const btn = (href, active, label) => `<a class="btn btn-sm ${active ? "btn-primary" : ""}" href="${href}">${esc(label)}</a>`;
 
   main.innerHTML = `
-    <h1>Penaltis en juego · Euro 2016 y Mundial 2018</h1>
-    <p class="lead">
-      Colección separada de las tandas: <strong>${data.total_kicks} penaltis · ${data.total_goals} goles</strong> durante el tiempo reglamentario y la prórroga,
-      extraídos de Wyscout Open Data (CC BY 4.0). Los goles de cada partido se concilian con el marcador oficial del archivo de partidos.
-      Las paradas son <em>inferidas</em> por el evento del portero que sigue al tiro.
-    </p>
+    <h1>Penaltis en los torneos</h1>
+    <p class="lead">Los ${data.total_kicks} penaltis pitados durante los partidos de la Euro 2016 y el Mundial 2018, sin contar las tandas. Las paradas se deducen de la acción del portero que sigue al tiro.</p>
 
     <div class="btn-row" style="margin-bottom:0.5rem;">
       ${btn(qs("", phase), !comp, `Todos (${all.length})`)}
       ${(data.competitions || []).map((c) => btn(qs(c, phase), comp === c, `${c} (${all.filter((k) => k.competition === c).length})`)).join("")}
       <a class="btn btn-sm" href="${DATA_ROOT}/tournament_penalties.csv" download style="margin-left:auto;">Descargar CSV (${data.total_kicks} penaltis)</a>
     </div>
-    <div class="btn-row" style="margin-bottom:0.85rem;">
+    <div class="btn-row" style="margin-bottom:2.25rem;">
       ${btn(qs(comp, ""), !phase, "Todas las fases")}
       ${btn(qs(comp, "grupos"), phase === "grupos", "Fase de grupos")}
       ${btn(qs(comp, "eliminatoria"), phase === "eliminatoria", "Fase eliminatoria")}
       <a class="btn btn-sm" href="#tandas">Ver tandas →</a>
     </div>
 
-    <div class="grid grid-4" style="margin-bottom:1rem;">
+    <div class="grid grid-4">
       <div class="kpi">
         <div class="kpi-label">Penaltis en selección</div>
         <div class="kpi-value">${rows.length}</div>
@@ -67,8 +63,8 @@ export async function viewTorneos(params) {
         <div class="kpi-sub">${goals}/${rows.length} · IC 95 % ${w ? `${fmtCi(w)}` : "—"}${rows.length && rows.length < 10 ? " · muestra pequeña" : ""}</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Paradas / Madera / Fuera</div>
-        <div class="kpi-value">${saves} / ${wood} / ${off}</div>
+        <div class="kpi-label">Paradas, madera y fuera</div>
+        <div class="kpi-value">${saves}/${wood}/${off}</div>
         <div class="kpi-sub">Sobre ${rows.length - goals} fallos</div>
       </div>
       <div class="kpi">
@@ -80,8 +76,8 @@ export async function viewTorneos(params) {
 
     ${renderGoalMap(rows, { title: "Zonas reportadas por el proveedor" })}
 
-    <section class="card" style="margin-top:1rem;">
-      <h2 style="margin-top:0;">Lanzamientos</h2>
+    <section class="card">
+      <h2>Lanzamientos</h2>
       ${rows.length ? `
       <div class="table-wrap" role="region" aria-label="Penaltis en juego de torneos" tabindex="0">
         <table>
@@ -165,33 +161,8 @@ export async function viewTandas(params) {
   });
 
   main.innerHTML = `
-    <h1>Tandas de penaltis · Grandes torneos (1976–2026)</h1>
-    <p class="lead">
-      Colección separada verificada turno a turno con la máquina de estados IFAB: <strong>${allList.length} tandas · ${state.shootouts.total_kicks} tiros · ${state.shootouts.total_goals} goles</strong>
-      en Mundiales masculinos (1982–2026) y femeninos (1995–2023), Eurocopas (1976–2024) y Copas América (1993–2024).
-      Se mantiene siempre separada de los penaltis en tiempo reglamentario.
-    </p>
-
-    <section class="card">
-      <h2 style="margin-top:0;">Comparativa por torneo</h2>
-      <div class="table-wrap" role="region" aria-label="Comparativa por torneo" tabindex="0">
-        <table class="stackable">
-          <thead><tr><th scope="col">Torneo</th><th scope="col">Periodo</th><th scope="col" class="num">Tandas</th><th scope="col" class="num">Tiros</th><th scope="col" class="num">Conversión</th><th scope="col" class="num">IC 95 %</th><th scope="col" class="num">Gana quien lanza 1º</th></tr></thead>
-          <tbody>
-            ${familyStats.map((r) => `
-              <tr${r.f === famParam ? ' class="row-selected" aria-current="true"' : ""}>
-                <th scope="row"><a href="#tandas?${qsOf(r.f, "")}">${esc(r.f)}</a></th>
-                <td data-label="Periodo">${esc(r.from)}–${esc(r.to)}</td>
-                <td class="num" data-label="Tandas">${r.n}</td>
-                <td class="num" data-label="Tiros">${fmtN(r.k)}</td>
-                <td class="num" data-label="Conversión"><strong>${r.w ? fmtPct(r.w.pct) : "—"}</strong> <span class="muted">(${r.g}/${r.k})</span></td>
-                <td class="num" data-label="IC 95 %">${r.w ? fmtCi(r.w) : "—"}</td>
-                <td class="num" data-label="Gana el 1.º">${r.fw}/${r.n} <span class="muted">(${r.n ? Math.round((100 * r.fw) / r.n) : 0} %)</span></td>
-              </tr>`).join("")}
-          </tbody>
-        </table>
-      </div>
-    </section>
+    <h1>Tandas de penaltis</h1>
+    <p class="lead">${allList.length} tandas y ${fmtN(state.shootouts.total_kicks)} tiros de Mundiales, Eurocopas y Copas América, de 1976 a 2026.</p>
 
     <form id="tandas-form" class="card">
       <div class="filters-grid">
@@ -222,42 +193,23 @@ export async function viewTandas(params) {
       </div>
     </form>
 
-    <div class="grid grid-4" style="margin-bottom:1rem;">
-      <div class="kpi">
-        <div class="kpi-label">Tandas en selección</div>
-        <div class="kpi-value">${list.length}</div>
-        <div class="kpi-sub">${totK} tiros totales</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Conversión en tanda</div>
-        <div class="kpi-value">${wConv ? fmtPct(wConv.pct) : "—"}</div>
-        <div class="kpi-sub">${totG}/${totK} · IC 95 % ${wConv ? `${fmtCi(wConv)}` : "—"}</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Paradas / Madera / Fuera</div>
-        <div class="kpi-value">${totSaves} / ${totWood} / ${totOff}</div>
-        <div class="kpi-sub">Sobre ${totK - totG} fallos${totUnclass ? ` · ${totUnclass} sin clasificar (la fuente no lo distingue)` : ""}</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Gana quien lanza 1º</div>
-        <div class="kpi-value">${firstWins}/${list.length}</div>
-        <div class="kpi-sub">${list.length ? `${Math.round((100 * firstWins) / list.length)} %` : "—"} en esta muestra</div>
-      </div>
-    </div>
+    <section class="card" aria-labelledby="h-board">
+      <h2 id="h-board">${esc(compOf(s))}, ${esc((s.stage || "Eliminatoria").toLowerCase())} <span class="muted" style="font-weight:400;">${dateHtml(s.local_date)}</span></h2>
+      ${renderShootoutBoard(s, (k) => `#tandas?${compQs}id=${encodeURIComponent(s.shootout_id)}&turn=${k.global_turn}`, turnNum)}
+    </section>
 
-    <div class="grid grid-2">
+    <div class="${kick.provider_side ? "grid grid-2" : ""}">
       <section class="card">
         <div class="btn-row" style="justify-content:space-between;margin-bottom:0.5rem;">
-          <h2 style="margin:0;">Turno ${kick.global_turn} de ${s.kicks.length} · Ronda ${kick.series_round}</h2>
+          <h2 style="margin:0;">Turno ${kick.global_turn} de ${s.kicks.length}: ${esc(kick.taker)}</h2>
           <div class="btn-row">
             <a class="btn btn-sm" id="tanda-prev" href="#tandas?${compQs}id=${encodeURIComponent(s.shootout_id)}&turn=${Math.max(1, turnNum - 1)}" ${turnNum === 1 ? 'aria-disabled="true"' : ""}>← Anterior</a>
             <a class="btn btn-sm" id="tanda-next" href="#tandas?${compQs}id=${encodeURIComponent(s.shootout_id)}&turn=${Math.min(s.kicks.length, turnNum + 1)}" ${turnNum === s.kicks.length ? 'aria-disabled="true"' : ""}>Siguiente →</a>
           </div>
         </div>
-        <p class="muted" style="font-size:0.84rem;margin-top:0;">Atajo de teclado: flechas <strong>←</strong> y <strong>→</strong>. Empieza lanzando: <strong>${esc(s.first_team)}</strong> · Ganador: <strong>${esc(s.winner)}</strong>.</p>
-        <table>
+        <p class="note">Empezó lanzando ${esc(s.first_team)}. También puedes moverte con las flechas del teclado.</p>
+        <table class="kv">
           <tbody>
-            <tr><th scope="row">Torneo y fase</th><td><strong>${esc(s.competition || "Mundial 2018")}</strong> · ${esc(s.stage || "Eliminatoria")} · ${dateHtml(s.local_date)}</td></tr>
             <tr><th scope="row">Partido</th><td>${esc(s.match_label)} ${s.reference_url ? `· <a href="${esc(s.reference_url)}" target="_blank" rel="noopener noreferrer">Referencia ↗</a>` : ""}</td></tr>
             <tr><th scope="row">Lanzador</th><td><strong>${esc(kick.taker)}</strong> (${esc(kick.team)}, tiro #${kick.team_ordinal} de su equipo)</td></tr>
             <tr><th scope="row">Portero</th><td><strong>${esc(kick.keeper || "Desconocido")}</strong> (${esc(kick.defending_team)}) <span class="muted">· ${esc(human(KEEPER_METHOD_ES, kick.keeper_method))}</span></td></tr>
@@ -268,20 +220,19 @@ export async function viewTandas(params) {
         </table>
       </section>
 
-      ${renderGoalMap([kick], { title: `Zona del turno ${kick.global_turn} (${kick.taker})` })}
+      ${!kick.provider_side ? "" : renderGoalMap([kick], { title: `Zona del turno ${kick.global_turn} (${kick.taker})` })}
     </div>
 
     <section class="card">
       <div class="btn-row" style="justify-content:space-between;margin-bottom:0.5rem;">
-        <h2 style="margin:0;">Cronología completa · ${esc(s.home)} vs ${esc(s.away)} (${esc(s.competition || "Mundial 2018")})</h2>
-        <a class="btn btn-sm" href="${csvPath}" download>Descargar CSV</a>
+        <h2 style="margin:0;">Tiro a tiro</h2>
       </div>
       <div class="table-wrap" role="region" aria-label="Tiros de la tanda" tabindex="0">
         <table>
           <thead><tr><th scope="col">Turno</th><th scope="col">Ronda</th><th scope="col">Equipo</th><th scope="col">Lanzador</th><th scope="col">Portero</th><th scope="col">Antes → Después</th><th scope="col">Resultado</th><th scope="col">Detalle / Zona</th></tr></thead>
           <tbody>
             ${s.kicks.map((k) => `
-              <tr style="${k.global_turn === turnNum ? "background:var(--accent-soft);font-weight:600;" : ""}">
+              <tr style="${k.global_turn === turnNum ? "background:var(--brand-soft);font-weight:600;" : ""}">
                 <td><a href="#tandas?${compQs}id=${encodeURIComponent(s.shootout_id)}&turn=${k.global_turn}">#${k.global_turn}</a></td>
                 <td>${k.series_round}${k.sudden_death ? " (MS)" : ""}</td>
                 <td>${esc(k.team)}</td>
@@ -296,6 +247,52 @@ export async function viewTandas(params) {
         </table>
       </div>
     </section>
+
+    <h2>${filterQs ? esc(compParam || famParam) : "Todas las tandas"} en números</h2>
+    <div class="grid grid-4">
+      <div class="kpi">
+        <div class="kpi-label">Tandas en selección</div>
+        <div class="kpi-value">${list.length}</div>
+        <div class="kpi-sub">${totK} tiros totales</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Conversión en tanda</div>
+        <div class="kpi-value">${wConv ? fmtPct(wConv.pct) : "—"}</div>
+        <div class="kpi-sub">${totG}/${totK} · IC 95 % ${wConv ? `${fmtCi(wConv)}` : "—"}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Paradas, madera y fuera</div>
+        <div class="kpi-value">${totSaves}/${totWood}/${totOff}</div>
+        <div class="kpi-sub">Sobre ${totK - totG} fallos${totUnclass ? ` · ${totUnclass} sin clasificar (la fuente no lo distingue)` : ""}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Gana quien lanza 1º</div>
+        <div class="kpi-value">${firstWins}/${list.length}</div>
+        <div class="kpi-sub">${list.length ? `${Math.round((100 * firstWins) / list.length)} %` : "—"} en esta muestra</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>Por torneo</h2>
+      <div class="table-wrap" role="region" aria-label="Comparativa por torneo" tabindex="0">
+        <table class="stackable">
+          <thead><tr><th scope="col">Torneo</th><th scope="col">Periodo</th><th scope="col" class="num">Tandas</th><th scope="col" class="num">Tiros</th><th scope="col" class="num">Conversión</th><th scope="col" class="num">IC 95 %</th><th scope="col" class="num">Gana quien lanza 1º</th></tr></thead>
+          <tbody>
+            ${familyStats.map((r) => `
+              <tr${r.f === famParam ? ' class="row-selected" aria-current="true"' : ""}>
+                <th scope="row"><a href="#tandas?${qsOf(r.f, "")}">${esc(r.f)}</a></th>
+                <td data-label="Periodo">${esc(r.from)}–${esc(r.to)}</td>
+                <td class="num" data-label="Tandas">${r.n}</td>
+                <td class="num" data-label="Tiros">${fmtN(r.k)}</td>
+                <td class="num" data-label="Conversión"><strong>${r.w ? fmtPct(r.w.pct) : "—"}</strong> <span class="muted">(${r.g}/${r.k})</span></td>
+                <td class="num" data-label="IC 95 %">${r.w ? fmtCi(r.w) : "—"}</td>
+                <td class="num" data-label="Gana el 1.º">${r.fw}/${r.n} <span class="muted">(${r.n ? Math.round((100 * r.fw) / r.n) : 0} %)</span></td>
+              </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
   `;
   const tf = document.getElementById("tandas-form");
   const go = (q) => { location.hash = `#tandas${q ? "?" + q : ""}`; };

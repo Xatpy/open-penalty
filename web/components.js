@@ -1,6 +1,6 @@
 // Pieces of page used by several views: charts, goal map, table of shots, menus.
 import {
-  state, SIDE_ES, HEIGHT_ES, esc, outcomeBadge, fmtN, fmtPct, fmtCi, fmtDate, dateHtml, clockText, svgEsc,
+  DATA_ROOT, GITHUB_REPO, state, SIDE_ES, HEIGHT_ES, OUTCOME_LABELS, esc, outcomeBadge, fmtN, fmtPct, fmtCi, fmtDate, dateHtml, clockText, svgEsc,
   wilson, isDirectValid, displaySide, matchHref,
 } from "./core.js";
 
@@ -17,7 +17,7 @@ export function leagueSummary(aggs) {
 function chartWidth(max = 760) {
   // Charts are drawn at the real container width so text stays at its CSS size on every screen.
   const main = document.getElementById("main-content");
-  const w = (main?.clientWidth || 720) - 72;
+  const w = (main?.clientWidth || 720) - 8;
   return Math.round(Math.max(300, Math.min(max, w)));
 }
 
@@ -220,7 +220,7 @@ export function renderGoalMap(rows, { title = "Zonas de lanzamiento reportadas",
           <button type="button" class="btn btn-sm" data-toggle-perspective="keeper" ${state.perspective === "keeper" ? 'aria-pressed="true"' : ""}>Vista portero</button>
         </div>
       </div>
-      ${withZone.length > 0 && withZone.length < 10 ? '<p class="alert alert-info">Muestra pequeña. Estos tiros describen el historial disponible y no permiten establecer una preferencia fiable.</p>' : ''}
+      ${withZone.length > 1 && withZone.length < 10 ? '<p class="alert alert-info">Muestra pequeña. Estos tiros describen el historial disponible y no permiten establecer una preferencia fiable.</p>' : ''}
       ${withZone.length === 0 ? `<div class="alert alert-info">Sin observaciones de zona en esta selección (0/${valid.length}).</div>` : `
         <div class="goal-frame-wrap">
           <div class="goal-out-strip">
@@ -311,4 +311,77 @@ export function bindPerspectiveButtons() {
       }
     });
   });
+}
+
+/** The person's photo with its credit, or a neutral outline when there is no free photo. */
+export function renderPhoto(person, photo, { report = false } = {}) {
+  if (!photo) {
+    return `<figure class="photo">
+      <svg class="photo-none" viewBox="0 0 120 150" aria-hidden="true" focusable="false">${SILHOUETTE}</svg>
+      <figcaption>Sin foto con licencia libre</figcaption>
+    </figure>`;
+  }
+  const license = photo.license_url ? `<a href="${esc(photo.license_url)}" rel="license">${esc(photo.license)}</a>` : esc(photo.license);
+  const body = encodeURIComponent(`Ficha: ${person.name} (${person.person_id})\nFoto: ${photo.source_url}\nMotivo: `);
+  const wrong = `${GITHUB_REPO}/issues/new?title=${encodeURIComponent(`Foto incorrecta o por retirar: ${person.name}`)}&body=${body}`;
+  return `<figure class="photo">
+    <img src="${DATA_ROOT}/photos/${encodeURIComponent(photo.file)}" width="${photo.width}" height="${photo.height}" alt="Foto de ${esc(person.name)}" decoding="async">
+    <figcaption>${photo.year ? `Foto de ${esc(photo.year)}. ` : ""}<span class="photo-author">${esc(photo.author)}</span> ${license} · <a href="${esc(photo.source_url)}">Commons</a>
+      ${report ? `<a class="photo-report" href="${esc(wrong)}">¿No es esta persona?</a>` : ""}</figcaption>
+  </figure>`;
+}
+
+const SILHOUETTE = '<circle cx="60" cy="56" r="25"/><path d="M12 150c0-34 21-54 48-54s48 20 48 54z"/>';
+
+/** Small round face beside a name (decorative: the name says who it is). Its credit is on the person's page. */
+export function renderFace(photo) {
+  return photo
+    ? `<img class="face" src="${DATA_ROOT}/photos/${encodeURIComponent(photo.file)}" width="44" height="44" alt="" loading="lazy" decoding="async">`
+    : `<svg class="face" viewBox="0 10 120 120" aria-hidden="true" focusable="false">${SILHOUETTE}</svg>`;
+}
+
+const DOT_KIND = { "badge-goal": "dot-goal", "badge-miss": "dot-miss" };
+/** One penalty as a mark: filled for a goal, ring with a cross for a miss, empty ring when not known. */
+export function renderDot(outcome, title = "") {
+  const cls = DOT_KIND[(OUTCOME_LABELS[outcome] || [])[1]] || "";
+  return `<span class="dot ${cls}"${title ? ` title="${esc(title)}"` : ""} aria-hidden="true"></span>`;
+}
+
+/** Every penalty of a person in order, grouped by season. The table below holds the same rows as text. */
+export function renderDotHistory(rows, rival) {
+  if (rows.length < 2) return "";
+  const seasons = new Map();
+  for (const r of [...rows].sort((a, b) => (a.local_date || "").localeCompare(b.local_date || "") || a.event_key.localeCompare(b.event_key))) {
+    if (!seasons.has(r.season)) seasons.set(r.season, []);
+    seasons.get(r.season).push(r);
+  }
+  const unknown = rows.some((r) => !DOT_KIND[(OUTCOME_LABELS[r.outcome] || [])[1]]);
+  const label = (o) => (OUTCOME_LABELS[o] || ["Desconocido"])[0];
+  return `<section class="card" aria-labelledby="h-dots">
+      <h2 id="h-dots">Uno a uno</h2>
+      <p class="dot-key"><span>${renderDot("goal")} Gol</span><span>${renderDot("not_scored")} Fallo</span>${unknown ? `<span>${renderDot("unknown")} Otro o desconocido</span>` : ""}</p>
+      <dl class="dot-seasons">
+        ${[...seasons].map(([season, list]) => {
+          const goals = list.filter((r) => /^goal/.test(r.outcome)).length;
+          return `<div><dt>${esc(season)}</dt><dd><span class="visually-hidden">${goals} goles de ${list.length}</span>${list.map((r) =>
+            renderDot(r.outcome, `${fmtDate(r.local_date)} · ${rival(r)} · ${label(r.outcome)}`)).join("")}</dd></div>`;
+        }).join("")}
+      </dl>
+    </section>`;
+}
+
+/** A shoot-out as a scoreboard: one row per team, one mark per kick, each linked to its turn. */
+export function renderShootoutBoard(s, hrefOf, currentTurn = 0) {
+  const teams = [s.first_team, s.first_team === s.home ? s.away : s.home];
+  return `<div class="board">
+      ${teams.map((team) => `
+        <div class="board-row${team === s.winner ? "" : " board-lost"}">
+          <div class="board-team">${esc(team)}${team === s.winner ? '<span class="visually-hidden"> (gana)</span>' : ""}</div>
+          <div class="board-score">${s.final_shootout_score[team]}</div>
+          <div class="board-kicks">${s.kicks.filter((k) => k.team === team).map((k) => {
+            const text = `Turno ${k.global_turn}, ${k.taker}: ${(OUTCOME_LABELS[k.outcome] || ["Desconocido"])[0]}`;
+            return `<a href="${esc(hrefOf(k))}" aria-label="${esc(text)}" title="${esc(text)}"${k.global_turn === currentTurn ? ' aria-current="true"' : ""}>${renderDot(k.outcome)}</a>`;
+          }).join("")}</div>
+        </div>`).join("")}
+    </div>`;
 }

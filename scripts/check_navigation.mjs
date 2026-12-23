@@ -103,6 +103,21 @@ const CHECKS = {
       equal(await h1(), p.name, "nombre");
     }
   },
+  "la ficha enseña la foto con su autor y licencia, o una silueta": async () => {
+    const photos = await (await fetch(`${base}data/people_photos.json`)).json();
+    const people = await (await fetch(`${base}data/people_index.json`)).json();
+    const [withPhoto, without] = [true, false].map((has) => people.find((p) => Boolean(photos[p.person_id]) === has));
+    if (withPhoto) {
+      await go(`#persona/${encodeURIComponent(withPhoto.person_id)}`);
+      await until('document.querySelector(".photo img")?.naturalWidth > 0');
+      contains(await js('document.querySelector(".photo figcaption").textContent'), photos[withPhoto.person_id].license, "crédito");
+      contains(await js('document.querySelector(".photo img").alt'), withPhoto.name, "texto alternativo");
+    }
+    if (without) {
+      await go(`#persona/${encodeURIComponent(without.person_id)}`);
+      equal(await js('Boolean(document.querySelector(".photo-none")) && !document.querySelector(".photo img")'), true, "silueta");
+    }
+  },
   "las direcciones que no existen lo dicen": async () => {
     for (const [hash, title] of [["#noexiste", "Página no encontrada"], ["#persona/%", "Persona no encontrada"],
       ["#persona/XX", "Persona no encontrada"], ["#partido/XX", "Partido no encontrado"], ["#intento/XX", "Lanzamiento no encontrado"]]) {
@@ -144,7 +159,7 @@ const CHECKS = {
     if (rows.length !== 40) throw new Error(`${rows.length} filas`);
     for (const [id, n, saves, pct, unclass] of rows) {
       const t = want.get(id);
-      equal(`${n} ${saves} ${pct.split(" ")[0]} ${parseInt(unclass, 10)}`, `${t.n} ${t.saves} ${(100 * t.saves / t.n).toFixed(1).replace(".", ",")} ${t.unclass}`, id);
+      equal(`${n} ${saves} ${pct.split(/\s/)[0]} ${parseInt(unclass, 10)}`, `${t.n} ${t.saves} ${(100 * t.saves / t.n).toFixed(1).replace(".", ",")} ${t.unclass}`, id);
     }
   },
   "un tiro o un partido solo descargan las temporadas que necesitan": async () => {
@@ -185,6 +200,19 @@ const CHECKS = {
     } finally {
       await send("Emulation.setDeviceMetricsOverride", { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
     }
+  },
+  "los puntos de la ficha y de la tanda cuentan lo mismo que la tabla": async () => {
+    await go("#persona/OP00129");
+    const [dots, goals, rows, scored] = await js('[document.querySelectorAll(".dot-seasons .dot").length, document.querySelectorAll(".dot-seasons .dot-goal").length, document.querySelectorAll("table.stackable tbody tr").length, document.querySelectorAll("table.stackable .badge-goal").length]');
+    equal(`${dots} ${goals}`, `${rows} ${scored}`, "puntos y goles");
+    await go("#inicio");
+    await js('document.querySelector(".board-kicks a").click()');
+    await until(`${SETTLED} && location.hash.startsWith("#tandas?")`);
+    equal(await js('document.querySelectorAll(".board-kicks a[aria-current]").length'), 1, "turno marcado");
+    equal(await js('document.querySelectorAll(".board-kicks a").length === document.querySelector("[aria-label=\\"Tiros de la tanda\\"] tbody").rows.length'), true, "turnos");
+  },
+  "la letra propia se carga desde la web": async () => {
+    equal(await js('document.fonts.ready.then(() => [...document.fonts].some((f) => f.family.includes("Archivo") && f.status === "loaded"))'), true, "Archivo");
   },
   "ningún enlace interno está roto ni hay tablas anidadas": async () => {
     for (const hash of ["#inicio", "#explorar", "#rankings", "#rankings?tab=porteros", "#rankings?tab=lanzadores", "#persona/OP00129",

@@ -440,6 +440,37 @@
       "caducidad": null,
       "responsable": "Open Penalty",
       "conclusion": "Misma política que curated_shootout_facts. Se marca compartir igual por prudencia: la colección de tandas se acredita a Wikipedia y se ofrece también bajo CC BY-SA 4.0."
+    },
+    {
+      "id": "wikimedia_commons_player_photos",
+      "artefactos": [
+        "config/photos/photos.csv"
+      ],
+      "titular": "Autores de Wikimedia Commons (cada foto acredita al suyo)",
+      "url": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+      "version": "2026-12-23",
+      "fecha_consulta": "2026-12-23",
+      "huella_condiciones": "Licencia y autor leídos de la API de Commons para cada archivo y guardados en config/photos/photos.csv, con el SHA-256 de la miniatura. Solo se admiten CC0, dominio público, CC BY, CC BY-SA, Attribution y Copyrighted free use.",
+      "alcance": "Una miniatura de 250 px como máximo por ficha de persona. Identificación con Wikidata (CC0) y categorías de Wikipedia, según las reglas de pipeline/photos.py.",
+      "acceso_gratuito": true,
+      "coste_eur": 0,
+      "atribucion": "Autor, licencia y enlace al original junto a cada foto y en data/people_photos.json",
+      "modificaciones": "Ninguna: se publica la miniatura tal como la sirve Wikimedia Commons",
+      "compartir_igual": true,
+      "operaciones": {
+        "descargar": "permitida",
+        "guardar": "permitida",
+        "analizar": "permitida",
+        "mostrar_agregados": "permitida",
+        "mostrar_filas": "permitida",
+        "reexportar": "permitida",
+        "uso_comercial": "pendiente",
+        "video": "denegada",
+        "entrenamiento": "denegada"
+      },
+      "caducidad": null,
+      "responsable": "Open Penalty",
+      "conclusion": "Apta para ilustrar fichas en un archivo informativo. La licencia cubre los derechos de autor, no los de imagen de la persona: una foto se retira apuntándola en config/photos/review.csv. Uso comercial y reconocimiento facial, no autorizados."
     }
   ]
 }

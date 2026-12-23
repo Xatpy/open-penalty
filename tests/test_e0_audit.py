@@ -82,8 +82,9 @@ def _write_synthetic_pilot(base: Path) -> tuple[Path, Path]:
             },
         }
     ]
+    # ZipInfo has a fixed date: with the current time, two identical builds could get different hashes.
     with zipfile.ZipFile(raw / "matches.zip", "w") as zf:
-        zf.writestr("matches_Synth.json", json.dumps(matches_data))
+        zf.writestr(zipfile.ZipInfo("matches_Synth.json"), json.dumps(matches_data))
 
     events_data = [
         # Shot 1: minute 20 (1H), goal vs Keeper A (201)
@@ -106,7 +107,7 @@ def _write_synthetic_pilot(base: Path) -> tuple[Path, Path]:
          "matchPeriod": "2H", "eventSec": 2360.0, "tags": [{"id": 401}, {"id": 1212}]},
     ]
     with zipfile.ZipFile(raw / "e.zip", "w") as zf:
-        zf.writestr("events_Synth.json", json.dumps(events_data))
+        zf.writestr(zipfile.ZipInfo("events_Synth.json"), json.dumps(events_data))
 
     schoch_data = [
         {

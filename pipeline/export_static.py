@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import shutil
 import sqlite3
 import tempfile
 from collections import Counter, defaultdict
@@ -17,7 +18,7 @@ from .sources import digest
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "data/open-penalty.sqlite"
-EXPORT_VERSION = "2026.12.23-v2"
+EXPORT_VERSION = "2026.12.23-v3"
 
 MISS_BIAS_PCT = 90.0
 
@@ -448,6 +449,7 @@ def main():
                           "tournament_penalties": result["tournament_penalty_kicks"]}
             _promote(t / "site/data", out)
     else:
+        from .photos import export_photos
         from .tournaments_shootouts import export_all_shootouts
         from .tournament_penalties import export_tournament_penalties
         if out.resolve().is_relative_to((ROOT / "dist").resolve()):
@@ -456,6 +458,9 @@ def main():
         so_summary = export_all_shootouts(out, raw_dir=ROOT / "data/raw")
         tp_summary = export_tournament_penalties(out, raw_dir=ROOT / "data/raw")
         so_summary["tournament_penalties"] = tp_summary["total_kicks"]
+        if (out / "photos").is_dir():
+            shutil.rmtree(out / "photos")
+        export_photos(out, ROOT)
     print(json.dumps({
         "mode": m["mode"],
         "out": str(out),

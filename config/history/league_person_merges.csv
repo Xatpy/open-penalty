@@ -1,5 +1,6 @@
 former_id,person_id,rule,former_name,name,evidence
 sc:ademola-lookman,en:bdf:25280,same_full_name,Ademola Lookman,Ademola Lookman,ademola lookman
+sc:alberto-costa,OP00216,confirmed,Alberto Costa,Tino Costa,"Alberto Facundo «Tino» Costa: Montpellier 2009/10 y Valencia 2011/12, consecutivos (Wikidata Q366556)"
 sc:alessandro-faiolhe-amantino-mancini,sc:it:mancini,confirmed,Alessandro Faiolhe Amantino Mancini,Mancini,Mismo club y temporada (Roma 2005/06)
 sc:andrew-johnson,sc:andy-johnson,confirmed,Andrew Johnson,Andy Johnson,"Dos grafías de la misma fuente, mismo club y temporada (Crystal Palace 2004/05)"
 sc:christiano-doni,sc:cristiano-doni,confirmed,Christiano Doni,Cristiano Doni,"Dos grafías de la misma fuente, mismo club y temporada (Sampdoria 2003/04)"

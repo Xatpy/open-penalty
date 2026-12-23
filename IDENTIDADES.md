@@ -62,7 +62,7 @@ Las tablas anteriores describen LaLiga en la base v1. Los 7.067 tiros de Premier
 | Fichero | Contenido |
 |---|---|
 | [league_takers.csv](config/history/league_takers.csv) | Ficha de cada tiro y en qué se basa |
-| [league_person_merges.csv](config/history/league_person_merges.csv) | 69 fichas duplicadas que se unen a otra: 44 por mismo nombre completo y 25 confirmadas a mano, con su evidencia |
+| [league_person_merges.csv](config/history/league_person_merges.csv) | 70 fichas duplicadas que se unen a otra: 44 por mismo nombre completo y 26 confirmadas a mano, con su evidencia |
 | [person_names.csv](config/history/person_names.csv) | 222 fichas que pasan de inicial o apellido a nombre completo |
 
 | taker_identity_basis | Tiros | Evidencia |
@@ -75,3 +75,11 @@ Las tablas anteriores describen LaLiga en la base v1. Los 7.067 tiros de Premier
 | ambiguous_name | 1 | «Mancosu M.» en Serie A 2023/24: puede ser Matteo o Marco. Sin ficha. |
 
 Además, [person_merges.csv](config/history/person_merges.csv) une 16 fichas de LaLiga con las de Wyscout ([generador](scripts/build_person_merges.py)). Un ID retirado nunca se reutiliza: queda en `former_ids` de `people_index.json` y la web redirige a la ficha actual.
+
+## Fotos de las fichas
+
+`scripts/build_person_photos.py` busca a cada persona en Wikidata y toma su foto de Wikimedia Commons. El nombre solo nunca basta: hace falta además la fecha de nacimiento de la fuente deportiva, o el mismo club en la misma temporada, o el mismo club (Wikidata sin fechas o categorías de Wikipedia) con el nombre completo. Si dos candidatos empatan, la ficha queda sin foto. Las reglas están en [pipeline/photos.py](pipeline/photos.py) y el motivo de cada foto, en la columna `basis` de [photos.csv](config/photos/photos.csv).
+
+- `--check` repite todas las decisiones sin red, desde la copia fechada de [candidates.json](config/photos/candidates.json). De las fechas de nacimiento solo se guarda si coinciden.
+- Para retirar o corregir una foto se apunta la ficha en [review.csv](config/photos/review.csv) con su motivo y se ejecuta `--decide`.
+- `scripts/build_photo_review.py` crea una página local para repasarlas todas, con las menos seguras primero.
