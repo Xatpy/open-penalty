@@ -5,6 +5,8 @@ import io
 import json
 import shutil
 import tempfile
+import time
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -26,6 +28,17 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def open_url(url, waits=(5, 15, 45, 90)):
+    """The server may be busy for a while (HTTP 429 or 5xx): wait and ask again. Any other error is final."""
+    for wait in (*waits, None):
+        try:
+            return urllib.request.urlopen(url, timeout=90)
+        except urllib.error.HTTPError as e:
+            if wait is None or (e.code != 429 and e.code < 500):
+                raise
+            time.sleep(wait)
+
+
 def fetch(path, url, expected, offline):
     if not path.exists():
         if offline:
@@ -33,7 +46,7 @@ def fetch(path, url, expected, offline):
         with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
             tmp = Path(f.name)
             try:
-                with urllib.request.urlopen(url, timeout=90) as response:
+                with open_url(url) as response:
                     shutil.copyfileobj(response, f)
                 f.close()
                 if digest(tmp) != expected:

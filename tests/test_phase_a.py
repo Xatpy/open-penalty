@@ -5,10 +5,11 @@ import io
 import json
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
 from unittest.mock import patch
 
-from pipeline import canonical
+from pipeline import canonical, sources
 from pipeline.__main__ import main
 from pipeline.keeper_pilot import evaluate_holdout
 from pipeline.preflight import ROOT, audit_csv, inputs, keeper_documents
@@ -32,6 +33,18 @@ class CleanCheckout(unittest.TestCase):
                 canonical.main(["--db", str(canonical.DEFAULT_DB)])
             self.assertEqual(output.read_bytes(), b"keep")
             prepare.assert_not_called()
+
+    def test_a_busy_server_is_asked_again(self):
+        def busy(code):
+            return urllib.error.HTTPError("https://example.org", code, "", None, None)
+        with patch("pipeline.sources.time.sleep") as sleep, patch("urllib.request.urlopen") as server:
+            server.side_effect = [busy(503), busy(429), "ok"]
+            self.assertEqual(sources.open_url("https://example.org"), "ok")
+            self.assertEqual(sleep.call_count, 2)
+            for codes in ([404], [503] * 5):  # a missing file is final; so is a server that never recovers
+                server.side_effect = [busy(c) for c in codes]
+                with self.assertRaises(urllib.error.HTTPError):
+                    sources.open_url("https://example.org")
 
     def test_inventory(self):
         self.assertEqual(len(inputs()), 122)
