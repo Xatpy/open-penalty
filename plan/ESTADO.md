@@ -418,3 +418,5 @@ Petición del promotor: preparar los penaltis que faltan. Schoch apenas anota lo
 - **Por revisar:** en dos penaltis la narración da otro lanzador: `de:2009/10:178:7` (Caligiuri aquí, Banovic allí) e `it:2011/12:112:6` (Bogdani aquí, Terzi allí). No se tocan.
 - **Límites:** el portero no consta. Antes de 2007/08, y en Serie A y Ligue 1 antes de 2011/12, siguen faltando fallos.
 - **Pruebas:** `check_tests` 112/112, `check_web` 14 rutas y 15 recorridos, `validate` con `parity_ok`, los cinco `--check`, P0 y simulacro de revocación. Capturas de portada, rankings, una ficha de jugador y un tiro nuevo a 1366 y 390 px, en claro y oscuro. SQLite intacta (`53cb19c0b0cb`). Versión `2026.12.24-v3`.
+- **Publicación:** commit `3b6787a` en `main`; CI en verde ([ejecución 51546910380](https://github.com/Xatpy/open-penalty/actions/runs/51546910380)).
+- **Despliegue:** `5393497` en `gh-pages`, con la puerta P0 superada (8/8) y la CI en verde antes de subir. Los 2.149 ficheros de https://xatpy.github.io/open-penalty/ coinciden por SHA-256 y pasan los 15 recorridos con clics.
