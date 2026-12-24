@@ -99,7 +99,7 @@ class Published(unittest.TestCase):
         self.assertEqual({self.rows[k][0] for k in script.DOUBTFUL}, {None})
 
     def test_coverage(self):
-        self.assertEqual(sum(bool(r[0]) for r in self.rows.values()), 10768)
+        self.assertEqual(sum(bool(r[0]) for r in self.rows.values()), 11330)
         without = {(c, s) for *_, c, s in self.rows.values()} - {(c, s) for p, _, c, s in self.rows.values() if p}
         self.assertEqual(without, {("LaLiga", "2000/01")})
 
@@ -151,7 +151,7 @@ class Published(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "policy.json"
             path.write_text(json.dumps(policy), encoding="utf-8")
-            self.assertEqual(export_bundle(DB, Path(tmp) / "out", "public-release", ROOT, path)["records_exported"], 10894)
+            self.assertEqual(export_bundle(DB, Path(tmp) / "out", "public-release", ROOT, path)["records_exported"], 11484)
             with (Path(tmp) / "out/attempts.csv").open(encoding="utf-8", newline="") as f:
                 rows = list(csv.DictReader(f))
             for r in rows:

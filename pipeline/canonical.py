@@ -5,6 +5,7 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
+from .public import ADDED_METHODS
 from .v2_build import EXPECTED_FIXTURES, EXPECTED_SCHOCH_LEAGUES, ModelBuilder
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -114,7 +115,9 @@ def verify_v1_v2_parity(db: sqlite3.Connection) -> dict:
     additive_en = db.execute(
         "SELECT count(*) FROM v2_attempts_view WHERE event_key LIKE 'en:%' AND season >= '2018/19' AND NOT event_key GLOB '*:c[0-9]*'"
     ).fetchone()[0]
-    additive_commentary = db.execute("SELECT count(*) FROM v2_attempts_view WHERE event_key GLOB '*:c[0-9]*'").fetchone()[0]
+    additive_commentary, additive_events = (
+        db.execute("SELECT count(*) FROM v2_attempts_view WHERE event_key GLOB '*:c[0-9]*' AND outcome_method=?", (method,)).fetchone()[0]
+        for method in ADDED_METHODS)
     additive_leagues = db.execute(
         "SELECT count(*) FROM v2_attempts_view WHERE substr(event_key,1,3) IN ('en:','de:','it:','fr:') "
         "AND NOT (event_key LIKE 'en:%' AND season >= '2018/19') AND NOT event_key GLOB '*:c[0-9]*'"
@@ -126,10 +129,10 @@ def verify_v1_v2_parity(db: sqlite3.Connection) -> dict:
     return {
         "parity_ok": (
             v2_all[0] == v2_all[1]
-            and v1_all[0] + additive_en + additive_leagues + additive_commentary == v2_all[0]
+            and v1_all[0] + additive_en + additive_leagues + additive_commentary + additive_events == v2_all[0]
             and v1_es == v2_es
             and missing_in_v2 == 0
-            and extra_in_v2 == additive_en + additive_leagues + additive_commentary
+            and extra_in_v2 == additive_en + additive_leagues + additive_commentary + additive_events
             and integrity == [("ok",)]
             and len(fk) == 0
         ),
@@ -143,6 +146,7 @@ def verify_v1_v2_parity(db: sqlite3.Connection) -> dict:
         "v2_additive_premier": additive_en,
         "v2_additive_schoch_leagues": additive_leagues,
         "v2_additive_commentary": additive_commentary,
+        "v2_additive_event_list": additive_events,
         "v2_fixtures": v2_fixtures,
         "v2_people": v2_people,
         "v2_review_items": v2_reviews_total,

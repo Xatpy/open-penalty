@@ -66,7 +66,8 @@ COLUMNS = [
      {"paired": "evento de Wyscout", "score_event": "el marcador cambia con el penalti",
       "score_balance": "el marcador final no lo incluye", "goals_csv": "está en la lista de goles de la fuente",
       "documented_outcome": "documentado con referencia", "match_commentary": "lo dice la narración del partido",
-      "commentary_only": "el penalti entero consta solo en la narración del partido", "pass": "pase indirecto", "unknown": "sin evidencia suficiente"}),
+      "commentary_only": "el penalti entero consta solo en la narración del partido",
+      "event_list_only": "el penalti entero consta solo en la lista de incidencias del partido de 11footy", "pass": "pase indirecto", "unknown": "sin evidencia suficiente"}),
     # Appended after the first public version; new columns always go at the end so earlier positions stay valid.
     ("fixture_id", "string", "ID persistente del partido; agrupa los penaltis de un mismo encuentro.", ALWAYS, None),
     ("taker_identity_basis", "enum", "Cómo se atribuyó el tiro a la ficha del lanzador. Salvo wyscout, la fuente no da un identificador de jugador y la identidad se deduce del nombre.", ALWAYS,
@@ -83,7 +84,12 @@ COLUMNS = [
       "commentary_club_season": "solo consta en la narración: único lanzador de ese club, en esa temporada o las contiguas, con ese nombre",
       "commentary_full_name": "solo consta en la narración: única ficha con ese nombre completo",
       "commentary_confirmed": "solo consta en la narración: ficha elegida a mano, con el motivo anotado",
-      "commentary_new_record": "solo consta en la narración: ficha nueva con ese nombre"}),
+      "commentary_new_record": "solo consta en la narración: ficha nueva con ese nombre",
+      "11footy_same_id": "solo consta en 11footy: la ficha que lanzó los demás penaltis de ese identificador de 11footy",
+      "11footy_club_season": "solo consta en 11footy: único lanzador de ese club, en esa temporada o las contiguas, con ese nombre",
+      "11footy_full_name": "solo consta en 11footy: única ficha con ese nombre completo",
+      "11footy_confirmed": "solo consta en 11footy: ficha elegida a mano, con el motivo anotado",
+      "11footy_new_record": "solo consta en 11footy: ficha nueva con ese nombre"}),
     ("misses_underrecorded", "boolean", "1 si en esa liga y temporada la fuente apenas anota los penaltis fallados: el tiro es real, pero la conversión de la temporada sale inflada.", ALWAYS,
      {"1": "temporada sin fallos fiables", "0": "temporada fiable"}),
 ]

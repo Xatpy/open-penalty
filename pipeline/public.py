@@ -25,6 +25,12 @@ RECORD_NAME_SOURCES = {"OP": "config/history/takers.csv", "wy": "config/history/
                        "en": "config/history/england_people.csv", "sc": "config/history/league_takers.csv"}
 
 
+# Penalties that the base does not log, and the method of the outcome of each file.
+COMMENTARY_PENALTIES = "config/history/commentary_penalties.csv"
+FOOTY_PENALTIES = "config/history/penalties_11footy.csv"
+ADDED_METHODS = ("commentary_only", "event_list_only")
+
+
 def history_sources(mapping):
     """Artifacts of the Schoch base, which the record names lean on."""
     return [art for art, entry in mapping.items() if entry["id"] == SCHOCH_ID]
@@ -106,13 +112,16 @@ def without_withdrawn_zones(all_rows, observations, mapping, zones):
 
     Each of those sources is allowed or withdrawn by itself. Without it the shot stays, with what the
     others say; the outcome goes back to the one deduced from the score if nobody else tells it. A
-    penalty that only that source tells (commentary_only) goes away with it.
+    penalty that only that source tells (ADDED_METHODS) goes away with it.
     """
+    permitted_events = allowed(mapping, [FOOTY_PENALTIES])
     permitted = {s for s in ZONE_SOURCES if allowed(mapping, [s])}
     observations = {key: [o for o in obs if o["source_id"] not in ZONE_SOURCES or o["source_id"] in permitted]
                     for key, obs in observations.items()}
     rows = []
     for r in all_rows:
+        if r["outcome_method"] == "event_list_only" and not permitted_events:
+            continue
         if r["outcome_method"] == "commentary_only" and not any(o["field_name"] == "outcome" for o in observations[r["execution_id"]]):
             continue
         if not r["event_key"].startswith("wy:"):

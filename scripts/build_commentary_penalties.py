@@ -224,7 +224,8 @@ def select(fixtures: dict, archive: list) -> tuple:
             key = f"{f['prefix']}:c{s['minute']}"
             if key in accepted:
                 raise ValueError(f"Dos penaltis en el mismo minuto: {key}")
-            accepted[key] = dict(s, f=f, side=side, team=team, source=name)
+            accepted[key] = dict(s, f=f, side=side, team=team, source=name,
+                                 outcome="goal" if s["scored"] else OUTCOMES[zones.classify(s["zone"], False)[2]])
             why["añadidos"] += 1
     return accepted, why, conflicts
 
@@ -246,7 +247,9 @@ def load_scorers() -> dict:
     return out
 
 
-def identify(accepted: dict, archive: list, scorers: dict) -> list:
+def identify(accepted: dict, archive: list, scorers: dict, confirmed: dict = CONFIRMED) -> list:
+    """The rows of the CSV. When a shot has them, `told` is the name as its source writes it, `known` and
+    `how` the record it already has and what settles it, and `name` the full name settled by hand."""
     names, stints, last = {}, defaultdict(list), defaultdict(set)
     for r in archive:
         if r["taker_person_id"]:
@@ -260,13 +263,15 @@ def identify(accepted: dict, archive: list, scorers: dict) -> list:
         year, team, player = s["f"]["year"], s["team"], s["player"]
         full = {n for n in scorers.get((team, year), ()) if compatible(n, player)}
         full = full.pop() if len(full) == 1 else player
-        full = max(full, player, key=lambda n: len(zones.words(n)))
+        full = s.get("name") or max(full, player, key=lambda n: len(zones.words(n)))
         near = {p for p, n in names.items() if (compatible(n, player) or compatible(n, full))
                 and any(t == team and abs(y - year) <= 1 for t, y in last[p])}
         same = {p for p, n in names.items() if len(zones.words(n)) > 1
                 and sorted(zones.words(n)) in (sorted(zones.words(full)), sorted(zones.words(player)))}
-        if (player, team) in CONFIRMED:
-            pid, basis = CONFIRMED[player, team][0], "confirmed"
+        if (player, team) in confirmed:
+            pid, basis = confirmed[player, team][0], "confirmed"
+        elif s.get("known"):
+            pid, basis = s["known"], s["how"]
         elif len(near) == 1:
             pid, basis = near.pop(), "club_season"
         elif len(same) == 1:
@@ -277,8 +282,7 @@ def identify(accepted: dict, archive: list, scorers: dict) -> list:
             raise ValueError(f"{key}: {pid} ya es otra ficha")
         name = names.get(pid) or people.setdefault(pid, full)
         stints[pid].append((s["f"]["prefix"].split(":")[1], s["f"]["date"], team))
-        zone = zones.classify(s["zone"], s["scored"])
-        rows.append([key, team, s["minute"], "goal" if s["scored"] else OUTCOMES[zone[2]], player, pid, name, basis,
+        rows.append([key, team, s["minute"], s["outcome"], s.get("told", player), pid, name, basis,
                      f"config/history/{s['source']}", s["match"], s["url"], RETIRED.get((player, team), "")])
     for pid in {r[5] for r in rows}:
         if problem := calendar_conflict(stints[pid]):

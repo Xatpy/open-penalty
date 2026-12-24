@@ -32,6 +32,11 @@ export const EVIDENCE_METHOD_ES = {
   commentary_full_name: "Nombre en la narración: única ficha con ese nombre completo",
   commentary_confirmed: "Nombre en la narración: ficha elegida a mano, con el motivo anotado",
   commentary_new_record: "Nombre tal como lo da la narración",
+  "11footy_same_id": "Identificador de 11footy: el mismo que en los demás penaltis de esta ficha",
+  "11footy_club_season": "Nombre en 11footy: único lanzador de ese club y esa época que se llama así",
+  "11footy_full_name": "Nombre en 11footy: única ficha con ese nombre completo",
+  "11footy_confirmed": "Nombre en 11footy: ficha elegida a mano, con el motivo anotado",
+  "11footy_new_record": "Nombre tal como lo da 11footy",
   correction: "Lanzador corregido con una fuente enlazada",
   confirmation: "Lanzador confirmado con una fuente enlazada",
   club_season: "Nombre, club y temporada",
@@ -39,7 +44,8 @@ export const EVIDENCE_METHOD_ES = {
   disputed: "En disputa: sin ficha de persona",
 };
 export const NAME_BASED_IDENTITY = new Set(["goals_csv_fullname", "goals_csv_club_season", "schoch_fullname", "schoch_name_league", "schoch_name_only",
-  "commentary_club_season", "commentary_full_name", "commentary_confirmed", "commentary_new_record"]);
+  "commentary_club_season", "commentary_full_name", "commentary_confirmed", "commentary_new_record",
+  "11footy_same_id", "11footy_club_season", "11footy_full_name", "11footy_confirmed", "11footy_new_record"]);
 export const OUTCOME_LABELS = {
   goal: ["Gol", "badge-goal"],
   goal_inferred: ["Gol (inferido)", "badge-goal"],
@@ -119,6 +125,7 @@ export const OUTCOME_METHOD_ES = {
   documented_outcome: "Documentado con referencia",
   match_commentary: "Según la narración minuto a minuto del partido",
   commentary_only: "Penalti que solo consta en la narración minuto a minuto del partido",
+  event_list_only: "Penalti que solo consta en la lista de incidencias del partido de 11footy",
   pass: "Pase indirecto",
   unknown: "Sin evidencia suficiente",
 };

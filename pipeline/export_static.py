@@ -14,19 +14,23 @@ from .dictionary import HEADER, PUBLIC_ATTEMPT_COLUMNS, dictionary_rows
 from .metrics import compute_metrics, export_filtered_csv
 from .rights import EVENTS, SPORT, allowed, artifact_map, load_registry
 from .match_keepers import load_match_keepers
-from .public import FIELD_SOURCES, public_attempts, public_history_attempts, without_withdrawn_keepers, without_withdrawn_zones
+from .public import ADDED_METHODS, FIELD_SOURCES, FOOTY_PENALTIES, public_attempts, public_history_attempts, without_withdrawn_keepers, without_withdrawn_zones
 from .sources import digest
 from .zones import load_zones
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "data/open-penalty.sqlite"
-EXPORT_VERSION = "2026.12.24-v6"
+EXPORT_VERSION = "2026.12.24-v7"
 
 MISS_BIAS_PCT = 90.0
 # First season whose commentary covers 95% of the matches or more: from there the misses that Schoch does not
 # log come from config/history/commentary_penalties.csv. Before, it covers a part and the season stays flagged.
 COMMENTARY_FROM = {"LaLiga": "2008/09", "Premier League": "2008/09", "Bundesliga": "2007/08",
                    "Serie A": "2011/12", "Ligue 1": "2011/12"}
+# The same with config/history/penalties_11footy.csv: from there 11footy has 95% or more of the matches, of the
+# goals and of the misses that the base does log (figures in plan/ESTADO.md, session 26).
+FOOTY_FROM = {"LaLiga": "2006/07", "Premier League": "2003/04", "Bundesliga": "2006/07",
+              "Serie A": "2006/07", "Ligue 1": "2006/07"}
 
 
 def flag_underrecorded_misses(aggregates):
@@ -210,9 +214,9 @@ def export_bundle(
                     a["not_scored_unclassified"] += 1
                 if r.get("keeper_person_id"):
                     a["with_keeper"] += 1
-            logged = defaultdict(lambda: [0, 0])  # goals and shots without the ones only the commentary tells
+            logged = defaultdict(lambda: [0, 0])  # goals and shots that the base logs
             for r in all_rows:
-                if r.get("is_valid") and r["outcome"] not in ("pass", "annulled_retake") and r["outcome_method"] != "commentary_only":
+                if r.get("is_valid") and r["outcome"] not in ("pass", "annulled_retake") and r["outcome_method"] not in ADDED_METHODS:
                     logged[r["competition"], r["season"]][0] += r["outcome"] in ("goal", "goal_inferred")
                     logged[r["competition"], r["season"]][1] += 1
             historical_aggregates = []
@@ -225,8 +229,9 @@ def export_bundle(
             miss_flags = flag_underrecorded_misses([
                 {**a, "conversion_pct": 100.0 * logged[a["competition"], a["season"]][0] / n if (n := logged[a["competition"], a["season"]][1]) else None}
                 for a in historical_aggregates])
-            for a in historical_aggregates:  # seasons that the commentary completes
-                if a["season"] >= COMMENTARY_FROM[a["competition"]] and (a["conversion_pct"] or 100) <= MISS_BIAS_PCT:
+            complete_from = FOOTY_FROM if allowed(mapping, [FOOTY_PENALTIES]) else COMMENTARY_FROM
+            for a in historical_aggregates:  # seasons that the added penalties complete
+                if a["season"] >= complete_from[a["competition"]] and (a["conversion_pct"] or 100) <= MISS_BIAS_PCT:
                     miss_flags[a["competition"], a["season"]] = False
             for a in historical_aggregates:
                 a["misses_underrecorded"] = miss_flags[(a["competition"], a["season"])]

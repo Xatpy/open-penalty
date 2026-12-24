@@ -108,6 +108,8 @@ DOUBTFUL = {
     "es:2010/11:153:11",  # Jordi Codina or Óscar Ustari (Getafe)
     "es:2010/11:326:c64",  # Francesc Arnau or Rubén (Málaga)
 }
+# Three clubs in one season, one after the other, with one id in 11footy: Southampton, Liverpool (January) and Wolves.
+THREE_CLUBS = {"gk:paul-jones": "2003/04"}
 # Outfield players that ESPN lists in goal in 2003/04 (11footy has the goalkeeper of those matches).
 NOT_KEEPERS = {"Michael Delura", "Lukas Sinkiebicz", "Winfried Sanou"}
 # Two ids of 11footy for one player, with two spellings of his name.
@@ -128,6 +130,11 @@ SPELLING = {
     "Diego Saja": "Sebastián Saja",  # Q672864, Brescia 2003
     "Enrique Kike": "Kike Burgos",  # Q2398131, Alavés 1998-2002
     "Fabian Carini": "Fabián Carini",  # Q430729
+    "Garcia Orlando Quintana": "Orlando Quintana",
+    "German Burgos": "Germán Burgos",
+    "Ignacio Nacho Gonzalez": "Nacho González",  # Las Palmas 2001/02: the goalkeeper who took its penalties (OP00023)
+    "Jose Ceballos": "José Ceballos",
+    "Juan Carlos Unzue": "Juan Carlos Unzué",
     "Garcia Juanmi": "Juanmi García",  # Q3392804, Zaragoza 1994-2002 and Murcia 2003-2007
     "Javier Sanchez Broto": "Javier Sánchez Broto",  # Q2471319
     "Jeremy Janot": "Jérémie Janot",  # Q703606
@@ -615,7 +622,8 @@ def build(raw: Path = zones.RAW) -> tuple:
             alone = len(first) == 1 and node in first
             person[node] = f"gk:{s}" if alone else f"gk:{s}-{min(y for n in known[node] or members[node] for _, y in seen_at[n])}"
     person = {n: PUBLISHED.get(pid, pid) for n, pid in person.items()}
-    problems = {person[n]: c for n in used if (c := calendar_conflict(sorted(stints[n])))}
+    problems = {person[n]: c for n in used if (c := calendar_conflict(sorted(stints[n])))
+                and not c.startswith(f"{THREE_CLUBS.get(person[n])}:")}
     shown = {}
     for node in used:
         old, new = names.get(person[node]), label[node]

@@ -477,3 +477,21 @@ Petición del promotor: seguir con todo. El 2026-12-24 vio el diff y aprobó («
 - **Pruebas:** `check_tests` 129/129 (cuatro nuevas), `check_web`, `validate` con `parity_ok`, los seis `--check`, P0 y simulacro de revocación. Capturas de portada, rankings, dos fichas y un tiro a 1366 y 390 px, en claro y oscuro. SQLite intacta (`53cb19c0b0cb`). Versión `2026.12.24-v6`.
 - **Publicación:** commit `89fb048` en `main`; CI en verde ([ejecución 51607278854](https://github.com/Xatpy/open-penalty/actions/runs/51607278854)).
 - **Despliegue:** `f9c4997` en `gh-pages`, con la puerta P0 superada (8/8) y la CI en verde antes de subir. Los 2.647 ficheros de https://xatpy.github.io/open-penalty/ coinciden por SHA-256 y pasan los 15 recorridos con clics.
+
+## Sesión 26 · 2026-12-24 · 590 penaltis que faltaban en partidos que ya teníamos
+
+Petición del promotor: seguir con los penaltis de 11footy («si continua con ello»), viendo el diff antes de publicar. El 2026-12-24 vio el diff y aprobó publicarlos («si, publica los 590»).
+
+- **Penaltis:** de 10.894 a **11.484**. Los 590 nuevos son 372 fallos (282 paradas, 57 fuera, 33 al palo) y 218 goles. Por liga: LaLiga 217, Premier 133, Serie A 131, Ligue 1 69 y Bundesliga 40. Casi todos son de 2001/02 a 2010/11.
+- **Fuente:** lista de incidencias de 11footy (CC BY-NC 4.0), en `config/history/penalties_11footy.csv` (`scripts/build_11footy_penalties.py`, con `--check` en la CI). Se retira por separado; sin ella el archivo vuelve a 10.894 (hay prueba). `outcome_method = event_list_only`.
+- **Fiabilidad:** en los penaltis que ya teníamos, 11footy da el mismo resultado en 10.632 y otro en 5; el tipo de fallo coincide en 1.650 de 1.651.
+- **Regla:** mismo partido y marcador; ningún penalti nuestro que pueda ser el mismo; y, si fue gol, Schoch da ese gol a ese jugador a menos de 4 minutos. En LaLiga 2001-03, 139 de esos goles son de partidos sin incidencias en su fichero y se comprueban con su lista de goles.
+- **Fuera, 18:** 13 goles que Schoch no confirma, 3 que podrían ser otro nuestro (Suárez, Bellvís y Bellion) y 2 sin nombre de lanzador.
+- **Conversión comparable:** las temporadas con `misses_underrecorded` bajan de 31 a **15**. Criterio, medido temporada a temporada: 11footy tiene al menos el 95 % de los partidos, de los goles y de los fallos que Schoch sí anota, y la conversión queda por debajo del 90 %. Lo cumplen la Premier desde 2003/04 y las otras cuatro desde 2006/07. Excepción anotada: Bundesliga 2006/07 tiene solo 3 fallos nuestros con los que comparar, y 11footy ve 2. LaLiga 2005/06 sigue marcada, porque 11footy solo ve 33 de sus 70 goles.
+- **Conversión de las temporadas comparables:** del 77,88 % (8.783 tiros) al 77,45 % (10.414). La Premier pasa del 80,4 % al 78,8 %.
+- **Quién lo tiró:** por el identificador de 11footy, si todos sus demás penaltis son de una misma ficha (465); por las reglas de la Sesión 22 los demás. Decisiones humanas en `KNOWN` y `NAMES`: Lincoln, Víctor Fernández, David Cubillo, Luis García Tevenet, y once nombres que venían desordenados. 11footy llama «Chris Malcolm» a Malcolm Christie, del Middlesbrough.
+- **Porteros:** de 10.768 a **11.330**. Paul Jones jugó en tres clubes en 2003/04 (Southampton, Liverpool y Wolverhampton): excepción anotada en `THREE_CLUBS`. Nacho González, portero de Las Palmas que lanzaba sus penaltis, tiene una sola ficha (`OP00023`).
+- **Fichas:** de 2.978 a 3.062, ninguna perdida ni renombrada. Las 84 nuevas no tienen foto todavía.
+- **No cambia** nada en las 10.894 filas anteriores salvo la marca `misses_underrecorded` de 1.251. Diff en `data/reports/diff_penaltis_sesion26.csv` (fuera de git).
+- **Límite:** ninguno de los 590 dice a dónde fue el balón. Tiros con lado: los mismos 7.374.
+- **Pruebas:** `check_tests` 134/134 (cuatro nuevas), `validate` con `parity_ok`, los siete `--check`, P0 y simulacro de revocación. `check_web` falló una vez por un cierre de Chrome con la máquina cargada y pasó entero al repetirlo a solas. Capturas de portada, dos fichas y un tiro a 1366 y 390 px, en claro y oscuro. SQLite intacta (`53cb19c0b0cb`). Versión `2026.12.24-v7`.

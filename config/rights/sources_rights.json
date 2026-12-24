@@ -751,6 +751,37 @@
       "caducidad": null,
       "responsable": "Open Penalty",
       "conclusion": "La licencia permite publicar con atribución, indicando los cambios y sin uso comercial. El fichero match_keepers_11footy.csv y los porteros que aporta conservan CC BY-NC 4.0. Publicación aprobada por el promotor el 2026-12-24."
+    },
+    {
+      "id": "11footy_penalties",
+      "artefactos": [
+        "config/history/penalties_11footy.csv"
+      ],
+      "titular": "11footy (fm-devlab)",
+      "url": "https://github.com/fm-devlab/11footy-dataset",
+      "version": "11footy-2026-11-10",
+      "fecha_consulta": "2026-12-24",
+      "huella_condiciones": "CC BY-NC 4.0, según el fichero LICENSE de la publicación",
+      "alcance": "Penaltis de liga que ni Schoch ni la narración anotan y 11footy sí: partido, equipo, minuto, lanzador y desenlace.",
+      "acceso_gratuito": true,
+      "coste_eur": 0,
+      "atribucion": "11footy (https://github.com/fm-devlab/11footy-dataset), versión 11footy-2026-11-10, CC BY-NC 4.0",
+      "modificaciones": "Se conservan solo los penaltis que faltaban, con el lanzador unido a su ficha. Los goles se comprueban con Schoch.",
+      "compartir_igual": false,
+      "operaciones": {
+        "descargar": "permitida",
+        "guardar": "permitida",
+        "analizar": "permitida",
+        "mostrar_agregados": "permitida",
+        "mostrar_filas": "permitida",
+        "reexportar": "permitida",
+        "uso_comercial": "denegada",
+        "video": "denegada",
+        "entrenamiento": "denegada"
+      },
+      "caducidad": null,
+      "responsable": "Open Penalty",
+      "conclusion": "Misma licencia que 11footy_lineups: permite publicar con atribución, indicando los cambios y sin uso comercial. El fichero penalties_11footy.csv y los penaltis que aporta conservan CC BY-NC 4.0. Publicación aprobada por el promotor el 2026-12-24."
     }
   ]
 }

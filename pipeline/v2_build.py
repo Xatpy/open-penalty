@@ -11,6 +11,7 @@ from .history import inspect_score, read_goals, tokens
 from .keepers import MatchClock
 from .match_keepers import KEEPER_SOURCES, METHODS, PEOPLE, keeper_of, load_match_keepers
 from .reconcile import clock
+from .public import COMMENTARY_PENALTIES, FOOTY_PENALTIES
 from .zones import DIVE, ZONE_SOURCES, dive, load_zones, miss_outcome, resolve
 
 COMPETITION_META = {
@@ -836,18 +837,22 @@ class ModelBuilder:
                         raise ValueError(f"Penaltis {comp} {season}: {events} != {spec['events']}")
 
     def commentary(self) -> None:
-        """Penalties that Schoch does not log, from config/history/commentary_penalties.csv
-        (scripts/build_commentary_penalties.py). The match is Schoch's; the penalty, the commentary's."""
-        source = "config/history/commentary_penalties.csv"
-        path = self.root / source
-        if not self.league_takers or not path.exists():
+        """Penalties that Schoch does not log. The match is Schoch's; the penalty, of the commentary
+        (scripts/build_commentary_penalties.py) or of the match events of 11footy (scripts/build_11footy_penalties.py)."""
+        if not self.league_takers:
             return
+        for source, part, method in ((COMMENTARY_PENALTIES, "commentary", "commentary_only"),
+                                     (FOOTY_PENALTIES, "11footy", "event_list_only")):
+            if (self.root / source).exists():
+                self._added_penalties(source, part, method)
+
+    def _added_penalties(self, source: str, part: str, method: str) -> None:
         england = json.loads((self.root / "config/history/england.json").read_text(encoding="utf-8"))
         leagues = json.loads((self.root / "config/history/leagues.json").read_text(encoding="utf-8"))["leagues"]
         files = {(key, spec["year"]): spec["schoch"]
                  for key, seasons in (("es", self.spain_cfg["seasons"]), ("en", england["seasons"]),
                                       *((lg["key"], lg["seasons"]) for lg in leagues)) for spec in seasons}
-        with path.open(encoding="utf-8", newline="") as f:
+        with (self.root / source).open(encoding="utf-8", newline="") as f:
             for row in csv.DictReader(f):
                 key, season, gidx, _ = row["event_key"].split(":")
                 fid, home, away = self.db.execute(
@@ -864,19 +869,19 @@ class ModelBuilder:
                 self._grant_role(pid, "taker")
                 if row["former_id"]:
                     self._retire(row["former_id"], pid)
-                basis = f"commentary_{row['basis']}"
+                basis = f"{part}_{row['basis']}"
                 minute = int(row["minute"])  # league games have no extra time: 91 is 90+1
                 clock = MatchClock.from_label(f"{minute}'" if minute <= 90 else f"90+{minute - 90}'")
                 exec_id = self._add_shot(
-                    fid, team, away if team == home else home, clock, "commentary",
+                    fid, team, away if team == home else home, clock, part,
                     row["event_key"], pid, row["source_player"], basis,
                     None, "unknown", "unknown", "insufficient_source",
                     None, None, None, None, None, None,
-                    "direct_shot", 1, None, row["outcome"], "commentary_only",
+                    "direct_shot", 1, None, row["outcome"], method,
                 )
-                self.db.execute("INSERT INTO v2_legacy_keys VALUES (?,?,?)", (row["event_key"], exec_id, "commentary"))
+                self.db.execute("INSERT INTO v2_legacy_keys VALUES (?,?,?)", (row["event_key"], exec_id, part))
                 self._add_obs(exec_id, "fixture", files[key, int(season[:4])], gidx, fid, "schoch_fixture")
-                self._add_obs(exec_id, "outcome", row["source_id"], row["outcome"], row["outcome"], "commentary_only", url=row["evidence_url"])
+                self._add_obs(exec_id, "outcome", row["source_id"], row["outcome"], row["outcome"], method, url=row["evidence_url"])
                 self._add_obs(exec_id, "taker", source, row["source_player"], pid, basis, url=row["evidence_url"])
                 self._add_review(exec_id, "low", "identity", "identity_by_name")
                 self._add_review(exec_id, "low", "keeper", "keeper_not_sourced")

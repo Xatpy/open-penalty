@@ -10,6 +10,7 @@ from contextlib import closing
 from pathlib import Path
 
 from pipeline.export_static import _ensure_v2_connection, export_bundle
+from pipeline.public import ADDED_METHODS
 from pipeline.zones import DIVE, ZONE_SOURCES, classify, dive, load_zones, miss_outcome, resolve
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -152,7 +153,7 @@ class Archive(unittest.TestCase):
                 continue
             outcome, method = self.outcomes[key]
             told = miss_outcome(sources)
-            if told and method not in ("match_commentary", "commentary_only") and outcome in ("save_confirmed", "save_inferred", "woodwork", "off_target"):
+            if told and method not in ("match_commentary", *ADDED_METHODS) and outcome in ("save_confirmed", "save_inferred", "woodwork", "off_target"):
                 seen[outcome.replace("inferred", "confirmed"), told] += 1
         self.assertEqual(seen["save_confirmed", "save_confirmed"], 185)
         self.assertEqual(seen["woodwork", "save_confirmed"], 1)
@@ -161,7 +162,7 @@ class Archive(unittest.TestCase):
     def test_only_unexplained_misses_change(self):
         changed = Counter(outcome for outcome, method in self.outcomes.values() if method == "match_commentary")
         self.assertEqual(changed.keys(), {"save_confirmed", "woodwork", "off_target"})
-        self.assertEqual(sum(outcome in ("goal", "goal_inferred") for outcome, method in self.outcomes.values() if method != "commentary_only"), 8809)
+        self.assertEqual(sum(outcome in ("goal", "goal_inferred") for outcome, method in self.outcomes.values() if method not in ADDED_METHODS), 8809)
 
     def test_the_documented_outcomes_agree_with_the_commentary_they_cite(self):
         self.assertEqual(len(self.cited), 13)  # and one taker, which is not an outcome
@@ -193,7 +194,7 @@ class Archive(unittest.TestCase):
     def test_coverage(self):
         self.assertGreater(sum(bool(side) for side, _ in self.rows.values()), 6800)
         ronaldo = [side for side, person in self.rows.values() if person == "OP00175"]
-        self.assertEqual((len(ronaldo), sum(map(bool, ronaldo))), (112, 100))
+        self.assertEqual((len(ronaldo), sum(map(bool, ronaldo))), (115, 100))
 
     def test_each_source_is_allowed_by_itself(self):
         """Without permission the row stays and loses only what that source says."""
@@ -213,7 +214,7 @@ class Archive(unittest.TestCase):
                 manifest = export_bundle(DB, Path(tmp) / name, "public-release", ROOT, path)
                 # A penalty that only the commentary tells goes away with its source.
                 kept = [r for r in added if r["source_id"] in allowed]
-                self.assertEqual(manifest["records_exported"], 10600 + len(kept))
+                self.assertEqual(manifest["records_exported"], 11190 + len(kept))  # 590 of 11footy
                 self.assertEqual(len(manifest["historical_aggregates"]), 113)
                 with (Path(tmp) / name / "attempts.csv").open(encoding="utf-8", newline="") as f:
                     rows = list(csv.DictReader(f))

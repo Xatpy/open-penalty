@@ -50,6 +50,7 @@ jobs:
           python3 scripts/build_person_photos.py --check & pids+=($!)
           python3 scripts/build_shot_zones.py --check & pids+=($!)
           python3 scripts/build_commentary_penalties.py --check & pids+=($!)
+          python3 scripts/build_11footy_penalties.py --check & pids+=($!)
           python3 scripts/build_match_keepers.py --check & pids+=($!)
           python3 -m pipeline validate & pids+=($!)
           python3 -m pipeline.export_static --mode demo-local & pids+=($!)
