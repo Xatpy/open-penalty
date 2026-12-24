@@ -241,12 +241,13 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
                 parity = build_canonical_v2(db, ROOT)
                 self.assertTrue(parity["parity_ok"])
                 self.assertEqual(parity["v1_all_records"], (2820, 2820))
-                self.assertEqual(parity["v2_attempts_view"], (10600, 10600))  # 2820 v1 + 713 Premier 2018/19-2024/25 + 7067 leagues.json
+                self.assertEqual(parity["v2_attempts_view"], (10894, 10894))  # 2820 v1 + 713 Premier 2018/19-2024/25 + 7067 leagues.json + 294 commentary
                 self.assertEqual(parity["missing_in_v2"], 0)
                 self.assertEqual(parity["v2_fixtures"], 40989)  # 10946 v1 + 2660 Premier 2018/19-2024/25 + 27383 leagues.json
                 self.assertEqual(parity["v2_additive_schoch_leagues"], 7067)
+                self.assertEqual(parity["v2_additive_commentary"], 294)
                 self.assertEqual(parity["v2_laliga_with_keeper"], 1018)  # 113 (2017/18) + 905 (100% of 2018/19-2024/25)
-                self.assertEqual(parity["v2_premier_total"], 1936)  # 80 (2017/18) + 713 (2018/19-2024/25) + 1143 (2002/03-2016/17)
+                self.assertEqual(parity["v2_premier_total"], 2025)  # 80 (2017/18) + 713 (2018/19-2024/25) + 1143 (2002/03-2016/17) + 89 commentary
                 self.assertEqual(parity["v2_premier_with_keeper"], 793)
 
                 # Cross-league unification: Cristiano Ronaldo OP00175 appears in BOTH LaLiga and Premier League
@@ -335,7 +336,7 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
             # but internal raw names never leave the working model.
             pub_dir = t / "public_out"
             manifest = export_bundle(cand, pub_dir, mode="public-release", root=ROOT)
-            self.assertEqual(manifest["records_exported"], 10600)
+            self.assertEqual(manifest["records_exported"], 10894)
             self.assertEqual(manifest["records_excluded_by_rights"], 0)
             self.assertGreaterEqual(len(manifest.get("historical_aggregates", [])), 16)
             for p in pub_dir.rglob("*"):
@@ -352,7 +353,7 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
             pub_dir = t / "public_restricted"
             manifest = export_bundle(cand, pub_dir, mode="public-release", root=ROOT, registry_path=restricted)
             self.assertEqual(manifest["records_exported"], 541)
-            self.assertEqual(manifest["records_excluded_by_rights"], 10059)
+            self.assertEqual(manifest["records_excluded_by_rights"], 10353)
             # Without the Schoch base the rows keep the Wyscout short name, not the name of the record.
             names = {p["person_id"]: p["name"] for p in json.loads((pub_dir / "people_index.json").read_text(encoding="utf-8"))}
             self.assertEqual(names["wy:player:21384"], "C. Immobile")
@@ -415,8 +416,8 @@ class SchochLeaguesTests(unittest.TestCase):
 
     def test_L01_counts_per_league_and_known_season_totals(self):
         counts = dict(self.rows(
-            "SELECT competition, count(*) FROM v2_attempts_view WHERE substr(event_key,1,3) IN ('de:','it:','fr:') "
-            "OR (event_key LIKE 'en:%' AND season < '2018/19') GROUP BY 1"))
+            "SELECT competition, count(*) FROM v2_attempts_view WHERE event_key NOT GLOB '*:c[0-9]*' AND (substr(event_key,1,3) IN ('de:','it:','fr:') "
+            "OR (event_key LIKE 'en:%' AND season < '2018/19')) GROUP BY 1"))
         self.assertEqual(counts, {"Premier League": 1143, "Bundesliga": 1554, "Serie A": 2413, "Ligue 1": 1957})
         # Serie A 2019/20 holds the record of 187 penalties in a 20-team season.
         self.assertEqual(self.rows("SELECT count(*) FROM v2_attempts_view WHERE competition='Serie A' AND season='2019/20'"),
@@ -425,7 +426,7 @@ class SchochLeaguesTests(unittest.TestCase):
             for spec in lg["seasons"]:
                 season = f"{spec['year']}/{(spec['year'] + 1) % 100:02d}"
                 with self.subTest(league=lg["key"], season=season):
-                    n = self.rows("SELECT count(*) FROM v2_attempts_view WHERE event_key LIKE ?", f"{lg['key']}:{season}:%")
+                    n = self.rows("SELECT count(*) FROM v2_attempts_view WHERE event_key NOT GLOB '*:c[0-9]*' AND event_key LIKE ?", f"{lg['key']}:{season}:%")
                     self.assertEqual(n, [(spec["events"],)])
 
     def test_L02_only_round_robin_fixtures(self):
@@ -461,7 +462,8 @@ class SchochLeaguesTests(unittest.TestCase):
             SELECT event_key FROM v2_attempts_view WHERE {scope}
               AND (keeper_person_id IS NOT NULL OR keeper_role != 'unknown' OR length(trim(taker)) = 0
                    OR identity_basis NOT IN ('goals_csv_fullname','goals_csv_club_season','schoch_fullname','schoch_name_league',
-                                             'schoch_name_only','ambiguous_name')
+                                             'schoch_name_only','ambiguous_name','commentary_club_season','commentary_full_name',
+                                             'commentary_confirmed','commentary_new_record')
                    OR (identity_basis = 'ambiguous_name') != (taker_person_id IS NULL))""")
         self.assertEqual(bad, [])
         # Homonyms that cannot be told apart keep the source name only.
@@ -583,11 +585,11 @@ class SchochLeaguesTests(unittest.TestCase):
         for exec_id, field, source in self.rows("""
             SELECT o.execution_id, o.field_name, o.source_id FROM v2_field_observations o
             JOIN v2_executions e USING(execution_id)
-            WHERE substr(e.legacy_event_key,1,3) IN ('de:','it:','fr:') OR e.legacy_event_key LIKE 'en:200%'
+            WHERE e.legacy_event_key NOT GLOB '*:c[0-9]*' AND (substr(e.legacy_event_key,1,3) IN ('de:','it:','fr:') OR e.legacy_event_key LIKE 'en:200%'
                OR e.legacy_event_key LIKE 'en:2010/%' OR e.legacy_event_key LIKE 'en:2011/%'
                OR e.legacy_event_key LIKE 'en:2012/%' OR e.legacy_event_key LIKE 'en:2013/%'
                OR e.legacy_event_key LIKE 'en:2014/%' OR e.legacy_event_key LIKE 'en:2015/%'
-               OR e.legacy_event_key LIKE 'en:2016/%'"""):
+               OR e.legacy_event_key LIKE 'en:2016/%')"""):
             per_exec.setdefault(exec_id, []).append((field, source))
         self.assertEqual(len(per_exec), 7067)
         for obs in per_exec.values():
@@ -597,7 +599,7 @@ class SchochLeaguesTests(unittest.TestCase):
                                 for f, s in obs))
         methods = dict(self.rows("""
             SELECT outcome_method, count(*) FROM v2_attempts_view
-            WHERE substr(event_key,1,3) IN ('de:','it:','fr:') OR (event_key LIKE 'en:%' AND season < '2018/19')
+            WHERE event_key NOT GLOB '*:c[0-9]*' AND (substr(event_key,1,3) IN ('de:','it:','fr:') OR (event_key LIKE 'en:%' AND season < '2018/19'))
             GROUP BY 1"""))
         self.assertEqual(sum(methods.values()), 7067)
         self.assertLessEqual(methods.get("unknown", 0), 20)
@@ -646,9 +648,9 @@ class UnderrecordedMissesTests(unittest.TestCase):
             if a["misses_underrecorded"]:
                 flagged.setdefault(a["competition"], []).append(a["season"])
         self.assertEqual({c: (min(v), max(v), len(v)) for c, v in flagged.items()}, {
-            "LaLiga": ("2000/01", "2008/09", 9), "Premier League": ("2002/03", "2011/12", 10),
-            "Bundesliga": ("2003/04", "2011/12", 9), "Serie A": ("2003/04", "2011/12", 9),
+            "LaLiga": ("2000/01", "2007/08", 8), "Premier League": ("2002/03", "2007/08", 6),
+            "Bundesliga": ("2003/04", "2006/07", 4), "Serie A": ("2003/04", "2010/11", 8),
             "Ligue 1": ("2004/05", "2008/09", 5)})
         reliable = [a for a in m["historical_aggregates"] if not a["misses_underrecorded"]]
         self.assertTrue(all(a["conversion_pct"] <= 90.0 for a in reliable))
-        self.assertEqual(sum(c["misses_underrecorded"] for c in cov), 42)
+        self.assertEqual(sum(c["misses_underrecorded"] for c in cov), 31)

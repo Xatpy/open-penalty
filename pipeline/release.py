@@ -19,7 +19,7 @@ from .tournament_penalties import CSV_COLS as TOURNAMENT_PENALTY_COLS, export_to
 from .wc2018_shootouts import export_wc2018_shootouts
 from .zones import ZONE_FIELDS, ZONE_SOURCES, load_zones, miss_outcome, resolve
 
-LEAGUE_ROWS = 10600
+LEAGUE_ROWS = 10894
 WEB_MODULES = ("app.js", "core.js", "components.js", "views-league.js", "views-stats.js", "views-tournaments.js")
 WEB_FONTS = ("fonts/archivo-latin.woff2", "fonts/archivo-latin-ext.woff2", "fonts/OFL.txt")
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,11 +36,13 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
     with_zone = sum(e["with_zone"] for e in data_manifest["editions"].values())
     told = sum((site_dir / "data" / e["path"]).read_text(encoding="utf-8").count('"outcome_method":"match_commentary"')
                for e in data_manifest["editions"].values())
+    extra = sum((site_dir / "data" / e["path"]).read_text(encoding="utf-8").count('"outcome_method":"commentary_only"')
+                for e in data_manifest["editions"].values())
     readme_es = f"""# Open Penalty · Distribución pública ({EXPORT_VERSION})
 
 - **Presupuesto y acceso:** 0 € · Consulta y descarga abiertas sin registro ni claves de API.
 - **Alcance de esta versión pública:**
-  - **Penaltis de liga:** {data_manifest['records_exported']} lanzamientos de las cinco grandes ligas: LaLiga 2000/01–2024/25, Premier League 2002/03–2024/25, Bundesliga y Serie A 2003/04–2024/25 y Ligue 1 2004/05–2024/25. Las cinco ligas de 2017/18 proceden de Wyscout Open Data (CC BY 4.0). El resto se basa en football-data de David Schoch (ODC-By 1.0). En LaLiga y Premier 2018/19–2024/25 Open Penalty añade porteros y desenlaces documentados, cada uno con su enlace de referencia; en las demás temporadas no hay portero y el lanzador se une a su ficha por nombre: el nombre completo de la lista de goleadores de la misma fuente y el nombre abreviado dentro de cada liga (un tiro de homónimos sin distinguir queda sin ficha; la columna `taker_identity_basis` dice cómo se atribuyó cada uno). Se excluyen las temporadas en que la fuente no registra incidencias y los partidos de promoción.
+  - **Penaltis de liga:** {data_manifest['records_exported']} lanzamientos de las cinco grandes ligas: LaLiga 2000/01–2024/25, Premier League 2002/03–2024/25, Bundesliga y Serie A 2003/04–2024/25 y Ligue 1 2004/05–2024/25. Las cinco ligas de 2017/18 proceden de Wyscout Open Data (CC BY 4.0). El resto se basa en football-data de David Schoch (ODC-By 1.0). En LaLiga y Premier 2018/19–2024/25 Open Penalty añade porteros y desenlaces documentados, cada uno con su enlace de referencia; en las demás temporadas no hay portero y el lanzador se une a su ficha por nombre: el nombre completo de la lista de goleadores de la misma fuente y el nombre abreviado dentro de cada liga (un tiro de homónimos sin distinguir queda sin ficha; la columna `taker_identity_basis` dice cómo se atribuyó cada uno). {extra} penaltis que esa fuente no anota, casi todos fallados entre 2007/08 y 2012/13, constan en la narración minuto a minuto de cada partido (`outcome_method = commentary_only`). Se excluyen las temporadas en que la fuente no registra incidencias y los partidos de promoción.
   - **Tandas de penaltis de grandes torneos internacionales (1976–2026):** {all_so_summary['total_kicks']} lanzamientos ({all_so_summary['total_goals']} goles) en {all_so_summary['shootouts_count']} tandas verificadas turno a turno: Mundiales masculinos 1982–2026 y femeninos 1995–2023, Eurocopas 1976–2024 y Copas América 1993–2024. Las tandas anteriores a 2016 y las de la Copa América y el Mundial 2026 se documentan con listas de Wikipedia (CC BY-SA 4.0, revisión fijada); en ellas un fallo figura como `not_scored` porque la fuente no distingue parada, palo o fuera.
   - **Penaltis en juego de torneos internacionales:** {tp_summary['total_kicks']} lanzamientos ({tp_summary['total_goals']} goles) en {', '.join(tp_summary['competitions'])}, en colección separada de las tandas.
   - **Agregados históricos numéricos permitidos:** conversión por liga y temporada en las cinco ligas y comparativa LaLiga vs Premier League 2017/18–2024/25.
@@ -58,7 +60,7 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
 
 - **Budget & access:** 0 EUR · Free consultation and download without registration or API keys.
 - **Scope of this public release:**
-  - **League penalties:** {data_manifest['records_exported']} attempts across the big five leagues: LaLiga 2000/01–2024/25, Premier League 2002/03–2024/25, Bundesliga and Serie A 2003/04–2024/25 and Ligue 1 2004/05–2024/25. The five 2017/18 leagues come from Wyscout Open Data (CC BY 4.0); the rest builds on David Schoch's football-data (ODC-By 1.0). For LaLiga and Premier League 2018/19–2024/25 Open Penalty adds documented goalkeepers and outcomes with reference links; elsewhere no goalkeeper is given and takers are linked to a person record by name: the full name in the same source's scorer list and the short name within each league (one attempt by indistinguishable namesakes stays unlinked; column `taker_identity_basis` says how each one was linked). Seasons without incident data and relegation play-offs are excluded.
+  - **League penalties:** {data_manifest['records_exported']} attempts across the big five leagues: LaLiga 2000/01–2024/25, Premier League 2002/03–2024/25, Bundesliga and Serie A 2003/04–2024/25 and Ligue 1 2004/05–2024/25. The five 2017/18 leagues come from Wyscout Open Data (CC BY 4.0); the rest builds on David Schoch's football-data (ODC-By 1.0). For LaLiga and Premier League 2018/19–2024/25 Open Penalty adds documented goalkeepers and outcomes with reference links; elsewhere no goalkeeper is given and takers are linked to a person record by name: the full name in the same source's scorer list and the short name within each league (one attempt by indistinguishable namesakes stays unlinked; column `taker_identity_basis` says how each one was linked). {extra} penalties that source does not log, most of them missed between 2007/08 and 2012/13, come from each match's commentary (`outcome_method = commentary_only`). Seasons without incident data and relegation play-offs are excluded.
   - **International Tournament Penalty Shootouts (1976–2026):** {all_so_summary['total_kicks']} kicks ({all_so_summary['total_goals']} goals) across {all_so_summary['shootouts_count']} shootouts checked by the local rules engine: men's World Cups 1982–2026, women's World Cups 1995–2023, Euros 1976–2024 and Copa América 1993–2024. Shootouts before 2016, Copa América and World Cup 2026 are documented from Wikipedia lists (CC BY-SA 4.0, pinned revision); misses there are `not_scored` because the source does not tell saves from misses.
   - **International Tournament In-Match Penalties:** {tp_summary['total_kicks']} kicks ({tp_summary['total_goals']} goals) in {', '.join(tp_summary['competitions'])}, kept separate from shootouts.
   - **Records excluded by rights:** {data_manifest['records_excluded_by_rights']}. Outcomes flagged as inferred (`goal_inferred`, `not_scored_inferred`) are deduced from the score, not observed directly.
@@ -70,6 +72,10 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
     changes_md = f"""# Historial de cambios · Open Penalty
 
 ## {EXPORT_VERSION}
+- {extra} penaltis nuevos, casi todos fallados entre 2007/08 y 2012/13, que la fuente base no anota y la narración del partido sí (`outcome_method = commentary_only`). Su clave termina en `:c` y el minuto. Las filas anteriores no cambian de clave.
+- Las temporadas con la marca `misses_underrecorded` pasan de 42 a {flagged}: con los fallos añadidos, la conversión de 11 temporadas ya se puede comparar.
+
+## 2026.12.24-v2
 - 11 penaltis de resultado desconocido (`unknown`) lo tienen ya: 2 goles, 8 paradas y 1 fuera. Constan en la narración del partido y cuadran con el marcador final.
 - Corrección: los penaltis de Benteke en el Arsenal-Aston Villa de 2013/14 y de Tamudo en el Rayo-Levante de 2011/12 figuraban como gol. Fueron parados y el gol llegó en el rechace.
 - La conversión total pasa del 83,25 % al 83,16 %.
@@ -260,7 +266,7 @@ def run_p0_gate(site_dir: Path, sentinel: str | None = None, min_league_records:
     return {"passed": all(c["ok"] for c in checks), "checks": checks}
 
 
-LEAGUE_COUNTS = {"LaLiga": 2392, "Premier League": 1936, "Serie A": 2539, "Ligue 1": 2086, "Bundesliga": 1647}
+LEAGUE_COUNTS = {"LaLiga": 2484, "Premier League": 2025, "Serie A": 2578, "Ligue 1": 2103, "Bundesliga": 1704}
 WYSCOUT_ROWS = 541
 SITE_FILES = {"index.html", "styles.css", *WEB_MODULES, *WEB_FONTS, "README.es.md", "README.en.md", "CHANGES.md"}
 DATA_FILES = {"manifest.json", "people_index.json", "coverage.csv", "coverage.json", "attempts.csv",
@@ -296,7 +302,7 @@ def check_collections(site_dir, manifest, meta, registry_path=None) -> list[str]
     expect("league_records", meta["league_records"], LEAGUE_ROWS)
     expect("filas excluidas por derechos", manifest["records_excluded_by_rights"], 0)
     expect("filas por liga", dict(sorted(Counter(r["competition"] for r in attempts).items())), dict(sorted(LEAGUE_COUNTS.items())))
-    expect("goles observados", sum(r["outcome"] == "goal" for r in attempts), 397)
+    expect("goles observados", sum(r["outcome"] == "goal" for r in attempts), 455)
     expect("filas con portero", sum(bool(r["keeper"]) for r in attempts), 2159)
     expect("filas de Wyscout", sum(k.startswith("wy:") for k in keys), WYSCOUT_ROWS)
     reject("filas de 2017/18 que no son de Wyscout, o al revés",

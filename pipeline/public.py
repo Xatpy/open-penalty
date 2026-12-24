@@ -104,13 +104,16 @@ def without_withdrawn_zones(all_rows, observations, mapping, zones):
     """(rows, observations) as if the shot descriptions without permission did not exist.
 
     Each of those sources is allowed or withdrawn by itself. Without it the shot stays, with what the
-    others say; the outcome goes back to the one deduced from the score if nobody else tells it.
+    others say; the outcome goes back to the one deduced from the score if nobody else tells it. A
+    penalty that only that source tells (commentary_only) goes away with it.
     """
     permitted = {s for s in ZONE_SOURCES if allowed(mapping, [s])}
     observations = {key: [o for o in obs if o["source_id"] not in ZONE_SOURCES or o["source_id"] in permitted]
                     for key, obs in observations.items()}
     rows = []
     for r in all_rows:
+        if r["outcome_method"] == "commentary_only" and not any(o["field_name"] == "outcome" for o in observations[r["execution_id"]]):
+            continue
         if not r["event_key"].startswith("wy:"):
             told = {s: z for s, z in zones.get(r["event_key"], {}).items() if s in permitted}
             zone = resolve(told) or dict.fromkeys(ZONE_FIELDS)

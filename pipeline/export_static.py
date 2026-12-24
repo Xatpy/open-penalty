@@ -19,9 +19,13 @@ from .zones import load_zones
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "data/open-penalty.sqlite"
-EXPORT_VERSION = "2026.12.24-v2"
+EXPORT_VERSION = "2026.12.24-v3"
 
 MISS_BIAS_PCT = 90.0
+# First season whose commentary covers 95% of the matches or more: from there the misses that Schoch does not
+# log come from config/history/commentary_penalties.csv. Before, it covers a part and the season stays flagged.
+COMMENTARY_FROM = {"LaLiga": "2008/09", "Premier League": "2008/09", "Bundesliga": "2007/08",
+                   "Serie A": "2011/12", "Ligue 1": "2011/12"}
 
 
 def flag_underrecorded_misses(aggregates):
@@ -204,6 +208,11 @@ def export_bundle(
                     a["not_scored_unclassified"] += 1
                 if r.get("keeper_person_id"):
                     a["with_keeper"] += 1
+            logged = defaultdict(lambda: [0, 0])  # goals and shots without the ones only the commentary tells
+            for r in all_rows:
+                if r.get("is_valid") and r["outcome"] not in ("pass", "annulled_retake") and r["outcome_method"] != "commentary_only":
+                    logged[r["competition"], r["season"]][0] += r["outcome"] in ("goal", "goal_inferred")
+                    logged[r["competition"], r["season"]][1] += 1
             historical_aggregates = []
             for a in sorted(agg_by_ed.values(), key=lambda x: (x["competition"], x["season"])):
                 if (a["competition"], a["season"]) in blocked_editions:
@@ -211,7 +220,12 @@ def export_bundle(
                 n = a["direct_valid"]
                 a["conversion_pct"] = round(100.0 * a["goals"] / n, 1) if n else None
                 historical_aggregates.append(a)
-            miss_flags = flag_underrecorded_misses(historical_aggregates)
+            miss_flags = flag_underrecorded_misses([
+                {**a, "conversion_pct": 100.0 * logged[a["competition"], a["season"]][0] / n if (n := logged[a["competition"], a["season"]][1]) else None}
+                for a in historical_aggregates])
+            for a in historical_aggregates:  # seasons that the commentary completes
+                if a["season"] >= COMMENTARY_FROM[a["competition"]] and (a["conversion_pct"] or 100) <= MISS_BIAS_PCT:
+                    miss_flags[a["competition"], a["season"]] = False
             for a in historical_aggregates:
                 a["misses_underrecorded"] = miss_flags[(a["competition"], a["season"])]
 

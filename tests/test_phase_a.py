@@ -35,7 +35,7 @@ class CleanCheckout(unittest.TestCase):
 
     def test_inventory(self):
         self.assertEqual(len(inputs()), 122)
-        self.assertEqual(len(audit_csv()), 29)
+        self.assertEqual(len(audit_csv()), 30)
         self.assertEqual(set(PUBLIC_ATTEMPT_COLUMNS), FIELD_SOURCES.keys())
 
     def test_revoke_each_dependency(self):
@@ -143,8 +143,8 @@ class Distribution(unittest.TestCase):
             next(s for s in other["sources"] if s["id"] == SCHOCH_ID)["artefactos"] = ["otro.json"]
             registry = folder / "other.json"
             registry.write_text(json.dumps(other))
-            self.assertIn("filas históricas sin evidencia de Schoch: 10059",
+            self.assertIn("filas históricas sin evidencia de Schoch: 10353",
                           "\n".join(check_collections(site, manifest, meta, registry)))
             lines = (site / "data/attempts.csv").read_text(encoding="utf-8").splitlines(keepends=True)
             (site / "data/attempts.csv").write_text("".join(lines[:-1]), encoding="utf-8")
-            self.assertIn("filas en attempts.csv: 10599, se esperaba 10600", check_collections(site, manifest, meta))
+            self.assertIn("filas en attempts.csv: 10893, se esperaba 10894", check_collections(site, manifest, meta))

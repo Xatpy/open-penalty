@@ -131,7 +131,7 @@ class Archive(unittest.TestCase):
                 continue
             outcome, method = self.outcomes[key]
             told = miss_outcome(sources)
-            if told and method != "match_commentary" and outcome in ("save_confirmed", "save_inferred", "woodwork", "off_target"):
+            if told and method not in ("match_commentary", "commentary_only") and outcome in ("save_confirmed", "save_inferred", "woodwork", "off_target"):
                 seen[outcome.replace("inferred", "confirmed"), told] += 1
         self.assertEqual(seen["save_confirmed", "save_confirmed"], 185)
         self.assertEqual(seen["woodwork", "save_confirmed"], 1)
@@ -140,7 +140,7 @@ class Archive(unittest.TestCase):
     def test_only_unexplained_misses_change(self):
         changed = Counter(outcome for outcome, method in self.outcomes.values() if method == "match_commentary")
         self.assertEqual(changed.keys(), {"save_confirmed", "woodwork", "off_target"})
-        self.assertEqual(sum(outcome in ("goal", "goal_inferred") for outcome, _ in self.outcomes.values()), 8787)
+        self.assertEqual(sum(outcome in ("goal", "goal_inferred") for outcome, method in self.outcomes.values() if method != "commentary_only"), 8787)
 
     def test_the_documented_outcomes_agree_with_the_commentary_they_cite(self):
         self.assertEqual(len(self.cited), 13)
@@ -150,15 +150,29 @@ class Archive(unittest.TestCase):
             scored = row["decided_value"] == "goal_confirmed"
             self.assertEqual(self.outcomes[key], ("goal" if scored else miss_outcome({EUROPEAN: zone}), "documented_outcome"), key)
 
+    def test_penalties_that_only_the_commentary_tells(self):
+        with (ROOT / "config/history/commentary_penalties.csv").open(encoding="utf-8", newline="") as f:
+            added = {r["event_key"]: r for r in csv.DictReader(f)}
+        self.assertEqual({k for k, (_, method) in self.outcomes.items() if method == "commentary_only"}, added.keys())
+        self.assertEqual(len(added), 294)
+        # In 2017/18 Wyscout logs every penalty: the commentary has none to add.
+        self.assertFalse([k for k in added if ":2017/18:" in k])
+        for key, row in added.items():  # the zone files, tied on their own, describe the same shot
+            if key in self.zones and row["outcome"] != "goal":
+                self.assertEqual(miss_outcome(self.zones[key]), row["outcome"], key)
+        self.assertEqual(len(added.keys() - self.zones.keys()), 1)  # Javier Hernández, "Chicharito" here
+
     def test_coverage(self):
         self.assertGreater(sum(bool(side) for side, _ in self.rows.values()), 6800)
         ronaldo = [side for side, person in self.rows.values() if person == "OP00175"]
-        self.assertEqual((len(ronaldo), sum(map(bool, ronaldo))), (111, 99))
+        self.assertEqual((len(ronaldo), sum(map(bool, ronaldo))), (112, 100))
 
     def test_each_source_is_allowed_by_itself(self):
         """Without permission the row stays and loses only what that source says."""
         registry = json.loads((ROOT / "config/rights/sources_rights.json").read_text(encoding="utf-8"))
         permitted = {}
+        with (ROOT / "config/history/commentary_penalties.csv").open(encoding="utf-8", newline="") as f:
+            added = list(csv.DictReader(f))
         with tempfile.TemporaryDirectory() as tmp:
             for name, allowed in (("none", ()), ("one", (EUROPEAN,))):
                 policy = copy.deepcopy(registry)
@@ -169,7 +183,9 @@ class Archive(unittest.TestCase):
                 path = Path(tmp) / f"{name}.json"
                 path.write_text(json.dumps(policy), encoding="utf-8")
                 manifest = export_bundle(DB, Path(tmp) / name, "public-release", ROOT, path)
-                self.assertEqual(manifest["records_exported"], 10600)
+                # A penalty that only the commentary tells goes away with its source.
+                kept = [r for r in added if r["source_id"] in allowed]
+                self.assertEqual(manifest["records_exported"], 10600 + len(kept))
                 self.assertEqual(len(manifest["historical_aggregates"]), 113)
                 with (Path(tmp) / name / "attempts.csv").open(encoding="utf-8", newline="") as f:
                     rows = list(csv.DictReader(f))

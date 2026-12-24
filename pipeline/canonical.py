@@ -88,7 +88,7 @@ def verify_v1_v2_parity(db: sqlite3.Connection) -> dict:
     v1_all = db.execute("SELECT count(*), count(DISTINCT event_key) FROM all_records").fetchone()
     v2_all = db.execute("SELECT count(*), count(DISTINCT event_key) FROM v2_attempts_view").fetchone()
     v1_es = db.execute("SELECT count(*) FROM laliga").fetchone()[0]
-    v2_es = db.execute("SELECT count(*) FROM v2_attempts_view WHERE competition='LaLiga'").fetchone()[0]
+    v2_es = db.execute("SELECT count(*) FROM v2_attempts_view WHERE competition='LaLiga' AND NOT event_key GLOB '*:c[0-9]*'").fetchone()[0]
     v2_es_keepers = db.execute(
         "SELECT count(keeper_person_id) FROM v2_attempts_view WHERE competition='LaLiga'"
     ).fetchone()[0]
@@ -111,11 +111,12 @@ def verify_v1_v2_parity(db: sqlite3.Connection) -> dict:
         "SELECT count(*) FROM v2_attempts_view WHERE event_key NOT IN (SELECT event_key FROM all_records)"
     ).fetchone()[0]
     additive_en = db.execute(
-        "SELECT count(*) FROM v2_attempts_view WHERE event_key LIKE 'en:%' AND season >= '2018/19'"
+        "SELECT count(*) FROM v2_attempts_view WHERE event_key LIKE 'en:%' AND season >= '2018/19' AND NOT event_key GLOB '*:c[0-9]*'"
     ).fetchone()[0]
+    additive_commentary = db.execute("SELECT count(*) FROM v2_attempts_view WHERE event_key GLOB '*:c[0-9]*'").fetchone()[0]
     additive_leagues = db.execute(
         "SELECT count(*) FROM v2_attempts_view WHERE substr(event_key,1,3) IN ('en:','de:','it:','fr:') "
-        "AND NOT (event_key LIKE 'en:%' AND season >= '2018/19')"
+        "AND NOT (event_key LIKE 'en:%' AND season >= '2018/19') AND NOT event_key GLOB '*:c[0-9]*'"
     ).fetchone()[0]
 
     integrity = db.execute("PRAGMA integrity_check").fetchall()
@@ -124,10 +125,10 @@ def verify_v1_v2_parity(db: sqlite3.Connection) -> dict:
     return {
         "parity_ok": (
             v2_all[0] == v2_all[1]
-            and v1_all[0] + additive_en + additive_leagues == v2_all[0]
+            and v1_all[0] + additive_en + additive_leagues + additive_commentary == v2_all[0]
             and v1_es == v2_es
             and missing_in_v2 == 0
-            and extra_in_v2 == additive_en + additive_leagues
+            and extra_in_v2 == additive_en + additive_leagues + additive_commentary
             and integrity == [("ok",)]
             and len(fk) == 0
         ),
@@ -140,6 +141,7 @@ def verify_v1_v2_parity(db: sqlite3.Connection) -> dict:
         "v2_premier_with_keeper": v2_premier_keepers,
         "v2_additive_premier": additive_en,
         "v2_additive_schoch_leagues": additive_leagues,
+        "v2_additive_commentary": additive_commentary,
         "v2_fixtures": v2_fixtures,
         "v2_people": v2_people,
         "v2_review_items": v2_reviews_total,

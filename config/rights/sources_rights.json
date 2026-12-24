@@ -504,6 +504,37 @@
       "conclusion": "La licencia la declara quien recopiló los datos, no ESPN: no prueba que ESPN o su proveedor autoricen la redistribución. Publicación autorizada por el promotor el 2026-12-23, que asume ese riesgo. Uso comercial pendiente."
     },
     {
+      "id": "commentary_penalties",
+      "artefactos": [
+        "config/history/commentary_penalties.csv"
+      ],
+      "titular": "Open Penalty, a partir de los tres conjuntos de narración ya registrados (espn_commentary_european_clubs, espn_commentary_2024 y football_events_commentary)",
+      "url": "https://github.com/Xatpy/open-penalty/blob/main/scripts/build_commentary_penalties.py",
+      "version": "2026-12-24",
+      "fecha_consulta": "2026-12-24",
+      "huella_condiciones": "La de cada conjunto de origen",
+      "alcance": "Penaltis de liga que Schoch no anota y la narración sí: partido, equipo, minuto, lanzador y desenlace.",
+      "acceso_gratuito": true,
+      "coste_eur": 0,
+      "atribucion": "Joseph Mohr, excel4soccer y Alin Secareanu (Kaggle), recopilado de la narración de ESPN y otras webs",
+      "modificaciones": "Se conservan solo los hechos de cada tiro (clase de zona, pie, minuto, lanzador). No se copia el texto de la narración.",
+      "compartir_igual": false,
+      "operaciones": {
+        "descargar": "permitida",
+        "guardar": "permitida",
+        "analizar": "permitida",
+        "mostrar_agregados": "permitida",
+        "mostrar_filas": "permitida",
+        "reexportar": "permitida",
+        "uso_comercial": "pendiente",
+        "video": "denegada",
+        "entrenamiento": "denegada"
+      },
+      "caducidad": null,
+      "responsable": "Open Penalty",
+      "conclusion": "Hereda los límites de sus tres orígenes: si se retira uno, desaparecen los penaltis que solo él cuenta. Uso comercial pendiente."
+    },
+    {
       "id": "espn_commentary_2024",
       "artefactos": [
         "config/history/shot_zones_espn_2024.csv"

@@ -153,7 +153,8 @@ def commentary(text: str, **shot) -> dict | None:
     scored = "converts the penalty" in text
     if bool(re.search("penalty saved", text, re.I)) != (not scored and classify(words_, scored)[2] == "goal"):
         raise ValueError(f"Parada y zona no concuerdan: {text}")
-    return dict(shot, player=repair(taker[1].strip()), scored=scored,
+    player = re.sub(r"^.*\d\. ", "", taker[1].strip())  # the score left by a club with a number: "1. FC Köln 1, Mainz 0. "
+    return dict(shot, player=repair(player), scored=scored,
                 zone=words_, foot=foot[1] if foot else "")
 
 

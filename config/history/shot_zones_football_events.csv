@@ -10,14 +10,17 @@ de:2011/12:176:5,nZWxLWsO,2011-12-03,69,Arjen Robben,bottom left corner,left,low
 de:2011/12:179:7,lnNByhS4,2011-12-03,70,Andreas Ivanschitz,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:187:0,j7wUMhDB,2011-11-26,5,Levan Kobiashvili,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:201:11,AuIlaIUg,2011-11-05,90,Papiss Demba Cisse,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2011/12:205:10,8nE55KiQ,2011-11-05,54,FC Koln 2. Claudio Pizarro,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2011/12:205:10,8nE55KiQ,2011-11-05,54,Claudio Pizarro,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:206:5,SWfx0bFm,2011-11-04,60,Andreas Ivanschitz,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2011/12:208:2,K4810Al1,2011-10-30,24,"FC Koln 2, FC Augsburg 0. Lukas Podolski",bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2011/12:208:2,K4810Al1,2011-10-30,24,Lukas Podolski,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:212:4,AsV8LKK9,2011-10-29,73,Klaas-Jan Huntelaar,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:214:3,EuN4aU37,2011-10-29,37,Levan Kobiashvili,high centre of the goal,center,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:216:0,WCuV5uLM,2011-10-23,23,Mohammed Abdellaoue,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2011/12:219:c77,2eW00Jrp,2011-10-22,77,Christian Tiffert,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2011/12:220:c60,0npZ4azT,2011-10-22,60,Zdravko Kuzmanovic,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:226:10,fLs0ht6T,2011-10-16,81,Papiss Demba Cisse,wide of the top right corner,right,high,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:227:2,GpRverMA,2011-10-15,30,Christian Tiffert,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2011/12:227:c62,GpRverMA,2011-10-15,62,Klaas-Jan Huntelaar,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:228:6,nBMzdO64,2011-10-15,69,Mario Gomez,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:230:10,tIwdgMjN,2011-10-15,88,Jan-Ingwer Callsen-Bracker,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:231:6,C0URm0Ep,2011-10-15,77,Pavel Pogrebnyak,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -26,34 +29,37 @@ de:2011/12:235:0,j5M1u3MN,2011-10-02,2,Mohammed Abdellaoue,bottom right corner,r
 de:2011/12:239:4,0Wesr5x5,2011-10-01,49,Gibril Sankoh,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:246:3,vH7YqR7h,2011-09-24,75,Filip Daems,top right corner,right,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:24:6,QPg4OsHl,2012-04-21,86,Sejad Salihovic,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2011/12:262:1,vseKzcPK,2011-09-11,31,"FC Koln 0, FC Nurnberg 1. Timmy Simons",bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2011/12:262:2,vseKzcPK,2011-09-11,35,"FC Koln 0, FC Nurnberg 2. Timmy Simons",bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2011/12:262:1,vseKzcPK,2011-09-11,31,Timmy Simons,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2011/12:262:2,vseKzcPK,2011-09-11,35,Timmy Simons,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:264:8,n3jHEF21,2011-09-10,73,Mario Gomez,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:267:1,WGiCxJf8,2011-09-10,45,Ryan Babel,high centre of the goal,center,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:273:0,htFsNcAR,2011-08-27,37,Mario Gomez,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:273:3,htFsNcAR,2011-08-27,55,Mario Gomez,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2011/12:275:0,O0NQQuB2,2011-08-27,11,FC Koln 0. Mladen Petric,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2011/12:275:0,O0NQQuB2,2011-08-27,11,Mladen Petric,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:284:5,ADHR3I3k,2011-08-20,76,Sejad Salihovic,centre of the goal,center,,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2011/12:284:c59,ADHR3I3k,2011-08-20,59,Sascha Molders,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:286:16,StGWCMt3,2011-08-20,87,Aaron Hunt,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:287:4,WMIN4blq,2011-08-19,32,Filip Daems,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:290:4,UPAXkaZk,2011-08-13,67,Filip Daems,centre of the goal,center,,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2011/12:291:c27,KhlsbNR9,2011-08-13,27,Konstantin Rausch,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:292:1,t2kwa3C3,2011-08-13,25,Mladen Petric,centre of the goal,center,,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2011/12:294:4,bw0Yaqcc,2011-08-13,42,FC Koln 1. Klaas-Jan Huntelaar,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2011/12:294:4,bw0Yaqcc,2011-08-13,42,Klaas-Jan Huntelaar,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:302:1,xtklbWLh,2011-08-06,18,Sejad Salihovic,top left corner,left,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:302:3,xtklbWLh,2011-08-06,30,Mohammed Abdellaoue,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2011/12:31:c66,WpkIInu9,2012-04-14,66,Simon Rolfes,top right corner,right,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:36:2,tzoFd5Ik,2012-04-11,37,Timmy Simons,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:40:2,ObzKePXe,2012-04-11,25,Sejad Salihovic,top right corner,right,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:41:0,zZwOfqm2,2012-04-10,5,Nando Rafael,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2011/12:42:0,2qnBco3q,2012-04-10,19,FC Koln 0. Eugen Polanski,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2011/12:42:0,2qnBco3q,2012-04-10,19,Eugen Polanski,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:45:0,G6C43zkB,2012-04-08,40,Mladen Petric,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:48:1,CY5D1EJN,2012-04-07,26,Sejad Salihovic,top left corner,left,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:52:0,6e5H0YYT,2012-04-07,3,Andreas Ivanschitz,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:52:5,6e5H0YYT,2012-04-07,67,Zdravko Kuzmanovic,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:54:11,WYhy8bzt,2012-04-01,80,Klaas-Jan Huntelaar,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:54:3,WYhy8bzt,2012-04-01,30,Sejad Salihovic,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2011/12:60:4,r9du7Ikn,2012-03-31,43,FC Koln 1. Lukas Podolski,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2011/12:60:5,r9du7Ikn,2012-03-31,45,FC Koln 1. Nando Rafael,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2011/12:72:3,CURQMbyJ,2012-03-18,61,FC Koln 1. Jan Schlaudraff,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2011/12:60:4,r9du7Ikn,2012-03-31,43,Lukas Podolski,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2011/12:60:5,r9du7Ikn,2012-03-31,45,Nando Rafael,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2011/12:72:3,CURQMbyJ,2012-03-18,61,Jan Schlaudraff,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:74:12,trwev06g,2012-03-17,67,Arjen Robben,top left corner,left,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:74:2,trwev06g,2012-03-17,19,Arjen Robben,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2011/12:74:6,trwev06g,2012-03-17,50,Mario Gomez,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -91,10 +97,12 @@ de:2012/13:184:0,OCEfLHea,2012-11-28,12,Thomas Muller,bottom left corner,left,lo
 de:2012/13:190:13,xGIbKyB5,2012-11-27,90,Milan Badelj,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:190:9,xGIbKyB5,2012-11-27,80,Klaas-Jan Huntelaar,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:201:0,z9RVe1Sm,2012-11-18,10,Jens Langeneke,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2012/13:202:c82,hlO61N4Q,2012-11-17,80,Stefan Kiessling,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:204:3,pOKb3qzE,2012-11-17,15,Robert Lewandowski,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:206:12,4lJnhJRC,2012-11-17,75,Alexander Meier,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:207:1,fcAYdsDs,2012-11-17,33,Mohammed Abdellaoue,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:209:0,4SsCutr7,2012-11-11,10,Bernd Nehrig,high centre of the goal,center,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2012/13:209:c90,4SsCutr7,2012-11-11,90,Thorben Marx,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:210:13,bDqUm4zR,2012-11-11,73,Mohammed Abdellaoue,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:210:2,bDqUm4zR,2012-11-11,37,Vedad Ibisevic,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:210:8,bDqUm4zR,2012-11-11,65,Jan Schlaudraff,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -105,9 +113,12 @@ de:2012/13:22:6,2yqCCHm8,2013-05-04,60,Robert Lewandowski,bottom right corner,ri
 de:2012/13:230:10,0fexjZac,2012-10-27,78,Diego,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:230:6,0fexjZac,2012-10-27,71,Jens Langeneke,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:23:1,IN3n4gel,2013-05-04,62,Stefan Kiessling,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2012/13:23:c83,IN3n4gel,2013-05-04,81,Sidney Sam,left post,left,,left,post,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:243:2,j9XuMfoH,2012-10-20,40,Daniel Caligiuri,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:246:2,zwL8Nn5O,2012-10-07,19,Vedad Ibisevic,high centre of the goal,center,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:250:12,E3xHRbHu,2012-10-06,90,Daniel Caligiuri,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2012/13:263:c56,j9enAxV7,2012-09-26,55,Rafael van der Vaart,left post,left,,left,post,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2012/13:26:c77,A1nKAeIK,2013-05-04,75,Bernd Nehrig,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:270:0,CIdrBIF1,2012-09-25,21,Jefferson Farfan,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:274:9,vkACcao2,2012-09-23,70,Andre Schurrle,left post,left,,right,post,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:27:1,vX4r5Zur,2013-05-04,2,Aaron Hunt,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -115,6 +126,7 @@ de:2012/13:284:5,6yzD95vc,2012-09-15,59,Adam Szalai,bottom left corner,left,low,
 de:2012/13:287:3,jPyP63OF,2012-09-15,26,Aaron Hunt,top right corner,right,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:296:13,Kp1fiOOS,2012-09-01,82,Alexander Meier,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:297:1,bVCogpfG,2012-09-01,52,Aaron Hunt,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2012/13:297:c41,bVCogpfG,2012-09-01,42,Aaron Hunt,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:300:5,C0Z4t7AA,2012-08-25,88,Vedad Ibisevic,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:305:2,Ozw9uRPG,2012-08-25,65,Andreas Ivanschitz,top right corner,right,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:32:2,2yNtcxlL,2013-04-27,35,Stefan Kiessling,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -122,11 +134,16 @@ de:2012/13:35:6,WjDCiGBr,2013-04-27,58,Timmy Simons,centre of the goal,center,,r
 de:2012/13:3:12,fTKtEUOC,2013-05-18,82,Sejad Salihovic,high centre of the goal,center,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:3:8,fTKtEUOC,2013-05-18,77,Sejad Salihovic,top right corner,right,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:40:7,ImmwwHdk,2013-04-20,66,Diego,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2012/13:41:c24,UN23qJJL,2013-04-20,24,Simon Rolfes,centre of the goal,center,,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2012/13:43:c24,SIUTav42,2013-04-20,24,Michel Bastos,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:46:2,naDbpa4F,2013-04-19,27,Filip Daems,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2012/13:47:c32,Mcu6v9Gd,2013-04-14,32,Jan-Ingwer Callsen-Bracker,too high,,high,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:49:12,WABMaJn5,2013-04-13,87,Raffael,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2012/13:50:c48,2y7I0aXb,2013-04-13,47,Timmy Simons,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:54:1,hQaVccHH,2013-04-13,35,Sejad Salihovic,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:57:0,jcw0rIHU,2013-04-07,28,Adam Szalai,wide to the left,left,,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:5:4,O6HHFs0H,2013-05-18,36,Alexander Meier,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2012/13:62:c27,Op8E1uIh,2013-04-06,27,David Alaba,right post,right,,left,post,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:69:1,2FVslMmg,2013-03-30,22,Stefan Kiessling,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:6:0,GtE9H3V4,2013-05-18,5,Edgar Prib,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2012/13:75:2,AL64z3Jg,2013-03-17,49,Vedad Ibisevic,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -146,8 +163,8 @@ de:2013/14:114:7,tYC0beud,2014-02-22,82,Sejad Salihovic,top right corner,right,h
 de:2013/14:123:3,jVfg4QBH,2014-02-15,47,Robert Lewandowski,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:125:19,QsxFLRth,2014-02-15,90,Roberto Firmino,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:130:0,Yg0l56dB,2014-02-08,15,Adrian Ramos,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2013/14:134:4,QN9T9Ust,2014-02-08,59,FSV Mainz 05 0. Ricardo Rodriguez,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2013/14:138:13,0ttBimSB,2014-02-02,90,FC Nurnberg 3. Josip Drmic,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2013/14:134:4,QN9T9Ust,2014-02-08,59,Ricardo Rodriguez,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2013/14:138:13,0ttBimSB,2014-02-02,90,Josip Drmic,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:155:2,KSNoUhUm,2014-01-24,53,Thomas Muller,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:159:1,YX69msV8,2013-12-21,29,Torsten Oehrl,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:164:13,067cLOoG,2013-12-15,90,Joselu,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -157,9 +174,9 @@ de:2013/14:172:2,0KnWZN09,2013-12-13,17,Adrian Ramos,bottom right corner,right,l
 de:2013/14:176:1,hKSEA7Xc,2013-12-07,17,Jefferson Farfan,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:176:5,hKSEA7Xc,2013-12-07,45,Max Kruse,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:184:2,OvFSbAYo,2013-11-30,47,Jefferson Farfan,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2013/14:187:11,ttadhQHT,2013-11-30,90,"FSV Mainz 05 1, Borussia Dortmund 3. Robert Lewandowski",bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2013/14:187:7,ttadhQHT,2013-11-30,74,"FSV Mainz 05 1, Borussia Dortmund 1. Eric Maxim Choupo-Moting",bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2013/14:187:9,ttadhQHT,2013-11-30,78,"FSV Mainz 05 1, Borussia Dortmund 2. Robert Lewandowski",bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2013/14:187:11,ttadhQHT,2013-11-30,90,Robert Lewandowski,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2013/14:187:7,ttadhQHT,2013-11-30,74,Eric Maxim Choupo-Moting,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2013/14:187:9,ttadhQHT,2013-11-30,78,Robert Lewandowski,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:189:0,bH9ig62N,2013-11-30,12,Sejad Salihovic,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:189:2,bH9ig62N,2013-11-30,18,Sejad Salihovic,high centre of the goal,center,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:189:6,bH9ig62N,2013-11-30,45,Aaron Hunt,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -169,12 +186,12 @@ de:2013/14:206:6,r9qYem17,2013-11-09,53,Adrian Ramos,top left corner,left,high,r
 de:2013/14:206:9,r9qYem17,2013-11-09,70,Sejad Salihovic,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:209:1,jkTIjhPR,2013-11-03,20,Szabolcs Huszti,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:209:3,jkTIjhPR,2013-11-03,25,Aaron Hunt,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2013/14:210:7,lQ8gpj2e,2013-11-03,59,FSV Mainz 05 1. Eric Maxim Choupo-Moting,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2013/14:210:7,lQ8gpj2e,2013-11-03,59,Eric Maxim Choupo-Moting,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:224:0,lCTKVjm2,2013-10-26,10,Sejad Salihovic,high centre of the goal,center,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:225:1,dEltwZfS,2013-10-26,30,Kevin-Prince Boateng,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2013/14:226:0,ALUGWWXe,2013-10-25,3,FC Nurnberg 0. Vedad Ibisevic,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2013/14:226:0,ALUGWWXe,2013-10-25,3,Vedad Ibisevic,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:22:3,G29Np7eA,2014-04-26,39,Marco Reus,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2013/14:230:11,lpg1x24H,2013-10-19,82,FSV Mainz 05 1. Thomas Muller,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2013/14:230:11,lpg1x24H,2013-10-19,82,Thomas Muller,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:231:1,W8bdwrkB,2013-10-19,4,Marco Reus,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:235:11,KWFYJglj,2013-10-18,83,Roberto Firmino,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:239:6,hIwNOrzI,2013-10-05,81,Max Kruse,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -187,19 +204,19 @@ de:2013/14:259:3,jJUhuk28,2013-09-21,51,Paul Verhaegh,bottom right corner,right,
 de:2013/14:262:6,SpqbJ7uk,2013-09-20,72,Max Kruse,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:26:7,tpg2wPmp,2014-04-26,84,Roberto Firmino,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:270:6,MweyEC39,2013-09-14,58,Aaron Hunt,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2013/14:32:11,YaVKygkt,2014-04-19,79,FSV Mainz 05 2. Marco Reus,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2013/14:32:11,YaVKygkt,2014-04-19,79,Marco Reus,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:35:4,tWLuXU3B,2014-04-19,65,Filip Daems,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:36:11,8INXYjZb,2014-04-19,86,Sejad Salihovic,centre of the goal,center,,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:46:2,23aGSFCP,2014-04-11,66,Klaas-Jan Huntelaar,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2013/14:50:8,j1DzSrME,2014-04-05,79,"FC Nurnberg 0, Borussia Monchengladbach 2. Max Kruse",bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2013/14:50:8,j1DzSrME,2014-04-05,79,Max Kruse,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:57:1,00WAhrVe,2014-03-30,36,Filip Daems,centre of the goal,center,,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2013/14:58:7,fZs6C3MR,2014-03-29,45,FC Nurnberg 2. Josip Drmic,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2013/14:58:9,fZs6C3MR,2014-03-29,53,FC Nurnberg 2. Admir Mehmedi,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2013/14:58:7,fZs6C3MR,2014-03-29,45,Josip Drmic,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2013/14:58:9,fZs6C3MR,2014-03-29,53,Admir Mehmedi,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:59:2,viVEi2p2,2014-03-29,53,Stefan Kiessling,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:62:9,4pkgF5x9,2014-03-29,68,Marco Reus,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:72:6,82iWaQxM,2014-03-25,66,Adrian Ramos,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:90:3,OEaOzJ3g,2014-03-15,45,Martin Harnik,right post,right,,right,post,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2013/14:92:5,WOE8JHYI,2014-03-09,65,"FSV Mainz 05 1, Hertha Berlin 1. Eric Maxim Choupo-Moting",bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2013/14:92:5,WOE8JHYI,2014-03-09,65,Eric Maxim Choupo-Moting,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:96:0,j9JmOuKm,2014-03-08,5,Szabolcs Huszti,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:97:8,YThir1BJ,2014-03-08,72,Hakan Calhanoglu,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2013/14:98:5,bBv9VNRD,2014-03-08,31,Klaas-Jan Huntelaar,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -212,10 +229,10 @@ de:2014/15:123:0,MsXw8Iea,2015-02-14,21,Thomas Muller,bottom left corner,left,lo
 de:2014/15:126:2,hM78Ncen,2015-02-14,23,Franco Di Santo,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:12:3,8htaXms1,2015-05-16,30,Paul Verhaegh,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:130:0,0SrV9vRn,2015-02-07,23,Joselu,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2014/15:132:3,67v75PZ0,2015-02-07,35,"FSV Mainz 05 0, Hertha Berlin 1. Jens Hegeler",bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2014/15:132:3,67v75PZ0,2015-02-07,35,Jens Hegeler,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:140:1,Wlnf8Rkr,2015-02-04,2,Rafael van der Vaart,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:142:1,Wz7LgSzk,2015-02-03,18,Eric Choupo-Moting,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2014/15:149:11,8x2t3WD2,2015-01-31,87,"FSV Mainz 05 5, SC Paderborn 07 0. Johannes Geis",bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2014/15:149:11,8x2t3WD2,2015-01-31,87,Johannes Geis,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:156:1,8xtBmiEF,2014-12-21,26,Sejad Salihovic,high centre of the goal,center,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:156:2,8xtBmiEF,2014-12-21,39,Sejad Salihovic,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:158:1,KGaGR9id,2014-12-20,37,Alexander Meier,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -224,15 +241,15 @@ de:2014/15:165:0,bPDLxz0c,2014-12-17,32,Max Kruse,bottom left corner,left,low,le
 de:2014/15:171:1,6kHTzEU9,2014-12-16,55,Joselu,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:173:4,WEDtx39n,2014-12-14,30,Ivan Perisic,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:173:7,WEDtx39n,2014-12-14,51,Alban Meha,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2014/15:179:4,CUW9sPoP,2014-12-13,67,FC Koln 2. Matthias Lehmann,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2014/15:183:1,vPSQK1vC,2014-12-07,54,FSV Mainz 05 0. Rafael van der Vaart,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2014/15:179:4,CUW9sPoP,2014-12-13,67,Matthias Lehmann,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2014/15:183:1,vPSQK1vC,2014-12-07,54,Rafael van der Vaart,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:186:15,AqyAOqum,2014-12-06,90,Salomon Kalou,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:188:0,bRrSIu9O,2014-12-06,18,Vladimir Darida,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:18:2,CQnjZ9Cl,2015-05-16,11,Pierre-Emerick Aubameyang,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2014/15:194:1,zkBVRcUs,2014-11-29,4,FC Koln 1. Matthias Lehmann,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2014/15:194:1,zkBVRcUs,2014-11-29,4,Matthias Lehmann,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:195:7,829wQyaf,2014-11-29,70,Paul Verhaegh,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:200:8,WGr9Ada7,2014-11-23,72,Paul Verhaegh,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2014/15:218:2,MJAxK9W3,2014-11-02,50,"FC Koln 0, Sport-Club Freiburg 1. Vladimir Darida",bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2014/15:218:2,MJAxK9W3,2014-11-02,50,Vladimir Darida,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:221:10,zg7F4UWG,2014-11-01,85,Arjen Robben,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:222:5,l0mjbS9p,2014-11-01,44,Franco Di Santo,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:224:1,fcvtLkHc,2014-11-01,26,Rafael van der Vaart,centre of the goal,center,,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -240,7 +257,7 @@ de:2014/15:232:1,UkHf9hIo,2014-10-25,11,Paul Verhaegh,bottom right corner,right,
 de:2014/15:234:0,8tGb8CXi,2014-10-25,5,Sebastian Rudy,left post,left,,right,post,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:23:3,rsssRCKR,2015-05-09,15,Paul Verhaegh,right post,right,,right,post,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:240:2,6DXcwhYH,2014-10-18,43,Thomas Muller,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2014/15:245:1,EaSwrGJn,2014-10-05,31,FSV Mainz 05 1. Jonas Hofmann,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2014/15:245:1,EaSwrGJn,2014-10-05,31,Jonas Hofmann,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:252:0,YaZkuE35,2014-10-04,8,Vladimir Darida,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:253:1,zFGntfla,2014-10-03,22,Salomon Kalou,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:255:1,SSy4Vxzs,2014-09-28,27,Paul Verhaegh,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -251,29 +268,29 @@ de:2014/15:275:6,E3ONKnML,2014-09-20,45,Paul Verhaegh,bottom right corner,right,
 de:2014/15:275:7,E3ONKnML,2014-09-20,56,Franco Di Santo,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:277:4,OEVANlx3,2014-09-20,40,Eric Choupo-Moting,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:283:7,6wap7TiM,2014-09-13,52,Eric Choupo-Moting,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2014/15:286:13,KpuL0RUk,2014-09-13,86,FSV Mainz 05 2. Ronny,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2014/15:286:13,KpuL0RUk,2014-09-13,86,Ronny,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:290:2,dnGj3aZj,2014-08-31,63,Admir Mehmedi,too high,,high,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2014/15:300:13,4EOTgb08,2014-08-24,90,FSV Mainz 05 2. Ja-Cheol Koo,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2014/15:3:0,OKQchkJQ,2015-05-23,25,FSV Mainz 05 0. Robert Lewandowski,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2014/15:300:13,4EOTgb08,2014-08-24,90,Ja-Cheol Koo,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2014/15:3:0,OKQchkJQ,2015-05-23,25,Robert Lewandowski,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:41:2,hv9eFFLF,2015-04-25,42,Hakan Calhanoglu,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:42:0,pGCaefUq,2015-04-25,24,Pierre-Emerick Aubameyang,high centre of the goal,center,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:43:2,fofjIHyc,2015-04-25,24,Lars Stindl,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:45:7,YygfHyi3,2015-04-25,58,Nils Petersen,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:48:5,I1dJFOFb,2015-04-19,84,Franco Di Santo,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2014/15:57:1,4bWq1P05,2015-04-12,20,"FC Koln 1, TSG 1899 Hoffenheim 0. Matthias Lehmann",centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2014/15:57:9,4bWq1P05,2015-04-12,70,"FC Koln 2, TSG 1899 Hoffenheim 1. Eugen Polanski",high centre of the goal,center,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2014/15:61:13,Yew29mgP,2015-04-11,90,"FSV Mainz 05 2, Bayer 04 Leverkusen 3. Ja-Cheol Koo",top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2014/15:61:8,Yew29mgP,2015-04-11,78,"FSV Mainz 05 1, Bayer 04 Leverkusen 3. Ja-Cheol Koo",bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2014/15:57:1,4bWq1P05,2015-04-12,20,Matthias Lehmann,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2014/15:57:9,4bWq1P05,2015-04-12,70,Eugen Polanski,high centre of the goal,center,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2014/15:61:13,Yew29mgP,2015-04-11,90,Ja-Cheol Koo,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2014/15:61:8,Yew29mgP,2015-04-11,78,Ja-Cheol Koo,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:62:4,t2jGop1I,2015-04-11,58,Julian Schuster,too high,,high,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:71:1,IN5jilXt,2015-04-04,26,Max Kruse,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:72:0,nuFKdA9J,2015-04-04,41,Ricardo Rodriguez,centre of the goal,center,,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2014/15:77:10,bJYPzTn0,2015-03-21,88,"FC Koln 1, SV Werder Bremen 1. Matthias Lehmann",top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2014/15:77:10,bJYPzTn0,2015-03-21,88,Matthias Lehmann,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:84:4,ClN9rKl9,2015-03-15,78,Ricardo Rodriguez,top right corner,right,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:89:2,ptvnPVml,2015-03-14,22,Eugen Polanski,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2014/15:93:15,MafHxU0j,2015-03-08,90,"FC Koln 4, Eintracht Frankfurt 2. Alexander Meier",bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2014/15:93:15,MafHxU0j,2015-03-08,90,Alexander Meier,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:95:3,MyGYphgA,2015-03-07,63,Tobias Werner,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2014/15:96:6,GbFxpC8G,2015-03-07,61,Thomas Muller,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2015/16:103:5,pSlvzPdN,2016-02-28,58,"FSV Mainz 05 3, Bayer 04 Leverkusen 0. Yunus Malli",bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2015/16:103:5,pSlvzPdN,2016-02-28,58,Yunus Malli,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:108:3,fwdRxRC4,2016-02-27,44,Sandro Wagner,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:115:10,xnc8M5SN,2016-02-20,90,Lukas Hinterseer,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:131:13,hCpZBc8l,2016-02-06,76,Filip Kostic,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -281,10 +298,10 @@ de:2015/16:132:9,Mixj8F7D,2016-02-06,85,Moritz Hartmann,centre of the goal,cente
 de:2015/16:136:4,YR32HJpR,2016-02-05,56,Claudio Pizarro,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:136:8,YR32HJpR,2016-02-05,70,Raffael,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:144:13,MX94dI81,2016-01-30,75,Claudio Pizarro,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2015/16:149:1,hxUPpL9k,2016-01-23,19,"FC Koln 1, VfB Stuttgart 0. Anthony Modeste",centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2015/16:149:1,hxUPpL9k,2016-01-23,19,Anthony Modeste,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:14:0,lKoVxtVf,2016-05-07,15,Robert Lewandowski,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:14:2,lKoVxtVf,2016-05-07,42,Moritz Hartmann,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2015/16:150:0,tbAK62W8,2016-01-23,41,FSV Mainz 05 0. Moritz Hartmann,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2015/16:150:0,tbAK62W8,2016-01-23,41,Moritz Hartmann,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:154:3,MgwfjsnS,2016-01-22,37,Robert Lewandowski,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:161:0,GjmZf5Xd,2015-12-19,40,Thomas Muller,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:164:5,hdEXxXBB,2015-12-13,45,Pierre-Emerick Aubameyang,wide to the right,right,,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -299,11 +316,11 @@ de:2015/16:202:1,dCmuGlm1,2015-11-07,29,Pierre-Michel Lasogga,bottom left corner
 de:2015/16:208:11,MgeSIj3r,2015-11-06,87,Salomon Kalou,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:208:7,MgeSIj3r,2015-11-06,70,Hiroshi Kiyotake,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:209:3,txFCOLZ3,2015-11-01,59,Hiroshi Kiyotake,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2015/16:213:3,x48LMa4G,2015-10-31,42,FSV Mainz 05 2. Paul Verhaegh,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2015/16:213:3,x48LMa4G,2015-10-31,42,Paul Verhaegh,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:214:11,U1m0FHdj,2015-10-31,82,Alexander Baumjohann,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:214:4,U1m0FHdj,2015-10-31,54,Granit Xhaka,high centre of the goal,center,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:218:1,jXHoAMKA,2015-10-25,32,Lars Stindl,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2015/16:222:10,0rPYCOzh,2015-10-24,77,FC Koln 0. Thomas Muller,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2015/16:222:10,0rPYCOzh,2015-10-24,77,Thomas Muller,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:227:1,r7h8d3jB,2015-10-18,4,Mathew Leckie,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:229:16,YeoLg1zU,2015-10-17,82,Andre Hahn,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:229:2,YeoLg1zU,2015-10-17,29,Alexander Meier,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -332,13 +349,13 @@ de:2015/16:281:14,hr5CD1Q9,2015-08-30,88,Felix Kroos,wide to the left,left,,righ
 de:2015/16:281:2,hr5CD1Q9,2015-08-30,39,Aron Johannsson,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:283:6,QVPDh0lp,2015-08-29,60,Thomas Muller,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:283:8,QVPDh0lp,2015-08-29,71,Arjen Robben,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2015/16:284:11,MH9GCLuG,2015-08-29,81,"FC Koln 2, Hamburger SV 1. Anthony Modeste",bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2015/16:284:11,MH9GCLuG,2015-08-29,81,Anthony Modeste,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:288:12,WSG3FNec,2015-08-29,69,Haris Seferovic,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:289:3,IPCaG3ti,2015-08-28,59,Ricardo Rodriguez,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:291:7,nopiASJH,2015-08-23,60,Marco Reus,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:297:10,8fomB84B,2015-08-22,74,Eugen Polanski,right post,right,,right,post,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2015/16:299:11,xYRaGrPg,2015-08-16,79,FC Koln 2. Daniel Didavi,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2015/16:299:8,xYRaGrPg,2015-08-16,75,FC Koln 1. Anthony Modeste,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2015/16:299:11,xYRaGrPg,2015-08-16,79,Daniel Didavi,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2015/16:299:8,xYRaGrPg,2015-08-16,75,Anthony Modeste,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:303:3,GOQ3F2v0,2015-08-15,48,Salomon Kalou,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:305:6,6DJGC0OI,2015-08-15,59,Mevlut Erdinc,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:31:1,QyuIZFIo,2016-04-23,5,Klaas-Jan Huntelaar,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -348,11 +365,11 @@ de:2015/16:48:9,CCw88wKn,2016-04-10,66,Klaas-Jan Huntelaar,bottom right corner,r
 de:2015/16:60:0,GSxwEadP,2016-04-02,29,Moritz Hartmann,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:70:1,Iyw0uuj0,2016-03-19,20,Andrej Kramaric,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:70:3,Iyw0uuj0,2016-03-19,30,Aaron Hunt,centre of the goal,center,,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2015/16:72:2,hfVCxwzJ,2016-03-19,45,FSV Mainz 05 1. Claudio Pizarro,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2015/16:72:2,hfVCxwzJ,2016-03-19,45,Claudio Pizarro,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:78:12,Sn0Ra9yF,2016-03-12,84,Daniel Didavi,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:80:9,4CNfrs6s,2016-03-12,90,Alfred Finnbogason,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:81:3,YP0N0kM8,2016-03-12,57,Kevin Volland,top right corner,right,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2015/16:86:1,YBLlnj7F,2016-03-05,2,"FC Koln 0, FC Schalke 04 1. Klaas-Jan Huntelaar",bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2015/16:86:1,YBLlnj7F,2016-03-05,2,Klaas-Jan Huntelaar,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:87:0,fLMpmWi9,2016-03-05,8,Moritz Hartmann,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:88:14,bgTykhNd,2016-03-05,90,Hakan Calhanoglu,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2015/16:92:6,A98byZhc,2016-03-02,65,Claudio Pizarro,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -368,19 +385,19 @@ de:2016/17:194:8,tvGptQ0D,2016-12-03,88,Chicharito,centre of the goal,center,,ri
 de:2016/17:197:15,YX2W3ThK,2016-12-03,91,Salomon Kalou,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2016/17:201:2,06Pkij9E,2016-11-27,28,Eric Maxim Choupo-Moting,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2016/17:206:0,xnJTq81l,2016-11-26,17,Moritz Hartmann,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2016/17:214:4,WSSEkwY9,2016-11-19,20,"FSV Mainz 05 2, Sport-Club Freiburg 0. Yunus Malli",top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2016/17:214:4,WSSEkwY9,2016-11-19,20,Yunus Malli,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2016/17:217:6,ADv6ia3c,2016-11-18,54,Hakan Calhanoglu,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2016/17:218:3,pxAgR2kh,2016-11-06,42,Serge Gnabry,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2016/17:225:11,buEcQM4b,2016-11-05,86,Ricardo Rodriguez,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2016/17:227:5,dCueCZOI,2016-10-30,41,"FC Koln 0, Hamburger SV 0. Anthony Modeste",left post,left,,right,post,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2016/17:231:0,pxlOBNk5,2016-10-29,51,"FSV Mainz 05 1, FC Ingolstadt 04 0. Yunus Malli",bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2016/17:227:5,dCueCZOI,2016-10-30,41,Anthony Modeste,left post,left,,right,post,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2016/17:231:0,pxlOBNk5,2016-10-29,51,Yunus Malli,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2016/17:234:3,lntiDF9C,2016-10-29,39,Vincenzo Grifo,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2016/17:245:2,n1hPLndF,2016-10-16,17,Emil Forsberg,wide to the left,left,,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2016/17:246:12,h2y8DO3e,2016-10-16,92,"FSV Mainz 05 2, SV Darmstadt 98 1. Jerome Gondorf",bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2016/17:246:12,h2y8DO3e,2016-10-16,92,Jerome Gondorf,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2016/17:246:3,h2y8DO3e,2016-10-16,45,Antonio-Mirko Colak,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2016/17:246:4,h2y8DO3e,2016-10-16,56,"FSV Mainz 05 2, SV Darmstadt 98 0. Yunus Malli",centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2016/17:248:13,hvgLMSt9,2016-10-15,90,"FC Koln 2, FC Ingolstadt 04 1. Lukas Hinterseer",centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2016/17:248:2,hvgLMSt9,2016-10-15,39,"FC Koln 2, FC Ingolstadt 04 0. Anthony Modeste",bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2016/17:246:4,h2y8DO3e,2016-10-16,56,Yunus Malli,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2016/17:248:13,hvgLMSt9,2016-10-15,90,Lukas Hinterseer,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2016/17:248:2,hvgLMSt9,2016-10-15,39,Anthony Modeste,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2016/17:249:1,rToYJQQR,2016-10-15,26,Andre Hahn,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2016/17:249:7,rToYJQQR,2016-10-15,61,Lars Stindl,bar,,high,right,post,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2016/17:252:10,04dTK6BL,2016-10-15,81,Andrej Kramaric,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -396,7 +413,7 @@ de:2016/17:286:12,WUPLpZTi,2016-09-17,88,Chicharito,left post,left,,right,post,h
 de:2016/17:287:6,hvRHoFEo,2016-09-17,66,Emil Forsberg,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2016/17:291:3,xltJUMwf,2016-09-11,45,Aron Johannsson,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2016/17:295:12,KCVNTtg0,2016-09-10,88,Nils Petersen,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
-de:2016/17:303:10,ptOBWr9s,2016-08-27,94,FSV Mainz 05 0. Pierre-Emerick Aubameyang,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+de:2016/17:303:10,ptOBWr9s,2016-08-27,94,Pierre-Emerick Aubameyang,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2016/17:304:5,Y1fgE1gD,2016-08-27,68,Alexander Meier,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 de:2016/17:307:9,Qesux5oK,2016-08-26,77,Robert Lewandowski,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 en:2013/14:102:5,AqFFTJoK,2014-03-08,72,Jonathan Walters,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -716,6 +733,7 @@ es:2011/12:106:1,EwpHsqOF,2012-03-21,11,Barkero,bottom left corner,left,low,left
 es:2011/12:108:10,APyAMsnj,2012-03-20,62,Guillherme Siqueira,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:108:22,APyAMsnj,2012-03-20,89,Guillherme Siqueira,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:112:18,WQt6X7fi,2012-03-18,85,Roberto Soldado,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+es:2011/12:113:c54,E5UF8OHj,2012-03-18,54,Falcao,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:122:6,EuJcFglC,2012-03-11,56,Lionel Messi,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:13:15,8Sqrx34Q,2012-05-05,79,Lionel Messi,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:13:8,8Sqrx34Q,2012-05-05,64,Lionel Messi,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -744,6 +762,7 @@ es:2011/12:22:5,xdeDsU5P,2012-05-02,59,Lionel Messi,top right corner,right,high,
 es:2011/12:239:19,6ZyWozj1,2011-12-07,67,Tommer Hemed,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:246:1,230aj4m4,2011-12-03,6,Tino Costa,top right corner,right,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:252:1,hOwmZVRI,2011-11-27,23,Alvaro Negredo,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+es:2011/12:257:c23,ARzGliCa,2011-11-27,23,Antoine Griezmann,wide to the right,right,,left,out,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:259:17,KhAeigSt,2011-11-26,82,Cristiano Ronaldo,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:259:4,KhAeigSt,2011-11-26,24,Cristiano Ronaldo,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:270:20,jHIsevTE,2011-11-06,83,Diego Castro,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -752,12 +771,15 @@ es:2011/12:273:2,SbLAlx6r,2011-11-06,12,Piti,bottom left corner,left,low,left,go
 es:2011/12:276:8,AJYrgIcR,2011-11-06,54,Cristiano Ronaldo,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:27:5,pOwNIpTO,2012-05-01,43,Marcos Senna,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:281:10,jDAWzJyq,2011-10-30,73,Apoño,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+es:2011/12:283:c62,KnFzzwik,2011-10-30,62,Christian Stuani,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:287:1,CbmoLwxd,2011-10-29,13,Lionel Messi,top right corner,right,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+es:2011/12:289:c39,pn0duaTR,2011-10-29,39,Marcos Senna,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:29:1,SAi9YPSB,2012-05-01,25,Pape Diop,bar,,high,right,post,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:29:5,SAi9YPSB,2012-05-01,61,Miku,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:302:0,AkmtCT8U,2011-10-23,2,Tomer Hemed,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:302:2,AkmtCT8U,2011-10-23,43,Falcao,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:305:13,lQPARlgB,2011-10-23,88,Koke,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+es:2011/12:306:c90,2PqYDkvI,2011-10-22,90,Lionel Messi,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:310:14,OEb8JgAt,2011-10-17,90,Javad Nekounam,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:318:12,M5CtOZ1P,2011-10-15,90,Tomer Hemed,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:327:13,h2drBdIJ,2011-10-01,79,Tomer Hemed,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -774,10 +796,14 @@ es:2011/12:346:10,QLDDg4sS,2011-09-21,72,Raul Tamudo,centre of the goal,center,,
 es:2011/12:350:20,tKfJqmT9,2011-09-18,86,David López,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:350:6,tKfJqmT9,2011-09-18,45,Salva Sevilla,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:352:2,WO9qTRrT,2011-09-18,36,Falcao,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+es:2011/12:353:c87,AgaNr7rG,2011-09-18,87,Luis García,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+es:2011/12:363:c70,tjqPVTbA,2011-09-11,70,Javi Fuego,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:367:5,bBByVmEG,2011-09-10,60,Cristiano Ronaldo,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:368:4,n9s9ZBao,2011-09-10,35,Giuseppe Rossi,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+es:2011/12:368:c24,n9s9ZBao,2011-09-10,24,Alvaro Negredo,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:379:7,CtEdUSdJ,2011-08-27,68,De las Cuevas,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:46:13,dAFkSfpi,2012-04-21,87,Alvaro Negredo,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+es:2011/12:4:c71,WYULsbt6,2012-05-13,71,Raul García,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:58:0,v59jFH0o,2012-04-14,23,Barkero,high centre of the goal,center,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:58:11,v59jFH0o,2012-04-14,72,Lionel Messi,top right corner,right,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2011/12:59:2,h8DfEyGi,2012-04-14,30,De las Cuevas,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -800,6 +826,7 @@ es:2012/13:101:6,I1I4tgwo,2013-03-17,32,Guillherme Siqueira,bottom left corner,l
 es:2012/13:105:1,bHyYoFFN,2013-03-16,16,Roberto Soldado,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:112:10,WjRDjw1h,2013-03-10,72,Cristiano Ronaldo,high centre of the goal,center,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:121:8,dAp5NvX5,2013-03-03,62,Xabi Prieto,high centre of the goal,center,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+es:2012/13:131:c35,zwoMNmRl,2013-02-24,35,Jorge Molina,bar,,high,right,post,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:132:6,8GEPOTBr,2013-02-24,38,Falcao,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:137:1,MgmYKoB7,2013-02-23,5,Apoño,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:138:10,ObRGqVm8,2013-02-23,71,Diego Castro,high centre of the goal,center,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -838,6 +865,7 @@ es:2012/13:229:16,2JqaxYNi,2012-12-15,90,Diego Castro,bottom left corner,left,lo
 es:2012/13:232:6,dIf75igU,2012-12-09,64,Falcao,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:239:0,O4da7DOH,2012-12-07,13,Joan Verdu,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:239:2,O4da7DOH,2012-12-07,24,Ivan Rakitic,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+es:2012/13:241:c14,Mu0rBePh,2012-12-02,14,Víctor,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:247:17,Wz3HddAa,2012-12-01,90,Carlos Vela,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:24:10,rcBwdEeL,2013-05-19,72,Piti,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:251:12,4QIx4vIP,2012-11-25,87,Barkero,centre of the goal,center,,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -855,6 +883,7 @@ es:2012/13:282:1,EwuhXKPj,2012-11-04,13,Aritz Aduriz,bottom right corner,right,l
 es:2012/13:306:4,vqTNToJb,2012-10-20,26,Pizzi,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:307:1,EcPaPWRC,2012-10-20,26,Roberto Soldado,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:308:6,0hUJUR3h,2012-10-20,67,Cristiano Ronaldo,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+es:2012/13:309:c86,O8WnSYsf,2012-10-20,85,Joaquín,too high,,high,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:313:7,Kzl4zczE,2012-10-07,65,Youssef El-Arabi,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:316:8,CCi8Gyqr,2012-10-06,70,Joan Verdu,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:317:13,IV9LBDcD,2012-10-06,64,Diego Castro,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -882,6 +911,7 @@ es:2012/13:361:6,239Vqqi6,2012-08-27,48,Víctor Pérez,bottom left corner,left,l
 es:2012/13:362:14,QHth1pMt,2012-08-26,76,Pizzi,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:364:3,nXU0aOjg,2012-08-26,36,Guillherme Siqueira,centre of the goal,center,,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:368:5,tf8Zr36C,2012-08-25,51,Apoño,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+es:2012/13:36:c26,pjHapHd9,2013-05-11,26,Aritz Aduriz,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:370:6,zTklX570,2012-08-20,69,Víctor Pérez,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:372:3,CEGIno7m,2012-08-20,45,Riki,right post,right,,left,post,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:378:2,IieqYohf,2012-08-18,38,Alvaro Negredo,centre of the goal,center,,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -890,7 +920,9 @@ es:2012/13:3:5,UHBi3V2l,2013-06-01,44,Alvaro Negredo,bottom right corner,right,l
 es:2012/13:43:1,xQiMWcS9,2013-05-05,26,Apoño,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:48:17,UedsWQya,2013-05-04,90,Jonas,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:52:4,KMnIVdQI,2013-04-28,62,Alvaro Negredo,centre of the goal,center,,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+es:2012/13:58:c56,YT2YXn7n,2013-04-27,56,Barkero,wide to the right,right,,left,out,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:65:3,YVgWLLdf,2013-04-20,30,Roberto Soldado,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+es:2012/13:66:c17,hh0RuslQ,2013-04-20,17,David Villa,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:67:9,Qo8uIwdJ,2013-04-20,73,Jorge Molina,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:79:8,QPW450CD,2013-04-12,54,Rubén Castro,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 es:2012/13:81:3,4x1BePrk,2013-04-07,57,Roberto Soldado,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1271,7 +1303,9 @@ es:2016/17:378:12,t81J3Mv9,2016-08-19,87,Lucas Perez,bottom left corner,left,low
 fr:2011/12:105:4,6oWiMhBc,2012-03-17,63,Andre Luiz,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:10:4,YRn98lal,2012-05-13,59,Eduardo Ribeiro,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:110:10,YmfcAeCo,2012-03-11,90,Olivier Giroud,top right corner,right,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+fr:2011/12:117:c76,Ii2WiEdH,2012-03-10,76,Bruno Grougi,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:118:1,QH5vjhRT,2012-03-10,25,Cédric Mongongu,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+fr:2011/12:11:c90,GfpPRT5Q,2012-05-13,90,Andre Luiz,too high,,high,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:124:1,G0JssHc5,2012-03-03,18,Fabián Monzón,top right corner,right,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:130:9,WjMgvFsO,2012-03-03,63,Eden Hazard,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:134:8,Q3YcwriD,2012-02-25,45,Nenê,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1283,10 +1317,14 @@ fr:2011/12:161:2,Uw2axB02,2012-02-11,53,Younés Belhanda,high centre of the goal
 fr:2011/12:162:10,MmDATId2,2012-02-11,86,Lisandro,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:165:0,ANvnPNKM,2012-02-04,57,Eduardo Ribeiro,high centre of the goal,center,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:167:10,KMmCw3K9,2012-02-04,79,Nenê,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+fr:2011/12:172:c69,ETjfNAqI,2012-01-29,69,Yannick Sagbo,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:173:2,txKN5rEp,2012-01-28,50,Eden Hazard,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+fr:2011/12:177:c31,xQOMS5Lc,2012-01-28,31,Olivier Giroud,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+fr:2011/12:178:c10,QkLITo6i,2012-01-28,10,Brice Jovial,left post,left,,right,post,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:17:8,YBQeM7Tm,2012-05-13,65,Nenê,top right corner,right,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:209:0,S616pHW0,2011-12-17,34,Bruno Grougi,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:20:12,MktFn1nH,2012-05-10,90,Alexandre Lacazette,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+fr:2011/12:211:c45,2uhLz0Ir,2011-12-11,45,Fabián Monzón,too high,,high,left,out,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:220:10,W8DWfU3c,2011-12-04,75,Moussa Sissoko,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:220:7,W8DWfU3c,2011-12-04,66,Lisandro,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:222:9,Mc6qhSmG,2011-12-04,81,Nenê,centre of the goal,center,,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1318,6 +1356,7 @@ fr:2011/12:287:14,I9ipkH5d,2011-10-15,86,Andre Luiz,bottom left corner,left,low,
 fr:2011/12:287:3,I9ipkH5d,2011-10-15,31,Michel Bastos,top right corner,right,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:293:13,W4ZEqMTG,2011-10-01,88,Younés Belhanda,high centre of the goal,center,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:294:3,rTKl0sEc,2011-10-01,62,Cédric Mongongu,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+fr:2011/12:305:c45,jkvGo2EA,2011-09-24,45,Grégory Pujol,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:307:13,4lz9Q0xo,2011-09-24,86,Anthony Modeste,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:313:1,UaBtVkOC,2011-09-21,33,Christophe Mandanne,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:315:0,tOdGoB8g,2011-09-21,22,Victor Hugo Montano,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1331,6 +1370,7 @@ fr:2011/12:321:11,txjnvf1Q,2011-09-18,78,Andre Luiz,top left corner,left,high,ri
 fr:2011/12:322:1,8nUoJhP0,2011-09-18,20,Yannick Sagbo,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:323:11,lboqICv7,2011-09-17,78,Eden Hazard,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:326:3,roxEZD9s,2011-09-17,52,Franck Tabanou,centre of the goal,center,,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+fr:2011/12:326:c77,roxEZD9s,2011-09-17,77,Franck Tabanou,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:32:2,8Yrk1i7R,2012-05-02,21,Nenê,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:33:10,rorAmYxS,2012-05-02,74,Christian Kinkela,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:33:4,rorAmYxS,2012-05-02,61,Johan Cavalli,top centre of the goal,center,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1348,6 +1388,7 @@ fr:2011/12:371:1,fLN0n0XO,2011-08-07,32,Julien Féret,too high,,high,right,out,h
 fr:2011/12:371:10,fLN0n0XO,2011-08-07,57,Gregory Thil,left post,left,,right,post,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:39:3,Q5oZsC0k,2012-05-02,70,Bruno Grougi,wide to the right,right,,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:40:1,nJft3DxF,2012-05-01,42,Younés Belhanda,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+fr:2011/12:40:c90,nJft3DxF,2012-05-01,90,Souleymane Camara,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:41:9,I9NsVYGq,2012-04-29,71,Eden Hazard,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:45:6,hCHkjzg9,2012-04-29,62,Nicolas Maurice-Belay,top left corner,left,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2011/12:48:0,0YCnUhWk,2012-04-27,42,Arnold Mvuemba,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1409,7 +1450,10 @@ fr:2012/13:244:5,rZhEbCAg,2012-11-24,75,Adrian Mutu,centre of the goal,center,,r
 fr:2012/13:245:1,jadMdju6,2012-11-24,44,Dario Cvitanich,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2012/13:255:11,6mrzogtf,2012-11-17,87,Benjamin Nivet,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2012/13:257:8,jyIw5EXP,2012-11-17,61,Eden Ben Basat,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+fr:2012/13:25:c90,8S4eVbGk,2013-05-11,90,Julien Faubert,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+fr:2012/13:264:c28,21dAUXeD,2012-11-11,28,Mathieu Valbuena,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2012/13:267:4,jHkhgHYD,2012-11-10,40,Anthony Modeste,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+fr:2012/13:270:c82,fV5kZesr,2012-11-09,82,Paul Alo'o Efoulou,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2012/13:271:1,MNvKNPrT,2012-11-07,43,Ryad Boudebouz,top right corner,right,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2012/13:273:18,SOqYUtjd,2012-11-04,90,Steed Malbranque,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2012/13:273:5,SOqYUtjd,2012-11-04,32,Jerome Rothen,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1418,7 +1462,9 @@ fr:2012/13:286:12,t8LjI36j,2012-10-27,90,Dario Cvitanich,top left corner,left,hi
 fr:2012/13:294:5,Stw4R7q4,2012-10-20,52,Gaël Danic,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2012/13:295:6,2u5BLHeo,2012-10-20,85,Dario Cvitanich,wide to the left,left,,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2012/13:296:5,EwZaSmUc,2012-10-20,68,Younès Belhanda,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+fr:2012/13:298:c40,KGZeTTEi,2012-10-20,40,Diego,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2012/13:306:7,h6g6CvJU,2012-10-06,49,Marcos,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+fr:2012/13:306:c69,h6g6CvJU,2012-10-06,69,Anthony Modeste,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2012/13:324:4,2JBW3hUr,2012-09-22,65,Sébastien Corchia,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2012/13:326:10,b5iVOg68,2012-09-22,76,Eden Ben Basat,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2012/13:327:4,xdjZNDLE,2012-09-22,60,Diego,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1437,6 +1483,7 @@ fr:2012/13:368:3,OWnsSPHO,2012-08-18,50,Lisandro,centre of the goal,center,,righ
 fr:2012/13:36:11,GYuIHunj,2013-05-04,74,Souleymane Camara,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2012/13:376:10,radnwjQP,2012-08-11,90,Zlatan Ibrahimovic,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2012/13:43:11,x6NdCpAA,2013-04-27,82,Andy Delort,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+fr:2012/13:43:c49,x6NdCpAA,2013-04-27,49,Younès Belhanda,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2012/13:4:1,xtdAr9j6,2013-05-26,5,Cheick Diabaté,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2012/13:4:7,xtdAr9j6,2013-05-26,45,Yannick Sagbo,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2012/13:50:9,tK9OBDJa,2013-04-24,76,Adrian Mutu,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1453,6 +1500,7 @@ fr:2012/13:83:6,Uw7jv0bR,2013-03-30,79,Etienne Capoue,bottom left corner,left,lo
 fr:2012/13:84:13,MXVTiJSQ,2013-03-30,84,Florian Thauvin,top left corner,left,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2012/13:84:5,MXVTiJSQ,2013-03-30,30,Gaël Danic,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2012/13:90:3,WO6KgKtH,2013-03-17,19,Zlatan Ibrahimovic,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+fr:2012/13:96:c73,KnOdzWud,2013-03-16,73,Salomon Kalou,too high,,high,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2013/14:101:9,EZlXl0x7,2014-03-09,90,Jérémie Aliadière,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2013/14:103:3,UsXJC3UD,2014-03-08,55,James Rodríguez,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2013/14:106:0,GbVRAsaQ,2014-03-08,22,Grzegorz Krychowiak,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1779,6 +1827,7 @@ fr:2016/17:242:1,EL5SQLU5,2016-11-27,30,Edinson Cavani,centre of the goal,center
 fr:2016/17:244:1,hC4WPupC,2016-11-27,12,Famara Diedhiou,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2016/17:245:6,I7ihssFn,2016-11-26,61,Benjamin Moukandjo,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2016/17:254:7,AT8BU3Vt,2016-11-20,78,Jeremy Menez,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+fr:2016/17:255:c67,YsbXGp1s,2016-11-19,67,Lois Diony,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2016/17:256:0,QeXvzQ7J,2016-11-19,35,Yann Jouffre,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2016/17:259:8,KbpgCMFC,2016-11-19,90,Jese,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2016/17:264:1,dIz4YCWE,2016-11-06,42,Ivan Santini,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1832,6 +1881,7 @@ fr:2016/17:376:10,8rLLIWds,2016-08-13,76,Mevlut Erdinc,bottom right corner,right
 fr:2016/17:376:14,8rLLIWds,2016-08-13,88,Yann Jouffre,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2016/17:378:1,21rgNClQ,2016-08-13,19,Benjamin Moukandjo,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 fr:2016/17:380:10,OAqkOhZJ,2016-08-12,71,Fabinho,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2011/12:0:c39,hxBq4pba,2012-05-13,39,Alejandro Gómez,wide to the left,left,,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:101:9,IDqzbtF9,2012-03-18,75,Edinson Cavani,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:104:1,EuX3r1FM,2012-03-18,23,Diego Milito,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:106:1,jRsrdKqM,2012-03-18,6,David Di Michele,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1847,13 +1897,16 @@ it:2011/12:11:9,2J6xgTqs,2012-05-06,52,Diego Milito,top left corner,left,high,ri
 it:2011/12:122:11,n95vhHse,2012-03-07,87,Sebastian Giovinco,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:124:1,ENXjqjfa,2012-03-04,19,Marco Di Vaio,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:126:2,bXUvnhAt,2012-03-04,10,Hernanes,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2011/12:130:c40,KnJmpWvg,2012-03-04,40,Edinson Cavani,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:133:2,fev7XCAg,2012-02-26,38,Antonio Di Natale,high centre of the goal,center,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:137:5,dzcyGBuJ,2012-02-26,50,Joaquín Larrivey,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:140:7,tlbWwFXP,2012-02-26,23,Claudio Terzi,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2011/12:142:c78,YujbZYus,2012-02-25,78,Rodrigo Palacio,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:143:0,xKqX103B,2012-02-22,23,Francesco Lodi,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:14:0,Ee14x8a0,2012-05-06,28,Marco Rigoni,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:14:7,Ee14x8a0,2012-05-06,68,Marco Rigoni,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:151:11,naGFKZQm,2012-02-19,68,David Di Michele,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2011/12:157:c51,6cjI7dsr,2012-02-13,51,Emanuele Calaiò,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:158:1,8I6zgcSl,2012-02-13,38,Edinson Cavani,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:15:0,hn08ySE6,2012-05-06,10,Fabrizio Miccoli,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:15:3,hn08ySE6,2012-05-06,27,Sergio Pellissier,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1866,7 +1919,9 @@ it:2011/12:174:7,tKYxFmqi,2012-02-05,54,Cristian Ledesma,top left corner,left,hi
 it:2011/12:177:4,YqQja8q4,2012-02-01,55,Diego Milito,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:188:10,QyIG3MYb,2012-01-29,89,Emanuele Calaiò,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:18:4,dK6awlpf,2012-05-05,58,Francesco Lodi,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2011/12:18:c9,dK6awlpf,2012-05-05,9,Francesco Totti,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:194:8,dSI9h5Kt,2012-01-22,59,Rodrigo Palacio,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2011/12:195:c79,rqHHjqkg,2012-01-22,79,Edinson Cavani,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:196:12,Q76Mk34a,2012-01-22,90,Francesco Lodi,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:201:4,8YAJw65m,2012-01-16,71,Edinson Cavani,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:203:10,O8VvyDqk,2012-01-15,62,Antonio Candreva,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1874,6 +1929,7 @@ it:2011/12:203:3,O8VvyDqk,2012-01-15,39,Adrian Mutu,bottom right corner,right,lo
 it:2011/12:204:5,KzPmZjE1,2012-01-15,66,David Di Michele,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:205:7,bRNiYAT7,2012-01-15,75,Antonio Di Natale,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:209:1,UkvndELE,2012-01-15,20,Hernanes,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2011/12:20:c21,EBqmvUUm,2012-05-02,21,Adrian Mutu,bar,,high,right,post,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:211:1,4I5areiF,2012-01-08,34,Francesco Totti,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:211:7,4I5areiF,2012-01-08,78,Francesco Totti,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:212:1,bXKLSFiS,2012-01-08,22,Zlatan Ibrahimovic,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1888,25 +1944,32 @@ it:2011/12:225:9,2cRbSamh,2011-12-21,74,Francesco Lodi,top left corner,left,high
 it:2011/12:233:5,v5RyHx8M,2011-12-18,61,Maxi López,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:236:2,IHPMUexM,2011-12-18,18,Sergio Floccari,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:238:7,p4REWH79,2011-12-17,63,Zlatan Ibrahimovic,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2011/12:241:c63,0UAGJvO3,2011-12-12,63,Francesco Totti,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:245:10,vyGs3JwN,2011-12-11,71,Zlatan Ibrahimovic,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:250:1,ns5HdHGj,2011-12-10,12,David Di Michele,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:256:10,OEAD7sPi,2011-12-04,83,Arturo Vidal,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2011/12:258:c86,AB698N9o,2011-12-03,86,Antonio Di Natale,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2011/12:258:c89,AB698N9o,2011-12-03,89,Giampaolo Pazzini,too high,,high,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:260:6,hjfJqvXp,2011-12-02,56,Zlatan Ibrahimovic,high centre of the goal,center,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2011/12:261:c16,2cJEnzcE,2011-11-29,16,Marek Hamsik,too high,,high,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:262:5,hrAgCWAJ,2011-11-27,44,Zlatan Ibrahimovic,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:263:5,fDkek936,2011-11-27,70,Adrian Mutu,high centre of the goal,center,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:264:13,GMjijkl0,2011-11-27,81,Daniele Conti,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:26:6,KlpquAFs,2012-05-02,62,Cristian Ledesma,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:273:2,hzM5vC4f,2011-11-20,45,Sergio Pellissier,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2011/12:273:c68,hzM5vC4f,2011-11-20,68,Francesco Lodi,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:276:6,pfr4cXeQ,2011-11-20,76,Sebastian Giovinco,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:277:0,GxZZiBJm,2011-11-20,15,German Denis,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:277:3,GxZZiBJm,2011-11-20,44,Gaetano D'Agostino,top right corner,right,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:283:1,jNFAmGs8,2011-11-06,7,Zlatan Ibrahimovic,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:28:0,2X3CpWiK,2012-05-01,16,Edinson Cavani,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:292:5,z1IknFuH,2011-10-30,45,Marco Di Vaio,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2011/12:293:c35,YwkQkln9,2011-10-30,35,Sebastian Giovinco,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:295:5,fmjMjUW2,2011-10-30,44,Marco Rigoni,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:300:0,hhewmeQA,2011-10-27,28,Mauricio Pinilla,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:301:1,zX6eYeBH,2011-10-26,20,Nenê,high centre of the goal,center,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:301:4,zX6eYeBH,2011-10-26,45,Antonio Candreva,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2011/12:303:c89,h8HjZydB,2011-10-26,89,Germán Denis,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:317:1,SG2Nw0st,2011-10-23,30,Massimo Oddo,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:31:10,A5kLNHvj,2012-04-29,71,Stevan Jovetic,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:329:4,pnGG8acC,2011-10-15,50,Francesco Lodi,high centre of the goal,center,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1916,6 +1979,7 @@ it:2011/12:334:11,zBZfDNrs,2011-10-02,90,Rodrigo Palacio,top left corner,left,hi
 it:2011/12:334:3,zBZfDNrs,2011-10-02,42,Sebastian Giovinco,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:335:9,ryw3B1Dg,2011-10-02,72,Antonio Di Natale,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:337:4,jwbOIqLJ,2011-10-02,49,Marco Rigoni,high centre of the goal,center,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2011/12:338:c43,xjhPeMD6,2011-10-01,43,Marek Hamsik,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:346:8,td4Xg9x2,2011-09-25,60,Sergio Pellissier,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:351:3,fgaelE0M,2011-09-21,48,Hernanes,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:358:0,xdeQ5FVd,2011-09-21,3,Germán Denis,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1926,10 +1990,14 @@ it:2011/12:370:6,Ait1vcn4,2011-09-11,51,Diego Milito,centre of the goal,center,,
 it:2011/12:377:13,jiZlsa2o,2011-09-11,90,Sebastian Giovinco,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:3:1,WrGAmPDI,2012-05-13,45,Diego Milito,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:40:1,4YayMOIi,2012-04-25,9,Andrea Pirlo,left post,left,,right,post,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2011/12:50:c29,dK0vYLH3,2012-04-22,29,Andrea Pirlo,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2011/12:55:c69,UTjyCvep,2012-04-22,69,Adem Ljajic,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:58:2,UXbnWanG,2012-04-21,43,Cyril Théréau,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:59:12,OnE8GKnT,2012-04-21,90,Stefano Okaka,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:59:7,OnE8GKnT,2012-04-21,73,Sergio Floccari,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2011/12:63:c71,SbeKlrlU,2012-04-11,71,David Di Michele,wide to the left,left,,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:65:11,remo7P3b,2012-04-11,83,Diego Milito,high centre of the goal,center,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2011/12:67:c61,Muax9oZo,2012-04-11,61,Marco Rigoni,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:70:10,tO6nd8kt,2012-04-07,81,Cristian Ledesma,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:73:4,d8tAEYk1,2012-04-07,31,Zlatan Ibrahimovic,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:74:1,WCaag6Zb,2012-04-07,13,Marcelo Larrondo,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1942,6 +2010,7 @@ it:2011/12:84:6,jc6T1FL1,2012-04-01,59,Rodrigo Palacio,bottom right corner,right
 it:2011/12:99:5,bF9XAJbF,2012-03-24,53,Zlatan Ibrahimovic,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2011/12:9:9,tfNcjRTa,2012-05-13,90,Andrea Barzagli,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:102:12,QRmmtk3I,2013-03-10,90,Maxi López,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2012/13:103:c58,zwezqiJa,2013-03-10,58,Edinson Cavani,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:105:10,4Iniu9IO,2013-03-10,72,Alessandro Rosina,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:107:2,I1purBY5,2013-03-10,34,Germán Denis,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:110:0,AHIkXgKm,2013-03-03,16,Francesco Totti,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1953,6 +2022,7 @@ it:2012/13:12:12,252Xr6yj,2013-05-12,90,Antonio Candreva,high centre of the goal
 it:2012/13:135:8,zH1eRRic,2013-02-17,75,Germán Denis,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:138:5,YBqrINEq,2013-02-16,55,Cyril Théréau,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:142:15,6wXKYRqH,2013-02-10,82,Mario Balotelli,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2012/13:145:c69,pnNfSPMp,2013-02-10,69,Pablo Osvaldo,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:150:13,Ofy0wjVo,2013-02-03,90,Mario Balotelli,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:152:10,hz7oKSUN,2013-02-03,82,Stefano Mauri,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:153:0,AiBQOjGh,2013-02-03,30,Vladimir Weiss,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1968,12 +2038,14 @@ it:2012/13:187:15,hEZyIr38,2013-01-13,89,Alessandro Rosina,wide to the left,left
 it:2012/13:192:10,8Qw3rrCk,2013-01-06,80,Giampaolo Pazzini,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:195:2,xrmXm4lS,2013-01-06,24,Sebastian Giovinco,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:198:13,fNZbqOdq,2013-01-05,86,Antonio Candreva,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2012/13:199:c22,bHJOink3,2013-01-05,22,Gonzalo Bergessio,bar,,high,right,post,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:200:16,zqYTV4Sq,2012-12-22,87,Giampaolo Pazzini,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:201:5,ln0tu95c,2012-12-22,40,Germán Denis,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:204:11,jBdcyR4M,2012-12-22,83,Stevan Jovetic,high centre of the goal,center,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:204:14,jBdcyR4M,2012-12-22,89,Gonzalo Rodríguez,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:206:8,r9yxUrcd,2012-12-22,90,Edinson Cavani,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:208:0,pEgkwmzA,2012-12-21,16,Mauricio Pinilla,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2012/13:208:c72,pEgkwmzA,2012-12-21,72,Arturo Vidal,too high,,high,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:212:3,ne5cuIat,2012-12-16,29,Enzo Maresca,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:216:14,dhDfH5Dj,2012-12-16,65,Jaime Valdés,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:217:19,fL85wdUh,2012-12-16,88,Alberto Aquilani,too high,,high,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -1981,22 +2053,31 @@ it:2012/13:217:2,fL85wdUh,2012-12-16,18,David Pizarro,bottom right corner,right,
 it:2012/13:221:6,UwyqMfaI,2012-12-10,64,Nicola Pozzi,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:22:9,2qRdWSip,2013-05-08,63,Edinson Cavani,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:231:1,UqvgDaGm,2012-12-02,14,Alberto Paloschi,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2012/13:234:c66,G0t5Ac06,2012-12-02,66,Ishak Belfodil,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:237:5,dCc29HFC,2012-12-02,58,Edinson Cavani,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2012/13:238:c41,xAs1Bwo0,2012-12-01,41,Andrea Pirlo,too high,,high,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:240:0,hbwDGD5r,2012-11-27,12,Cristian Ledesma,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:243:2,WlxHFXKl,2012-11-25,31,Robinho,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:247:8,xnaEKsOD,2012-11-25,74,Gonzalo Rodríguez,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:24:5,W0zRykUM,2013-05-08,45,Hernanes,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2012/13:24:c70,W0zRykUM,2013-05-08,70,Ricardo Alvarez,too high,,high,left,out,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:250:7,QT6r1Y5e,2012-11-19,71,Pablo Osvaldo,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:254:10,jkmfNOMc,2012-11-18,48,Alessandro Diamanti,high centre of the goal,center,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:254:6,jkmfNOMc,2012-11-18,44,Manolo Gabbiadini,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2012/13:256:c44,nqeiaCz8,2012-11-18,44,Ante Vukusic,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:25:2,ru4qfWqi,2013-05-08,34,Fabrizio Miccoli,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:25:6,ru4qfWqi,2013-05-08,54,Antonio Di Natale,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:260:6,Iq7JAowh,2012-11-11,67,Germán Denis,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2012/13:261:c34,SzGX5NiN,2012-11-11,34,Pato,too high,,high,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:263:16,xnNK8P74,2012-11-11,89,Alberto Paloschi,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2012/13:263:c68,xnNK8P74,2012-11-11,68,Luciano,bar,,high,right,post,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:272:1,vuTtcS8h,2012-11-04,25,Francesco Lodi,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:278:7,Klyke6w5,2012-11-03,59,Diego Milito,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2012/13:282:c34,C49apkPn,2012-10-31,34,Emanuele Calaiò,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2012/13:282:c90,C49apkPn,2012-10-31,90,Mauricio Pinilla,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:283:8,je83q9vg,2012-10-31,75,Luciano,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:284:4,xC6Bsm95,2012-10-31,52,Diego Milito,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2012/13:287:c71,6ibSw58U,2012-10-31,71,Francesco Totti,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:288:2,6RUYblvt,2012-10-31,29,Antonio Di Natale,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:289:4,S0aOvogO,2012-10-30,45,Fabrizio Miccoli,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:28:0,AiZUz9qT,2013-05-08,9,Mario Balotelli,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -2015,6 +2096,7 @@ it:2012/13:326:7,MsVq2Kkd,2012-09-30,67,Edinson Cavani,bottom right corner,right
 it:2012/13:328:11,jge592cM,2012-09-29,69,Pablo Osvaldo,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:328:3,jge592cM,2012-09-29,16,Arturo Vidal,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:334:13,4ODKc5bA,2012-09-26,88,Marco Borriello,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2012/13:334:c67,4ODKc5bA,2012-09-26,67,Marco Borriello,left post,left,,left,post,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:337:12,ClHSeqTM,2012-09-26,76,Edinson Cavani,wide of the top right corner,right,high,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:344:6,KhBxGRds,2012-09-23,65,Alessandro Diamanti,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:346:7,zqM31mao,2012-09-23,68,Antonio Di Natale,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -2028,10 +2110,14 @@ it:2012/13:353:11,OQeb28Ss,2012-09-16,78,Mirko Vucinic,bottom right corner,right
 it:2012/13:355:10,lYtOd4dJ,2012-09-16,77,Zé Eduardo Love,top left corner,left,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:356:1,Khk70ncf,2012-09-16,3,Edinson Cavani,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:357:13,SteT7U4K,2012-09-16,83,Sergio Pellissier,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2012/13:360:c21,zmWkfBzL,2012-09-02,21,Joaquín Larrivey,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2012/13:360:c29,zmWkfBzL,2012-09-02,29,Daniele Conti,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2012/13:365:c62,YsExo7c7,2012-09-02,62,Emanuele Calaiò,right post,right,,left,post,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:367:2,ljdP8AkE,2012-09-02,14,Arturo Vidal,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:368:1,hOtoeiLE,2012-09-01,16,Giampaolo Pazzini,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:368:6,hOtoeiLE,2012-09-01,41,Alessandro Diamanti,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:369:3,noItpRCD,2012-09-01,28,Rolando Bianchi,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2012/13:372:c17,fTAGuCLR,2012-08-26,17,Cristóbal Jorquera,wide to the right,right,,right,out,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:378:3,dxcryWTr,2012-08-25,34,Arturo Vidal,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:40:18,tWuOnfLQ,2013-04-28,90,Mario Balotelli,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:50:3,vopOTEEl,2013-04-21,57,Arturo Vidal,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -2050,6 +2136,7 @@ it:2012/13:81:11,Q14d7R1H,2013-03-30,74,Jonathas,bottom left corner,left,low,rig
 it:2012/13:81:3,Q14d7R1H,2013-03-30,39,Marek Hamsik,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:84:4,zDBqATHb,2013-03-30,39,Mauricio Pinilla,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:85:2,Cd9GCMwc,2013-03-30,52,Alessandro Rosina,bottom right corner,right,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2012/13:87:c81,dMCuB92h,2013-03-30,81,Antonio Candreva,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:90:6,UatqCkmn,2013-03-30,66,Antonio Di Natale,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:94:0,0p2VhSnO,2013-03-17,8,Mario Balotelli,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2012/13:96:1,rqI1aC3t,2013-03-17,4,Edinson Cavani,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
@@ -2236,6 +2323,7 @@ it:2014/15:271:5,UcNLlbb1,2014-11-09,52,Luca Toni,centre of the goal,center,,rig
 it:2014/15:276:4,YRDBBL5E,2014-11-09,42,Paulo Dybala,top right corner,right,high,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2014/15:276:6,YRDBBL5E,2014-11-09,54,Franco Vázquez,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2014/15:277:15,SW1u9SqG,2014-11-09,76,Danilo Avelar,bottom left corner,left,low,left,goal,https://www.kaggle.com/datasets/secareanualin/football-events
+it:2014/15:278:c65,fs2K9azR,2014-11-08,65,Jérémy Menez,bottom right corner,right,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2014/15:285:1,CtaTBUac,2014-11-02,27,Angelo Palombo,top right corner,right,high,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2014/15:285:3,CtaTBUac,2014-11-02,32,Gonzalo Rodríguez,centre of the goal,center,,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events
 it:2014/15:290:9,886XuUFT,2014-10-30,69,Luca Toni,bottom left corner,left,low,right,goal,https://www.kaggle.com/datasets/secareanualin/football-events

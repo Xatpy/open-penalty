@@ -63,7 +63,8 @@ COLUMNS = [
     ("outcome_method", "enum", "Cómo se sabe el resultado.", ALWAYS,
      {"paired": "evento de Wyscout", "score_event": "el marcador cambia con el penalti",
       "score_balance": "el marcador final no lo incluye", "goals_csv": "está en la lista de goles de la fuente",
-      "documented_outcome": "documentado con referencia", "match_commentary": "lo dice la narración del partido", "pass": "pase indirecto", "unknown": "sin evidencia suficiente"}),
+      "documented_outcome": "documentado con referencia", "match_commentary": "lo dice la narración del partido",
+      "commentary_only": "el penalti entero consta solo en la narración del partido", "pass": "pase indirecto", "unknown": "sin evidencia suficiente"}),
     # Appended after the first public version; new columns always go at the end so earlier positions stay valid.
     ("fixture_id", "string", "ID persistente del partido; agrupa los penaltis de un mismo encuentro.", ALWAYS, None),
     ("taker_identity_basis", "enum", "Cómo se atribuyó el tiro a la ficha del lanzador. Salvo wyscout, la fuente no da un identificador de jugador y la identidad se deduce del nombre.", ALWAYS,
@@ -76,7 +77,11 @@ COLUMNS = [
       "goals_csv_club_season": "único goleador de ese club y temporada con ese apellido e inicial",
       "schoch_fullname": "la fuente ya da el nombre completo",
       "schoch_name_league": "mismo nombre abreviado que otro tiro identificado en la misma liga",
-      "schoch_name_only": "solo el nombre abreviado", "ambiguous_name": "homónimos sin distinguir, sin ficha"}),
+      "schoch_name_only": "solo el nombre abreviado", "ambiguous_name": "homónimos sin distinguir, sin ficha",
+      "commentary_club_season": "solo consta en la narración: único lanzador de ese club, en esa temporada o las contiguas, con ese nombre",
+      "commentary_full_name": "solo consta en la narración: única ficha con ese nombre completo",
+      "commentary_confirmed": "solo consta en la narración: ficha elegida a mano, con el motivo anotado",
+      "commentary_new_record": "solo consta en la narración: ficha nueva con ese nombre"}),
     ("misses_underrecorded", "boolean", "1 si en esa liga y temporada la fuente apenas anota los penaltis fallados: el tiro es real, pero la conversión de la temporada sale inflada.", ALWAYS,
      {"1": "temporada sin fallos fiables", "0": "temporada fiable"}),
 ]

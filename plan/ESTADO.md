@@ -401,3 +401,20 @@ Petición del promotor: revisar los cuatro goles y los once desconocidos de la s
 - **Límite:** la narración describe unos 320 penaltis que el archivo no tiene, casi todos entre 2007 y 2012. Es una lista sin depurar.
 - **Publicación:** commit `0008bb5` en `main`; CI en verde ([ejecución 51543980860](https://github.com/Xatpy/open-penalty/actions/runs/51543980860)).
 - **Despliegue:** `c7d58e2` en `gh-pages`, con la puerta P0 superada (8/8) y la CI en verde antes de subir. Los 2.149 ficheros de https://xatpy.github.io/open-penalty/ coinciden por SHA-256 y pasan los 15 recorridos con clics.
+
+## Sesión 22 · 2026-12-24 · Penaltis que la fuente base no anota
+
+Petición del promotor: preparar los penaltis que faltan. Schoch apenas anota los fallados antes de 2012/13 y da algunos marcados como gol normal; la narración los cuenta.
+
+- **Resultado:** 294 penaltis nuevos en `config/history/commentary_penalties.csv` (236 fallados: 169 paradas, 39 fuera y 28 al palo; 58 marcados). De 10.600 filas se pasa a 10.894. 293 tienen zona o desenlace en `shot_zones_*.csv`, cruzados por separado.
+- **Regla** (`scripts/build_commentary_penalties.py`, con `--check` en la CI): mismo partido y marcador, club del lanzador en ese partido, ningún penalti nuestro que pueda ser el mismo y, si fue gol, que Schoch tenga ese gol de ese jugador. La estimación de 320 de la sesión 21 incluía duplicados.
+- **Fiabilidad:** en 2017/18, donde Wyscout registra todos los penaltis, la regla no añade ninguno. Solo dos de los 294 son posteriores a 2012/13.
+- **Conversión:** la total pasa del 83,2 % al 81,4 %. La Premier 2009/10 baja del 97,3 % al 81,0 % y la Bundesliga 2008/09 del 94,6 % al 76,6 %.
+- **Aviso `misses_underrecorded`:** de 42 a 31 temporadas. Se quita en las que la narración cubre al menos el 95 % de los partidos (`COMMENTARY_FROM`): LaLiga y Premier desde 2008/09, Bundesliga desde 2007/08 y Serie A 2011/12. LaLiga 2005/06–2007/08 lo conserva porque la cobertura es parcial.
+- **Lanzadores:** 204 por club y época, 26 por nombre completo, 19 por decisión humana con motivo (`CONFIRMED`) y 45 tiros en 40 fichas nuevas. Gonzalo «Chory» Castro (Mallorca) no es el Gonzalo Castro del Leverkusen.
+- **Filas anteriores:** ninguna desaparece ni cambia de ID, nombre o resultado. Solo cambia `misses_underrecorded` en 800.
+- **Derechos:** fuente nueva `commentary_penalties` en el registro. Si se retira uno de los conjuntos de narración, desaparecen los penaltis que solo él cuenta (con prueba).
+- **También:** `source_player` queda limpio en 257 filas de `shot_zones_*.csv` donde arrastraba el marcador («FC Köln 1, Mainz 0. …»); no afecta a la web.
+- **Por revisar:** en dos penaltis la narración da otro lanzador: `de:2009/10:178:7` (Caligiuri aquí, Banovic allí) e `it:2011/12:112:6` (Bogdani aquí, Terzi allí). No se tocan.
+- **Límites:** el portero no consta. Antes de 2007/08, y en Serie A y Ligue 1 antes de 2011/12, siguen faltando fallos.
+- **Pruebas:** `check_tests` 112/112, `check_web` 14 rutas y 15 recorridos, `validate` con `parity_ok`, los cinco `--check`, P0 y simulacro de revocación. Capturas de portada, rankings, una ficha de jugador y un tiro nuevo a 1366 y 390 px, en claro y oscuro. SQLite intacta (`53cb19c0b0cb`). Versión `2026.12.24-v3`.

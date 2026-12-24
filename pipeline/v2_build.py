@@ -63,6 +63,9 @@ def _score_complete(incidents, final) -> bool:
         return False
 
 
+LEAGUE_OF_KEY = {"es": "LaLiga", "en": "Premier League", "de": "Bundesliga", "it": "Serie A", "fr": "Ligue 1"}
+
+
 def _stable_id(prefix: str, *parts) -> str:
     payload = "|".join(str(p) for p in parts).encode("utf-8")
     return f"{prefix}:{hashlib.sha256(payload).hexdigest()[:16]}"
@@ -77,7 +80,7 @@ def _decided(decision, is_valid, excl_reason):
 
 
 class ModelBuilder:
-    STEPS = ("editions", "teams", "fixtures", "people", "documents", "laliga", "pilot", "premier", "leagues", "zones", "merged_records")
+    STEPS = ("editions", "teams", "fixtures", "people", "documents", "laliga", "pilot", "premier", "leagues", "commentary", "zones", "merged_records")
 
     def __init__(self, db: sqlite3.Connection, root: Path, league_people: bool, person_merges: bool):
         self.db, self.root, self.raw_dir = db, root, root / "data/raw"
@@ -763,6 +766,50 @@ class ModelBuilder:
                     if events != spec["events"]:
                         raise ValueError(f"Penaltis {comp} {season}: {events} != {spec['events']}")
 
+    def commentary(self) -> None:
+        """Penalties that Schoch does not log, from config/history/commentary_penalties.csv
+        (scripts/build_commentary_penalties.py). The match is Schoch's; the penalty, the commentary's."""
+        source = "config/history/commentary_penalties.csv"
+        path = self.root / source
+        if not self.league_takers or not path.exists():
+            return
+        england = json.loads((self.root / "config/history/england.json").read_text(encoding="utf-8"))
+        leagues = json.loads((self.root / "config/history/leagues.json").read_text(encoding="utf-8"))["leagues"]
+        files = {(key, spec["year"]): spec["schoch"]
+                 for key, seasons in (("es", self.spain_cfg["seasons"]), ("en", england["seasons"]),
+                                      *((lg["key"], lg["seasons"]) for lg in leagues)) for spec in seasons}
+        with path.open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                key, season, gidx, _ = row["event_key"].split(":")
+                fid, home, away = self.db.execute(
+                    "SELECT f.fixture_id, f.home_team_id, f.away_team_id FROM v2_fixture_sources s JOIN v2_fixtures f USING(fixture_id) "
+                    "WHERE s.source_system=? AND s.external_key=?", (f"schoch_{key}", f"{season}:{gidx}")).fetchone()
+                team = self.teams_by_name[COMPETITION_META[LEAGUE_OF_KEY[key]][1], row["team"]]
+                if team not in (home, away):
+                    raise ValueError(f"{row['event_key']}: {row['team']} no jugó ese partido")
+                pid = row["person_id"]
+                if self.db.execute("SELECT 1 FROM v2_people WHERE person_id=?", (pid,)).fetchone() is None:
+                    if not pid.startswith("sc:"):
+                        raise ValueError(f"Persona existente desconocida: {pid}")
+                    self._add_person(pid, row["display_name"], None, "taker")
+                self._grant_role(pid, "taker")
+                basis = f"commentary_{row['basis']}"
+                minute = int(row["minute"])  # league games have no extra time: 91 is 90+1
+                clock = MatchClock.from_label(f"{minute}'" if minute <= 90 else f"90+{minute - 90}'")
+                exec_id = self._add_shot(
+                    fid, team, away if team == home else home, clock, "commentary",
+                    row["event_key"], pid, row["source_player"], basis,
+                    None, "unknown", "unknown", "insufficient_source",
+                    None, None, None, None, None, None,
+                    "direct_shot", 1, None, row["outcome"], "commentary_only",
+                )
+                self.db.execute("INSERT INTO v2_legacy_keys VALUES (?,?,?)", (row["event_key"], exec_id, "commentary"))
+                self._add_obs(exec_id, "fixture", files[key, int(season[:4])], gidx, fid, "schoch_fixture")
+                self._add_obs(exec_id, "outcome", row["source_id"], row["outcome"], row["outcome"], "commentary_only", url=row["evidence_url"])
+                self._add_obs(exec_id, "taker", source, row["source_player"], pid, basis, url=row["evidence_url"])
+                self._add_review(exec_id, "low", "identity", "identity_by_name")
+                self._add_review(exec_id, "low", "keeper", "keeper_not_sourced")
+
     def zones(self) -> None:
         """Side, height and foot from the shot descriptions (config/history/shot_zones_*.csv).
 
@@ -773,6 +820,8 @@ class ModelBuilder:
             found = self.db.execute("SELECT execution_id, outcome FROM v2_executions WHERE legacy_event_key=?",
                                     (key,)).fetchone()
             if found is None:
+                if not self.league_takers and ":c" in key:  # commentary() has not run
+                    continue
                 raise ValueError(f"Zona de un penalti desconocido: {key}")
             if key.startswith("wy:"):
                 continue
