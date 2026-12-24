@@ -495,3 +495,5 @@ Petición del promotor: seguir con los penaltis de 11footy («si continua con el
 - **No cambia** nada en las 10.894 filas anteriores salvo la marca `misses_underrecorded` de 1.251. Diff en `data/reports/diff_penaltis_sesion26.csv` (fuera de git).
 - **Límite:** ninguno de los 590 dice a dónde fue el balón. Tiros con lado: los mismos 7.374.
 - **Pruebas:** `check_tests` 134/134 (cuatro nuevas), `validate` con `parity_ok`, los siete `--check`, P0 y simulacro de revocación. `check_web` falló una vez por un cierre de Chrome con la máquina cargada y pasó entero al repetirlo a solas. Capturas de portada, dos fichas y un tiro a 1366 y 390 px, en claro y oscuro. SQLite intacta (`53cb19c0b0cb`). Versión `2026.12.24-v7`.
+- **Publicación:** commit `608a925` en `main`; CI en verde ([ejecución 51620668148](https://github.com/Xatpy/open-penalty/actions/runs/51620668148)).
+- **Despliegue:** `efaa1c7` en `gh-pages`, con la puerta P0 superada (8/8) y la CI en verde antes de subir. Los 2.647 ficheros de https://xatpy.github.io/open-penalty/ coinciden por SHA-256 y pasan los 15 recorridos con clics.
