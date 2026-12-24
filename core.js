@@ -27,8 +27,14 @@ export const EVIDENCE_METHOD_ES = {
   schoch_name_only: "Solo el nombre abreviado de la fuente",
   schoch_name: "Nombre abreviado de la fuente",
   ambiguous_name: "Nombre compartido por varios jugadores: sin ficha de persona",
+  schoch_fixture: "Fecha, equipos y marcador del partido",
+  commentary_club_season: "Nombre en la narración: único lanzador de ese club y esa época que se llama así",
+  commentary_full_name: "Nombre en la narración: única ficha con ese nombre completo",
+  commentary_confirmed: "Nombre en la narración: ficha elegida a mano, con el motivo anotado",
+  commentary_new_record: "Nombre tal como lo da la narración",
 };
-export const NAME_BASED_IDENTITY = new Set(["goals_csv_fullname", "goals_csv_club_season", "schoch_fullname", "schoch_name_league", "schoch_name_only"]);
+export const NAME_BASED_IDENTITY = new Set(["goals_csv_fullname", "goals_csv_club_season", "schoch_fullname", "schoch_name_league", "schoch_name_only",
+  "commentary_club_season", "commentary_full_name", "commentary_confirmed", "commentary_new_record"]);
 export const OUTCOME_LABELS = {
   goal: ["Gol", "badge-goal"],
   goal_inferred: ["Gol (inferido)", "badge-goal"],
@@ -107,6 +113,7 @@ export const OUTCOME_METHOD_ES = {
   goals_csv: "Deducido: aparece en el registro de goles",
   documented_outcome: "Documentado con referencia",
   match_commentary: "Según la narración minuto a minuto del partido",
+  commentary_only: "Penalti que solo consta en la narración minuto a minuto del partido",
   pass: "Pase indirecto",
   unknown: "Sin evidencia suficiente",
 };
@@ -119,7 +126,7 @@ export const KEEPER_METHOD_ES = {
   documented_list: "Lista documentada de la tanda",
   unknown: "Sin portero identificado",
 };
-export const FIELD_ES = { outcome: "Resultado", taker: "Lanzador", keeper: "Portero", ball_zone: "Zona del balón", names: "Nombres", review: "Revisión" };
+export const FIELD_ES = { fixture: "Partido", outcome: "Resultado", taker: "Lanzador", keeper: "Portero", ball_zone: "Zona del balón", names: "Nombres", review: "Revisión" };
 export function human(map, code) {
   return map[code] || code || "—";
 }

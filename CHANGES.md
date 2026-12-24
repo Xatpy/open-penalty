@@ -1,5 +1,9 @@
 # Historial de cambios · Open Penalty
 
+## 2026.12.24-v3
+- 294 penaltis nuevos, casi todos fallados entre 2007/08 y 2012/13, que la fuente base no anota y la narración del partido sí (`outcome_method = commentary_only`). Su clave termina en `:c` y el minuto. Las filas anteriores no cambian de clave.
+- Las temporadas con la marca `misses_underrecorded` pasan de 42 a 31: con los fallos añadidos, la conversión de 11 temporadas ya se puede comparar.
+
 ## 2026.12.24-v2
 - 11 penaltis de resultado desconocido (`unknown`) lo tienen ya: 2 goles, 8 paradas y 1 fuera. Constan en la narración del partido y cuadran con el marcador final.
 - Corrección: los penaltis de Benteke en el Arsenal-Aston Villa de 2013/14 y de Tamudo en el Rayo-Levante de 2011/12 figuraban como gol. Fueron parados y el gol llegó en el rechace.
@@ -10,7 +14,7 @@
 - Corrección: los tiros que la narración describe como cerca de una esquina, pero fuera, figuraban en `target` como a puerta. Ahora son `out`.
 
 ## 2026.12.23-v4
-- 6898 de 10600 penaltis de liga dicen a qué lado fue el balón. Se rellenan `provider_side`, `height`, `foot` y `target` fuera de 2017/18, y la evidencia de cada tiro enlaza su fuente. Los nombres y el orden de las columnas no cambian.
+- 7157 de 10894 penaltis de liga dicen a qué lado fue el balón. Se rellenan `provider_side`, `height`, `foot` y `target` fuera de 2017/18, y la evidencia de cada tiro enlaza su fuente. Los nombres y el orden de las columnas no cambian.
 
 ## 2026.12.23-v3
 - 2008 fichas de jugador llevan una foto con licencia libre de Wikimedia Commons, con autor, licencia, año y enlace al original (`data/people_photos.json` y `data/photos/`). El resto muestra una silueta.
@@ -27,5 +31,5 @@
 
 ## 2026.12.16-v2
 - Distribución pública autocontenida y verificada con puerta de calidad P0.
-- Proyección pública filtrada estrictamente por `config/rights/sources_rights.json`: 10600 lanzamientos de liga (CC BY 4.0 y ODC-By 1.0) + 1054 tiros en 108 tandas internacionales (Mundiales masculinos y femeninos, Eurocopas y Copas América, 1976–2026) + 41 penaltis en juego de la Euro 2016 y el Mundial 2018.
+- Proyección pública filtrada estrictamente por `config/rights/sources_rights.json`: 10894 lanzamientos de liga (CC BY 4.0 y ODC-By 1.0) + 1054 tiros en 108 tandas internacionales (Mundiales masculinos y femeninos, Eurocopas y Copas América, 1976–2026) + 41 penaltis en juego de la Euro 2016 y el Mundial 2018.
 - Aplicación web estática accesible con buscador, explorador, rankings y comparativa LaLiga vs Premier, portería interactiva, fichas, cara a cara, tandas paso a paso, propuestas vía GitHub Issues y descargas CSV seguras contra inyección de fórmulas.
