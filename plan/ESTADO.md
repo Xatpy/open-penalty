@@ -399,3 +399,5 @@ Petición del promotor: revisar los cuatro goles y los once desconocidos de la s
 - **Código:** `pipeline/v2_build.py` aplica las decisiones documentadas también en las ligas que solo tienen Schoch. Hasta ahora solo lo hacía en LaLiga y en la Premier desde 2018/19.
 - **Pruebas:** `check_tests` 111/111 (una nueva: cada decisión coincide con la narración que cita), `check_web` 14 rutas y 15 recorridos, `validate` con `parity_ok`, los `--check`, P0 y simulacro de revocación. Sin cambios visuales. SQLite intacta (`53cb19c0b0cb`). Versión `2026.12.24-v2`.
 - **Límite:** la narración describe unos 320 penaltis que el archivo no tiene, casi todos entre 2007 y 2012. Es una lista sin depurar.
+- **Publicación:** commit `0008bb5` en `main`; CI en verde ([ejecución 51543980860](https://github.com/Xatpy/open-penalty/actions/runs/51543980860)).
+- **Despliegue:** `c7d58e2` en `gh-pages`, con la puerta P0 superada (8/8) y la CI en verde antes de subir. Los 2.149 ficheros de https://xatpy.github.io/open-penalty/ coinciden por SHA-256 y pasan los 15 recorridos con clics.
