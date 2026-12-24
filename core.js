@@ -32,6 +32,11 @@ export const EVIDENCE_METHOD_ES = {
   commentary_full_name: "Nombre en la narración: única ficha con ese nombre completo",
   commentary_confirmed: "Nombre en la narración: ficha elegida a mano, con el motivo anotado",
   commentary_new_record: "Nombre tal como lo da la narración",
+  correction: "Lanzador corregido con una fuente enlazada",
+  confirmation: "Lanzador confirmado con una fuente enlazada",
+  club_season: "Nombre, club y temporada",
+  bdfutbol_squad: "Plantilla del club en BDFutbol",
+  disputed: "En disputa: sin ficha de persona",
 };
 export const NAME_BASED_IDENTITY = new Set(["goals_csv_fullname", "goals_csv_club_season", "schoch_fullname", "schoch_name_league", "schoch_name_only",
   "commentary_club_season", "commentary_full_name", "commentary_confirmed", "commentary_new_record"]);
@@ -126,7 +131,7 @@ export const KEEPER_METHOD_ES = {
   documented_list: "Lista documentada de la tanda",
   unknown: "Sin portero identificado",
 };
-export const FIELD_ES = { fixture: "Partido", outcome: "Resultado", taker: "Lanzador", keeper: "Portero", ball_zone: "Zona del balón", names: "Nombres", review: "Revisión" };
+export const FIELD_ES = { fixture: "Partido", outcome: "Resultado", taker: "Lanzador", keeper: "Portero", ball_zone: "Zona del balón", keeper_direction: "Movimiento del portero", names: "Nombres", review: "Revisión" };
 export function human(map, code) {
   return map[code] || code || "—";
 }

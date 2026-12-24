@@ -1,5 +1,11 @@
 # Historial de cambios · Open Penalty
 
+## 2026.12.24-v4
+- Dirección del tiro en Premier League 2023/24 y Serie A 2022/23, que no la tenían, y en uno más de Serie A 2020/21. Sale de una anotación hecha viendo los vídeos (Rodrigo Arede, CC BY-NC-SA 4.0).
+- `keeper_direction` deja de estar vacía: 364 tiros de esas tres temporadas dicen hacia dónde fue el portero, con izquierda y derecha vistas por el lanzador.
+- 31 penaltis de resultado desconocido (`unknown`) lo tienen ya: 22 goles y 9 fallos, deducidos del marcador final y de la lista de goles.
+- Corrección del lanzador en dos penaltis: Ivica Banović, no Daniel Caligiuri, en el Wolfsburgo-Friburgo de 2009/10, y Claudio Terzi, no Erjon Bogdani, en el Cesena-Siena de 2011/12.
+
 ## 2026.12.24-v3
 - 294 penaltis nuevos, casi todos fallados entre 2007/08 y 2012/13, que la fuente base no anota y la narración del partido sí (`outcome_method = commentary_only`). Su clave termina en `:c` y el minuto. Las filas anteriores no cambian de clave.
 - Las temporadas con la marca `misses_underrecorded` pasan de 42 a 31: con los fallos añadidos, la conversión de 11 temporadas ya se puede comparar.
@@ -14,7 +20,7 @@
 - Corrección: los tiros que la narración describe como cerca de una esquina, pero fuera, figuraban en `target` como a puerta. Ahora son `out`.
 
 ## 2026.12.23-v4
-- 7157 de 10894 penaltis de liga dicen a qué lado fue el balón. Se rellenan `provider_side`, `height`, `foot` y `target` fuera de 2017/18, y la evidencia de cada tiro enlaza su fuente. Los nombres y el orden de las columnas no cambian.
+- 6898 de 10600 penaltis de liga dicen a qué lado fue el balón. Se rellenan `provider_side`, `height`, `foot` y `target` fuera de 2017/18, y la evidencia de cada tiro enlaza su fuente. Los nombres y el orden de las columnas no cambian.
 
 ## 2026.12.23-v3
 - 2008 fichas de jugador llevan una foto con licencia libre de Wikimedia Commons, con autor, licencia, año y enlace al original (`data/people_photos.json` y `data/photos/`). El resto muestra una silueta.

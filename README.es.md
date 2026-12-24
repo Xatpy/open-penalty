@@ -1,4 +1,4 @@
-# Open Penalty · Distribución pública (2026.12.24-v3)
+# Open Penalty · Distribución pública (2026.12.24-v4)
 
 - **Presupuesto y acceso:** 0 € · Consulta y descarga abiertas sin registro ni claves de API.
 - **Alcance de esta versión pública:**
@@ -9,7 +9,8 @@
   - **Registros excluidos por derechos:** 0. Los resultados marcados como inferidos (`goal_inferred`, `not_scored_inferred`) se deducen del marcador y no de una observación directa del tiro.
 - **Limitaciones conocidas:**
   - En 31 temporadas antiguas la fuente apenas anota los penaltis fallados. Sus tiros se publican con `misses_underrecorded = 1`, pero no deben usarse para medir la conversión.
-  - 0 observaciones de movimiento del portero (`keeper_direction`) en esta versión; la zona reportada del balón nunca sustituye a la estirada.
+  - El lado al que va el portero (`keeper_direction`) solo consta en 364 tiros, de Premier League 2023/24 y Serie A 2020/21 y 2022/23. La zona del balón nunca sustituye a la estirada.
+  - Los valores tomados del Penalty Kick Dataset de Rodrigo Arede (`shot_zones_arede.csv` en la evidencia de cada tiro) conservan su licencia, CC BY-NC-SA 4.0: con atribución, sin uso comercial y compartiendo igual.
   - Perspectiva geométrica de las etiquetas de zona del proveedor pendiente de validación visual asimétrica.
   - No es una plataforma en tiempo real ni actualizada jornada a jornada.
 - **Cómo usarlo en local:** descomprime el ZIP y ejecuta `python3 -m http.server 8080` dentro de la carpeta extraída; abre `http://localhost:8080/`.
