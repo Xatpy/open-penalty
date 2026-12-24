@@ -1,5 +1,10 @@
 # Historial de cambios · Open Penalty
 
+## 2026.12.24-v7
+- 590 penaltis nuevos, casi todos de 2001/02 a 2010/11, que faltaban: 372 fallados y 218 marcados. Constan en la lista de incidencias de 11footy (CC BY-NC 4.0) y llevan `outcome_method = event_list_only`. Los goles se comprueban además con el goleador y el minuto de la fuente base. Las filas anteriores no cambian de clave.
+- Las temporadas con la marca `misses_underrecorded` pasan de 31 a 15: ya se puede comparar la conversión desde 2003/04 en la Premier y desde 2006/07 en las otras cuatro ligas.
+- 11330 penaltis de liga tienen portero; antes eran 10768. Nacho González, que paraba y lanzaba penaltis en Las Palmas, tiene una sola ficha.
+
 ## 2026.12.24-v6
 - 10768 penaltis de liga tienen portero; antes eran 9964. Los nuevos son sobre todo de LaLiga hasta 2003/04 y de Serie A y Ligue 1 hasta 2007/08, y salen de las alineaciones de 11footy (CC BY-NC 4.0).
 - Corrección: en tres penaltis contra el Schalke de 2003/04 figuraba de portero Michael Delura, que era delantero. Eran Frank Rost (uno) y Christofer Heimeroth (dos). Su ficha de portero desaparece.
@@ -50,5 +55,5 @@
 
 ## 2026.12.16-v2
 - Distribución pública autocontenida y verificada con puerta de calidad P0.
-- Proyección pública filtrada estrictamente por `config/rights/sources_rights.json`: 10894 lanzamientos de liga (CC BY 4.0 y ODC-By 1.0) + 1054 tiros en 108 tandas internacionales (Mundiales masculinos y femeninos, Eurocopas y Copas América, 1976–2026) + 41 penaltis en juego de la Euro 2016 y el Mundial 2018.
+- Proyección pública filtrada estrictamente por `config/rights/sources_rights.json`: 11484 lanzamientos de liga (CC BY 4.0 y ODC-By 1.0) + 1054 tiros en 108 tandas internacionales (Mundiales masculinos y femeninos, Eurocopas y Copas América, 1976–2026) + 41 penaltis en juego de la Euro 2016 y el Mundial 2018.
 - Aplicación web estática accesible con buscador, explorador, rankings y comparativa LaLiga vs Premier, portería interactiva, fichas, cara a cara, tandas paso a paso, propuestas vía GitHub Issues y descargas CSV seguras contra inyección de fórmulas.
