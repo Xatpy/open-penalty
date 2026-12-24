@@ -475,3 +475,5 @@ Petición del promotor: seguir con todo. El 2026-12-24 vio el diff y aprobó («
 - **No cambia** ningún resultado, zona ni clave, ni ningún lanzador salvo el nombre de los dos unidos. Diff en `data/reports/diff_porteros_sesion25.csv` y `data/reports/fotos_nuevas_sesion25.csv` (fuera de git).
 - **Límites:** 126 tiros sin portero: 15 de LaLiga 2000/01, que ninguna fuente cubre, y casos dudosos por cambio, expulsión, alineación incompleta o desacuerdo entre fuentes.
 - **Pruebas:** `check_tests` 129/129 (cuatro nuevas), `check_web`, `validate` con `parity_ok`, los seis `--check`, P0 y simulacro de revocación. Capturas de portada, rankings, dos fichas y un tiro a 1366 y 390 px, en claro y oscuro. SQLite intacta (`53cb19c0b0cb`). Versión `2026.12.24-v6`.
+- **Publicación:** commit `89fb048` en `main`; CI en verde ([ejecución 51607278854](https://github.com/Xatpy/open-penalty/actions/runs/51607278854)).
+- **Despliegue:** `f9c4997` en `gh-pages`, con la puerta P0 superada (8/8) y la CI en verde antes de subir. Los 2.647 ficheros de https://xatpy.github.io/open-penalty/ coinciden por SHA-256 y pasan los 15 recorridos con clics.
