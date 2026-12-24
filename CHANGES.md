@@ -1,5 +1,13 @@
 # Historial de cambios · Open Penalty
 
+## 2026.12.24-v6
+- 10768 penaltis de liga tienen portero; antes eran 9964. Los nuevos son sobre todo de LaLiga hasta 2003/04 y de Serie A y Ligue 1 hasta 2007/08, y salen de las alineaciones de 11footy (CC BY-NC 4.0).
+- Corrección: en tres penaltis contra el Schalke de 2003/04 figuraba de portero Michael Delura, que era delantero. Eran Frank Rost (uno) y Christofer Heimeroth (dos). Su ficha de portero desaparece.
+- Se retira European Soccer Database (ODbL), porque compartir igual podía chocar con las fuentes sin uso comercial. Trece penaltis que tenían portero en la versión anterior se quedan sin él, y la ficha `gk:manu-fernandez` desaparece.
+- Dos parejas de fichas eran la misma persona y se unen. Manuel Riemann es `sc:de:riemann-m`; Adrián González, `OP00332`. Los ID `gk:manuel-riemann` y `sc:es:adrian` siguen funcionando (`former_ids`).
+- 23 nombres se completan o se escriben mejor sin cambiar de ID; por ejemplo, Leo Franco, Francesc Arnau, Sergio Aragoneses, Armando Ribeiro y Ricardo Pereira.
+- 498 personas más tienen foto: de 2008 a 2506. 680 de los 863 porteros la tienen; antes, 214 de 792.
+
 ## 2026.12.24-v5
 - 9964 penaltis de liga tienen portero; antes eran 2159. Sale de las alineaciones publicadas de cada partido y de los cambios y expulsiones anteriores al tiro (`keeper_method = lineup+schoch_subs` o `lineup_sub+schoch_subs`). La evidencia de cada tiro cita su fuente. Donde dos alineaciones no coinciden no se pone portero.
 - Corrección del portero en cuatro penaltis: Álvaro Fernández, no André Ferreira (Premier 2021/22), Joel Robles, no Pau López (LaLiga 2018/19), y Stole Dimitrievski, no Alberto García, en dos (LaLiga 2018/19).
@@ -28,7 +36,7 @@
 - 6898 de 10600 penaltis de liga dicen a qué lado fue el balón. Se rellenan `provider_side`, `height`, `foot` y `target` fuera de 2017/18, y la evidencia de cada tiro enlaza su fuente. Los nombres y el orden de las columnas no cambian.
 
 ## 2026.12.23-v3
-- 2008 fichas de jugador llevan una foto con licencia libre de Wikimedia Commons, con autor, licencia, año y enlace al original (`data/people_photos.json` y `data/photos/`). El resto muestra una silueta.
+- 2506 fichas de jugador llevan una foto con licencia libre de Wikimedia Commons, con autor, licencia, año y enlace al original (`data/people_photos.json` y `data/photos/`). El resto muestra una silueta.
 - Diseño nuevo de la web, con la letra Archivo (SIL OFL 1.1, `fonts/OFL.txt`) servida desde el propio sitio. Las direcciones de las páginas no cambian.
 - Alberto Costa y Tino Costa son la misma persona y comparten ficha (`OP00216`). El ID `sc:alberto-costa` sigue funcionando (`former_ids`). En `attempts.csv` cambian el nombre y el ID del lanzador en sus tres penaltis de Ligue 1 2009/10.
 

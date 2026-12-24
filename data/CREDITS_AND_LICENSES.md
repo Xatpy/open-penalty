@@ -1,6 +1,6 @@
 # Open Penalty · Créditos y licencias (public-release)
 
-Versión: `2026.12.24-v5` · Presupuesto de adquisición/servicio: `0 €`
+Versión: `2026.12.24-v6` · Presupuesto de adquisición/servicio: `0 €`
 
 > **Proyección pública autorizada:** Incluye únicamente registros y evidencias cuyos artefactos cuentan con permiso explícito de publicación y reexportación en `config/rights/sources_rights.json`. Se han excluido automáticamente los registros dependientes de fuentes restringidas o pendientes.
 
@@ -22,6 +22,6 @@ Versión: `2026.12.24-v5` · Presupuesto de adquisición/servicio: `0 €`
 - **Shubham Maurya (English Premier League Penalty Dataset, 2016/17)** (`premier_2016_manual`, versión `1`): Shubham Maurya (English Premier League Penalty Dataset, 2016/17), Kaggle mauryashubham/english-premier-league-penalty-dataset-201617, versión 1 · URL: https://www.kaggle.com/datasets/mauryashubham/english-premier-league-penalty-dataset-201617
 - **Rodrigo Arede (Penalty Kick Dataset 2020–2025)** (`arede_manual`, versión `2`): Rodrigo Arede (Penalty Kick Dataset 2020–2025), Kaggle rodrigoarede2003/penalty-kick-dataset-20202025, versión 2, CC BY-NC-SA 4.0 · URL: https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025
 - **David Cariboo (Football Data from Transfermarkt)** (`transfermarkt_lineups`, versión `679`): David Cariboo (Football Data from Transfermarkt), Kaggle davidcariboo/player-scores, versión 679 · URL: https://www.kaggle.com/datasets/davidcariboo/player-scores
-- **Hugo Mathien (European Soccer Database)** (`european_soccer_database`, versión `10`): Hugo Mathien (European Soccer Database), Kaggle hugomathien/soccer, versión 10 · URL: https://www.kaggle.com/datasets/hugomathien/soccer
 - **Joseph Mohr (European Club Football Dataset, recopilado de ESPN)** (`espn_lineups_european_clubs`, versión `29`): Joseph Mohr (European Club Football Dataset, recopilado de ESPN), Kaggle josephvm/european-club-football-dataset, versión 29 · URL: https://www.kaggle.com/datasets/josephvm/european-club-football-dataset
+- **11footy (fm-devlab)** (`11footy_lineups`, versión `11footy-2026-11-10`): 11footy (https://github.com/fm-devlab/11footy-dataset), versión 11footy-2026-11-10, CC BY-NC 4.0 · URL: https://github.com/fm-devlab/11footy-dataset
 Cambios sobre [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): selección, normalización, cruces, correcciones e inferencias. Las demás fuentes conservan sus condiciones.
