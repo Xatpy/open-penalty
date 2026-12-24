@@ -21,7 +21,6 @@ de:2003/04:212:2,104462,Rein Van Duijnhoven @ VfL Bochum,Rein Van Duijnhoven,sta
 de:2003/04:213:3,104457,Timo Hildebrand @ VfB Stuttgart,Timo Hildebrand,starter,gk:timo-hildebrand,https://www.espn.com/soccer/match/_/gameId/104457
 de:2003/04:225:4,128117,Martin Pieckenhagen @ Hamburg SV,Martin Pieckenhagen,starter,gk:martin-pieckenhagen,https://www.espn.com/soccer/match/_/gameId/128117
 de:2003/04:231:12,104239,Oka Nikolov @ Eintracht Frankfurt,Oka Nikolov,starter,gk:oka-nikolov,https://www.espn.com/soccer/match/_/gameId/104239
-de:2003/04:23:4,107084,Michael Delura @ Schalke 04,Michael Delura,starter,gk:michael-delura,https://www.espn.com/soccer/match/_/gameId/107084
 de:2003/04:248:0,103913,Rein Van Duijnhoven @ VfL Bochum,Rein Van Duijnhoven,starter,gk:rein-van-duijnhoven,https://www.espn.com/soccer/match/_/gameId/103913
 de:2003/04:250:2,103919,Michael Hofmann @ TSV 1860 Munich,Michael Hofmann,starter,gk:michael-hofmann,https://www.espn.com/soccer/match/_/gameId/103919
 de:2003/04:27:8,150704,Christian Fiedler @ Hertha Berlin,Christian Fiedler,starter,gk:christian-fiedler,https://www.espn.com/soccer/match/_/gameId/150704
@@ -35,12 +34,10 @@ de:2003/04:40:1,106909,Julian Reinard @ SC Freiburg,Julian Reinard,starter,gk:ju
 de:2003/04:47:9,106814,Tim Wiese @ Kaiserslautern,Tim Wiese,starter,gk:tim-wiese,https://www.espn.com/soccer/match/_/gameId/106814
 de:2003/04:48:3,106816,Oliver Kahn @ Bayern Munich,Oliver Kahn,starter,gk:oliver-kahn,https://www.espn.com/soccer/match/_/gameId/106816
 de:2003/04:4:9,107204,Andreas Reinke @ Werder Bremen,Andreas Reinke,starter,gk:andreas-reinke,https://www.espn.com/soccer/match/_/gameId/107204
-de:2003/04:50:9,106815,Michael Delura @ Schalke 04,Michael Delura,starter,gk:michael-delura,https://www.espn.com/soccer/match/_/gameId/106815
 de:2003/04:57:0,106672,Oliver Kahn @ Bayern Munich,Oliver Kahn,starter,gk:oliver-kahn,https://www.espn.com/soccer/match/_/gameId/106672
 de:2003/04:58:8,106671,Oka Nikolov @ Eintracht Frankfurt,Oka Nikolov,starter,gk:oka-nikolov,https://www.espn.com/soccer/match/_/gameId/106671
 de:2003/04:5:1,107206,Alexander Bade @ FC Cologne,Alexander Bade,starter,gk:alexander-bade,https://www.espn.com/soccer/match/_/gameId/107206
 de:2003/04:63:9,148036,Rein Van Duijnhoven @ VfL Bochum,Rein Van Duijnhoven,starter,gk:rein-van-duijnhoven,https://www.espn.com/soccer/match/_/gameId/148036
-de:2003/04:69:2,106576,Michael Delura @ Schalke 04,Michael Delura,starter,gk:michael-delura,https://www.espn.com/soccer/match/_/gameId/106576
 de:2003/04:75:3,106471,Claus Reitmaier @ Borussia Monchengladbach,Claus Reitmaier,starter,gk:claus-reitmaier,https://www.espn.com/soccer/match/_/gameId/106471
 de:2003/04:75:7,106471,Oliver Kahn @ Bayern Munich,Oliver Kahn,starter,gk:oliver-kahn,https://www.espn.com/soccer/match/_/gameId/106471
 de:2003/04:77:9,106478,Guillaume Warmuz @ Borussia Dortmund,Guillaume Warmuz,starter,gk:guillaume-warmuz,https://www.espn.com/soccer/match/_/gameId/106478
@@ -327,7 +324,7 @@ de:2009/10:130:16,273172,Logan Bailly @ Borussia Monchengladbach,Logan Bailly,st
 de:2009/10:140:1,273091,Jaroslav Drobny @ Hertha Berlin,Jaroslav Drobny,starter,gk:jaroslav-drobny,https://www.espn.com/soccer/match/_/gameId/273091
 de:2009/10:150:13,272976,Florian Fromlowitz @ Hannover 96,Florian Fromlowitz,starter,gk:florian-fromlowitz,https://www.espn.com/soccer/match/_/gameId/272976
 de:2009/10:155:0,273090,Daniel Haas @ TSG Hoffenheim,Daniel Haas,starter,gk:daniel-haas,https://www.espn.com/soccer/match/_/gameId/273090
-de:2009/10:163:10,273189,94841,Sven Ulreich,substitute,wy:player:14736,https://www.espn.com/soccer/match/_/gameId/273189
+de:2009/10:163:10,273189,Sven Ulreich @ VfB Stuttgart,Sven Ulreich,substitute,wy:player:14736,https://www.espn.com/soccer/match/_/gameId/273189
 de:2009/10:168:0,273075,Oka Nikolov @ Eintracht Frankfurt,Oka Nikolov,starter,gk:oka-nikolov,https://www.espn.com/soccer/match/_/gameId/273075
 de:2009/10:171:9,272981,Jaroslav Drobny @ Hertha Berlin,Jaroslav Drobny,starter,gk:jaroslav-drobny,https://www.espn.com/soccer/match/_/gameId/272981
 de:2009/10:178:7,273208,Diego Benaglio @ VfL Wolfsburg,Diego Benaglio,starter,gk:diego-benaglio,https://www.espn.com/soccer/match/_/gameId/273208
@@ -346,7 +343,7 @@ de:2009/10:237:1,272989,Raphael Schäfer @ Nurnberg,Raphael Schäfer,starter,gk:
 de:2009/10:243:9,273206,Timo Ochs @ Hertha Berlin,Timo Ochs,starter,gk:timo-ochs,https://www.espn.com/soccer/match/_/gameId/273206
 de:2009/10:266:9,273044,Jaroslav Drobny @ Hertha Berlin,Jaroslav Drobny,starter,gk:jaroslav-drobny,https://www.espn.com/soccer/match/_/gameId/273044
 de:2009/10:269:17,272966,René Adler @ Bayer Leverkusen,René Adler,starter,wy:player:14766,https://www.espn.com/soccer/match/_/gameId/272966
-de:2009/10:269:6,272966,27504,Andre Lenz,substitute,gk:andre-lenz,https://www.espn.com/soccer/match/_/gameId/272966
+de:2009/10:269:6,272966,André Lenz @ VfL Wolfsburg,André Lenz,substitute,gk:andre-lenz,https://www.espn.com/soccer/match/_/gameId/272966
 de:2009/10:270:7,272973,Faryd Mondragón @ FC Cologne,Faryd Mondragón,starter,gk:faryd-mondragon,https://www.espn.com/soccer/match/_/gameId/272973
 de:2009/10:27:3,273059,Jaroslav Drobny @ Hertha Berlin,Jaroslav Drobny,starter,gk:jaroslav-drobny,https://www.espn.com/soccer/match/_/gameId/273059
 de:2009/10:280:5,273107,Christofer Heimeroth @ Borussia Monchengladbach,Christofer Heimeroth,starter,gk:christofer-heimeroth,https://www.espn.com/soccer/match/_/gameId/273107
@@ -387,7 +384,7 @@ de:2010/11:158:7,297035,Raphael Schäfer @ Nurnberg,Raphael Schäfer,starter,gk:
 de:2010/11:162:4,297082,Tobias Sippel @ Kaiserslautern,Tobias Sippel,starter,gk:tobias-sippel,https://www.espn.com/soccer/match/_/gameId/297082
 de:2010/11:164:0,297216,Christian Wetklo @ Mainz,Christian Wetklo,starter,gk:christian-wetklo,https://www.espn.com/soccer/match/_/gameId/297216
 de:2010/11:164:9,297216,Manuel Neuer @ Schalke 04,Manuel Neuer,starter,gk:manuel-neuer,https://www.espn.com/soccer/match/_/gameId/297216
-de:2010/11:169:6,296977,27447,Mathias Hain,substitute,gk:mathias-hain,https://www.espn.com/soccer/match/_/gameId/296977
+de:2010/11:169:6,296977,Mathias Hain @ St Pauli,Mathias Hain,substitute,gk:mathias-hain,https://www.espn.com/soccer/match/_/gameId/296977
 de:2010/11:177:10,297205,Christian Wetklo @ Mainz,Christian Wetklo,starter,gk:christian-wetklo,https://www.espn.com/soccer/match/_/gameId/297205
 de:2010/11:177:3,297205,Oka Nikolov @ Eintracht Frankfurt,Oka Nikolov,starter,gk:oka-nikolov,https://www.espn.com/soccer/match/_/gameId/297205
 de:2010/11:180:2,297149,Diego Benaglio @ VfL Wolfsburg,Diego Benaglio,starter,gk:diego-benaglio,https://www.espn.com/soccer/match/_/gameId/297149
@@ -464,7 +461,7 @@ de:2011/12:176:10,320916,Sebastian Mielitz @ Werder Bremen,Sebastian Mielitz,sta
 de:2011/12:176:5,320916,Sebastian Mielitz @ Werder Bremen,Sebastian Mielitz,starter,gk:sebastian-mielitz,https://www.espn.com/soccer/match/_/gameId/320916
 de:2011/12:179:7,320913,Diego Benaglio @ VfL Wolfsburg,Diego Benaglio,starter,gk:diego-benaglio,https://www.espn.com/soccer/match/_/gameId/320913
 de:2011/12:187:0,320917,Bernd Leno @ Bayer Leverkusen,Bernd Leno,starter,wy:player:14768,https://www.espn.com/soccer/match/_/gameId/320917
-de:2011/12:201:11,320940,71524,Alexander Stephan,substitute,gk:alexander-stephan,https://www.espn.com/soccer/match/_/gameId/320940
+de:2011/12:201:11,320940,Alexander Stephan @ Nurnberg,Alexander Stephan,substitute,gk:alexander-stephan,https://www.espn.com/soccer/match/_/gameId/320940
 de:2011/12:205:10,320937,Michael Rensing @ FC Cologne,Michael Rensing,starter,gk:michael-rensing,https://www.espn.com/soccer/match/_/gameId/320937
 de:2011/12:206:5,320942,Sven Ulreich @ VfB Stuttgart,Sven Ulreich,starter,wy:player:14736,https://www.espn.com/soccer/match/_/gameId/320942
 de:2011/12:208:2,320944,Simon Jentzsch @ FC Augsburg,Simon Jentzsch,starter,gk:simon-jentzsch,https://www.espn.com/soccer/match/_/gameId/320944
@@ -474,7 +471,7 @@ de:2011/12:216:0,320953,Manuel Neuer @ Bayern Munich,Manuel Neuer,starter,gk:man
 de:2011/12:219:c77,320957,Oliver Baumann @ SC Freiburg,Oliver Baumann,starter,wy:player:14979,https://www.espn.com/soccer/match/_/gameId/320957
 de:2011/12:220:c60,320959,Alexander Stephan @ Nurnberg,Alexander Stephan,starter,gk:alexander-stephan,https://www.espn.com/soccer/match/_/gameId/320959
 de:2011/12:226:10,320966,Jaroslav Drobny @ Hamburg SV,Jaroslav Drobny,starter,gk:jaroslav-drobny,https://www.espn.com/soccer/match/_/gameId/320966
-de:2011/12:227:2,320965,210822,Lars Unnerstall,substitute,gk:lars-unnerstall,https://www.espn.com/soccer/match/_/gameId/320965
+de:2011/12:227:2,320965,Lars Unnerstall @ Schalke 04,Lars Unnerstall,substitute,gk:lars-unnerstall,https://www.espn.com/soccer/match/_/gameId/320965
 de:2011/12:227:c62,320965,Kevin Trapp @ Kaiserslautern,Kevin Trapp,starter,wy:player:15062,https://www.espn.com/soccer/match/_/gameId/320965
 de:2011/12:228:6,320968,Thomas Kraft @ Hertha Berlin,Thomas Kraft,starter,wy:player:15090,https://www.espn.com/soccer/match/_/gameId/320968
 de:2011/12:230:10,320962,Heinz Müller @ Mainz,Heinz Müller,starter,gk:heinz-muller,https://www.espn.com/soccer/match/_/gameId/320962
@@ -730,7 +727,7 @@ de:2014/15:222:5,396916,Loris Karius @ Mainz,Loris Karius,starter,wy:player:1517
 de:2014/15:224:1,396909,Bernd Leno @ Bayer Leverkusen,Bernd Leno,starter,wy:player:14768,https://www.espn.com/soccer/match/_/gameId/396909
 de:2014/15:232:1,396923,Roman Bürki @ SC Freiburg,Roman Bürki,starter,wy:player:49968,https://www.espn.com/soccer/match/_/gameId/396923
 de:2014/15:234:0,396924,Lukas Kruse @ SC Paderborn 07,Lukas Kruse,starter,gk:lukas-kruse,https://www.espn.com/soccer/match/_/gameId/396924
-de:2014/15:23:3,396713,27299,Manuel Neuer,substitute,gk:manuel-neuer,https://www.espn.com/soccer/match/_/gameId/396713
+de:2014/15:23:3,396713,Manuel Neuer @ Bayern Munich,Manuel Neuer,substitute,gk:manuel-neuer,https://www.espn.com/soccer/match/_/gameId/396713
 de:2014/15:240:2,396934,Raphael Wolf @ Werder Bremen,Raphael Wolf,starter,gk:raphael-wolf,https://www.espn.com/soccer/match/_/gameId/396934
 de:2014/15:245:1,396936,Yann Sommer @ Borussia Monchengladbach,Yann Sommer,starter,wy:player:49855,https://www.espn.com/soccer/match/_/gameId/396936
 de:2014/15:252:0,396941,Raphael Wolf @ Werder Bremen,Raphael Wolf,starter,gk:raphael-wolf,https://www.espn.com/soccer/match/_/gameId/396941
@@ -761,7 +758,7 @@ de:2014/15:71:1,396758,Oliver Baumann @ TSG Hoffenheim,Oliver Baumann,starter,wy
 de:2014/15:72:0,396763,Sven Ulreich @ VfB Stuttgart,Sven Ulreich,starter,wy:player:14736,https://www.espn.com/soccer/match/_/gameId/396763
 de:2014/15:77:10,396772,Raphael Wolf @ Werder Bremen,Raphael Wolf,starter,gk:raphael-wolf,https://www.espn.com/soccer/match/_/gameId/396772
 de:2014/15:84:4,396779,Roman Bürki @ SC Freiburg,Roman Bürki,starter,wy:player:49968,https://www.espn.com/soccer/match/_/gameId/396779
-de:2014/15:89:2,396777,27424,Rene Adler,substitute,wy:player:14766,https://www.espn.com/soccer/match/_/gameId/396777
+de:2014/15:89:2,396777,René Adler @ Hamburg SV,René Adler,substitute,wy:player:14766,https://www.espn.com/soccer/match/_/gameId/396777
 de:2014/15:93:15,396787,Timo Horn @ FC Cologne,Timo Horn,starter,wy:player:15265,https://www.espn.com/soccer/match/_/gameId/396787
 de:2014/15:95:3,396789,Diego Benaglio @ VfL Wolfsburg,Diego Benaglio,starter,gk:diego-benaglio,https://www.espn.com/soccer/match/_/gameId/396789
 de:2014/15:96:6,396784,Ron-Robert Zieler @ Hannover 96,Ron-Robert Zieler,starter,wy:player:15032,https://www.espn.com/soccer/match/_/gameId/396784
@@ -813,6 +810,7 @@ de:2015/16:255:8,427075,Yann Sommer @ Borussia Monchengladbach,Yann Sommer,start
 de:2015/16:262:4,427079,Felix Wiedwald @ Werder Bremen,Felix Wiedwald,starter,gk:felix-wiedwald,https://www.espn.com/soccer/match/_/gameId/427079
 de:2015/16:263:9,427081,Bernd Leno @ Bayer Leverkusen,Bernd Leno,starter,wy:player:14768,https://www.espn.com/soccer/match/_/gameId/427081
 de:2015/16:264:3,427087,Ron-Robert Zieler @ Hannover 96,Ron-Robert Zieler,starter,wy:player:15032,https://www.espn.com/soccer/match/_/gameId/427087
+de:2015/16:269:10,427088,Rune Jarstein @ Hertha Berlin,Rune Jarstein,substitute,wy:player:54579,https://www.espn.com/soccer/match/_/gameId/427088
 de:2015/16:26:3,426839,Lukas Hradecky @ Eintracht Frankfurt,Lukas Hradecky,starter,wy:player:55951,https://www.espn.com/soccer/match/_/gameId/426839
 de:2015/16:270:12,427085,Felix Wiedwald @ Werder Bremen,Felix Wiedwald,starter,gk:felix-wiedwald,https://www.espn.com/soccer/match/_/gameId/427085
 de:2015/16:272:0,427090,Loris Karius @ Mainz,Loris Karius,starter,wy:player:15175,https://www.espn.com/soccer/match/_/gameId/427090
@@ -825,6 +823,7 @@ de:2015/16:281:2,427100,Yann Sommer @ Borussia Monchengladbach,Yann Sommer,start
 de:2015/16:283:6,427099,Bernd Leno @ Bayer Leverkusen,Bernd Leno,starter,wy:player:14768,https://www.espn.com/soccer/match/_/gameId/427099
 de:2015/16:283:8,427099,Bernd Leno @ Bayer Leverkusen,Bernd Leno,starter,wy:player:14768,https://www.espn.com/soccer/match/_/gameId/427099
 de:2015/16:284:11,427104,167189,Andreas Hirzel,substitute,gk:andreas-hirzel,https://www.espn.com/soccer/match/_/gameId/427104
+de:2015/16:288:12,427101,Odisseas Vlachodimos @ VfB Stuttgart,Odisseas Vlachodimos,substitute,en:bdf:83075,https://www.espn.com/soccer/match/_/gameId/427101
 de:2015/16:289:3,427103,Ralf Fährmann @ Schalke 04,Ralf Fährmann,starter,wy:player:14847,https://www.espn.com/soccer/match/_/gameId/427103
 de:2015/16:291:7,427110,Ørjan Nyland @ FC Ingolstadt 04,Ørjan Nyland,starter,OP00610,https://www.espn.com/soccer/match/_/gameId/427110
 de:2015/16:297:10,427109,Manuel Neuer @ Bayern Munich,Manuel Neuer,starter,gk:manuel-neuer,https://www.espn.com/soccer/match/_/gameId/427109
@@ -1256,7 +1255,7 @@ de:2021/22:215:12,608636,Oliver Baumann @ TSG Hoffenheim,Oliver Baumann,starter,
 de:2021/22:221:1,608620,Andreas Luthe @ 1. FC Union Berlin,Andreas Luthe,starter,wy:player:14822,https://www.espn.com/soccer/match/_/gameId/608620
 de:2021/22:223:17,608627,Koen Casteels @ VfL Wolfsburg,Koen Casteels,starter,wy:player:15795,https://www.espn.com/soccer/match/_/gameId/608627
 de:2021/22:225:11,608621,Marius Funk @ SpVgg Greuther Furth,Marius Funk,starter,gk:marius-funk,https://www.espn.com/soccer/match/_/gameId/608621
-de:2021/22:227:1,608614,Manuel Riemann @ VfL Bochum,Manuel Riemann,starter,gk:manuel-riemann,https://www.espn.com/soccer/match/_/gameId/608614
+de:2021/22:227:1,608614,Manuel Riemann @ VfL Bochum,Manuel Riemann,starter,sc:de:riemann-m,https://www.espn.com/soccer/match/_/gameId/608614
 de:2021/22:231:0,608619,Stefan Ortega @ Arminia Bielefeld,Stefan Ortega,starter,en:bdf:29493,https://www.espn.com/soccer/match/_/gameId/608619
 de:2021/22:231:13,608619,Marwin Hitz @ Borussia Dortmund,Marwin Hitz,substitute,wy:player:14914,https://www.espn.com/soccer/match/_/gameId/608619
 de:2021/22:233:2,608616,Péter Gulácsi @ RB Leipzig,Péter Gulácsi,starter,wy:player:9611,https://www.espn.com/soccer/match/_/gameId/608616
@@ -1267,8 +1266,8 @@ de:2021/22:242:0,608602,Mark Flekken @ SC Freiburg,Mark Flekken,starter,en:bdf:2
 de:2021/22:245:17,608601,Stefan Ortega @ Arminia Bielefeld,Stefan Ortega,starter,en:bdf:29493,https://www.espn.com/soccer/match/_/gameId/608601
 de:2021/22:249:0,608598,Rafal Gikiewicz @ FC Augsburg,Rafal Gikiewicz,starter,gk:rafal-gikiewicz,https://www.espn.com/soccer/match/_/gameId/608598
 de:2021/22:24:17,608826,Marwin Hitz @ Borussia Dortmund,Marwin Hitz,starter,wy:player:14914,https://www.espn.com/soccer/match/_/gameId/608826
-de:2021/22:24:2,608826,Manuel Riemann @ VfL Bochum,Manuel Riemann,starter,gk:manuel-riemann,https://www.espn.com/soccer/match/_/gameId/608826
-de:2021/22:24:4,608826,Manuel Riemann @ VfL Bochum,Manuel Riemann,starter,gk:manuel-riemann,https://www.espn.com/soccer/match/_/gameId/608826
+de:2021/22:24:2,608826,Manuel Riemann @ VfL Bochum,Manuel Riemann,starter,sc:de:riemann-m,https://www.espn.com/soccer/match/_/gameId/608826
+de:2021/22:24:4,608826,Manuel Riemann @ VfL Bochum,Manuel Riemann,starter,sc:de:riemann-m,https://www.espn.com/soccer/match/_/gameId/608826
 de:2021/22:252:16,608597,Koen Casteels @ VfL Wolfsburg,Koen Casteels,starter,wy:player:15795,https://www.espn.com/soccer/match/_/gameId/608597
 de:2021/22:254:2,608590,Rafal Gikiewicz @ FC Augsburg,Rafal Gikiewicz,starter,gk:rafal-gikiewicz,https://www.espn.com/soccer/match/_/gameId/608590
 de:2021/22:25:8,608821,Rafal Gikiewicz @ FC Augsburg,Rafal Gikiewicz,starter,gk:rafal-gikiewicz,https://www.espn.com/soccer/match/_/gameId/608821
@@ -1283,13 +1282,13 @@ de:2021/22:294:3,608548,Koen Casteels @ VfL Wolfsburg,Koen Casteels,starter,wy:p
 de:2021/22:296:3,608556,Stefan Ortega @ Arminia Bielefeld,Stefan Ortega,starter,en:bdf:29493,https://www.espn.com/soccer/match/_/gameId/608556
 de:2021/22:298:5,608552,Florian Müller @ VfB Stuttgart,Florian Müller,starter,wy:player:337647,https://www.espn.com/soccer/match/_/gameId/608552
 de:2021/22:2:3,608836,Michael Esser @ VfL Bochum,Michael Esser,starter,wy:player:14821,https://www.espn.com/soccer/match/_/gameId/608836
-de:2021/22:306:1,608542,Manuel Riemann @ VfL Bochum,Manuel Riemann,starter,gk:manuel-riemann,https://www.espn.com/soccer/match/_/gameId/608542
-de:2021/22:30:1,608815,Manuel Riemann @ VfL Bochum,Manuel Riemann,starter,gk:manuel-riemann,https://www.espn.com/soccer/match/_/gameId/608815
+de:2021/22:306:1,608542,Manuel Riemann @ VfL Bochum,Manuel Riemann,starter,sc:de:riemann-m,https://www.espn.com/soccer/match/_/gameId/608542
+de:2021/22:30:1,608815,Manuel Riemann @ VfL Bochum,Manuel Riemann,starter,sc:de:riemann-m,https://www.espn.com/soccer/match/_/gameId/608815
 de:2021/22:31:4,608810,Manuel Neuer @ Bayern Munich,Manuel Neuer,starter,gk:manuel-neuer,https://www.espn.com/soccer/match/_/gameId/608810
 de:2021/22:35:0,608814,Mark Flekken @ SC Freiburg,Mark Flekken,starter,en:bdf:20316,https://www.espn.com/soccer/match/_/gameId/608814
 de:2021/22:35:4,608814,Yann Sommer @ Borussia Monchengladbach,Yann Sommer,starter,wy:player:49855,https://www.espn.com/soccer/match/_/gameId/608814
 de:2021/22:37:2,608817,Robin Zentner @ Mainz,Robin Zentner,starter,wy:player:222798,https://www.espn.com/soccer/match/_/gameId/608817
-de:2021/22:49:3,608797,Manuel Riemann @ VfL Bochum,Manuel Riemann,starter,gk:manuel-riemann,https://www.espn.com/soccer/match/_/gameId/608797
+de:2021/22:49:3,608797,Manuel Riemann @ VfL Bochum,Manuel Riemann,starter,sc:de:riemann-m,https://www.espn.com/soccer/match/_/gameId/608797
 de:2021/22:52:12,608792,Rafal Gikiewicz @ FC Augsburg,Rafal Gikiewicz,starter,gk:rafal-gikiewicz,https://www.espn.com/soccer/match/_/gameId/608792
 de:2021/22:53:1,608795,Andreas Linde @ SpVgg Greuther Furth,Andreas Linde,starter,gk:andreas-linde,https://www.espn.com/soccer/match/_/gameId/608795
 de:2021/22:56:0,608769,Robin Zentner @ Mainz,Robin Zentner,starter,wy:player:222798,https://www.espn.com/soccer/match/_/gameId/608769
@@ -1344,6 +1343,7 @@ en:2002/03:302:7,54494,Russell Hoult @ West Bromwich Albion,Russell Hoult,starte
 en:2002/03:307:4,54488,David James @ West Ham United,David James,starter,gk:david-james,https://www.espn.com/soccer/match/_/gameId/54488
 en:2002/03:337:16,54460,Kasey Keller @ Tottenham Hotspur,Kasey Keller,starter,gk:kasey-keller,https://www.espn.com/soccer/match/_/gameId/54460
 en:2002/03:363:1,54428,Jussi Jaaskelainen @ Bolton Wanderers,Jussi Jaaskelainen,starter,gk:jussi-jaaskelainen,https://www.espn.com/soccer/match/_/gameId/54428
+en:2002/03:3:3,54787,37216,Ben Roberts,substitute,gk:ben-roberts,https://www.espn.com/soccer/match/_/gameId/54787
 en:2002/03:43:5,54747,Dean Kiely @ Charlton Athletic,Dean Kiely,starter,gk:dean-kiely,https://www.espn.com/soccer/match/_/gameId/54747
 en:2002/03:44:9,54748,Jerzy Dudek @ Liverpool,Jerzy Dudek,starter,gk:jerzy-dudek,https://www.espn.com/soccer/match/_/gameId/54748
 en:2002/03:55:8,54739,Kasey Keller @ Tottenham Hotspur,Kasey Keller,starter,gk:kasey-keller,https://www.espn.com/soccer/match/_/gameId/54739
@@ -1648,7 +1648,7 @@ en:2007/08:118:2,220472,Craig Gordon @ Sunderland,Craig Gordon,starter,gk:craig-
 en:2007/08:120:11,220466,Manuel Almunia @ Arsenal,Manuel Almunia,starter,gk:manuel-almunia,https://www.espn.com/soccer/match/_/gameId/220466
 en:2007/08:126:13,220352,Roy Carroll @ Derby County,Roy Carroll,starter,gk:roy-carroll,https://www.espn.com/soccer/match/_/gameId/220352
 en:2007/08:129:1,220357,Robert Green @ West Ham United,Robert Green,starter,gk:rob-green,https://www.espn.com/soccer/match/_/gameId/220357
-en:2007/08:130:12,220349,24227,Steve Harper,substitute,gk:steve-harper,https://www.espn.com/soccer/match/_/gameId/220349
+en:2007/08:130:12,220349,Steve Harper @ Newcastle United,Steve Harper,substitute,gk:steve-harper,https://www.espn.com/soccer/match/_/gameId/220349
 en:2007/08:133:11,220305,Craig Gordon @ Sunderland,Craig Gordon,starter,gk:craig-gordon,https://www.espn.com/soccer/match/_/gameId/220305
 en:2007/08:145:8,234171,Pepe Reina @ Liverpool,Pepe Reina,starter,OP00590,https://www.espn.com/soccer/match/_/gameId/234171
 en:2007/08:166:0,220140,Maik Taylor @ Birmingham City,Maik Taylor,starter,gk:maik-taylor,https://www.espn.com/soccer/match/_/gameId/220140
@@ -1752,7 +1752,7 @@ en:2008/09:294:7,242496,Jussi Jaaskelainen @ Bolton Wanderers,Jussi Jaaskelainen
 en:2008/09:295:0,242499,Chris Kirkland @ Wigan Athletic,Chris Kirkland,starter,gk:chris-kirkland,https://www.espn.com/soccer/match/_/gameId/242499
 en:2008/09:301:1,246342,Shay Given @ Newcastle United,Shay Given,starter,gk:shay-given,https://www.espn.com/soccer/match/_/gameId/246342
 en:2008/09:302:1,246341,Heurelho Gomes @ Tottenham Hotspur,Heurelho Gomes,starter,wy:player:8266,https://www.espn.com/soccer/match/_/gameId/246341
-en:2008/09:30:c59,244511,72810,Richard Kingson,substitute,gk:richard-kingson,https://www.espn.com/soccer/match/_/gameId/244511
+en:2008/09:30:c59,244511,Richard Kingson @ Wigan Athletic,Richard Kingson,substitute,gk:richard-kingson,https://www.espn.com/soccer/match/_/gameId/244511
 en:2008/09:311:0,246374,Shay Given @ Newcastle United,Shay Given,starter,gk:shay-given,https://www.espn.com/soccer/match/_/gameId/246374
 en:2008/09:321:6,246368,Joe Hart @ Manchester City,Joe Hart,starter,wy:player:8301,https://www.espn.com/soccer/match/_/gameId/246368
 en:2008/09:322:2,246366,Heurelho Gomes @ Tottenham Hotspur,Heurelho Gomes,starter,wy:player:8266,https://www.espn.com/soccer/match/_/gameId/246366
@@ -1815,7 +1815,7 @@ en:2009/10:211:1,269964,Marton Fulop @ Sunderland,Marton Fulop,starter,gk:marton
 en:2009/10:215:1,269801,Manuel Almunia @ Arsenal,Manuel Almunia,starter,gk:manuel-almunia,https://www.espn.com/soccer/match/_/gameId/269801
 en:2009/10:216:7,269985,Asmir Begovic @ Portsmouth,Asmir Begovic,starter,wy:player:8726,https://www.espn.com/soccer/match/_/gameId/269985
 en:2009/10:219:0,269866,Marcus Hahnemann @ Wolverhampton Wanderers,Marcus Hahnemann,starter,gk:marcus-hahnemann,https://www.espn.com/soccer/match/_/gameId/269866
-en:2009/10:22:4,269846,46518,Asmir Begovic,substitute,wy:player:8726,https://www.espn.com/soccer/match/_/gameId/269846
+en:2009/10:22:4,269846,Asmir Begovic @ Stoke City,Asmir Begovic,substitute,wy:player:8726,https://www.espn.com/soccer/match/_/gameId/269846
 en:2009/10:230:c90,269918,Thomas Sorensen @ Stoke City,Thomas Sorensen,starter,gk:thomas-sorensen,https://www.espn.com/soccer/match/_/gameId/269918
 en:2009/10:234:13,270121,Matt Duke @ Hull City,Matt Duke,starter,gk:matt-duke,https://www.espn.com/soccer/match/_/gameId/270121
 en:2009/10:236:c21,270014,Thomas Sorensen @ Stoke City,Thomas Sorensen,starter,gk:thomas-sorensen,https://www.espn.com/soccer/match/_/gameId/270014
@@ -1854,7 +1854,7 @@ en:2009/10:318:10,269770,Brad Friedel @ Aston Villa,Brad Friedel,starter,gk:brad
 en:2009/10:31:10,269998,Heurelho Gomes @ Tottenham Hotspur,Heurelho Gomes,starter,wy:player:8266,https://www.espn.com/soccer/match/_/gameId/269998
 en:2009/10:31:2,269998,Heurelho Gomes @ Tottenham Hotspur,Heurelho Gomes,starter,wy:player:8266,https://www.espn.com/soccer/match/_/gameId/269998
 en:2009/10:321:0,269779,Brian Jensen @ Burnley,Brian Jensen,starter,gk:brian-jensen,https://www.espn.com/soccer/match/_/gameId/269779
-en:2009/10:322:6,269877,37149,Henrique Hilario,substitute,gk:henrique-hilario,https://www.espn.com/soccer/match/_/gameId/269877
+en:2009/10:322:6,269877,Henrique Hilario @ Chelsea,Henrique Hilario,substitute,gk:henrique-hilario,https://www.espn.com/soccer/match/_/gameId/269877
 en:2009/10:326:c66,270090,Wayne Hennessey @ Wolverhampton Wanderers,Wayne Hennessey,starter,wy:player:8425,https://www.espn.com/soccer/match/_/gameId/270090
 en:2009/10:328:4,269960,Pepe Reina @ Liverpool,Pepe Reina,starter,OP00590,https://www.espn.com/soccer/match/_/gameId/269960
 en:2009/10:329:0,269907,David James @ Portsmouth,David James,starter,gk:david-james,https://www.espn.com/soccer/match/_/gameId/269907
@@ -2062,13 +2062,15 @@ en:2011/12:351:18,318056,Wojciech Szczesny @ Arsenal,Wojciech Szczesny,starter,O
 en:2011/12:356:12,318107,Paul Robinson @ Blackburn Rovers,Paul Robinson,starter,gk:paul-robinson,https://www.espn.com/soccer/match/_/gameId/318107
 en:2011/12:356:c47,318107,Tim Howard @ Everton,Tim Howard,starter,gk:tim-howard,https://www.espn.com/soccer/match/_/gameId/318107
 en:2011/12:356:c84,318107,Tim Howard @ Everton,Tim Howard,starter,gk:tim-howard,https://www.espn.com/soccer/match/_/gameId/318107
-en:2011/12:357:12,317983,127712,Declan Rudd,substitute,gk:declan-rudd,https://www.espn.com/soccer/match/_/gameId/317983
+en:2011/12:357:12,317983,Declan Rudd @ Norwich City,Declan Rudd,substitute,gk:declan-rudd,https://www.espn.com/soccer/match/_/gameId/317983
 en:2011/12:364:c65,318308,John Ruddy @ Norwich City,John Ruddy,starter,gk:john-ruddy,https://www.espn.com/soccer/match/_/gameId/318308
 en:2011/12:368:5,318254,Michel Vorm @ Swansea City,Michel Vorm,starter,gk:michel-vorm,https://www.espn.com/soccer/match/_/gameId/318254
 en:2011/12:375:c47,318193,Paul Robinson @ Blackburn Rovers,Paul Robinson,starter,gk:paul-robinson,https://www.espn.com/soccer/match/_/gameId/318193
 en:2011/12:377:c7,317952,Simon Mignolet @ Sunderland,Simon Mignolet,starter,wy:player:8514,https://www.espn.com/soccer/match/_/gameId/317952
 en:2011/12:379:1,318024,John Ruddy @ Norwich City,John Ruddy,starter,gk:john-ruddy,https://www.espn.com/soccer/match/_/gameId/318024
 en:2011/12:54:c9,317991,Wayne Hennessey @ Wolverhampton Wanderers,Wayne Hennessey,starter,wy:player:8425,https://www.espn.com/soccer/match/_/gameId/317991
+en:2011/12:55:10,318258,Brad Jones @ Liverpool,Brad Jones,substitute,gk:brad-jones,https://www.espn.com/soccer/match/_/gameId/318258
+en:2011/12:55:c27,318258,Brad Jones @ Liverpool,Brad Jones,substitute,gk:brad-jones,https://www.espn.com/soccer/match/_/gameId/318258
 en:2011/12:56:2,318079,Mark Schwarzer @ Fulham,Mark Schwarzer,starter,gk:mark-schwarzer,https://www.espn.com/soccer/match/_/gameId/318079
 en:2011/12:5:c77,318156,Adam Bogdan @ Bolton Wanderers,Adam Bogdan,starter,gk:adam-bogdan,https://www.espn.com/soccer/match/_/gameId/318156
 en:2011/12:62:1,318259,Patrick Kenny @ Queens Park Rangers,Patrick Kenny,starter,gk:patrick-kenny,https://www.espn.com/soccer/match/_/gameId/318259
@@ -2158,7 +2160,7 @@ en:2012/13:74:7,345588,Mark Schwarzer @ Fulham,Mark Schwarzer,starter,gk:mark-sc
 en:2012/13:75:3,345584,Brad Guzan @ Aston Villa,Brad Guzan,starter,gk:brad-guzan,https://www.espn.com/soccer/match/_/gameId/345584
 en:2012/13:77:10,345839,Stuart Taylor @ Reading,Stuart Taylor,starter,gk:stuart-taylor,https://www.espn.com/soccer/match/_/gameId/345839
 en:2012/13:81:11,345591,Jussi Jaaskelainen @ West Ham United,Jussi Jaaskelainen,starter,gk:jussi-jaaskelainen,https://www.espn.com/soccer/match/_/gameId/345591
-en:2012/13:87:4,345596,40581,Lee Camp,substitute,gk:lee-camp,https://www.espn.com/soccer/match/_/gameId/345596
+en:2012/13:87:4,345596,Lee Camp @ Norwich City,Lee Camp,substitute,gk:lee-camp,https://www.espn.com/soccer/match/_/gameId/345596
 en:2012/13:94:6,345606,Hugo Lloris @ Tottenham Hotspur,Hugo Lloris,starter,wy:player:25381,https://www.espn.com/soccer/match/_/gameId/345606
 en:2012/13:95:2,345603,Robert Elliot @ Newcastle United,Robert Elliot,starter,wy:player:7974,https://www.espn.com/soccer/match/_/gameId/345603
 en:2012/13:97:10,345881,Artur Boruc @ Southampton,Artur Boruc,starter,en:bdf:95730,https://www.espn.com/soccer/match/_/gameId/345881
@@ -2169,7 +2171,7 @@ en:2013/14:107:10,367231,Artur Boruc @ Southampton,Artur Boruc,starter,en:bdf:95
 en:2013/14:111:5,367228,Wojciech Szczesny @ Arsenal,Wojciech Szczesny,starter,OP00603,https://www.espn.com/soccer/match/_/gameId/367228
 en:2013/14:113:7,367244,Simon Mignolet @ Liverpool,Simon Mignolet,starter,wy:player:8514,https://www.espn.com/soccer/match/_/gameId/367244
 en:2013/14:115:1,369174,Julian Speroni @ Crystal Palace,Julian Speroni,starter,wy:player:8391,https://www.espn.com/soccer/match/_/gameId/369174
-en:2013/14:122:12,367246,35477,David Stockdale,substitute,gk:david-stockdale,https://www.espn.com/soccer/match/_/gameId/367246
+en:2013/14:122:12,367246,David Stockdale @ Fulham,David Stockdale,substitute,gk:david-stockdale,https://www.espn.com/soccer/match/_/gameId/367246
 en:2013/14:135:7,369176,Ben Foster @ West Bromwich Albion,Ben Foster,starter,wy:player:8358,https://www.espn.com/soccer/match/_/gameId/369176
 en:2013/14:136:5,367261,Tim Krul @ Newcastle United,Tim Krul,starter,en:bdf:95458,https://www.espn.com/soccer/match/_/gameId/367261
 en:2013/14:139:12,367255,Simon Mignolet @ Liverpool,Simon Mignolet,starter,wy:player:8514,https://www.espn.com/soccer/match/_/gameId/367255
@@ -2182,10 +2184,10 @@ en:2013/14:171:4,367293,Jack Butland @ Stoke City,Jack Butland,starter,wy:player
 en:2013/14:176:15,367296,David Stockdale @ Fulham,David Stockdale,starter,gk:david-stockdale,https://www.espn.com/soccer/match/_/gameId/367296
 en:2013/14:178:0,369180,Hugo Lloris @ Tottenham Hotspur,Hugo Lloris,starter,wy:player:25381,https://www.espn.com/soccer/match/_/gameId/369180
 en:2013/14:182:5,369181,John Ruddy @ Norwich City,John Ruddy,starter,gk:john-ruddy,https://www.espn.com/soccer/match/_/gameId/369181
-en:2013/14:187:12,367303,288880,Jack Butland,substitute,wy:player:8094,https://www.espn.com/soccer/match/_/gameId/367303
+en:2013/14:187:12,367303,Jack Butland @ Stoke City,Jack Butland,substitute,wy:player:8094,https://www.espn.com/soccer/match/_/gameId/367303
 en:2013/14:188:6,367306,Tim Krul @ Newcastle United,Tim Krul,starter,en:bdf:95458,https://www.espn.com/soccer/match/_/gameId/367306
 en:2013/14:191:0,367314,Thomas Sorensen @ Stoke City,Thomas Sorensen,starter,gk:thomas-sorensen,https://www.espn.com/soccer/match/_/gameId/367314
-en:2013/14:204:2,367324,186054,Joel Robles,substitute,OP00575,https://www.espn.com/soccer/match/_/gameId/367324
+en:2013/14:204:2,367324,Joel Robles @ Everton,Joel Robles,substitute,OP00575,https://www.espn.com/soccer/match/_/gameId/367324
 en:2013/14:205:17,367323,Thomas Sorensen @ Stoke City,Thomas Sorensen,starter,gk:thomas-sorensen,https://www.espn.com/soccer/match/_/gameId/367323
 en:2013/14:205:4,367323,Thomas Sorensen @ Stoke City,Thomas Sorensen,starter,gk:thomas-sorensen,https://www.espn.com/soccer/match/_/gameId/367323
 en:2013/14:214:10,369184,Julian Speroni @ Crystal Palace,Julian Speroni,starter,wy:player:8391,https://www.espn.com/soccer/match/_/gameId/369184
@@ -2239,7 +2241,7 @@ en:2013/14:57:4,367188,Asmir Begovic @ Stoke City,Asmir Begovic,starter,wy:playe
 en:2013/14:63:0,367187,Paulo Gazzaniga @ Southampton,Paulo Gazzaniga,starter,OP00589,https://www.espn.com/soccer/match/_/gameId/367187
 en:2013/14:63:2,367187,Joe Hart @ Manchester City,Joe Hart,starter,wy:player:8301,https://www.espn.com/soccer/match/_/gameId/367187
 en:2013/14:73:5,367192,Brad Guzan @ Aston Villa,Brad Guzan,starter,gk:brad-guzan,https://www.espn.com/soccer/match/_/gameId/367192
-en:2013/14:75:4,367222,24227,Steve Harper,substitute,gk:steve-harper,https://www.espn.com/soccer/match/_/gameId/367222
+en:2013/14:75:4,367222,Steve Harper @ Hull City,Steve Harper,substitute,gk:steve-harper,https://www.espn.com/soccer/match/_/gameId/367222
 en:2013/14:83:0,367208,Michel Vorm @ Swansea City,Michel Vorm,starter,gk:michel-vorm,https://www.espn.com/soccer/match/_/gameId/367208
 en:2013/14:84:0,367209,Ben Foster @ West Bromwich Albion,Ben Foster,starter,wy:player:8358,https://www.espn.com/soccer/match/_/gameId/367209
 en:2013/14:85:1,367202,David Stockdale @ Fulham,David Stockdale,starter,gk:david-stockdale,https://www.espn.com/soccer/match/_/gameId/367202
@@ -2291,7 +2293,7 @@ en:2014/15:257:2,395646,Lukasz Fabianski @ Swansea City,Lukasz Fabianski,starter
 en:2014/15:271:7,395665,Costel Pantilimon @ Sunderland,Costel Pantilimon,starter,wy:player:8303,https://www.espn.com/soccer/match/_/gameId/395665
 en:2014/15:284:4,395673,Robert Green @ Queens Park Rangers,Robert Green,starter,gk:rob-green,https://www.espn.com/soccer/match/_/gameId/395673
 en:2014/15:298:1,395682,Ben Foster @ West Bromwich Albion,Ben Foster,starter,wy:player:8358,https://www.espn.com/soccer/match/_/gameId/395682
-en:2014/15:298:12,395682,36283,Wayne Hennessey,substitute,wy:player:8425,https://www.espn.com/soccer/match/_/gameId/395682
+en:2014/15:298:12,395682,Wayne Hennessey @ Crystal Palace,Wayne Hennessey,substitute,wy:player:8425,https://www.espn.com/soccer/match/_/gameId/395682
 en:2014/15:301:1,395694,Asmir Begovic @ Stoke City,Asmir Begovic,starter,wy:player:8726,https://www.espn.com/soccer/match/_/gameId/395694
 en:2014/15:301:3,395694,Lukasz Fabianski @ Swansea City,Lukasz Fabianski,starter,wy:player:7847,https://www.espn.com/soccer/match/_/gameId/395694
 en:2014/15:309:10,395695,Joe Hart @ Manchester City,Joe Hart,starter,wy:player:8301,https://www.espn.com/soccer/match/_/gameId/395695
@@ -2399,7 +2401,7 @@ en:2015/16:353:0,422637,Thibaut Courtois @ Chelsea,Thibaut Courtois,starter,OP00
 en:2015/16:358:11,422636,Darren Randolph @ West Ham United,Darren Randolph,starter,en:bdf:95002,https://www.espn.com/soccer/match/_/gameId/422636
 en:2015/16:358:4,422636,Artur Boruc @ AFC Bournemouth,Artur Boruc,starter,en:bdf:95730,https://www.espn.com/soccer/match/_/gameId/422636
 en:2015/16:366:10,422653,Hugo Lloris @ Tottenham Hotspur,Hugo Lloris,starter,wy:player:25381,https://www.espn.com/soccer/match/_/gameId/422653
-en:2015/16:374:9,422661,46518,Asmir Begovic,substitute,wy:player:8726,https://www.espn.com/soccer/match/_/gameId/422661
+en:2015/16:374:9,422661,Asmir Begovic @ Chelsea,Asmir Begovic,substitute,wy:player:8726,https://www.espn.com/soccer/match/_/gameId/422661
 en:2015/16:377:3,422660,Costel Pantilimon @ Sunderland,Costel Pantilimon,starter,wy:player:8303,https://www.espn.com/soccer/match/_/gameId/422660
 en:2015/16:3:3,422291,John Ruddy @ Norwich City,John Ruddy,starter,gk:john-ruddy,https://www.espn.com/soccer/match/_/gameId/422291
 en:2015/16:40:1,422321,Shay Given @ Stoke City,Shay Given,starter,gk:shay-given,https://www.espn.com/soccer/match/_/gameId/422321
@@ -2409,7 +2411,7 @@ en:2015/16:44:3,422373,Heurelho Gomes @ Watford,Heurelho Gomes,starter,wy:player
 en:2015/16:49:13,422334,Kasper Schmeichel @ Leicester City,Kasper Schmeichel,starter,wy:player:8480,https://www.espn.com/soccer/match/_/gameId/422334
 en:2015/16:49:15,422334,Adrián @ West Ham United,Adrián,starter,OP00551,https://www.espn.com/soccer/match/_/gameId/422334
 en:2015/16:4:9,422287,Julian Speroni @ Crystal Palace,Julian Speroni,starter,wy:player:8391,https://www.espn.com/soccer/match/_/gameId/422287
-en:2015/16:50:13,422328,46518,Asmir Begovic,substitute,wy:player:8726,https://www.espn.com/soccer/match/_/gameId/422328
+en:2015/16:50:13,422328,Asmir Begovic @ Chelsea,Asmir Begovic,substitute,wy:player:8726,https://www.espn.com/soccer/match/_/gameId/422328
 en:2015/16:54:4,422333,Heurelho Gomes @ Watford,Heurelho Gomes,starter,wy:player:8266,https://www.espn.com/soccer/match/_/gameId/422333
 en:2015/16:54:9,422333,Heurelho Gomes @ Watford,Heurelho Gomes,starter,wy:player:8266,https://www.espn.com/soccer/match/_/gameId/422333
 en:2015/16:55:2,422330,John Ruddy @ Norwich City,John Ruddy,starter,gk:john-ruddy,https://www.espn.com/soccer/match/_/gameId/422330
@@ -3213,7 +3215,7 @@ es:2007/08:210:6,226383,Daniel Aranzubía @ Athletic Bilbao,Daniel Aranzubía,st
 es:2007/08:216:7,226753,Marco Storari @ Levante,Marco Storari,starter,gk:marco-storari,https://www.espn.com/soccer/match/_/gameId/226753
 es:2007/08:218:2,226557,Jose Mora @ Valencia,Jose Mora,starter,gk:jose-mora,https://www.espn.com/soccer/match/_/gameId/226557
 es:2007/08:21:14,226586,Víctor Valdés @ Barcelona,Víctor Valdés,starter,gk:victor-valdes,https://www.espn.com/soccer/match/_/gameId/226586
-es:2007/08:222:8,226488,96613,Diego Alves,substitute,gk:diego-alves,https://www.espn.com/soccer/match/_/gameId/226488
+es:2007/08:222:8,226488,Diego Alves @ Almería,Diego Alves,substitute,gk:diego-alves,https://www.espn.com/soccer/match/_/gameId/226488
 es:2007/08:224:15,226712,Sebastian Viera @ Villarreal,Sebastian Viera,starter,gk:sebastian-viera,https://www.espn.com/soccer/match/_/gameId/226712
 es:2007/08:225:12,226673,Toño @ Racing Santander,Toño,starter,gk:tono,https://www.espn.com/soccer/match/_/gameId/226673
 es:2007/08:22:6,226378,Sergio Asenjo @ Real Valladolid,Sergio Asenjo,starter,OP00525,https://www.espn.com/soccer/match/_/gameId/226378
@@ -3226,6 +3228,7 @@ es:2007/08:261:18,226375,Andrés Palop @ Sevilla,Andrés Palop,starter,gk:andres
 es:2007/08:273:8,226548,Sebastian Viera @ Villarreal,Sebastian Viera,starter,gk:sebastian-viera,https://www.espn.com/soccer/match/_/gameId/226548
 es:2007/08:274:12,226651,Ricardo @ Osasuna,Ricardo,starter,gk:ricardo-2005,https://www.espn.com/soccer/match/_/gameId/226651
 es:2007/08:276:10,226667,Toño @ Racing Santander,Toño,starter,gk:tono,https://www.espn.com/soccer/match/_/gameId/226667
+es:2007/08:286:4,226752,Germán Lux @ Mallorca,Germán Lux,substitute,gk:german-lux,https://www.espn.com/soccer/match/_/gameId/226752
 es:2007/08:288:2,226447,Marco Storari @ Levante,Marco Storari,starter,gk:marco-storari,https://www.espn.com/soccer/match/_/gameId/226447
 es:2007/08:28:c15,226728,Andrés Palop @ Sevilla,Andrés Palop,starter,gk:andres-palop,https://www.espn.com/soccer/match/_/gameId/226728
 es:2007/08:290:10,226624,David Cobeño @ Almería,David Cobeño,starter,gk:david-cobeno,https://www.espn.com/soccer/match/_/gameId/226624
@@ -3310,12 +3313,12 @@ es:2008/09:176:11,252968,Carlos Kameni @ Espanyol,Carlos Kameni,starter,gk:carlo
 es:2008/09:177:3,252839,Víctor Valdés @ Barcelona,Víctor Valdés,starter,gk:victor-valdes,https://www.espn.com/soccer/match/_/gameId/252839
 es:2008/09:182:11,252760,Iñaki Lafuente @ Sporting Gijón,Iñaki Lafuente,starter,gk:inaki-lafuente,https://www.espn.com/soccer/match/_/gameId/252760
 es:2008/09:185:2,252898,Vicente Guaita @ Valencia,Vicente Guaita,starter,OP00601,https://www.espn.com/soccer/match/_/gameId/252898
-es:2008/09:191:18,253073,109222,Vicente Guaita,substitute,OP00601,https://www.espn.com/soccer/match/_/gameId/253073
+es:2008/09:191:18,253073,Vicente Guaita @ Valencia,Vicente Guaita,substitute,OP00601,https://www.espn.com/soccer/match/_/gameId/253073
 es:2008/09:193:2,252873,Carlos Kameni @ Espanyol,Carlos Kameni,starter,gk:carlos-kameni,https://www.espn.com/soccer/match/_/gameId/252873
 es:2008/09:193:8,252873,Carlos Kameni @ Espanyol,Carlos Kameni,starter,gk:carlos-kameni,https://www.espn.com/soccer/match/_/gameId/252873
 es:2008/09:194:c33,252796,Dudu Aouate @ Mallorca,Dudu Aouate,starter,gk:dudu-aouate,https://www.espn.com/soccer/match/_/gameId/252796
 es:2008/09:203:1,253063,Ricardo @ Real Betis,Ricardo,starter,gk:ricardo-2007,https://www.espn.com/soccer/match/_/gameId/253063
-es:2008/09:204:2,252924,75390,Jacobo,substitute,gk:jacobo,https://www.espn.com/soccer/match/_/gameId/252924
+es:2008/09:204:2,252924,Jacobo @ Getafe,Jacobo,substitute,gk:jacobo,https://www.espn.com/soccer/match/_/gameId/252924
 es:2008/09:208:15,252855,Renan @ Valencia,Renan,starter,gk:renan,https://www.espn.com/soccer/match/_/gameId/252855
 es:2008/09:20:1,252993,César @ Valencia,César,starter,gk:cesar-sanchez,https://www.espn.com/soccer/match/_/gameId/252993
 es:2008/09:210:16,252886,Roberto Abbondanzieri @ Getafe,Roberto Abbondanzieri,starter,gk:roberto-abbondanzieri,https://www.espn.com/soccer/match/_/gameId/252886
@@ -3376,7 +3379,6 @@ es:2008/09:362:10,253018,Casto @ Real Betis,Casto,starter,gk:casto-espinosa,http
 es:2008/09:367:10,252799,Andrés Palop @ Sevilla,Andrés Palop,starter,gk:andres-palop,https://www.espn.com/soccer/match/_/gameId/252799
 es:2008/09:368:9,252764,Toño @ Racing Santander,Toño,starter,gk:tono,https://www.espn.com/soccer/match/_/gameId/252764
 es:2008/09:369:6,252805,Gregory Coupet @ Atletico Madrid,Gregory Coupet,starter,gk:gregory-coupet,https://www.espn.com/soccer/match/_/gameId/252805
-es:2008/09:371:c68,252755,Esteban @ Almería,Esteban,starter,gk:esteban,https://www.espn.com/soccer/match/_/gameId/252755
 es:2008/09:372:3,253014,Francesc Arnau @ Málaga,Francesc Arnau,starter,gk:francesco-arnau,https://www.espn.com/soccer/match/_/gameId/253014
 es:2008/09:376:c45,252981,Andrés Palop @ Sevilla,Andrés Palop,starter,gk:andres-palop,https://www.espn.com/soccer/match/_/gameId/252981
 es:2008/09:39:5,252823,Miguel Ángel Moyà @ Mallorca,Miguel Ángel Moyà,starter,OP00588,https://www.espn.com/soccer/match/_/gameId/252823
@@ -3403,7 +3405,6 @@ es:2008/09:96:20,252763,Juan Pablo Colinas @ Numancia,Juan Pablo Colinas,starter
 es:2008/09:97:0,252926,Asier Riesgo @ Recreativo Huelva,Asier Riesgo,starter,gk:asier-riesgo,https://www.espn.com/soccer/match/_/gameId/252926
 es:2008/09:9:3,252957,Miguel Ángel Moyà @ Mallorca,Miguel Ángel Moyà,starter,OP00588,https://www.espn.com/soccer/match/_/gameId/252957
 es:2009/10:107:13,275632,Roberto @ Real Zaragoza,Roberto,starter,OP00593,https://www.espn.com/soccer/match/_/gameId/275632
-es:2009/10:109:12,275854,96651,Manu Fernandez,substitute,gk:manu-fernandez,https://www.espn.com/soccer/match/_/gameId/275854
 es:2009/10:110:17,275583,Roberto @ Real Zaragoza,Roberto,starter,OP00593,https://www.espn.com/soccer/match/_/gameId/275583
 es:2009/10:117:13,275784,Jordi Codina @ Getafe,Jordi Codina,starter,gk:jordi-codina,https://www.espn.com/soccer/match/_/gameId/275784
 es:2009/10:119:c35,275887,Chema @ Xerez,Chema,starter,gk:chema,https://www.espn.com/soccer/match/_/gameId/275887
@@ -3496,7 +3497,6 @@ es:2010/11:129:c9,301905,Carlos Kameni @ Espanyol,Carlos Kameni,starter,gk:carlo
 es:2010/11:141:6,301868,José Manuel Pinto @ Barcelona,José Manuel Pinto,starter,gk:jose-manuel-pinto,https://www.espn.com/soccer/match/_/gameId/301868
 es:2010/11:143:6,301870,Carlos Kameni @ Espanyol,Carlos Kameni,starter,gk:carlos-kameni,https://www.espn.com/soccer/match/_/gameId/301870
 es:2010/11:144:9,302054,Jordi Codina @ Getafe,Jordi Codina,starter,gk:jordi-codina,https://www.espn.com/soccer/match/_/gameId/302054
-es:2010/11:153:11,301834,Jordi Codina @ Getafe,Jordi Codina,starter,gk:jordi-codina,https://www.espn.com/soccer/match/_/gameId/301834
 es:2010/11:157:c17,302145,Toño @ Racing Santander,Toño,starter,gk:tono,https://www.espn.com/soccer/match/_/gameId/302145
 es:2010/11:157:c83,302145,Toño @ Racing Santander,Toño,starter,gk:tono,https://www.espn.com/soccer/match/_/gameId/302145
 es:2010/11:159:5,302072,Vicente Guaita @ Valencia,Vicente Guaita,starter,OP00601,https://www.espn.com/soccer/match/_/gameId/302072
@@ -3530,8 +3530,8 @@ es:2010/11:258:2,302078,Andrés Palop @ Sevilla,Andrés Palop,starter,gk:andres-
 es:2010/11:260:5,302192,Leo Franco @ Real Zaragoza,Leo Franco,starter,gk:leonardo-franco,https://www.espn.com/soccer/match/_/gameId/302192
 es:2010/11:261:c90,302190,Claudio Bravo @ Real Sociedad,Claudio Bravo,starter,OP00557,https://www.espn.com/soccer/match/_/gameId/302190
 es:2010/11:264:c21,302154,Francesc Arnau @ Málaga,Francesc Arnau,starter,gk:francesco-arnau,https://www.espn.com/soccer/match/_/gameId/302154
-es:2010/11:265:10,302030,47421,Unai Alba,substitute,gk:unai-alba,https://www.espn.com/soccer/match/_/gameId/302030
-es:2010/11:265:13,302030,47421,Unai Alba,substitute,gk:unai-alba,https://www.espn.com/soccer/match/_/gameId/302030
+es:2010/11:265:10,302030,Unai Alba @ Hercules,Unai Alba,substitute,gk:unai-alba,https://www.espn.com/soccer/match/_/gameId/302030
+es:2010/11:265:13,302030,Unai Alba @ Hercules,Unai Alba,substitute,gk:unai-alba,https://www.espn.com/soccer/match/_/gameId/302030
 es:2010/11:267:15,301937,Gorka Iraizoz @ Athletic Bilbao,Gorka Iraizoz,starter,OP00532,https://www.espn.com/soccer/match/_/gameId/301937
 es:2010/11:267:7,301937,Gorka Iraizoz @ Athletic Bilbao,Gorka Iraizoz,starter,OP00532,https://www.espn.com/soccer/match/_/gameId/301937
 es:2010/11:26:13,301989,Óscar Ustari @ Getafe,Óscar Ustari,starter,gk:oscar-ustari,https://www.espn.com/soccer/match/_/gameId/301989
@@ -3554,15 +3554,14 @@ es:2010/11:307:5,301994,Dudu Aouate @ Mallorca,Dudu Aouate,starter,gk:dudu-aouat
 es:2010/11:308:6,302095,Toño @ Racing Santander,Toño,starter,gk:tono,https://www.espn.com/soccer/match/_/gameId/302095
 es:2010/11:315:2,302138,Dudu Aouate @ Mallorca,Dudu Aouate,starter,gk:dudu-aouate,https://www.espn.com/soccer/match/_/gameId/302138
 es:2010/11:317:7,302116,Rodrigo Galatto @ Málaga,Rodrigo Galatto,starter,gk:rodrigo-galatto,https://www.espn.com/soccer/match/_/gameId/302116
-es:2010/11:326:c64,301861,Francesc Arnau @ Málaga,Francesc Arnau,starter,gk:francesco-arnau,https://www.espn.com/soccer/match/_/gameId/301861
 es:2010/11:329:3,302093,Toni Doblas @ Real Zaragoza,Toni Doblas,starter,gk:toni-doblas,https://www.espn.com/soccer/match/_/gameId/302093
 es:2010/11:332:0,301964,Andrés Palop @ Sevilla,Andrés Palop,starter,gk:andres-palop,https://www.espn.com/soccer/match/_/gameId/301964
 es:2010/11:340:1,301932,Toño @ Racing Santander,Toño,starter,gk:tono,https://www.espn.com/soccer/match/_/gameId/301932
 es:2010/11:341:8,301826,Jordi Codina @ Getafe,Jordi Codina,starter,gk:jordi-codina,https://www.espn.com/soccer/match/_/gameId/301826
 es:2010/11:347:3,301950,Carlos Kameni @ Espanyol,Carlos Kameni,starter,gk:carlos-kameni,https://www.espn.com/soccer/match/_/gameId/301950
 es:2010/11:348:2,302074,Dudu Aouate @ Mallorca,Dudu Aouate,starter,gk:dudu-aouate,https://www.espn.com/soccer/match/_/gameId/302074
-es:2010/11:350:10,302034,38427,Jordi Codina,substitute,gk:jordi-codina,https://www.espn.com/soccer/match/_/gameId/302034
-es:2010/11:350:6,302034,38427,Jordi Codina,substitute,gk:jordi-codina,https://www.espn.com/soccer/match/_/gameId/302034
+es:2010/11:350:10,302034,Jordi Codina @ Getafe,Jordi Codina,substitute,gk:jordi-codina,https://www.espn.com/soccer/match/_/gameId/302034
+es:2010/11:350:6,302034,Jordi Codina @ Getafe,Jordi Codina,substitute,gk:jordi-codina,https://www.espn.com/soccer/match/_/gameId/302034
 es:2010/11:353:5,302014,César @ Valencia,César,starter,gk:cesar-sanchez,https://www.espn.com/soccer/match/_/gameId/302014
 es:2010/11:359:1,302048,Ricardo @ Osasuna,Ricardo,starter,gk:ricardo-2005,https://www.espn.com/soccer/match/_/gameId/302048
 es:2010/11:35:4,302125,Gustavo Munua @ Levante,Gustavo Munua,starter,gk:gustavo-munua,https://www.espn.com/soccer/match/_/gameId/302125
@@ -3632,8 +3631,8 @@ es:2011/12:239:19,420600,Roberto @ Granada,Roberto,starter,gk:roberto-fernandez,
 es:2011/12:246:1,323896,Christian Alvarez @ Espanyol,Christian Alvarez,starter,gk:cristian-alvarez,https://www.espn.com/soccer/match/_/gameId/323896
 es:2011/12:252:1,323909,Roberto @ Real Zaragoza,Roberto,starter,OP00593,https://www.espn.com/soccer/match/_/gameId/323909
 es:2011/12:257:c23,323908,Casto @ Real Betis,Casto,starter,gk:casto-espinosa,https://www.espn.com/soccer/match/_/gameId/323908
-es:2011/12:259:17,323904,96623,Sergio Asenjo,substitute,OP00525,https://www.espn.com/soccer/match/_/gameId/323904
-es:2011/12:259:4,323904,96623,Sergio Asenjo,substitute,OP00525,https://www.espn.com/soccer/match/_/gameId/323904
+es:2011/12:259:17,323904,Sergio Asenjo @ Atletico Madrid,Sergio Asenjo,substitute,OP00525,https://www.espn.com/soccer/match/_/gameId/323904
+es:2011/12:259:4,323904,Sergio Asenjo @ Atletico Madrid,Sergio Asenjo,substitute,OP00525,https://www.espn.com/soccer/match/_/gameId/323904
 es:2011/12:270:20,323922,Thibaut Courtois @ Atletico Madrid,Thibaut Courtois,starter,OP00520,https://www.espn.com/soccer/match/_/gameId/323922
 es:2011/12:270:5,323922,Miguel Ángel Moyà @ Getafe,Miguel Ángel Moyà,starter,OP00588,https://www.espn.com/soccer/match/_/gameId/323922
 es:2011/12:273:2,323926,Claudio Bravo @ Real Sociedad,Claudio Bravo,starter,OP00557,https://www.espn.com/soccer/match/_/gameId/323926
@@ -3708,7 +3707,7 @@ es:2012/13:157:1,348302,Gustavo Munua @ Levante,Gustavo Munua,starter,gk:gustavo
 es:2012/13:162:2,348307,Vicente Guaita @ Valencia,Vicente Guaita,starter,OP00601,https://www.espn.com/soccer/match/_/gameId/348307
 es:2012/13:163:3,348312,Beto @ Sevilla,Beto,starter,gk:beto,https://www.espn.com/soccer/match/_/gameId/348312
 es:2012/13:164:3,348315,Roberto @ Real Zaragoza,Roberto,starter,OP00593,https://www.espn.com/soccer/match/_/gameId/348315
-es:2012/13:167:1,348309,38427,Jordi Codina,substitute,gk:jordi-codina,https://www.espn.com/soccer/match/_/gameId/348309
+es:2012/13:167:1,348309,Jordi Codina @ Getafe,Jordi Codina,substitute,gk:jordi-codina,https://www.espn.com/soccer/match/_/gameId/348309
 es:2012/13:167:5,348309,Daniel Aranzubía @ Deportivo La Coruña,Daniel Aranzubía,starter,gk:daniel-aranzubia,https://www.espn.com/soccer/match/_/gameId/348309
 es:2012/13:173:5,348321,Andrés Fernández @ Osasuna,Andrés Fernández,starter,OP00548,https://www.espn.com/soccer/match/_/gameId/348321
 es:2012/13:174:1,348322,Adrián @ Real Betis,Adrián,starter,OP00551,https://www.espn.com/soccer/match/_/gameId/348322
@@ -3721,7 +3720,7 @@ es:2012/13:192:3,348341,Roberto @ Real Zaragoza,Roberto,starter,OP00593,https://
 es:2012/13:199:10,348339,Gorka Iraizoz @ Athletic Bilbao,Gorka Iraizoz,starter,OP00532,https://www.espn.com/soccer/match/_/gameId/348339
 es:2012/13:19:8,350139,Jaime @ Real Valladolid,Jaime,starter,gk:jaime-jimenez,https://www.espn.com/soccer/match/_/gameId/350139
 es:2012/13:202:4,348345,Kiko Casilla @ Espanyol,Kiko Casilla,starter,gk:kiko-casilla,https://www.espn.com/soccer/match/_/gameId/348345
-es:2012/13:203:3,348350,30657,Iker Casillas,substitute,gk:iker-casillas,https://www.espn.com/soccer/match/_/gameId/348350
+es:2012/13:203:3,348350,Iker Casillas @ Real Madrid,Iker Casillas,substitute,gk:iker-casillas,https://www.espn.com/soccer/match/_/gameId/348350
 es:2012/13:204:2,350158,Javi Varas @ Celta Vigo,Javi Varas,starter,gk:javi-varas,https://www.espn.com/soccer/match/_/gameId/350158
 es:2012/13:204:4,350158,Dani Hernández @ Real Valladolid,Dani Hernández,starter,gk:dani-hernandez,https://www.espn.com/soccer/match/_/gameId/350158
 es:2012/13:210:0,348359,Gorka Iraizoz @ Athletic Bilbao,Gorka Iraizoz,starter,OP00532,https://www.espn.com/soccer/match/_/gameId/348359
@@ -3762,7 +3761,7 @@ es:2012/13:322:16,348455,Daniel Aranzubía @ Deportivo La Coruña,Daniel Aranzub
 es:2012/13:323:13,348456,Gustavo Munua @ Levante,Gustavo Munua,starter,gk:gustavo-munua,https://www.espn.com/soccer/match/_/gameId/348456
 es:2012/13:325:0,348454,Javi Varas @ Celta Vigo,Javi Varas,starter,gk:javi-varas,https://www.espn.com/soccer/match/_/gameId/348454
 es:2012/13:327:10,348451,Gorka Iraizoz @ Athletic Bilbao,Gorka Iraizoz,starter,OP00532,https://www.espn.com/soccer/match/_/gameId/348451
-es:2012/13:328:2,348458,169756,Adrian,substitute,OP00551,https://www.espn.com/soccer/match/_/gameId/348458
+es:2012/13:328:2,348458,Adrián @ Real Betis,Adrián,substitute,OP00551,https://www.espn.com/soccer/match/_/gameId/348458
 es:2012/13:32:0,348198,Rubén @ Rayo Vallecano,Rubén,starter,OP00594,https://www.espn.com/soccer/match/_/gameId/348198
 es:2012/13:330:7,348478,Casto @ Real Betis,Casto,starter,gk:casto-espinosa,https://www.espn.com/soccer/match/_/gameId/348478
 es:2012/13:332:10,348465,Rubén @ Rayo Vallecano,Rubén,starter,OP00594,https://www.espn.com/soccer/match/_/gameId/348465
@@ -3773,11 +3772,12 @@ es:2012/13:342:6,348475,Dani Giménez @ Rayo Vallecano,Dani Giménez,starter,gk:
 es:2012/13:343:4,348477,Roberto @ Real Zaragoza,Roberto,starter,OP00593,https://www.espn.com/soccer/match/_/gameId/348477
 es:2012/13:348:9,348470,Miguel Ángel Moyà @ Getafe,Miguel Ángel Moyà,starter,OP00588,https://www.espn.com/soccer/match/_/gameId/348470
 es:2012/13:355:0,348485,Rubén @ Rayo Vallecano,Rubén,starter,OP00594,https://www.espn.com/soccer/match/_/gameId/348485
+es:2012/13:355:8,348485,Dani Giménez @ Rayo Vallecano,Dani Giménez,substitute,gk:dani-gimenez,https://www.espn.com/soccer/match/_/gameId/348485
 es:2012/13:360:8,348487,Gorka Iraizoz @ Athletic Bilbao,Gorka Iraizoz,starter,OP00532,https://www.espn.com/soccer/match/_/gameId/348487
 es:2012/13:361:3,350174,Gustavo Munua @ Levante,Gustavo Munua,starter,gk:gustavo-munua,https://www.espn.com/soccer/match/_/gameId/350174
 es:2012/13:361:6,350174,Gustavo Munua @ Levante,Gustavo Munua,starter,gk:gustavo-munua,https://www.espn.com/soccer/match/_/gameId/350174
 es:2012/13:362:14,348490,Diego Alves @ Valencia,Diego Alves,starter,gk:diego-alves,https://www.espn.com/soccer/match/_/gameId/348490
-es:2012/13:364:3,348495,33986,Andres Palop,substitute,gk:andres-palop,https://www.espn.com/soccer/match/_/gameId/348495
+es:2012/13:364:3,348495,Andrés Palop @ Sevilla,Andrés Palop,substitute,gk:andres-palop,https://www.espn.com/soccer/match/_/gameId/348495
 es:2012/13:368:5,348494,Christian Alvarez @ Espanyol,Christian Alvarez,starter,gk:cristian-alvarez,https://www.espn.com/soccer/match/_/gameId/348494
 es:2012/13:36:c26,348194,Dudu Aouate @ Mallorca,Dudu Aouate,starter,gk:dudu-aouate,https://www.espn.com/soccer/match/_/gameId/348194
 es:2012/13:370:6,350175,Roberto @ Real Zaragoza,Roberto,starter,OP00593,https://www.espn.com/soccer/match/_/gameId/350175
@@ -3823,7 +3823,7 @@ es:2013/14:176:5,373010,Diego Alves @ Valencia,Diego Alves,starter,gk:diego-alve
 es:2013/14:181:7,373025,Thibaut Courtois @ Atletico Madrid,Thibaut Courtois,starter,OP00520,https://www.espn.com/soccer/match/_/gameId/373025
 es:2013/14:183:10,373017,Esteban @ Almería,Esteban,starter,gk:esteban,https://www.espn.com/soccer/match/_/gameId/373017
 es:2013/14:187:1,373021,Rubén @ Rayo Vallecano,Rubén,starter,OP00594,https://www.espn.com/soccer/match/_/gameId/373021
-es:2013/14:193:12,373030,33958,Asier Riesgo,substitute,gk:asier-riesgo,https://www.espn.com/soccer/match/_/gameId/373030
+es:2013/14:193:12,373030,Asier Riesgo @ Osasuna,Asier Riesgo,substitute,gk:asier-riesgo,https://www.espn.com/soccer/match/_/gameId/373030
 es:2013/14:198:15,373027,Esteban @ Almería,Esteban,starter,gk:esteban,https://www.espn.com/soccer/match/_/gameId/373027
 es:2013/14:200:18,373046,Sergio Asenjo @ Villarreal,Sergio Asenjo,starter,OP00525,https://www.espn.com/soccer/match/_/gameId/373046
 es:2013/14:204:2,373040,Toño @ Elche,Toño,starter,gk:tono,https://www.espn.com/soccer/match/_/gameId/373040
@@ -3838,8 +3838,9 @@ es:2013/14:222:5,373057,Beto @ Sevilla,Beto,starter,gk:beto,https://www.espn.com
 es:2013/14:224:0,373060,Kiko Casilla @ Espanyol,Kiko Casilla,starter,gk:kiko-casilla,https://www.espn.com/soccer/match/_/gameId/373060
 es:2013/14:226:0,373066,Sergio Asenjo @ Villarreal,Sergio Asenjo,starter,OP00525,https://www.espn.com/soccer/match/_/gameId/373066
 es:2013/14:232:8,373076,Beto @ Sevilla,Beto,starter,gk:beto,https://www.espn.com/soccer/match/_/gameId/373076
-es:2013/14:243:4,373079,37456,David Cobeno,substitute,gk:david-cobeno,https://www.espn.com/soccer/match/_/gameId/373079
-es:2013/14:243:8,373079,37456,David Cobeno,substitute,gk:david-cobeno,https://www.espn.com/soccer/match/_/gameId/373079
+es:2013/14:243:4,373079,David Cobeño @ Rayo Vallecano,David Cobeño,substitute,gk:david-cobeno,https://www.espn.com/soccer/match/_/gameId/373079
+es:2013/14:243:8,373079,David Cobeño @ Rayo Vallecano,David Cobeño,substitute,gk:david-cobeno,https://www.espn.com/soccer/match/_/gameId/373079
+es:2013/14:244:2,373086,Javi Jimenez @ Levante,Javi Jimenez,substitute,gk:javi-jimenez,https://www.espn.com/soccer/match/_/gameId/373086
 es:2013/14:248:1,373081,Roberto @ Granada,Roberto,starter,gk:roberto-fernandez,https://www.espn.com/soccer/match/_/gameId/373081
 es:2013/14:248:5,373081,Roberto @ Granada,Roberto,starter,gk:roberto-fernandez,https://www.espn.com/soccer/match/_/gameId/373081
 es:2013/14:250:15,373089,Víctor Valdés @ Barcelona,Víctor Valdés,starter,gk:victor-valdes,https://www.espn.com/soccer/match/_/gameId/373089
@@ -3968,13 +3969,13 @@ es:2014/15:267:14,402515,Xabi Irureta @ Eibar,Xabi Irureta,starter,gk:xabi-irure
 es:2014/15:26:6,402278,Diego Alves @ Valencia,Diego Alves,starter,gk:diego-alves,https://www.espn.com/soccer/match/_/gameId/402278
 es:2014/15:275:13,402523,Xabi Irureta @ Eibar,Xabi Irureta,starter,gk:xabi-irureta,https://www.espn.com/soccer/match/_/gameId/402523
 es:2014/15:279:2,402522,Fabri @ Deportivo La Coruña,Fabri,starter,OP00564,https://www.espn.com/soccer/match/_/gameId/402522
-es:2014/15:280:2,402532,37456,David Cobeno,substitute,gk:david-cobeno,https://www.espn.com/soccer/match/_/gameId/402532
+es:2014/15:280:2,402532,David Cobeño @ Rayo Vallecano,David Cobeño,substitute,gk:david-cobeno,https://www.espn.com/soccer/match/_/gameId/402532
 es:2014/15:281:15,402533,Przemyslaw Tyton @ Elche,Przemyslaw Tyton,starter,gk:przemyslaw-tyton,https://www.espn.com/soccer/match/_/gameId/402533
 es:2014/15:28:10,402270,Juan Carlos @ Córdoba,Juan Carlos,starter,OP00576,https://www.espn.com/soccer/match/_/gameId/402270
 es:2014/15:291:15,402548,Sergio Asenjo @ Villarreal,Sergio Asenjo,starter,OP00525,https://www.espn.com/soccer/match/_/gameId/402548
 es:2014/15:293:9,402546,Toño @ Rayo Vallecano,Toño,starter,gk:tono,https://www.espn.com/soccer/match/_/gameId/402546
 es:2014/15:297:4,402541,Claudio Bravo @ Barcelona,Claudio Bravo,starter,OP00557,https://www.espn.com/soccer/match/_/gameId/402541
-es:2014/15:2:2,402253,396526,Ruben Blanco,substitute,OP00542,https://www.espn.com/soccer/match/_/gameId/402253
+es:2014/15:2:2,402253,Rubén Blanco @ Celta Vigo,Rubén Blanco,substitute,OP00542,https://www.espn.com/soccer/match/_/gameId/402253
 es:2014/15:305:2,402554,Juan Carlos @ Córdoba,Juan Carlos,starter,OP00576,https://www.espn.com/soccer/match/_/gameId/402554
 es:2014/15:307:0,402550,Sergio Álvarez @ Celta Vigo,Sergio Álvarez,starter,OP00518,https://www.espn.com/soccer/match/_/gameId/402550
 es:2014/15:308:1,402556,Diego Mariño @ Levante,Diego Mariño,starter,OP00561,https://www.espn.com/soccer/match/_/gameId/402556
@@ -3982,7 +3983,7 @@ es:2014/15:313:10,402563,Germán Lux @ Deportivo La Coruña,Germán Lux,starter,
 es:2014/15:314:11,402565,Roberto @ Granada CF,Roberto,starter,gk:roberto-fernandez,https://www.espn.com/soccer/match/_/gameId/402565
 es:2014/15:315:3,402564,Manu Herrera @ Elche,Manu Herrera,starter,gk:manu-herrera,https://www.espn.com/soccer/match/_/gameId/402564
 es:2014/15:318:5,402560,Diego Alves @ Valencia,Diego Alves,starter,gk:diego-alves,https://www.espn.com/soccer/match/_/gameId/402560
-es:2014/15:31:10,402283,101983,Manu Herrera,substitute,gk:manu-herrera,https://www.espn.com/soccer/match/_/gameId/402283
+es:2014/15:31:10,402283,Manu Herrera @ Elche,Manu Herrera,substitute,gk:manu-herrera,https://www.espn.com/soccer/match/_/gameId/402283
 es:2014/15:325:11,402575,Jesús Fernández @ Levante,Jesús Fernández,starter,gk:jesus-fernandez,https://www.espn.com/soccer/match/_/gameId/402575
 es:2014/15:326:13,402577,Beto @ Sevilla FC,Beto,starter,gk:beto,https://www.espn.com/soccer/match/_/gameId/402577
 es:2014/15:338:14,402583,Sergio Álvarez @ Celta Vigo,Sergio Álvarez,starter,OP00518,https://www.espn.com/soccer/match/_/gameId/402583
@@ -4038,7 +4039,7 @@ es:2015/16:163:4,433760,Sergio Álvarez @ Celta Vigo,Sergio Álvarez,starter,OP0
 es:2015/16:164:0,433767,Mat Ryan @ Valencia,Mat Ryan,starter,OP00586,https://www.espn.com/soccer/match/_/gameId/433767
 es:2015/16:167:4,433762,Andrés Fernández @ Granada CF,Andrés Fernández,starter,OP00548,https://www.espn.com/soccer/match/_/gameId/433762
 es:2015/16:175:7,433770,Iago Herrerín @ Athletic Bilbao,Iago Herrerín,starter,OP00534,https://www.espn.com/soccer/match/_/gameId/433770
-es:2015/16:182:2,433778,261787,Iago Herrerin,substitute,OP00534,https://www.espn.com/soccer/match/_/gameId/433778
+es:2015/16:182:2,433778,Iago Herrerín @ Athletic Bilbao,Iago Herrerín,substitute,OP00534,https://www.espn.com/soccer/match/_/gameId/433778
 es:2015/16:187:6,433780,Germán Lux @ Deportivo La Coruña,Germán Lux,starter,gk:german-lux,https://www.espn.com/soccer/match/_/gameId/433780
 es:2015/16:192:8,433791,Pau López @ Espanyol,Pau López,starter,OP00533,https://www.espn.com/soccer/match/_/gameId/433791
 es:2015/16:199:5,433788,Gorka Iraizoz @ Athletic Bilbao,Gorka Iraizoz,starter,OP00532,https://www.espn.com/soccer/match/_/gameId/433788
@@ -4047,7 +4048,7 @@ es:2015/16:201:5,433801,Iván Cuéllar @ Sporting Gijón,Iván Cuéllar,starter,
 es:2015/16:202:2,433804,Keylor Navas @ Real Madrid,Keylor Navas,starter,wy:player:3915,https://www.espn.com/soccer/match/_/gameId/433804
 es:2015/16:203:1,433802,Javi Varas @ Las Palmas,Javi Varas,starter,gk:javi-varas,https://www.espn.com/soccer/match/_/gameId/433802
 es:2015/16:204:13,433807,Germán Lux @ Deportivo La Coruña,Germán Lux,starter,gk:german-lux,https://www.espn.com/soccer/match/_/gameId/433807
-es:2015/16:208:9,433799,246201,Sergio Alvarez,substitute,OP00518,https://www.espn.com/soccer/match/_/gameId/433799
+es:2015/16:208:9,433799,Sergio Álvarez @ Celta Vigo,Sergio Álvarez,substitute,OP00518,https://www.espn.com/soccer/match/_/gameId/433799
 es:2015/16:212:15,433812,Andrés Fernández @ Granada CF,Andrés Fernández,starter,OP00548,https://www.espn.com/soccer/match/_/gameId/433812
 es:2015/16:214:2,433814,Antonio Adán @ Real Betis,Antonio Adán,starter,wy:player:3296,https://www.espn.com/soccer/match/_/gameId/433814
 es:2015/16:219:1,433815,Gerónimo Rulli @ Real Sociedad,Gerónimo Rulli,starter,OP00544,https://www.espn.com/soccer/match/_/gameId/433815
@@ -4088,13 +4089,13 @@ es:2015/16:335:3,433933,Alberto García @ Sporting Gijón,Alberto García,starte
 es:2015/16:340:3,433937,Rubén @ Levante,Rubén,starter,OP00594,https://www.espn.com/soccer/match/_/gameId/433937
 es:2015/16:340:8,433937,Rubén @ Levante,Rubén,starter,OP00594,https://www.espn.com/soccer/match/_/gameId/433937
 es:2015/16:342:3,433939,Gorka Iraizoz @ Athletic Bilbao,Gorka Iraizoz,starter,OP00532,https://www.espn.com/soccer/match/_/gameId/433939
-es:2015/16:345:5,433942,101590,Oier Olazabal,substitute,OP00524,https://www.espn.com/soccer/match/_/gameId/433942
-es:2015/16:352:2,433949,477498,Raul Lizoain,substitute,wy:player:4350,https://www.espn.com/soccer/match/_/gameId/433949
+es:2015/16:345:5,433942,Oier Olazábal @ Real Sociedad,Oier Olazábal,substitute,OP00524,https://www.espn.com/soccer/match/_/gameId/433942
+es:2015/16:352:2,433949,Raúl Lizoain @ Las Palmas,Raúl Lizoain,substitute,wy:player:4350,https://www.espn.com/soccer/match/_/gameId/433949
 es:2015/16:358:2,433955,Pau López @ Espanyol,Pau López,starter,OP00533,https://www.espn.com/soccer/match/_/gameId/433955
 es:2015/16:360:2,433957,Vicente Guaita @ Getafe,Vicente Guaita,starter,OP00601,https://www.espn.com/soccer/match/_/gameId/433957
 es:2015/16:364:2,433961,Gorka Iraizoz @ Athletic Bilbao,Gorka Iraizoz,starter,OP00532,https://www.espn.com/soccer/match/_/gameId/433961
 es:2015/16:365:11,433962,Keylor Navas @ Real Madrid,Keylor Navas,starter,wy:player:3915,https://www.espn.com/soccer/match/_/gameId/433962
-es:2015/16:366:2,433963,246422,Juan Carlos,substitute,OP00576,https://www.espn.com/soccer/match/_/gameId/433963
+es:2015/16:366:2,433963,Juan Carlos @ Rayo Vallecano,Juan Carlos,substitute,OP00576,https://www.espn.com/soccer/match/_/gameId/433963
 es:2015/16:36:11,433635,Iván Cuéllar @ Sporting Gijón,Iván Cuéllar,starter,OP00521,https://www.espn.com/soccer/match/_/gameId/433635
 es:2015/16:36:14,433635,Iván Cuéllar @ Sporting Gijón,Iván Cuéllar,starter,OP00521,https://www.espn.com/soccer/match/_/gameId/433635
 es:2015/16:36:8,433635,Iván Cuéllar @ Sporting Gijón,Iván Cuéllar,starter,OP00521,https://www.espn.com/soccer/match/_/gameId/433635
@@ -4961,6 +4962,7 @@ fr:2019/20:198:3,542149,Steve Mandanda @ Marseille,Steve Mandanda,starter,wy:pla
 fr:2019/20:1:16,541959,Gerónimo Rulli @ Montpellier,Gerónimo Rulli,starter,OP00544,https://www.espn.com/soccer/match/_/gameId/541959
 fr:2019/20:1:9,541959,Gerónimo Rulli @ Montpellier,Gerónimo Rulli,starter,OP00544,https://www.espn.com/soccer/match/_/gameId/541959
 fr:2019/20:201:5,542158,Matz Sels @ Strasbourg,Matz Sels,starter,en:bdf:20413,https://www.espn.com/soccer/match/_/gameId/542158
+fr:2019/20:202:5,542155,Leon Donovan @ Brest,Leon Donovan,substitute,gk:donovan-leon,https://www.espn.com/soccer/match/_/gameId/542155
 fr:2019/20:203:9,542164,Baptiste Reynet @ Toulouse,Baptiste Reynet,starter,wy:player:26365,https://www.espn.com/soccer/match/_/gameId/542164
 fr:2019/20:211:11,542172,Édouard Mendy @ Stade Rennais,Édouard Mendy,starter,en:bdf:20427,https://www.espn.com/soccer/match/_/gameId/542172
 fr:2019/20:211:2,542172,Alban Lafont @ Nantes,Alban Lafont,starter,wy:player:404213,https://www.espn.com/soccer/match/_/gameId/542172
@@ -5891,7 +5893,7 @@ it:2021/22:109:2,614653,Sergio Romero @ Venezia,Sergio Romero,starter,gk:sergio-
 it:2021/22:109:4,614653,Sergio Romero @ Venezia,Sergio Romero,starter,gk:sergio-romero,https://www.espn.com/soccer/match/_/gameId/614653
 it:2021/22:111:1,614649,Alessio Cragno @ Cagliari,Alessio Cragno,starter,wy:player:134413,https://www.espn.com/soccer/match/_/gameId/614649
 it:2021/22:117:15,614662,Ivan Provedel @ Spezia,Ivan Provedel,starter,gk:ivan-provedel,https://www.espn.com/soccer/match/_/gameId/614662
-it:2021/22:11:18,614557,42796,Nicola Ravaglia,substitute,gk:nicola-ravaglia,https://www.espn.com/soccer/match/_/gameId/614557
+it:2021/22:11:18,614557,40408,Nicola Ravaglia,substitute,gk:nicola-ravaglia,https://www.espn.com/soccer/match/_/gameId/614557
 it:2021/22:135:0,614678,Ivan Provedel @ Spezia,Ivan Provedel,starter,gk:ivan-provedel,https://www.espn.com/soccer/match/_/gameId/614678
 it:2021/22:137:2,614681,Andrea Consigli @ Sassuolo,Andrea Consigli,starter,wy:player:20832,https://www.espn.com/soccer/match/_/gameId/614681
 it:2021/22:143:0,614679,Samir Handanovic @ Internazionale,Samir Handanovic,starter,wy:player:20571,https://www.espn.com/soccer/match/_/gameId/614679

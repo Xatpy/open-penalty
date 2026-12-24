@@ -54,6 +54,20 @@ class WhoIsIt(unittest.TestCase):
                          ("Q1", "name_club_season"))                           # Q1 covers both seasons, Q2 one
         self.assertEqual(chosen(cand("Q1"), cand("Q2", birth="same")), ("Q2", "birth_date"))
 
+    def test_a_shared_last_word_loses_to_the_whole_name(self):
+        # Luiz Júnior and Bayéré Junior Loué were born on the same day
+        self.assertEqual(chosen(cand("Q1", birth="same", names=["Luiz Júnior"], stints=()),
+                                cand("Q2", birth="same", names=["Bayéré Junior Loué"], stints=()), name="Luiz Júnior"),
+                         ("Q1", "birth_date"))
+
+    def test_one_wikidata_person_is_not_at_two_clubs_at_once(self):
+        # Júlio César of Inter and Júlio César of Granada, 2011/12: a source gave both the same birth date
+        inter = [("Milan", "2005", "2012")]
+        people = {"a": "Júlio César", "b": "Júlio César"}
+        seasons = {"a": {("Milan", 2011)}, "b": {("Girona", 2011)}}
+        cands = {"a": [cand(names=["Júlio César"], stints=inter)], "b": [cand(names=["Júlio César"], stints=inter, birth="same")]}
+        self.assertEqual(set(photos.decide(people, seasons, cands, LABELS)), {"a"})
+
     def test_similar_clubs_are_not_the_same_club(self):
         for category in ("Inter Milan players", "AC Milan (women) players", "Expatriate footballers in Milan"):
             with self.subTest(category=category):

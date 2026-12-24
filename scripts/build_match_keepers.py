@@ -3,8 +3,8 @@
 Three public datasets give the line-ups of the league matches. One CSV per dataset, so that each can be
 allowed or withdrawn by itself:
   transfermarkt  2013/14 on, with the position and an id of every player;
-  esd            2008/09-2015/16 (European Soccer Database), with an id and the date of birth;
-  espn           the line-ups shown by ESPN, up to 2021/22, names only.
+  espn           the line-ups shown by ESPN, up to 2021/22, names only;
+  11footy        2001/02 on, with an id and the position of every player and the minute of the changes.
 
 Who was in goal. The match is tied by clubs, score and day (give or take one). The club names of each
 dataset are learnt from the matches themselves: the club of ours that shares most dates and scores. The
@@ -14,7 +14,8 @@ one who came in, if he is a known goalkeeper of that club. Nothing is written wh
   * the goalkeeper was replaced in the same minute as the penalty, without a red card before;
   * he was sent off and no goalkeeper came in, or the one who came in is not a known goalkeeper;
   * a goalkeeper came in for someone else;
-  * the line-up is not reliable (someone who usually plays elsewhere in that club listed in goal).
+  * the line-up is not reliable (someone who usually plays elsewhere in that club listed in goal);
+  * 11footy has the starter leaving before the penalty and our base does not log it.
 
 Who he is. The same player is recognised across datasets because they put him in goal in the same
 matches. An existing record is his when it is in goal in those matches too. A taker with the same full
@@ -63,14 +64,24 @@ DATASETS = {
     "match_keepers_transfermarkt.csv": (
         "tm.zip", "davidcariboo/player-scores", 679,
         "5971ec002b9d7b3e99358ed28b0518e7f384549db53075efc273cc57f7dacdf1"),
-    "match_keepers_esd.csv": (
-        "esd.zip", "hugomathien/soccer", 10,
-        "5a59c60f417faf2a7b2b57af9e6220da97ff0eaa6bedeea465848e1c2bb60cdb"),
     "match_keepers_espn.csv": zones.DATASETS["shot_zones_espn_european.csv"],
+    "match_keepers_11footy.csv": ("11footy", "fm-devlab/11footy-dataset", "11footy-2026-11-10", None),
+}
+# The files of that release, all in the same folder.
+FOOTY_CSV = "match_keepers_11footy.csv"
+FOOTY = {
+    "spain.la-liga": "fec44a4ae8114758dbae3b8ab48ea3a935b4237fa49b76cb8416d304225ad190",
+    "england.premier-league": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+    "germany.bundesliga": "e22ea9b5e6ad57adf9c1f2a578dec0522430e4c23f219a10840812b2a6efb70f",
+    "italy.serie-a": "58f473c1eba5bd7c291a6380dadd3aba8ae67a47d17b92828e6f9b5a3b50b0c6",
+    "france.ligue-1": "8b6560f4c91b97eadb9c7e84068e060520be0337c735826b1adf8789ef057281",
+    "players": "0dc2de647cf946216189c7e6e0e00d17fa025a0b93b4806d60f185df79028e68",
 }
 # Human decisions.
 # Player of a dataset -> (existing record, what settles it).
 CONFIRMED = {
+    ("match_keepers_transfermarkt.csv", "207834"): ("OP00517", "Yassine Bounou, «Bono»: Girona 2016-2020 y Sevilla desde 2019 (https://en.wikipedia.org/wiki/Yassine_Bounou)"),
+    ("match_keepers_transfermarkt.csv", "40792"): ("sc:de:riemann-m", "Manuel Riemann, portero del Bochum desde 2015, falló un penalti con el Bochum en 2021/22 (https://www.wikidata.org/wiki/Q1521799)"),
     ("match_keepers_transfermarkt.csv", "631693"): ("OP00573", "Jesús Owono: el suplente documentado del Valencia-Alavés de 2024/25"),
     ("match_keepers_transfermarkt.csv", "363541"): ("OP00597", "Samu Pérez: el suplente documentado del Valladolid en 2019/20"),
     ("match_keepers_espn.csv", "Roberto @ Real Zaragoza"): ("OP00593", "Roberto Jiménez: Zaragoza en 2010 y 2011-2013, Málaga 2017-2018 y Valladolid desde 2020 (https://en.wikipedia.org/wiki/Roberto_Jiménez_(footballer,_born_1986))"),
@@ -79,15 +90,91 @@ CONFIRMED = {
 CONFIRMED_SAME = {
     ("wy:player:7848", "en:bdf:84032"): "Damián Emiliano «Dibu» Martínez: Getafe 2017/18, Arsenal 2019/20 y Aston Villa desde 2020/21",
 }
+# Records that this script published and now belong to an older one: surviving id -> retired id.
+RETIRED = {"sc:de:riemann-m": "gk:manuel-riemann"}
 # One player in several clubs under a single name, which no rule joins -> his club history.
 ONE_PLAYER = {
     ("Esteban @ Sevilla", "Esteban @ Celta Vigo", "33731"): "Esteban Andrés Suárez: Sevilla 2003-2005, Celta 2005-2008 y Almería 2008-2014 (https://en.wikipedia.org/wiki/Esteban_(footballer))",
     ("Armando @ Cádiz", "Armando @ Athletic Bilbao"): "Armando Ribeiro: Cádiz 1999-2008 y Athletic desde enero de 2008 (https://en.wikipedia.org/wiki/Armando_Ribeiro)",
     ("César @ Real Zaragoza", "César @ Valencia"): "César Sánchez: Zaragoza 2005-2008 y Valencia 2009-2011 (https://en.wikipedia.org/wiki/César_Sánchez)",
+    ("Júlio César @ Queens Park Rangers", "4137"): "Júlio César Soares Espíndola: Inter 2005-2012 y Queens Park Rangers 2012-13 (https://www.wikidata.org/wiki/Q182459)",
     ("Rubinho @ Genoa", "42702"): "Rubinho: Genoa 2006-2009, Palermo 2009-2011 y Genoa 2017 (https://en.wikipedia.org/wiki/Rubinho_(footballer))",
 }
-# Spelling of a name that no source writes with its accents.
-SPELLING = {"César Sanchez": "César Sánchez"}
+# Two goalkeepers with one full name (Inter and Granada, both in 2011/12): the name alone does not join them.
+NAMESAKES = {"Júlio César"}
+# Penalties left empty: only ESPN gives the goalkeeper and another public line-up of that match names someone else.
+DOUBTFUL = {
+    "es:2008/09:371:c68",  # Esteban or Diego Alves (Almería)
+    "es:2010/11:153:11",  # Jordi Codina or Óscar Ustari (Getafe)
+    "es:2010/11:326:c64",  # Francesc Arnau or Rubén (Málaga)
+}
+# Outfield players that ESPN lists in goal in 2003/04 (11footy has the goalkeeper of those matches).
+NOT_KEEPERS = {"Michael Delura", "Lukas Sinkiebicz", "Winfried Sanou"}
+# Two ids of 11footy for one player, with two spellings of his name.
+FOOTY_SAME = {
+    ("32938", "33540"): "Jérémie Janot (https://www.wikidata.org/wiki/Q703606)",
+    ("33252", "33816"): "Christophe Marichez (https://www.wikidata.org/wiki/Q2966381)",
+    ("38358", "39642"): "Doni: Roma 2005-2011 (https://www.wikidata.org/wiki/Q223229)",
+    ("3573", "4481"): "Juan Pablo Colinas: Alavés 2002-2005 (https://www.wikidata.org/wiki/Q2531218)",
+    ("34698", "35829"): "Ricardo López Felipe: Valladolid, Racing 2003-04 y Osasuna 2005-2012 (https://www.wikidata.org/wiki/Q442911)",
+    ("39434", "39724"): "Dimitrios Eleftheropoulos: Ascoli 2006-07 y Siena 2007-2009 (https://www.wikidata.org/wiki/Q537688)",
+}
+# Names that a source writes without accents, in another order or by a nickname (Wikidata id of the player).
+SPELLING = {
+    "César Sanchez": "César Sánchez",
+    "Adriano Zancope": "Adriano Zancopè",  # Q3605790
+    "Cesar Lainez": "César Láinez",  # Q2475224
+    "Christopher Marichez": "Christophe Marichez",  # Q2966381
+    "Diego Saja": "Sebastián Saja",  # Q672864, Brescia 2003
+    "Enrique Kike": "Kike Burgos",  # Q2398131, Alavés 1998-2002
+    "Fabian Carini": "Fabián Carini",  # Q430729
+    "Garcia Juanmi": "Juanmi García",  # Q3392804, Zaragoza 1994-2002 and Murcia 2003-2007
+    "Javier Sanchez Broto": "Javier Sánchez Broto",  # Q2471319
+    "Jeremy Janot": "Jérémie Janot",  # Q703606
+    "Julio César De León": "Júlio César",  # Q182459: 11footy gives the goalkeeper of Inter the name of a midfielder
+    "Juan Manuel Juanma": "Juanma Barrero",  # Q2196257, Atlético 2003-04
+    "Recber Rustu": "Rüştü Reçber",  # Q201900
+    "Sebastien Frey": "Sébastien Frey",  # Q311108
+    "Sebastian Cejas": "Sebastián Cejas",  # Q711672
+    "Sistachs Toni Jimenez": "Toni Jiménez",  # Q2144303, Espanyol
+    "Stephane Cassard": "Stéphane Cassard",  # Q3501660
+    "Stephane Porato": "Stéphane Porato",  # Q929226
+    "Theofanis Katergiannakis": "Fanis Katergiannakis",  # Q2469197
+    "Zeljko Kalac": "Željko Kalac",
+}
+# Published records known by one word that now can say who they are. The id does not change.
+FULL_NAME = {
+    "gk:alberto": "Alberto López",  # Real Sociedad; 11footy: Alberto López Fernández
+    "gk:armando": "Armando Ribeiro",  # Q678786
+    "gk:ali-al-habsi": "Ali Al-Habsi",
+    "gk:apoula-edima-edel": "Apoula Edima Edel",
+    "gk:casto-espinosa": "Casto Espinosa",
+    "gk:cesar-sanchez": "César Sánchez",
+    "gk:elinton-andrade": "Elinton Andrade",
+    "gk:jody-viviani": "Jody Viviani",
+    "gk:elia": "Juantxo Elía",  # Q360166, Osasuna 2002-2008
+    "gk:jacobo": "Jacobo Sanz",  # Q2267771, Getafe 2008-09
+    "gk:jorquera": "Albert Jorquera",  # Q313687
+    "gk:ricardo-2005": "Ricardo López Felipe",  # Q442911, Osasuna 2005-2012
+    "gk:ricardo-2007": "Ricardo Pereira",  # Q492484, Betis 2007-2011
+}
+# Published ids do not change, even if the spelling that gave them came from a source that is no longer used.
+PUBLISHED = {
+    "gk:andrade": "gk:elinton-andrade",
+    "gk:casto": "gk:casto-espinosa",
+    "gk:cesar": "gk:cesar-sanchez",
+    "gk:dimitris-eleftheropoulos": "gk:dimitrios-eleftheropoulos",
+    "gk:francesc-arnau": "gk:francesco-arnau",
+    "gk:frederic-lohe": "gk:fredric-lohe",
+    "gk:jodi-viviani": "gk:jody-viviani",
+    "gk:juan-calatayud": "gk:juan-jesus-calatayud",
+    "gk:julio-cesar-2012": "gk:julio-cesar-2008",
+    "gk:leo-franco": "gk:leonardo-franco",
+    "gk:pablo-alcolea": "gk:pablo-alcolea-guerrero",
+    "gk:sebastien-frey": "gk:sebastian-frey",
+    "gk:sergio-aragoneses": "gk:sergio-aragones",
+    "gk:yohann-thuram-ulien": "gk:yohan-thuram-ulien",
+}
 
 
 # ---------- reading: every dataset as the same kind of match ----------
@@ -118,29 +205,6 @@ def words(name: str) -> list:
     return [re.sub(r"(?<=[aou])e", "", w) for w in zones.words(name)]
 
 
-def read_esd(z):
-    league = {"Spain LIGA BBVA": "es", "England Premier League": "en", "Germany 1. Bundesliga": "de", "Italy Serie A": "it",
-              "France Ligue 1": "fr"}
-    with tempfile.TemporaryDirectory() as tmp:
-        with closing(sqlite3.connect(z.extract("database.sqlite", tmp))) as db:
-            names = {i: (str(i), " ".join(n.split())) for i, n in db.execute("SELECT player_api_id, player_name FROM Player")}
-            teams = dict(db.execute("SELECT team_api_id, team_long_name FROM Team"))
-            place = defaultdict(Counter)
-            for side in ("home", "away"):
-                for k in range(1, 12):
-                    for i, n in db.execute(f"SELECT {side}_player_{k}, count(*) FROM Match GROUP BY 1"):
-                        place[i][k == 1] += n
-            names = {i: n for i, n in names.items() if place[i][True] > place[i][False]}
-            for name, mid, date, h, a, hg, ag, hk, ak, hy, ay in db.execute(
-                    "SELECT l.name, match_api_id, date, home_team_api_id, away_team_api_id, home_team_goal, away_team_goal,"
-                    " home_player_1, away_player_1, home_player_Y1, away_player_Y1 FROM Match m JOIN League l ON l.id=m.league_id"):
-                if name in league:
-                    yield dict(league=league[name], match=str(mid), date=date[:10], home=teams[h], away=teams[a],
-                               score=(str(hg), str(ag)), url=zones.KAGGLE + "hugomathien/soccer",
-                               starter={"home": names.get(hk) if hy == 1 else None, "away": names.get(ak) if ay == 1 else None},
-                               bench={"home": [], "away": []})
-
-
 def read_espn(z):
     league = {"English Premier League": "en", "Spanish La Liga": "es", "German Bundesliga": "de", "Italian Serie A": "it",
               "French Ligue 1": "fr"}
@@ -168,13 +232,48 @@ def read_espn(z):
         for s in ("home", "away"):
             name = zones.repair(m[f"{s}_starting_1"]).strip()
             seen = place[name, m[s]]
-            starter[s] = (f"{name} @ {m[s]}", name) if name and seen[True] > seen[False] else None
+            starter[s] = (f"{name} @ {m[s]}", name) if name and name not in NOT_KEEPERS and seen[True] > seen[False] else None
         yield dict(league=league[m["League"]], match=m["id"], date=date.isoformat(), home=m["home"], away=m["away"],
                    score=(m["home_score"], m["away_score"]), url=zones.ESPN.replace("commentary", "match") + m["id"],
                    starter=starter, bench={"home": [], "away": []})
 
 
-READERS = dict(zip(DATASETS, (read_transfermarkt, read_esd, read_espn)))
+def read_11footy(folder):
+    league = dict(zip(FOOTY, ("es", "en", "de", "it", "fr")))
+    with zipfile.ZipFile(folder / "players.csv.zip") as z:
+        called = {p["player_id"]: " ".join(p["name"].split()) for p in zones.table(z, "players.csv") if p["usual_position_group"] == "goalkeeper"}
+    broken, found = set(), []
+    for part, key in league.items():
+        with zipfile.ZipFile(folder / f"{part}.csv.zip") as z:
+            teams = {t["team_id"]: t["name"] for t in zones.table(z, "teams.csv")}
+            keepers, place, club = defaultdict(list), defaultdict(Counter), {}
+            for r in zones.table(z, "match_players.csv"):
+                if called.get(r["player_id"]) and r["position_group"]:
+                    place[r["player_id"]][r["position_group"] == "goalkeeper"] += 1
+                    if r["position_group"] == "goalkeeper":
+                        if club.setdefault((r["match_id"], r["player_id"]), r["team_id"]) != r["team_id"]:
+                            broken.add(r["player_id"])  # an id that stands for several goalkeepers ("Fausto Rossini")
+                        keepers[r["match_id"], r["team_id"]].append(r)
+            for m in zones.table(z, "matches.csv"):
+                if m["status"] != "played":
+                    continue
+                starter, bench, left = {}, {}, {}
+                for side in ("home", "away"):
+                    here = [r for r in keepers[m["match_id"], m[f"{side}_team_id"]] if place[r["player_id"]][True] > place[r["player_id"]][False]]
+                    first = [r for r in here if r["started"] == "1"]
+                    starter[side] = (first[0]["player_id"], called[first[0]["player_id"]]) if len(first) == 1 else None
+                    left[side] = int(first[0]["minute_off"]) if len(first) == 1 and first[0]["minute_off"] else None
+                    bench[side] = [(r["player_id"], called[r["player_id"]]) for r in here if r["started"] != "1"]
+                found.append(dict(league=key, match=m["match_id"], date=m["local_date"], home=teams[m["home_team_id"]], away=teams[m["away_team_id"]],
+                           score=(m["home_goals"], m["away_goals"]), url="https://github.com/fm-devlab/11footy-dataset",
+                           starter=starter, bench=bench, left=left))
+    for m in found:
+        m["starter"] = {s: k if k and k[0] not in broken else None for s, k in m["starter"].items()}
+        m["bench"] = {s: [k for k in b if k[0] not in broken] for s, b in m["bench"].items()}
+    return found
+
+
+READERS = dict(zip(DATASETS, (read_transfermarkt, read_espn, read_11footy)))
 
 
 # ---------- our side ----------
@@ -260,8 +359,8 @@ def is_short_for(short: str, full: str) -> bool:
     return bool(set(words(surname)) & set(full)) and (len(full) == 1 or any(w.startswith(initial) for w in full))
 
 
-def in_goal(incidents: list, side: str, label: str, starter: tuple, known: list) -> tuple:
-    """(goalkeeper, role) at the minute of the penalty, or (None, why not)."""
+def in_goal(incidents: list, side: str, label: str, starter: tuple, known: list, who=lambda k: k[0]) -> tuple:
+    """(goalkeeper, role) at the minute of the penalty, or (None, why not). `who` tells if two ids are one player."""
     def at(text):
         c = MatchClock.from_label(text)
         return c.base_minute, c.added_minute
@@ -294,9 +393,9 @@ def in_goal(incidents: list, side: str, label: str, starter: tuple, known: list)
             continue  # another change; the goalkeeper may come in later
         if when == now and not sent_off and now != (46, 0):
             return None, "cambio en el mismo minuto"
-        if len({fold(k[1]) for k in found}) != 1:
+        if len({fold(k[1]) for k in found}) != 1 and len({who(k) for k in found}) != 1:
             return None, "suplente sin identificar"
-        keeper, role, sent_off = min(found), "substitute", False
+        keeper, role, sent_off = min(found, key=lambda k: (k[0][0] != starter[0][0], k)), "substitute", False  # better, of the same dataset
     return (None, "expulsado sin suplente") if sent_off else (keeper, role)
 
 
@@ -343,10 +442,14 @@ def build(raw: Path = zones.RAW) -> tuple:
     tied, notes = {}, Counter()
     for name, (archive, _, _, sha) in DATASETS.items():
         path = raw / archive
-        if hashlib.sha256(path.read_bytes()).hexdigest() != sha:
-            raise ValueError(f"Huella inesperada: {path}")
-        with zipfile.ZipFile(path) as z:
-            tied[name] = tie(list(READERS[name](z)), fixtures)
+        for file, expected in ((path, sha),) if sha else ((path / f"{part}.csv.zip", h) for part, h in FOOTY.items()):
+            if hashlib.sha256(file.read_bytes()).hexdigest() != expected:
+                raise ValueError(f"Huella inesperada: {file}")
+        if sha:
+            with zipfile.ZipFile(path) as z:
+                tied[name] = tie(list(READERS[name](z)), fixtures)
+        else:
+            tied[name] = tie(list(READERS[name](path)), fixtures)
         notes[f"{name}: partidos"] = len(tied[name])
 
     # Same matches, compatible names: the same player.
@@ -374,7 +477,7 @@ def build(raw: Path = zones.RAW) -> tuple:
     full = defaultdict(set)
     for node, seen in called.items():
         name = seen.most_common(1)[0][0]
-        if len(zones.words(name)) > 1:
+        if len(zones.words(name)) > 1 and name not in NAMESAKES:
             full[" ".join(sorted(words(name)))].add(node)
     for nodes in full.values():
         roots = {groups.find(n) for n in nodes}
@@ -385,6 +488,26 @@ def build(raw: Path = zones.RAW) -> tuple:
             for other in rest:
                 groups.join(first, other)
 
+    # 11footy gives some players two ids: the same full name with the same date of birth or,
+    # if one has none, a club in common.
+    twins = defaultdict(list)
+    for node in sorted(called):
+        if node[0] == FOOTY_CSV and len(words(name := called[node].most_common(1)[0][0])) > 1:
+            twins[" ".join(sorted(words(name)))].append(node)
+    with zipfile.ZipFile(raw / "11footy/players.csv.zip") as z:
+        born = {p["player_id"]: p["birth_date"] for p in zones.table(z, "players.csv")}
+    for nodes in twins.values():
+        for i, a in enumerate(nodes):
+            for b in nodes[i + 1:]:
+                if born[a[1]] and born[b[1]]:
+                    same = born[a[1]] == born[b[1]]
+                else:
+                    same = {c for c, _ in seen_at[a]} & {c for c, _ in seen_at[b]}
+                if same:
+                    groups.join(a, b)
+
+    for a, b in FOOTY_SAME:
+        groups.join((FOOTY_CSV, a), (FOOTY_CSV, b))
     for nodes in ONE_PLAYER:
         found = sorted(n for n in called if n[1] in nodes and n[0] != "match_keepers_transfermarkt.csv")
         for other in found[1:]:
@@ -396,6 +519,8 @@ def build(raw: Path = zones.RAW) -> tuple:
         members[groups.find(node)].append(node)
     label = {}
     for root, nodes in members.items():
+        # The published ids come from the other sources: 11footy only names whom they do not know.
+        nodes = [n for n in nodes if n[0] != FOOTY_CSV] or nodes
         order = sorted(nodes, key=lambda n: (list(DATASETS).index(n[0]), n[1]))
         best = [called[n].most_common(1)[0][0] for n in order]
         best = [re.sub(r"[\s,\d]+$", "", n) for n in best]
@@ -459,7 +584,7 @@ def build(raw: Path = zones.RAW) -> tuple:
     ids = Counter()
     for r in rows:
         key = r["local_date"], r["home"], r["away"]
-        if r["event_key"].startswith("wy:"):
+        if r["event_key"].startswith("wy:") or r["event_key"] in DOUBTFUL:
             continue
         side = "away" if r["team"] == r["home"] else "home"
         club, year, incidents = side_of(key, side), fixtures[key][1], fixtures[key][3]
@@ -469,7 +594,11 @@ def build(raw: Path = zones.RAW) -> tuple:
                 why[name, "sin alineación"] += 1
                 continue
             pid, player = m["starter"][side]
-            keeper, role = in_goal(incidents, side, r["clock"], ((name, pid), player), sorted(pool[club, year]))
+            keeper, role = in_goal(incidents, side, r["clock"], ((name, pid), player), sorted(pool[club, year]),
+                                   lambda k: groups.find(k[0]))
+            left = m.get("left", {}).get(side)
+            if role == "starter" and left is not None and left <= int(re.match(r"\d+", r["clock"])[0]):
+                keeper, role = None, "salió antes según la alineación"
             why[name, role] += 1
             if keeper:
                 node = groups.find(keeper[0])
@@ -480,8 +609,12 @@ def build(raw: Path = zones.RAW) -> tuple:
     for node in sorted(used - person.keys()):
         slugs[slug(label[node])].append(node)
     for s, nodes in slugs.items():
+        known = {n: [m for m in members[n] if m[0] != FOOTY_CSV] for n in nodes}
+        first = [n for n in nodes if known[n]] or nodes
         for node in nodes:
-            person[node] = f"gk:{s}" if len(nodes) == 1 else f"gk:{s}-{min(y for n in members[node] for _, y in seen_at[n])}"
+            alone = len(first) == 1 and node in first
+            person[node] = f"gk:{s}" if alone else f"gk:{s}-{min(y for n in known[node] or members[node] for _, y in seen_at[n])}"
+    person = {n: PUBLISHED.get(pid, pid) for n, pid in person.items()}
     problems = {person[n]: c for n in used if (c := calendar_conflict(sorted(stints[n])))}
     shown = {}
     for node in used:
@@ -489,6 +622,7 @@ def build(raw: Path = zones.RAW) -> tuple:
         # A record known by a surname or an initial takes the full name.
         short = old and (len(words(old)) < 2 or re.match(r"^\S{1,2}\. ", old))
         shown[node] = new if not old else with_accents(new, [old]) if short and same_name(old, new) and len(words(new)) > 1 else old
+        shown[node] = FULL_NAME.get(person[node], shown[node])
     files = {}
     for name in DATASETS:
         buf = io.StringIO()
@@ -501,6 +635,7 @@ def build(raw: Path = zones.RAW) -> tuple:
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(PEOPLE_FIELDS)
     retired = {new: (old, why) for (old, new), why in CONFIRMED_SAME.items()}
+    retired |= {pid: (old, next(why for p, why in CONFIRMED.values() if p == pid)) for pid, old in RETIRED.items()}
     decided = {pid: why for _, (pid, why) in CONFIRMED.items()}
     decided |= {person[groups.find(next(n for n in called if n[1] == nodes[0] and n[0] == "match_keepers_espn.csv"))]: why for nodes, why in ONE_PLAYER.items()}
     for pid, name in sorted({person[n]: shown[n] for n in used}.items()):

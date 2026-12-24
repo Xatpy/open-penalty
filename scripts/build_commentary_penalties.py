@@ -48,7 +48,7 @@ from scripts.build_person_merges import calendar_conflict  # noqa: E402
 
 OUT = ROOT / "config/history/commentary_penalties.csv"
 FIELDS = ["event_key", "team", "minute", "outcome", "source_player", "person_id", "display_name", "basis",
-          "source_id", "source_match_id", "evidence_url"]
+          "source_id", "source_match_id", "evidence_url", "former_id"]
 SOURCES = ("shot_zones_espn_european.csv", "shot_zones_espn_2024.csv", "shot_zones_football_events.csv")
 NAMESAKE_MINUTES, SAME_TEAM_MINUTES, GOAL_MINUTES = 15, 1, 3
 OUTCOMES = {"goal": "save_confirmed", "post": "woodwork", "out": "off_target"}
@@ -66,6 +66,7 @@ CONFIRMED = {
     ("Francisco Javier Yeste", "Athletic Bilbao"): ("OP00056", "Fran Yeste: mismo club y temporada"),
     ("Francisco Casquero", "Getafe CF"): ("OP00172", "Javier Casquero: mismo club y temporada"),
     ("Gonzalo Castro", "RCD Mallorca"): ("OP00191", "Chory Castro: mismo club; el Gonzalo Castro del Leverkusen es otro"),
+    ("Adrián", "Racing Santander"): ("OP00332", "Adrián González Morales: Racing 2010-2012, Eibar 2016/17 y Málaga 2017/18 (https://www.wikidata.org/wiki/Q377945)"),
     ("Eliseu", "Málaga CF"): ("OP00239", "mismo club, 2010/11 y 2012/13"),
     ("Christian Stuani", "Racing Santander"): ("OP00219", "Cristhian Stuani: mismo club y temporada"),
     ("Luis García", "Real Zaragoza"): ("OP00038", "Luis García Fernández: Espanyol 2010/11 y Zaragoza 2011/12, consecutivos"),
@@ -74,6 +75,8 @@ CONFIRMED = {
     ("Pablo Osvaldo", "Roma"): ("OP00200", "Dani Osvaldo: mismo club y temporada"),
     ("Pato", "Milan"): ("OP00322", "Alexandre Pato: Milan 2012/13 y Chelsea 2015/16"),
 }
+# Records that this script published before the decision above: (name, club) -> retired id.
+RETIRED = {("Adrián", "Racing Santander"): "sc:es:adrian"}
 
 
 def compatible(a: str, b: str) -> bool:
@@ -276,7 +279,7 @@ def identify(accepted: dict, archive: list, scorers: dict) -> list:
         stints[pid].append((s["f"]["prefix"].split(":")[1], s["f"]["date"], team))
         zone = zones.classify(s["zone"], s["scored"])
         rows.append([key, team, s["minute"], "goal" if s["scored"] else OUTCOMES[zone[2]], player, pid, name, basis,
-                     f"config/history/{s['source']}", s["match"], s["url"]])
+                     f"config/history/{s['source']}", s["match"], s["url"], RETIRED.get((player, team), "")])
     for pid in {r[5] for r in rows}:
         if problem := calendar_conflict(stints[pid]):
             raise ValueError(f"{pid} {names.get(pid)}: {problem}")

@@ -12,6 +12,7 @@ from collections import Counter, defaultdict
 import csv
 import hashlib
 import html
+import http.client
 import io
 import json
 from pathlib import Path
@@ -22,6 +23,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -68,7 +70,7 @@ def request(url: str, data: str | None = None) -> bytes:
             wait = int(e.headers.get("Retry-After") or 5 * (attempt + 1))
             print(f"  HTTP {e.code}: espera {wait} s", file=sys.stderr, flush=True)
             time.sleep(min(wait, 120) + 1)
-        except (TimeoutError, OSError) as e:
+        except (TimeoutError, OSError, http.client.HTTPException) as e:
             print(f"  red: {e}", file=sys.stderr, flush=True)
             time.sleep(5)
     raise RuntimeError(f"Sin respuesta: {url[:120]}")
@@ -112,13 +114,25 @@ def year(value: str) -> str:
     return value[:4] if re.match(r"\d{4}-", value) else ""
 
 
+def lineup_births() -> dict:
+    """Dates of birth of the goalkeepers in the line-up archives. Someone with two different ones gets none."""
+    found = defaultdict(set)
+    for name, archive, column in (("transfermarkt", "tm.zip", "date_of_birth"), ("11footy", "11footy/players.csv.zip", "birth_date")):
+        with zipfile.ZipFile(ROOT / "data/raw/zones" / archive) as z, z.open("players.csv") as raw:
+            born = {r["player_id"]: r[column][:10] for r in csv.DictReader(io.TextIOWrapper(raw, "utf-8"))}
+        for r in photos.read_csv(ROOT / f"config/history/match_keepers_{name}.csv"):
+            if born.get(r["source_player_id"]):
+                found[r["person_id"]].add(born[r["source_player_id"]])
+    return {pid: min(dates) for pid, dates in found.items() if len(dates) == 1}
+
+
 def fetch_candidates(people, seasons, wyscout) -> dict:
     clubs = {r["wikidata_id"]: r["club"] for r in photos.read_csv(BASE / "clubs.csv")}
     clubs |= {extra: clubs[q] for extra, q in SAME_CLUB.items()}
     born = {}
     for p in json.loads((ROOT / "data/raw/players.json").read_text(encoding="utf-8")):
         born[p["wyId"]] = p["birthDate"]
-    birth = {pid: born[w] for pid, w in wyscout.items() if born.get(w)}
+    birth = lineup_births() | {pid: born[w] for pid, w in wyscout.items() if born.get(w)}
 
     print("1/5 candidatos por nombre", flush=True)
     by_name = defaultdict(set)
@@ -158,10 +172,13 @@ def fetch_candidates(people, seasons, wyscout) -> dict:
         names = sorted(l for l in d["names"] if photos.short_name_fits(people[pid], l)
                        or set(photos.tokens(people[pid])[-1:]) & set(photos.tokens(l)))
         # Only the outcome of comparing birth dates is kept, never the date.
+        # A date that makes them over 50 in our own records is a mistake in Wikidata (Marchesín, "1945").
+        first = min((y for _, y in seasons.get(pid, ())), default=0)
+        births = {b for b in d["births"] if not b[:4].isdigit() or first - int(b[:4]) <= 50}
         state = "unknown"
-        if pid in birth and d["births"]:
-            state = ("same" if birth[pid] in d["births"] else
-                     "same_year" if birth[pid][:4] in {b[:4] for b in d["births"]} else "differs")
+        if pid in birth and births:
+            state = ("same" if birth[pid] in births else
+                     "same_year" if birth[pid][:4] in {b[:4] for b in births} else "differs")
         return {"id": q, "names": names[:12], "stints": sorted(s for s in d["stints"] if s[0] in ours), "birth": state,
                 "categories": sorted(d["categories"]), "image": min(d["images"], default="")}
 

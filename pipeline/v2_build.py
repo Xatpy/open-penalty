@@ -862,6 +862,8 @@ class ModelBuilder:
                         raise ValueError(f"Persona existente desconocida: {pid}")
                     self._add_person(pid, row["display_name"], None, "taker")
                 self._grant_role(pid, "taker")
+                if row["former_id"]:
+                    self._retire(row["former_id"], pid)
                 basis = f"commentary_{row['basis']}"
                 minute = int(row["minute"])  # league games have no extra time: 91 is 90+1
                 clock = MatchClock.from_label(f"{minute}'" if minute <= 90 else f"90+{minute - 90}'")
@@ -981,7 +983,13 @@ class ModelBuilder:
 
     def _retire(self, former: str, pid: str) -> None:
         """Join two records of one player: the retired id stays as a former id."""
-        wyscout, = self.db.execute("SELECT wyscout_id FROM v2_people WHERE person_id=?", (former,)).fetchone()
+        found = self.db.execute("SELECT wyscout_id FROM v2_people WHERE person_id=?", (former,)).fetchone()
+        if found is None:  # a record that no file creates any more
+            if not former.startswith(("gk:", "sc:")):
+                raise ValueError(f"Ficha retirada desconocida: {former}")
+            self.db.execute("INSERT INTO v2_person_external_ids VALUES (?,?,?)", ("open_penalty_former_id", former, pid))
+            return
+        wyscout, = found
         for table, column in (("v2_executions", "taker_person_id"), ("v2_executions", "keeper_person_id"),
                               ("v2_field_observations", "normalized_value"), ("v2_person_external_ids", "person_id")):
             self.db.execute(f"UPDATE {table} SET {column}=? WHERE {column}=?", (pid, former))

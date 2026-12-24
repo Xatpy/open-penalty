@@ -10,8 +10,8 @@ from pathlib import Path
 # In order of preference: the first one that knows the match gives the name of the method.
 KEEPER_SOURCES = (
     "config/history/match_keepers_transfermarkt.csv",
-    "config/history/match_keepers_esd.csv",
     "config/history/match_keepers_espn.csv",
+    "config/history/match_keepers_11footy.csv",
 )
 METHODS = {"starter": "lineup+schoch_subs", "substitute": "lineup_sub+schoch_subs"}
 PEOPLE = "config/history/match_keeper_people.csv"

@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REAL_DB = ROOT / "data/open-penalty.sqlite"
 
 
-LALIGA, PREMIER = 2306, 2016  # penalties with a goalkeeper; all of them since 2017/18
+LALIGA, PREMIER = 2433, 2020  # penalties with a goalkeeper; all of them since 2017/18
 
 class MetricsAndFiltersTests(unittest.TestCase):
     """Acceptance tests M01 through M07 and P03."""

@@ -94,7 +94,7 @@ de:2014/15:123:0,2460806,12864,Jaroslav Drobny,starter,gk:jaroslav-drobny,https:
 de:2014/15:126:2,2460813,5278,Alexander Manninger,starter,gk:alexander-manninger,https://www.transfermarkt.co.uk/sv-werder-bremen_fc-augsburg/index/spielbericht/2460813
 de:2014/15:12:3,2460918,21327,Ron-Robert Zieler,starter,wy:player:15032,https://www.transfermarkt.co.uk/fc-augsburg_hannover-96/index/spielbericht/2460918
 de:2014/15:130:0,2460804,12864,Jaroslav Drobny,starter,gk:jaroslav-drobny,https://www.transfermarkt.co.uk/hamburger-sv_hannover-96/index/spielbericht/2460804
-de:2014/15:132:3,2460799,Stefanos Kapino @ Mainz,Stefanos Kapino,substitute,gk:stefanos-kapino,https://www.transfermarkt.co.uk/1-fsv-mainz-05_hertha-bsc/index/spielbericht/2460799
+de:2014/15:132:3,2460799,68410,Stefanos Kapino,substitute,gk:stefanos-kapino,https://www.transfermarkt.co.uk/1-fsv-mainz-05_hertha-bsc/index/spielbericht/2460799
 de:2014/15:140:1,2460796,2201,Lukas Kruse,starter,gk:lukas-kruse,https://www.transfermarkt.co.uk/sc-paderborn-07_hamburger-sv/index/spielbericht/2460796
 de:2014/15:142:1,2460788,17259,Manuel Neuer,starter,gk:manuel-neuer,https://www.transfermarkt.co.uk/bayern-munich_fc-schalke-04/index/spielbericht/2460788
 de:2014/15:149:11,2460782,2201,Lukas Kruse,starter,gk:lukas-kruse,https://www.transfermarkt.co.uk/1-fsv-mainz-05_sc-paderborn-07/index/spielbericht/2460782
@@ -122,7 +122,7 @@ de:2014/15:222:5,2460710,85864,Loris Karius,starter,wy:player:15175,https://www.
 de:2014/15:224:1,2460713,72476,Bernd Leno,starter,wy:player:14768,https://www.transfermarkt.co.uk/hamburger-sv_bayer-04-leverkusen/index/spielbericht/2460713
 de:2014/15:232:1,2460702,59027,Roman Bürki,starter,wy:player:49968,https://www.transfermarkt.co.uk/fc-augsburg_sc-freiburg/index/spielbericht/2460702
 de:2014/15:234:0,2460703,2201,Lukas Kruse,starter,gk:lukas-kruse,https://www.transfermarkt.co.uk/tsg-1899-hoffenheim_sc-paderborn-07/index/spielbericht/2460703
-de:2014/15:23:3,2460905,27299,Manuel Neuer,substitute,gk:manuel-neuer,https://www.transfermarkt.co.uk/bayern-munich_fc-augsburg/index/spielbericht/2460905
+de:2014/15:23:3,2460905,17259,Manuel Neuer,substitute,gk:manuel-neuer,https://www.transfermarkt.co.uk/bayern-munich_fc-augsburg/index/spielbericht/2460905
 de:2014/15:240:2,2460689,39306,Raphael Wolf,starter,gk:raphael-wolf,https://www.transfermarkt.co.uk/bayern-munich_sv-werder-bremen/index/spielbericht/2460689
 de:2014/15:245:1,2460684,42205,Yann Sommer,starter,wy:player:49855,https://www.transfermarkt.co.uk/borussia-monchengladbach_1-fsv-mainz-05/index/spielbericht/2460684
 de:2014/15:252:0,2460687,39306,Raphael Wolf,starter,gk:raphael-wolf,https://www.transfermarkt.co.uk/sv-werder-bremen_sc-freiburg/index/spielbericht/2460687
@@ -153,7 +153,7 @@ de:2014/15:71:1,2460864,55089,Oliver Baumann,starter,wy:player:14979,https://www
 de:2014/15:72:0,2460862,40680,Sven Ulreich,starter,wy:player:14736,https://www.transfermarkt.co.uk/vfl-wolfsburg_vfb-stuttgart/index/spielbericht/2460862
 de:2014/15:77:10,2460858,39306,Raphael Wolf,starter,gk:raphael-wolf,https://www.transfermarkt.co.uk/1-fc-koln_sv-werder-bremen/index/spielbericht/2460858
 de:2014/15:84:4,2460844,59027,Roman Bürki,starter,wy:player:49968,https://www.transfermarkt.co.uk/vfl-wolfsburg_sc-freiburg/index/spielbericht/2460844
-de:2014/15:89:2,2460847,27424,Rene Adler,substitute,wy:player:14766,https://www.transfermarkt.co.uk/tsg-1899-hoffenheim_hamburger-sv/index/spielbericht/2460847
+de:2014/15:89:2,2460847,1784,René Adler,substitute,wy:player:14766,https://www.transfermarkt.co.uk/tsg-1899-hoffenheim_hamburger-sv/index/spielbericht/2460847
 de:2014/15:93:15,2460840,84938,Timo Horn,starter,wy:player:15265,https://www.transfermarkt.co.uk/1-fc-koln_eintracht-frankfurt/index/spielbericht/2460840
 de:2014/15:95:3,2460835,1667,Diego Benaglio,starter,gk:diego-benaglio,https://www.transfermarkt.co.uk/fc-augsburg_vfl-wolfsburg/index/spielbericht/2460835
 de:2014/15:96:6,2460836,21327,Ron-Robert Zieler,starter,wy:player:15032,https://www.transfermarkt.co.uk/hannover-96_bayern-munich/index/spielbericht/2460836
@@ -205,6 +205,7 @@ de:2015/16:255:8,2581645,42205,Yann Sommer,starter,wy:player:49855,https://www.t
 de:2015/16:262:4,2581650,44594,Felix Wiedwald,starter,gk:felix-wiedwald,https://www.transfermarkt.co.uk/sv-darmstadt-98_sv-werder-bremen/index/spielbericht/2581650
 de:2015/16:263:9,2581633,72476,Bernd Leno,starter,wy:player:14768,https://www.transfermarkt.co.uk/borussia-dortmund_bayer-04-leverkusen/index/spielbericht/2581633
 de:2015/16:264:3,2581637,21327,Ron-Robert Zieler,starter,wy:player:15032,https://www.transfermarkt.co.uk/fc-augsburg_hannover-96/index/spielbericht/2581637
+de:2015/16:269:10,2581634,24112,Rune Jarstein,substitute,wy:player:54579,https://www.transfermarkt.co.uk/vfl-wolfsburg_hertha-bsc/index/spielbericht/2581634
 de:2015/16:26:3,2581986,48015,Lukas Hradecky,starter,wy:player:55951,https://www.transfermarkt.co.uk/sv-darmstadt-98_eintracht-frankfurt/index/spielbericht/2581986
 de:2015/16:270:12,2581638,44594,Felix Wiedwald,starter,gk:felix-wiedwald,https://www.transfermarkt.co.uk/sv-werder-bremen_fc-ingolstadt-04/index/spielbericht/2581638
 de:2015/16:272:0,2581193,85864,Loris Karius,starter,wy:player:15175,https://www.transfermarkt.co.uk/fc-schalke-04_1-fsv-mainz-05/index/spielbericht/2581193
@@ -217,6 +218,7 @@ de:2015/16:281:2,2581187,42205,Yann Sommer,starter,wy:player:49855,https://www.t
 de:2015/16:283:6,2581183,72476,Bernd Leno,starter,wy:player:14768,https://www.transfermarkt.co.uk/bayern-munich_bayer-04-leverkusen/index/spielbericht/2581183
 de:2015/16:283:8,2581183,72476,Bernd Leno,starter,wy:player:14768,https://www.transfermarkt.co.uk/bayern-munich_bayer-04-leverkusen/index/spielbericht/2581183
 de:2015/16:284:11,2581188,167189,Andreas Hirzel,substitute,gk:andreas-hirzel,https://www.transfermarkt.co.uk/1-fc-koln_hamburger-sv/index/spielbericht/2581188
+de:2015/16:288:12,2581186,124419,Odysseas Vlachodimos,substitute,en:bdf:83075,https://www.transfermarkt.co.uk/vfb-stuttgart_eintracht-frankfurt/index/spielbericht/2581186
 de:2015/16:289:3,2581185,39015,Ralf Fährmann,starter,wy:player:14847,https://www.transfermarkt.co.uk/vfl-wolfsburg_fc-schalke-04/index/spielbericht/2581185
 de:2015/16:291:7,2581182,73517,Ørjan Nyland,starter,OP00610,https://www.transfermarkt.co.uk/fc-ingolstadt-04_borussia-dortmund/index/spielbericht/2581182
 de:2015/16:297:10,2581181,17259,Manuel Neuer,starter,gk:manuel-neuer,https://www.transfermarkt.co.uk/tsg-1899-hoffenheim_bayern-munich/index/spielbericht/2581181
@@ -390,7 +392,7 @@ de:2018/19:259:12,3058461,57071,Péter Gulácsi,starter,wy:player:9611,https://w
 de:2018/19:262:0,3058465,17259,Manuel Neuer,starter,gk:manuel-neuer,https://www.transfermarkt.co.uk/hertha-bsc_bayern-munich/index/spielbericht/3058465
 de:2018/19:267:12,3058459,48015,Lukas Hradecky,starter,wy:player:55951,https://www.transfermarkt.co.uk/fortuna-dusseldorf_bayer-04-leverkusen/index/spielbericht/3058459
 de:2018/19:269:6,3058456,257814,Gregor Kobel,starter,gk:gregor-kobel,https://www.transfermarkt.co.uk/hannover-96_tsg-1899-hoffenheim/index/spielbericht/3058456
-de:2018/19:271:10,3058455,Thomas Kraft @ Hertha Berlin,Thomas Kraft,substitute,wy:player:15090,https://www.transfermarkt.co.uk/sv-werder-bremen_hertha-bsc/index/spielbericht/3058455
+de:2018/19:271:10,3058455,39732,Thomas Kraft,substitute,wy:player:15090,https://www.transfermarkt.co.uk/sv-werder-bremen_hertha-bsc/index/spielbericht/3058455
 de:2018/19:272:1,3058446,45672,Kevin Trapp,starter,wy:player:15062,https://www.transfermarkt.co.uk/eintracht-frankfurt_rb-leipzig/index/spielbericht/3058446
 de:2018/19:274:4,3058442,39015,Ralf Fährmann,starter,wy:player:14847,https://www.transfermarkt.co.uk/fc-schalke-04_bayern-munich/index/spielbericht/3058442
 de:2018/19:277:2,3058447,24112,Rune Jarstein,starter,wy:player:54579,https://www.transfermarkt.co.uk/hertha-bsc_borussia-monchengladbach/index/spielbericht/3058447
@@ -415,7 +417,7 @@ de:2018/19:39:7,3058685,55089,Oliver Baumann,starter,wy:player:14979,https://www
 de:2018/19:3:10,3058726,55089,Oliver Baumann,starter,wy:player:14979,https://www.transfermarkt.co.uk/1-fsv-mainz-05_tsg-1899-hoffenheim/index/spielbericht/3058726
 de:2018/19:40:0,3058687,42205,Yann Sommer,starter,wy:player:49855,https://www.transfermarkt.co.uk/borussia-monchengladbach_rb-leipzig/index/spielbericht/3058687
 de:2018/19:44:4,3058691,284769,Florian Müller,starter,wy:player:337647,https://www.transfermarkt.co.uk/1-fsv-mainz-05_fortuna-dusseldorf/index/spielbericht/3058691
-de:2018/19:46:10,3058682,Sven Ulreich @ Bayern Munich,Sven Ulreich,substitute,wy:player:14736,https://www.transfermarkt.co.uk/fortuna-dusseldorf_bayern-munich/index/spielbericht/3058682
+de:2018/19:46:10,3058682,40680,Sven Ulreich,substitute,wy:player:14736,https://www.transfermarkt.co.uk/fortuna-dusseldorf_bayern-munich/index/spielbericht/3058682
 de:2018/19:51:1,3058678,21327,Ron-Robert Zieler,starter,wy:player:15032,https://www.transfermarkt.co.uk/vfb-stuttgart_bayer-04-leverkusen/index/spielbericht/3058678
 de:2018/19:53:0,3058683,195778,Alexander Nübel,starter,gk:alexander-nubel,https://www.transfermarkt.co.uk/1-fc-nuremberg_fc-schalke-04/index/spielbericht/3058683
 de:2018/19:57:0,3058668,57071,Péter Gulácsi,starter,wy:player:9611,https://www.transfermarkt.co.uk/bayer-04-leverkusen_rb-leipzig/index/spielbericht/3058668
@@ -581,7 +583,7 @@ de:2020/21:273:2,3412943,84938,Timo Horn,starter,wy:player:15265,https://www.tra
 de:2020/21:274:8,3412937,108880,Koen Casteels,starter,wy:player:15795,https://www.transfermarkt.co.uk/borussia-monchengladbach_vfl-wolfsburg/index/spielbericht/3412937
 de:2020/21:279:1,3412939,284769,Florian Müller,starter,wy:player:337647,https://www.transfermarkt.co.uk/sc-freiburg_sv-werder-bremen/index/spielbericht/3412939
 de:2020/21:281:17,3412919,93763,Alexander Schwolow,starter,wy:player:19525,https://www.transfermarkt.co.uk/bayern-munich_hertha-bsc/index/spielbericht/3412919
-de:2020/21:283:11,3412921,Frederik Ronnow @ Schalke 04,Frederik Ronnow,substitute,gk:frederik-ronnow,https://www.transfermarkt.co.uk/rb-leipzig_fc-schalke-04/index/spielbericht/3412921
+de:2020/21:283:11,3412921,107775,Frederik Rönnow,substitute,gk:frederik-ronnow,https://www.transfermarkt.co.uk/rb-leipzig_fc-schalke-04/index/spielbericht/3412921
 de:2020/21:284:6,3412925,84938,Timo Horn,starter,wy:player:15265,https://www.transfermarkt.co.uk/1-fc-koln_borussia-monchengladbach/index/spielbericht/3412925
 de:2020/21:291:17,3412903,17259,Manuel Neuer,starter,gk:manuel-neuer,https://www.transfermarkt.co.uk/tsg-1899-hoffenheim_bayern-munich/index/spielbericht/3412903
 de:2020/21:292:9,3412906,39015,Ralf Fährmann,starter,wy:player:14847,https://www.transfermarkt.co.uk/fc-schalke-04_sv-werder-bremen/index/spielbericht/3412906
@@ -648,9 +650,9 @@ de:2021/22:215:12,3588290,55089,Oliver Baumann,starter,wy:player:14979,https://w
 de:2021/22:221:1,3588277,41323,Andreas Luthe,starter,wy:player:14822,https://www.transfermarkt.co.uk/1-fc-union-berlin_bayern-munich/index/spielbericht/3588277
 de:2021/22:223:17,3588276,108880,Koen Casteels,starter,wy:player:15795,https://www.transfermarkt.co.uk/bayer-04-leverkusen_vfl-wolfsburg/index/spielbericht/3588276
 de:2021/22:225:11,3588279,170517,Marius Funk,starter,gk:marius-funk,https://www.transfermarkt.co.uk/sc-freiburg_spvgg-greuther-furth/index/spielbericht/3588279
-de:2021/22:227:1,3588264,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/vfl-bochum_eintracht-frankfurt/index/spielbericht/3588264
+de:2021/22:227:1,3588264,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/vfl-bochum_eintracht-frankfurt/index/spielbericht/3588264
 de:2021/22:231:0,3588262,85941,Stefan Ortega,starter,en:bdf:29493,https://www.transfermarkt.co.uk/arminia-bielefeld_borussia-dortmund/index/spielbericht/3588262
-de:2021/22:231:13,3588262,Marwin Hitz @ Borussia Dortmund,Marwin Hitz,substitute,wy:player:14914,https://www.transfermarkt.co.uk/arminia-bielefeld_borussia-dortmund/index/spielbericht/3588262
+de:2021/22:231:13,3588262,59238,Marwin Hitz,substitute,wy:player:14914,https://www.transfermarkt.co.uk/arminia-bielefeld_borussia-dortmund/index/spielbericht/3588262
 de:2021/22:233:2,3588257,57071,Péter Gulácsi,starter,wy:player:9611,https://www.transfermarkt.co.uk/rb-leipzig_spvgg-greuther-furth/index/spielbericht/3588257
 de:2021/22:233:6,3588257,170517,Marius Funk,starter,gk:marius-funk,https://www.transfermarkt.co.uk/rb-leipzig_spvgg-greuther-furth/index/spielbericht/3588257
 de:2021/22:240:6,3588238,160963,Robin Zentner,starter,wy:player:222798,https://www.transfermarkt.co.uk/borussia-dortmund_1-fsv-mainz-05/index/spielbericht/3588238
@@ -659,8 +661,8 @@ de:2021/22:242:0,3588243,125714,Mark Flekken,starter,en:bdf:20316,https://www.tr
 de:2021/22:245:17,3588227,85941,Stefan Ortega,starter,en:bdf:29493,https://www.transfermarkt.co.uk/arminia-bielefeld_bayer-04-leverkusen/index/spielbericht/3588227
 de:2021/22:249:0,3588222,78339,Rafal Gikiewicz,starter,gk:rafal-gikiewicz,https://www.transfermarkt.co.uk/borussia-dortmund_fc-augsburg/index/spielbericht/3588222
 de:2021/22:24:17,3588625,59238,Marwin Hitz,starter,wy:player:14914,https://www.transfermarkt.co.uk/borussia-dortmund_vfl-bochum/index/spielbericht/3588625
-de:2021/22:24:2,3588625,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/borussia-dortmund_vfl-bochum/index/spielbericht/3588625
-de:2021/22:24:4,3588625,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/borussia-dortmund_vfl-bochum/index/spielbericht/3588625
+de:2021/22:24:2,3588625,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/borussia-dortmund_vfl-bochum/index/spielbericht/3588625
+de:2021/22:24:4,3588625,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/borussia-dortmund_vfl-bochum/index/spielbericht/3588625
 de:2021/22:252:16,3588223,108880,Koen Casteels,starter,wy:player:15795,https://www.transfermarkt.co.uk/vfl-wolfsburg_borussia-monchengladbach/index/spielbericht/3588223
 de:2021/22:254:2,3588216,78339,Rafal Gikiewicz,starter,gk:rafal-gikiewicz,https://www.transfermarkt.co.uk/sc-freiburg_fc-augsburg/index/spielbericht/3588216
 de:2021/22:25:8,3588632,78339,Rafal Gikiewicz,starter,gk:rafal-gikiewicz,https://www.transfermarkt.co.uk/fc-augsburg_1-fc-koln/index/spielbericht/3588632
@@ -675,13 +677,13 @@ de:2021/22:294:3,3588154,108880,Koen Casteels,starter,wy:player:15795,https://ww
 de:2021/22:296:3,3588156,85941,Stefan Ortega,starter,en:bdf:29493,https://www.transfermarkt.co.uk/spvgg-greuther-furth_arminia-bielefeld/index/spielbericht/3588156
 de:2021/22:298:5,3588149,284769,Florian Müller,starter,wy:player:337647,https://www.transfermarkt.co.uk/rb-leipzig_vfb-stuttgart/index/spielbericht/3588149
 de:2021/22:2:3,3588670,61989,Michael Esser,starter,wy:player:14821,https://www.transfermarkt.co.uk/1-fc-union-berlin_vfl-bochum/index/spielbericht/3588670
-de:2021/22:306:1,3588141,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/vfl-wolfsburg_vfl-bochum/index/spielbericht/3588141
-de:2021/22:30:1,3588614,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/vfl-bochum_fc-augsburg/index/spielbericht/3588614
+de:2021/22:306:1,3588141,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/vfl-wolfsburg_vfl-bochum/index/spielbericht/3588141
+de:2021/22:30:1,3588614,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/vfl-bochum_fc-augsburg/index/spielbericht/3588614
 de:2021/22:31:4,3588607,17259,Manuel Neuer,starter,gk:manuel-neuer,https://www.transfermarkt.co.uk/bayern-munich_borussia-dortmund/index/spielbericht/3588607
 de:2021/22:35:0,3588611,125714,Mark Flekken,starter,en:bdf:20316,https://www.transfermarkt.co.uk/sc-freiburg_borussia-monchengladbach/index/spielbericht/3588611
 de:2021/22:35:4,3588611,42205,Yann Sommer,starter,wy:player:49855,https://www.transfermarkt.co.uk/sc-freiburg_borussia-monchengladbach/index/spielbericht/3588611
 de:2021/22:37:2,3588609,160963,Robin Zentner,starter,wy:player:222798,https://www.transfermarkt.co.uk/vfl-wolfsburg_1-fsv-mainz-05/index/spielbericht/3588609
-de:2021/22:49:3,3588587,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/vfl-bochum_bayer-04-leverkusen/index/spielbericht/3588587
+de:2021/22:49:3,3588587,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/vfl-bochum_bayer-04-leverkusen/index/spielbericht/3588587
 de:2021/22:52:12,3588580,78339,Rafal Gikiewicz,starter,gk:rafal-gikiewicz,https://www.transfermarkt.co.uk/bayern-munich_fc-augsburg/index/spielbericht/3588580
 de:2021/22:53:1,3588588,199221,Andreas Linde,starter,gk:andreas-linde,https://www.transfermarkt.co.uk/spvgg-greuther-furth_borussia-monchengladbach/index/spielbericht/3588588
 de:2021/22:56:0,3588533,160963,Robin Zentner,starter,wy:player:222798,https://www.transfermarkt.co.uk/fc-augsburg_1-fsv-mainz-05/index/spielbericht/3588533
@@ -706,7 +708,7 @@ de:2022/23:119:0,3839367,251299,Finn Dahmen,starter,gk:finn-dahmen,https://www.t
 de:2022/23:119:20,3839367,48015,Lukas Hradecky,starter,wy:player:55951,https://www.transfermarkt.co.uk/bayer-04-leverkusen_1-fsv-mainz-05/index/spielbericht/3839367
 de:2022/23:129:16,3839354,247915,Jonas Omlin,starter,gk:jonas-omlin,https://www.transfermarkt.co.uk/hertha-bsc_borussia-monchengladbach/index/spielbericht/3839354
 de:2022/23:130:9,3839349,81173,Janis Blaswich,starter,gk:janis-blaswich,https://www.transfermarkt.co.uk/rb-leipzig_1-fc-union-berlin/index/spielbericht/3839349
-de:2022/23:131:11,3839348,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/bayern-munich_vfl-bochum/index/spielbericht/3839348
+de:2022/23:131:11,3839348,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/bayern-munich_vfl-bochum/index/spielbericht/3839348
 de:2022/23:132:2,3839352,251299,Finn Dahmen,starter,gk:finn-dahmen,https://www.transfermarkt.co.uk/1-fsv-mainz-05_fc-augsburg/index/spielbericht/3839352
 de:2022/23:133:3,3839350,187624,Fabian Bredlow,starter,gk:fabian-bredlow,https://www.transfermarkt.co.uk/sc-freiburg_vfb-stuttgart/index/spielbericht/3839350
 de:2022/23:133:9,3839350,187624,Fabian Bredlow,starter,gk:fabian-bredlow,https://www.transfermarkt.co.uk/sc-freiburg_vfb-stuttgart/index/spielbericht/3839350
@@ -718,7 +720,7 @@ de:2022/23:14:9,3839564,42205,Yann Sommer,starter,wy:player:49855,https://www.tr
 de:2022/23:151:2,3839315,125714,Mark Flekken,starter,en:bdf:20316,https://www.transfermarkt.co.uk/sc-freiburg_fc-augsburg/index/spielbericht/3839315
 de:2022/23:153:0,3839320,108880,Koen Casteels,starter,wy:player:15795,https://www.transfermarkt.co.uk/sv-werder-bremen_vfl-wolfsburg/index/spielbericht/3839320
 de:2022/23:154:4,3839314,81173,Janis Blaswich,starter,gk:janis-blaswich,https://www.transfermarkt.co.uk/rb-leipzig_vfb-stuttgart/index/spielbericht/3839314
-de:2022/23:155:0,3839295,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/bayer-04-leverkusen_vfl-bochum/index/spielbericht/3839295
+de:2022/23:155:0,3839295,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/bayer-04-leverkusen_vfl-bochum/index/spielbericht/3839295
 de:2022/23:161:3,3839300,471936,Oliver Christensen,starter,gk:oliver-christensen,https://www.transfermarkt.co.uk/hertha-bsc_vfl-wolfsburg/index/spielbericht/3839300
 de:2022/23:167:0,3839278,55089,Oliver Baumann,starter,wy:player:14979,https://www.transfermarkt.co.uk/1-fc-union-berlin_tsg-1899-hoffenheim/index/spielbericht/3839278
 de:2022/23:169:1,3839284,284769,Florian Müller,starter,wy:player:337647,https://www.transfermarkt.co.uk/vfb-stuttgart_1-fsv-mainz-05/index/spielbericht/3839284
@@ -727,16 +729,16 @@ de:2022/23:173:0,3839259,309397,Lennart Grill,starter,gk:lennart-grill,https://w
 de:2022/23:173:17,3839259,125714,Mark Flekken,starter,en:bdf:20316,https://www.transfermarkt.co.uk/sc-freiburg_1-fc-union-berlin/index/spielbericht/3839259
 de:2022/23:173:2,3839259,125714,Mark Flekken,starter,en:bdf:20316,https://www.transfermarkt.co.uk/sc-freiburg_1-fc-union-berlin/index/spielbericht/3839259
 de:2022/23:173:4,3839259,309397,Lennart Grill,starter,gk:lennart-grill,https://www.transfermarkt.co.uk/sc-freiburg_1-fc-union-berlin/index/spielbericht/3839259
-de:2022/23:177:3,3839263,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/fc-augsburg_vfl-bochum/index/spielbericht/3839263
+de:2022/23:177:3,3839263,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/fc-augsburg_vfl-bochum/index/spielbericht/3839263
 de:2022/23:17:2,3839568,107775,Frederik Rönnow,starter,gk:frederik-ronnow,https://www.transfermarkt.co.uk/tsg-1899-hoffenheim_1-fc-union-berlin/index/spielbericht/3839568
 de:2022/23:184:13,3839250,125714,Mark Flekken,starter,en:bdf:20316,https://www.transfermarkt.co.uk/rb-leipzig_sc-freiburg/index/spielbericht/3839250
 de:2022/23:187:2,3839249,260053,Jiri Pavlenka,starter,wy:player:253822,https://www.transfermarkt.co.uk/bayern-munich_sv-werder-bremen/index/spielbericht/3839249
-de:2022/23:194:1,3839231,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/borussia-dortmund_vfl-bochum/index/spielbericht/3839231
+de:2022/23:194:1,3839231,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/borussia-dortmund_vfl-bochum/index/spielbericht/3839231
 de:2022/23:197:4,3839238,17259,Manuel Neuer,starter,gk:manuel-neuer,https://www.transfermarkt.co.uk/hertha-bsc_bayern-munich/index/spielbericht/3839238
 de:2022/23:201:6,3839220,93763,Alexander Schwolow,starter,wy:player:19525,https://www.transfermarkt.co.uk/fc-schalke-04_sc-freiburg/index/spielbericht/3839220
 de:2022/23:204:3,3839213,160963,Robin Zentner,starter,wy:player:222798,https://www.transfermarkt.co.uk/bayern-munich_1-fsv-mainz-05/index/spielbericht/3839213
 de:2022/23:204:5,3839213,40680,Sven Ulreich,starter,wy:player:14736,https://www.transfermarkt.co.uk/bayern-munich_1-fsv-mainz-05/index/spielbericht/3839213
-de:2022/23:210:12,3839201,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/vfl-bochum_1-fc-union-berlin/index/spielbericht/3839201
+de:2022/23:210:12,3839201,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/vfl-bochum_1-fc-union-berlin/index/spielbericht/3839201
 de:2022/23:212:0,3839196,108880,Koen Casteels,starter,wy:player:15795,https://www.transfermarkt.co.uk/bayer-04-leverkusen_vfl-wolfsburg/index/spielbericht/3839196
 de:2022/23:212:4,3839196,48015,Lukas Hradecky,starter,wy:player:55951,https://www.transfermarkt.co.uk/bayer-04-leverkusen_vfl-wolfsburg/index/spielbericht/3839196
 de:2022/23:214:2,3839202,81173,Janis Blaswich,starter,gk:janis-blaswich,https://www.transfermarkt.co.uk/fc-augsburg_rb-leipzig/index/spielbericht/3839202
@@ -747,7 +749,7 @@ de:2022/23:21:8,3839554,187624,Fabian Bredlow,starter,gk:fabian-bredlow,https://
 de:2022/23:221:12,3839178,81173,Janis Blaswich,starter,gk:janis-blaswich,https://www.transfermarkt.co.uk/rb-leipzig_hertha-bsc/index/spielbericht/3839178
 de:2022/23:222:10,3839181,48015,Lukas Hradecky,starter,wy:player:55951,https://www.transfermarkt.co.uk/eintracht-frankfurt_bayer-04-leverkusen/index/spielbericht/3839181
 de:2022/23:222:3,3839181,48015,Lukas Hradecky,starter,wy:player:55951,https://www.transfermarkt.co.uk/eintracht-frankfurt_bayer-04-leverkusen/index/spielbericht/3839181
-de:2022/23:223:0,3839183,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/vfb-stuttgart_vfl-bochum/index/spielbericht/3839183
+de:2022/23:223:0,3839183,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/vfb-stuttgart_vfl-bochum/index/spielbericht/3839183
 de:2022/23:226:1,3839184,93763,Alexander Schwolow,starter,wy:player:19525,https://www.transfermarkt.co.uk/fc-schalke-04_tsg-1899-hoffenheim/index/spielbericht/3839184
 de:2022/23:226:7,3839184,93763,Alexander Schwolow,starter,wy:player:19525,https://www.transfermarkt.co.uk/fc-schalke-04_tsg-1899-hoffenheim/index/spielbericht/3839184
 de:2022/23:228:1,3839167,125714,Mark Flekken,starter,en:bdf:20316,https://www.transfermarkt.co.uk/hertha-bsc_sc-freiburg/index/spielbericht/3839167
@@ -757,8 +759,8 @@ de:2022/23:22:1,3839547,455922,Jan Olschowsky,starter,gk:jan-olschowsky,https://
 de:2022/23:22:10,3839547,257814,Gregor Kobel,starter,gk:gregor-kobel,https://www.transfermarkt.co.uk/borussia-dortmund_borussia-monchengladbach/index/spielbericht/3839547
 de:2022/23:235:10,3839162,55089,Oliver Baumann,starter,wy:player:14979,https://www.transfermarkt.co.uk/tsg-1899-hoffenheim_sv-werder-bremen/index/spielbericht/3839162
 de:2022/23:23:13,3839549,107775,Frederik Rönnow,starter,gk:frederik-ronnow,https://www.transfermarkt.co.uk/1-fc-union-berlin_sc-freiburg/index/spielbericht/3839549
-de:2022/23:241:10,3839151,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/rb-leipzig_vfl-bochum/index/spielbericht/3839151
-de:2022/23:241:3,3839151,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/rb-leipzig_vfl-bochum/index/spielbericht/3839151
+de:2022/23:241:10,3839151,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/rb-leipzig_vfl-bochum/index/spielbericht/3839151
+de:2022/23:241:3,3839151,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/rb-leipzig_vfl-bochum/index/spielbericht/3839151
 de:2022/23:24:3,3839546,93763,Alexander Schwolow,starter,wy:player:19525,https://www.transfermarkt.co.uk/bayern-munich_fc-schalke-04/index/spielbericht/3839546
 de:2022/23:255:2,3839117,160929,Marvin Schwäbe,starter,gk:marvin-schwabe,https://www.transfermarkt.co.uk/1-fc-koln_1-fc-union-berlin/index/spielbericht/3839117
 de:2022/23:257:19,3839114,17259,Manuel Neuer,starter,gk:manuel-neuer,https://www.transfermarkt.co.uk/bayern-munich_vfb-stuttgart/index/spielbericht/3839114
@@ -766,19 +768,19 @@ de:2022/23:25:0,3839551,160963,Robin Zentner,starter,wy:player:222798,https://ww
 de:2022/23:261:5,3839118,160963,Robin Zentner,starter,wy:player:222798,https://www.transfermarkt.co.uk/tsg-1899-hoffenheim_1-fsv-mainz-05/index/spielbericht/3839118
 de:2022/23:262:15,3839122,78339,Rafal Gikiewicz,starter,gk:rafal-gikiewicz,https://www.transfermarkt.co.uk/sv-werder-bremen_fc-augsburg/index/spielbericht/3839122
 de:2022/23:265:13,3839109,57071,Péter Gulácsi,starter,wy:player:9611,https://www.transfermarkt.co.uk/eintracht-frankfurt_rb-leipzig/index/spielbericht/3839109
-de:2022/23:269:14,3839111,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/vfl-bochum_sv-werder-bremen/index/spielbericht/3839111
+de:2022/23:269:14,3839111,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/vfl-bochum_sv-werder-bremen/index/spielbericht/3839111
 de:2022/23:270:4,3839110,108880,Koen Casteels,starter,wy:player:15795,https://www.transfermarkt.co.uk/vfl-wolfsburg_1-fc-koln/index/spielbericht/3839110
 de:2022/23:272:18,3839104,45672,Kevin Trapp,starter,wy:player:15062,https://www.transfermarkt.co.uk/sv-werder-bremen_eintracht-frankfurt/index/spielbericht/3839104
 de:2022/23:277:0,3839097,108880,Koen Casteels,starter,wy:player:15795,https://www.transfermarkt.co.uk/rb-leipzig_vfl-wolfsburg/index/spielbericht/3839097
 de:2022/23:278:1,3839103,107775,Frederik Rönnow,starter,gk:frederik-ronnow,https://www.transfermarkt.co.uk/fc-schalke-04_1-fc-union-berlin/index/spielbericht/3839103
-de:2022/23:280:2,3839098,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/sc-freiburg_vfl-bochum/index/spielbericht/3839098
-de:2022/23:281:5,3839085,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/vfl-bochum_bayern-munich/index/spielbericht/3839085
+de:2022/23:280:2,3839098,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/sc-freiburg_vfl-bochum/index/spielbericht/3839098
+de:2022/23:281:5,3839085,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/vfl-bochum_bayern-munich/index/spielbericht/3839085
 de:2022/23:286:5,3839086,78339,Rafal Gikiewicz,starter,gk:rafal-gikiewicz,https://www.transfermarkt.co.uk/fc-augsburg_1-fsv-mainz-05/index/spielbericht/3839086
 de:2022/23:288:3,3839084,108880,Koen Casteels,starter,wy:player:15795,https://www.transfermarkt.co.uk/vfl-wolfsburg_fc-schalke-04/index/spielbericht/3839084
 de:2022/23:289:1,3839082,471936,Oliver Christensen,starter,gk:oliver-christensen,https://www.transfermarkt.co.uk/borussia-monchengladbach_hertha-bsc/index/spielbericht/3839082
 de:2022/23:289:4,3839082,471936,Oliver Christensen,starter,gk:oliver-christensen,https://www.transfermarkt.co.uk/borussia-monchengladbach_hertha-bsc/index/spielbericht/3839082
 de:2022/23:292:15,3839059,42205,Yann Sommer,starter,wy:player:49855,https://www.transfermarkt.co.uk/fc-schalke-04_borussia-monchengladbach/index/spielbericht/3839059
-de:2022/23:296:7,3839057,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/tsg-1899-hoffenheim_vfl-bochum/index/spielbericht/3839057
+de:2022/23:296:7,3839057,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/tsg-1899-hoffenheim_vfl-bochum/index/spielbericht/3839057
 de:2022/23:29:11,3839528,108880,Koen Casteels,starter,wy:player:15795,https://www.transfermarkt.co.uk/borussia-dortmund_vfl-wolfsburg/index/spielbericht/3839528
 de:2022/23:2:8,3839585,42205,Yann Sommer,starter,wy:player:49855,https://www.transfermarkt.co.uk/1-fc-koln_bayern-munich/index/spielbericht/3839585
 de:2022/23:35:2,3839532,45672,Kevin Trapp,starter,wy:player:15062,https://www.transfermarkt.co.uk/tsg-1899-hoffenheim_eintracht-frankfurt/index/spielbericht/3839532
@@ -789,13 +791,13 @@ de:2022/23:48:16,3839502,81173,Janis Blaswich,starter,gk:janis-blaswich,https://
 de:2022/23:4:1,3839582,251299,Finn Dahmen,starter,gk:finn-dahmen,https://www.transfermarkt.co.uk/borussia-dortmund_1-fsv-mainz-05/index/spielbericht/3839582
 de:2022/23:52:13,3839509,260053,Jiri Pavlenka,starter,wy:player:253822,https://www.transfermarkt.co.uk/hertha-bsc_sv-werder-bremen/index/spielbericht/3839509
 de:2022/23:53:0,3839505,55089,Oliver Baumann,starter,wy:player:14979,https://www.transfermarkt.co.uk/tsg-1899-hoffenheim_1-fc-koln/index/spielbericht/3839505
-de:2022/23:54:18,3839507,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/vfl-bochum_vfl-wolfsburg/index/spielbericht/3839507
+de:2022/23:54:18,3839507,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/vfl-bochum_vfl-wolfsburg/index/spielbericht/3839507
 de:2022/23:57:4,3839485,107775,Frederik Rönnow,starter,gk:frederik-ronnow,https://www.transfermarkt.co.uk/1-fc-union-berlin_vfl-bochum/index/spielbericht/3839485
 de:2022/23:65:7,3839469,39015,Ralf Fährmann,starter,wy:player:14847,https://www.transfermarkt.co.uk/tsg-1899-hoffenheim_fc-schalke-04/index/spielbericht/3839469
 de:2022/23:66:4,3839471,187624,Fabian Bredlow,starter,gk:fabian-bredlow,https://www.transfermarkt.co.uk/vfl-bochum_vfb-stuttgart/index/spielbericht/3839471
 de:2022/23:76:13,3839447,42205,Yann Sommer,starter,wy:player:49855,https://www.transfermarkt.co.uk/bayern-munich_borussia-dortmund/index/spielbericht/3839447
 de:2022/23:81:1,3839453,78339,Rafal Gikiewicz,starter,gk:rafal-gikiewicz,https://www.transfermarkt.co.uk/vfl-wolfsburg_fc-augsburg/index/spielbericht/3839453
-de:2022/23:82:4,3839452,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/eintracht-frankfurt_vfl-bochum/index/spielbericht/3839452
+de:2022/23:82:4,3839452,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/eintracht-frankfurt_vfl-bochum/index/spielbericht/3839452
 de:2022/23:84:10,3839430,42205,Yann Sommer,starter,wy:player:49855,https://www.transfermarkt.co.uk/bayer-04-leverkusen_bayern-munich/index/spielbericht/3839430
 de:2022/23:84:6,3839430,42205,Yann Sommer,starter,wy:player:49855,https://www.transfermarkt.co.uk/bayer-04-leverkusen_bayern-munich/index/spielbericht/3839430
 de:2022/23:87:18,3839436,78339,Rafal Gikiewicz,starter,gk:rafal-gikiewicz,https://www.transfermarkt.co.uk/fc-augsburg_fc-schalke-04/index/spielbericht/3839436
@@ -808,16 +810,16 @@ de:2022/23:98:0,3839417,160963,Robin Zentner,starter,wy:player:222798,https://ww
 de:2022/23:99:1,3839412,81173,Janis Blaswich,starter,gk:janis-blaswich,https://www.transfermarkt.co.uk/rb-leipzig_borussia-monchengladbach/index/spielbericht/3839412
 de:2022/23:99:3,3839412,31653,Tobias Sippel,starter,gk:tobias-sippel,https://www.transfermarkt.co.uk/rb-leipzig_borussia-monchengladbach/index/spielbericht/3839412
 de:2023/24:101:0,4096166,251299,Finn Dahmen,starter,gk:finn-dahmen,https://www.transfermarkt.co.uk/fc-augsburg_sc-freiburg/index/spielbericht/4096166
-de:2023/24:106:3,4096171,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/borussia-monchengladbach_vfl-bochum/index/spielbericht/4096171
+de:2023/24:106:3,4096171,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/borussia-monchengladbach_vfl-bochum/index/spielbericht/4096171
 de:2023/24:110:13,4096156,17259,Manuel Neuer,starter,gk:manuel-neuer,https://www.transfermarkt.co.uk/vfl-bochum_bayern-munich/index/spielbericht/4096156
 de:2023/24:111:4,4096160,45672,Kevin Trapp,starter,wy:player:15062,https://www.transfermarkt.co.uk/sc-freiburg_eintracht-frankfurt/index/spielbericht/4096160
 de:2023/24:114:3,4096163,251299,Finn Dahmen,starter,gk:finn-dahmen,https://www.transfermarkt.co.uk/1-fsv-mainz-05_fc-augsburg/index/spielbericht/4096163
-de:2023/24:11:5,4096257,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/vfl-bochum_bayer-04-leverkusen/index/spielbericht/4096257
+de:2023/24:11:5,4096257,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/vfl-bochum_bayer-04-leverkusen/index/spielbericht/4096257
 de:2023/24:125:15,4096148,251299,Finn Dahmen,starter,gk:finn-dahmen,https://www.transfermarkt.co.uk/fc-augsburg_rb-leipzig/index/spielbericht/4096148
 de:2023/24:130:10,4096143,55089,Oliver Baumann,starter,wy:player:14979,https://www.transfermarkt.co.uk/vfl-wolfsburg_tsg-1899-hoffenheim/index/spielbericht/4096143
-de:2023/24:136:13,4096145,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/vfl-bochum_fc-augsburg/index/spielbericht/4096145
-de:2023/24:138:1,4096135,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/borussia-dortmund_vfl-bochum/index/spielbericht/4096135
-de:2023/24:138:14,4096135,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/borussia-dortmund_vfl-bochum/index/spielbericht/4096135
+de:2023/24:136:13,4096145,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/vfl-bochum_fc-augsburg/index/spielbericht/4096145
+de:2023/24:138:1,4096135,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/borussia-dortmund_vfl-bochum/index/spielbericht/4096135
+de:2023/24:138:14,4096135,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/borussia-dortmund_vfl-bochum/index/spielbericht/4096135
 de:2023/24:141:15,4096129,17259,Manuel Neuer,starter,gk:manuel-neuer,https://www.transfermarkt.co.uk/fc-augsburg_bayern-munich/index/spielbericht/4096129
 de:2023/24:141:18,4096129,17259,Manuel Neuer,starter,gk:manuel-neuer,https://www.transfermarkt.co.uk/fc-augsburg_bayern-munich/index/spielbericht/4096129
 de:2023/24:142:1,4096136,43824,Kevin Müller,starter,gk:kevin-muller,https://www.transfermarkt.co.uk/tsg-1899-hoffenheim_1-fc-heidenheim-1846/index/spielbericht/4096136
@@ -828,7 +830,7 @@ de:2023/24:152:3,4096121,160929,Marvin Schwäbe,starter,gk:marvin-schwabe,https:
 de:2023/24:15:1,4096256,160929,Marvin Schwäbe,starter,gk:marvin-schwabe,https://www.transfermarkt.co.uk/1-fc-koln_1-fc-union-berlin/index/spielbericht/4096256
 de:2023/24:15:5,4096256,107775,Frederik Rönnow,starter,gk:frederik-ronnow,https://www.transfermarkt.co.uk/1-fc-koln_1-fc-union-berlin/index/spielbericht/4096256
 de:2023/24:165:8,4096110,43824,Kevin Müller,starter,gk:kevin-muller,https://www.transfermarkt.co.uk/1-fc-heidenheim-1846_sc-freiburg/index/spielbericht/4096110
-de:2023/24:166:0,4096104,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/bayer-04-leverkusen_vfl-bochum/index/spielbericht/4096104
+de:2023/24:166:0,4096104,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/bayer-04-leverkusen_vfl-bochum/index/spielbericht/4096104
 de:2023/24:172:1,4096107,93651,Marcel Schuhen,starter,gk:marcel-schuhen,https://www.transfermarkt.co.uk/tsg-1899-hoffenheim_sv-darmstadt-98/index/spielbericht/4096107
 de:2023/24:181:12,4096099,107775,Frederik Rönnow,starter,gk:frederik-ronnow,https://www.transfermarkt.co.uk/vfl-bochum_1-fc-union-berlin/index/spielbericht/4096099
 de:2023/24:187:1,4096085,284270,Moritz Nicolas,starter,gk:moritz-nicolas,https://www.transfermarkt.co.uk/1-fc-union-berlin_borussia-monchengladbach/index/spielbericht/4096085
@@ -857,13 +859,13 @@ de:2023/24:235:2,4096045,160963,Robin Zentner,starter,wy:player:222798,https://w
 de:2023/24:236:19,4096037,43824,Kevin Müller,starter,gk:kevin-muller,https://www.transfermarkt.co.uk/1-fc-heidenheim-1846_fc-augsburg/index/spielbericht/4096037
 de:2023/24:237:0,4096035,284270,Moritz Nicolas,starter,gk:moritz-nicolas,https://www.transfermarkt.co.uk/1-fc-koln_borussia-monchengladbach/index/spielbericht/4096035
 de:2023/24:237:7,4096035,284270,Moritz Nicolas,starter,gk:moritz-nicolas,https://www.transfermarkt.co.uk/1-fc-koln_borussia-monchengladbach/index/spielbericht/4096035
-de:2023/24:240:5,4096032,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/sc-freiburg_vfl-bochum/index/spielbericht/4096032
+de:2023/24:240:5,4096032,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/sc-freiburg_vfl-bochum/index/spielbericht/4096032
 de:2023/24:241:2,4096038,81173,Janis Blaswich,starter,gk:janis-blaswich,https://www.transfermarkt.co.uk/sv-darmstadt-98_rb-leipzig/index/spielbericht/4096038
 de:2023/24:245:3,4096025,43824,Kevin Müller,starter,gk:kevin-muller,https://www.transfermarkt.co.uk/eintracht-frankfurt_1-fc-heidenheim-1846/index/spielbericht/4096025
 de:2023/24:249:4,4096022,257814,Gregor Kobel,starter,gk:gregor-kobel,https://www.transfermarkt.co.uk/borussia-dortmund_1-fc-union-berlin/index/spielbericht/4096022
 de:2023/24:250:8,4096028,251299,Finn Dahmen,starter,gk:finn-dahmen,https://www.transfermarkt.co.uk/fc-augsburg_sv-darmstadt-98/index/spielbericht/4096028
-de:2023/24:251:0,4096023,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/rb-leipzig_vfl-bochum/index/spielbericht/4096023
-de:2023/24:251:7,4096023,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/rb-leipzig_vfl-bochum/index/spielbericht/4096023
+de:2023/24:251:0,4096023,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/rb-leipzig_vfl-bochum/index/spielbericht/4096023
+de:2023/24:251:7,4096023,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/rb-leipzig_vfl-bochum/index/spielbericht/4096023
 de:2023/24:252:6,4096029,108880,Koen Casteels,starter,wy:player:15795,https://www.transfermarkt.co.uk/vfb-stuttgart_vfl-wolfsburg/index/spielbericht/4096029
 de:2023/24:254:0,4096013,251299,Finn Dahmen,starter,gk:finn-dahmen,https://www.transfermarkt.co.uk/sc-freiburg_fc-augsburg/index/spielbericht/4096013
 de:2023/24:255:10,4096020,260053,Jiri Pavlenka,starter,wy:player:253822,https://www.transfermarkt.co.uk/sv-darmstadt-98_sv-werder-bremen/index/spielbericht/4096020
@@ -873,7 +875,7 @@ de:2023/24:261:13,4096014,45672,Kevin Trapp,starter,wy:player:15062,https://www.
 de:2023/24:262:2,4096017,257814,Gregor Kobel,starter,gk:gregor-kobel,https://www.transfermarkt.co.uk/tsg-1899-hoffenheim_borussia-dortmund/index/spielbericht/4096017
 de:2023/24:264:9,4096006,43824,Kevin Müller,starter,gk:kevin-muller,https://www.transfermarkt.co.uk/bayer-04-leverkusen_1-fc-heidenheim-1846/index/spielbericht/4096006
 de:2023/24:266:0,4096005,107775,Frederik Rönnow,starter,gk:frederik-ronnow,https://www.transfermarkt.co.uk/1-fc-union-berlin_tsg-1899-hoffenheim/index/spielbericht/4096005
-de:2023/24:267:9,4096003,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/bayern-munich_vfl-bochum/index/spielbericht/4096003
+de:2023/24:267:9,4096003,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/bayern-munich_vfl-bochum/index/spielbericht/4096003
 de:2023/24:272:10,4096002,93651,Marcel Schuhen,starter,gk:marcel-schuhen,https://www.transfermarkt.co.uk/sv-darmstadt-98_borussia-monchengladbach/index/spielbericht/4096002
 de:2023/24:273:0,4096001,260053,Jiri Pavlenka,starter,wy:player:253822,https://www.transfermarkt.co.uk/1-fc-heidenheim-1846_sv-werder-bremen/index/spielbericht/4096001
 de:2023/24:273:5,4096001,43824,Kevin Müller,starter,gk:kevin-muller,https://www.transfermarkt.co.uk/1-fc-heidenheim-1846_sv-werder-bremen/index/spielbericht/4096001
@@ -906,7 +908,7 @@ de:2023/24:63:2,4096211,57071,Péter Gulácsi,starter,wy:player:9611,https://www
 de:2023/24:6:0,4096265,45672,Kevin Trapp,starter,wy:player:15062,https://www.transfermarkt.co.uk/eintracht-frankfurt_rb-leipzig/index/spielbericht/4096265
 de:2023/24:6:6,4096265,81173,Janis Blaswich,starter,gk:janis-blaswich,https://www.transfermarkt.co.uk/eintracht-frankfurt_rb-leipzig/index/spielbericht/4096265
 de:2023/24:74:16,4096195,45672,Kevin Trapp,starter,wy:player:15062,https://www.transfermarkt.co.uk/borussia-dortmund_eintracht-frankfurt/index/spielbericht/4096195
-de:2023/24:79:3,4096198,40792,Manuel Riemann,starter,gk:manuel-riemann,https://www.transfermarkt.co.uk/1-fsv-mainz-05_vfl-bochum/index/spielbericht/4096198
+de:2023/24:79:3,4096198,40792,Manuel Riemann,starter,sc:de:riemann-m,https://www.transfermarkt.co.uk/1-fsv-mainz-05_vfl-bochum/index/spielbericht/4096198
 de:2023/24:94:6,4096182,108880,Koen Casteels,starter,wy:player:15795,https://www.transfermarkt.co.uk/vfl-wolfsburg_vfb-stuttgart/index/spielbericht/4096182
 de:2024/25:103:3,4373690,57071,Péter Gulácsi,starter,wy:player:9611,https://www.transfermarkt.co.uk/rb-leipzig_1-fc-heidenheim-1846/index/spielbericht/4373690
 de:2024/25:103:7,4373690,43824,Kevin Müller,starter,gk:kevin-muller,https://www.transfermarkt.co.uk/rb-leipzig_1-fc-heidenheim-1846/index/spielbericht/4373690
@@ -997,7 +999,7 @@ en:2013/14:107:10,2332196,15220,Artur Boruc,starter,en:bdf:95730,https://www.tra
 en:2013/14:111:5,2332178,44058,Wojciech Szczesny,starter,OP00603,https://www.transfermarkt.co.uk/stoke-city_arsenal-fc/index/spielbericht/2332178
 en:2013/14:113:7,2332171,50219,Simon Mignolet,starter,wy:player:8514,https://www.transfermarkt.co.uk/liverpool-fc_swansea-city/index/spielbericht/2332171
 en:2013/14:115:1,2332170,12814,Julián Speroni,starter,wy:player:8391,https://www.transfermarkt.co.uk/crystal-palace_manchester-united/index/spielbericht/2332170
-en:2013/14:122:12,2332187,35477,David Stockdale,substitute,gk:david-stockdale,https://www.transfermarkt.co.uk/fulham-fc_liverpool-fc/index/spielbericht/2332187
+en:2013/14:122:12,2332187,67339,David Stockdale,substitute,gk:david-stockdale,https://www.transfermarkt.co.uk/fulham-fc_liverpool-fc/index/spielbericht/2332187
 en:2013/14:135:7,2332225,13572,Ben Foster,starter,wy:player:8358,https://www.transfermarkt.co.uk/crystal-palace_west-bromwich-albion/index/spielbericht/2332225
 en:2013/14:136:5,2332205,33027,Tim Krul,starter,en:bdf:95458,https://www.transfermarkt.co.uk/chelsea-fc_newcastle-united/index/spielbericht/2332205
 en:2013/14:139:12,2332226,50219,Simon Mignolet,starter,wy:player:8514,https://www.transfermarkt.co.uk/liverpool-fc_arsenal-fc/index/spielbericht/2332226
@@ -1010,10 +1012,10 @@ en:2013/14:171:4,2332245,128899,Jack Butland,starter,wy:player:8094,https://www.
 en:2013/14:176:15,2332207,67339,David Stockdale,starter,gk:david-stockdale,https://www.transfermarkt.co.uk/fulham-fc_sunderland-afc/index/spielbericht/2332207
 en:2013/14:178:0,2332238,17965,Hugo Lloris,starter,wy:player:25381,https://www.transfermarkt.co.uk/tottenham-hotspur_crystal-palace/index/spielbericht/2332238
 en:2013/14:182:5,2331980,29712,John Ruddy,starter,gk:john-ruddy,https://www.transfermarkt.co.uk/crystal-palace_norwich-city/index/spielbericht/2331980
-en:2013/14:187:12,2332101,288880,Jack Butland,substitute,wy:player:8094,https://www.transfermarkt.co.uk/stoke-city_everton-fc/index/spielbericht/2332101
+en:2013/14:187:12,2332101,128899,Jack Butland,substitute,wy:player:8094,https://www.transfermarkt.co.uk/stoke-city_everton-fc/index/spielbericht/2332101
 en:2013/14:188:6,2332102,33027,Tim Krul,starter,en:bdf:95458,https://www.transfermarkt.co.uk/west-bromwich-albion_newcastle-united/index/spielbericht/2332102
 en:2013/14:191:0,2331976,3473,Thomas Sörensen,starter,gk:thomas-sorensen,https://www.transfermarkt.co.uk/tottenham-hotspur_stoke-city/index/spielbericht/2331976
-en:2013/14:204:2,2332015,186054,Joel Robles,substitute,OP00575,https://www.transfermarkt.co.uk/everton-fc_sunderland-afc/index/spielbericht/2332015
+en:2013/14:204:2,2332015,101118,Joel Robles,substitute,OP00575,https://www.transfermarkt.co.uk/everton-fc_sunderland-afc/index/spielbericht/2332015
 en:2013/14:205:17,2331963,3473,Thomas Sörensen,starter,gk:thomas-sorensen,https://www.transfermarkt.co.uk/newcastle-united_stoke-city/index/spielbericht/2331963
 en:2013/14:205:4,2331963,3473,Thomas Sörensen,starter,gk:thomas-sorensen,https://www.transfermarkt.co.uk/newcastle-united_stoke-city/index/spielbericht/2331963
 en:2013/14:214:10,2331993,12814,Julián Speroni,starter,wy:player:8391,https://www.transfermarkt.co.uk/crystal-palace_newcastle-united/index/spielbericht/2331993
@@ -1067,7 +1069,7 @@ en:2013/14:57:4,2332268,33873,Asmir Begovic,starter,wy:player:8726,https://www.t
 en:2013/14:63:0,2332298,195488,Paulo Gazzaniga,starter,OP00589,https://www.transfermarkt.co.uk/manchester-city_southampton-fc/index/spielbericht/2332298
 en:2013/14:63:2,2332298,40204,Joe Hart,starter,wy:player:8301,https://www.transfermarkt.co.uk/manchester-city_southampton-fc/index/spielbericht/2332298
 en:2013/14:73:5,2332151,39471,Brad Guzan,starter,gk:brad-guzan,https://www.transfermarkt.co.uk/manchester-united_aston-villa/index/spielbericht/2332151
-en:2013/14:75:4,2332130,24227,Steve Harper,substitute,gk:steve-harper,https://www.transfermarkt.co.uk/west-ham-united_hull-city/index/spielbericht/2332130
+en:2013/14:75:4,2332130,3562,Steve Harper,substitute,gk:steve-harper,https://www.transfermarkt.co.uk/west-ham-united_hull-city/index/spielbericht/2332130
 en:2013/14:83:0,2332136,26276,Michel Vorm,starter,gk:michel-vorm,https://www.transfermarkt.co.uk/everton-fc_swansea-city/index/spielbericht/2332136
 en:2013/14:84:0,2332157,13572,Ben Foster,starter,wy:player:8358,https://www.transfermarkt.co.uk/hull-city_west-bromwich-albion/index/spielbericht/2332157
 en:2013/14:85:1,2332147,67339,David Stockdale,starter,gk:david-stockdale,https://www.transfermarkt.co.uk/manchester-city_fulham-fc/index/spielbericht/2332147
@@ -1119,7 +1121,7 @@ en:2014/15:257:2,2486594,29692,Lukasz Fabianski,starter,wy:player:7847,https://w
 en:2014/15:271:7,2486576,47659,Costel Pantilimon,starter,wy:player:8303,https://www.transfermarkt.co.uk/sunderland-afc_everton-fc/index/spielbericht/2486576
 en:2014/15:284:4,2486561,11680,Rob Green,starter,gk:rob-green,https://www.transfermarkt.co.uk/chelsea-fc_queens-park-rangers/index/spielbericht/2486561
 en:2014/15:298:1,2486549,13572,Ben Foster,starter,wy:player:8358,https://www.transfermarkt.co.uk/west-bromwich-albion_crystal-palace/index/spielbericht/2486549
-en:2014/15:298:12,2486549,36283,Wayne Hennessey,substitute,wy:player:8425,https://www.transfermarkt.co.uk/west-bromwich-albion_crystal-palace/index/spielbericht/2486549
+en:2014/15:298:12,2486549,45494,Wayne Hennessey,substitute,wy:player:8425,https://www.transfermarkt.co.uk/west-bromwich-albion_crystal-palace/index/spielbericht/2486549
 en:2014/15:301:1,2486547,33873,Asmir Begovic,starter,wy:player:8726,https://www.transfermarkt.co.uk/stoke-city_swansea-city/index/spielbericht/2486547
 en:2014/15:301:3,2486547,29692,Lukasz Fabianski,starter,wy:player:7847,https://www.transfermarkt.co.uk/stoke-city_swansea-city/index/spielbericht/2486547
 en:2014/15:309:10,2486539,40204,Joe Hart,starter,wy:player:8301,https://www.transfermarkt.co.uk/manchester-city_tottenham-hotspur/index/spielbericht/2486539
@@ -1227,7 +1229,7 @@ en:2015/16:353:0,2577894,108390,Thibaut Courtois,starter,OP00520,https://www.tra
 en:2015/16:358:11,2577898,51321,Darren Randolph,starter,en:bdf:95002,https://www.transfermarkt.co.uk/west-ham-united_afc-bournemouth/index/spielbericht/2577898
 en:2015/16:358:4,2577898,15220,Artur Boruc,starter,en:bdf:95730,https://www.transfermarkt.co.uk/west-ham-united_afc-bournemouth/index/spielbericht/2577898
 en:2015/16:366:10,2577890,17965,Hugo Lloris,starter,wy:player:25381,https://www.transfermarkt.co.uk/tottenham-hotspur_stoke-city/index/spielbericht/2577890
-en:2015/16:374:9,2577858,46518,Asmir Begovic,substitute,wy:player:8726,https://www.transfermarkt.co.uk/chelsea-fc_swansea-city/index/spielbericht/2577858
+en:2015/16:374:9,2577858,33873,Asmir Begovic,substitute,wy:player:8726,https://www.transfermarkt.co.uk/chelsea-fc_swansea-city/index/spielbericht/2577858
 en:2015/16:377:3,2577861,47659,Costel Pantilimon,starter,wy:player:8303,https://www.transfermarkt.co.uk/leicester-city_sunderland-afc/index/spielbericht/2577861
 en:2015/16:3:3,2578267,29712,John Ruddy,starter,gk:john-ruddy,https://www.transfermarkt.co.uk/everton-fc_norwich-city/index/spielbericht/2578267
 en:2015/16:40:1,2578231,3146,Shay Given,starter,gk:shay-given,https://www.transfermarkt.co.uk/manchester-city_stoke-city/index/spielbericht/2578231
@@ -1237,7 +1239,7 @@ en:2015/16:44:3,2578193,19059,Heurelho Gomes,starter,wy:player:8266,https://www.
 en:2015/16:49:13,2578235,16911,Kasper Schmeichel,starter,wy:player:8480,https://www.transfermarkt.co.uk/leicester-city_west-ham-united/index/spielbericht/2578235
 en:2015/16:49:15,2578235,71271,Adrián,starter,OP00551,https://www.transfermarkt.co.uk/leicester-city_west-ham-united/index/spielbericht/2578235
 en:2015/16:4:9,2578272,12814,Julián Speroni,starter,wy:player:8391,https://www.transfermarkt.co.uk/southampton-fc_crystal-palace/index/spielbericht/2578272
-en:2015/16:50:13,2578271,46518,Asmir Begovic,substitute,wy:player:8726,https://www.transfermarkt.co.uk/chelsea-fc_manchester-city/index/spielbericht/2578271
+en:2015/16:50:13,2578271,33873,Asmir Begovic,substitute,wy:player:8726,https://www.transfermarkt.co.uk/chelsea-fc_manchester-city/index/spielbericht/2578271
 en:2015/16:54:4,2578238,19059,Heurelho Gomes,starter,wy:player:8266,https://www.transfermarkt.co.uk/west-bromwich-albion_watford-fc/index/spielbericht/2578238
 en:2015/16:54:9,2578238,19059,Heurelho Gomes,starter,wy:player:8266,https://www.transfermarkt.co.uk/west-bromwich-albion_watford-fc/index/spielbericht/2578238
 en:2015/16:55:2,2578241,29712,John Ruddy,starter,gk:john-ruddy,https://www.transfermarkt.co.uk/norwich-city_sunderland-afc/index/spielbericht/2578241
@@ -1552,7 +1554,7 @@ en:2019/20:90:4,3219130,72476,Bernd Leno,starter,wy:player:14768,https://www.tra
 en:2019/20:92:3,3219154,7825,Pepe Reina,starter,OP00590,https://www.transfermarkt.co.uk/leicester-city_aston-villa/index/spielbericht/3219154
 en:2019/20:95:4,3219133,192080,Nick Pope,starter,wy:player:12242,https://www.transfermarkt.co.uk/burnley-fc_tottenham-hotspur/index/spielbericht/3219133
 en:2019/20:98:1,3219118,95976,Alex McCarthy,starter,wy:player:8580,https://www.transfermarkt.co.uk/southampton-fc_newcastle-united/index/spielbericht/3219118
-en:2020/21:0:5,3429864,Kepa Arrizabalaga @ Chelsea,Kepa Arrizabalaga,substitute,wy:player:3397,https://www.transfermarkt.co.uk/aston-villa_chelsea-fc/index/spielbericht/3429864
+en:2020/21:0:5,3429864,192279,Kepa Arrizabalaga,substitute,wy:player:3397,https://www.transfermarkt.co.uk/aston-villa_chelsea-fc/index/spielbericht/3429864
 en:2020/21:101:1,3429764,110864,Sam Johnstone,starter,en:bdf:98984,https://www.transfermarkt.co.uk/crystal-palace_west-bromwich-albion/index/spielbericht/3429764
 en:2020/21:104:1,3429819,238223,Ederson,starter,wy:player:71654,https://www.transfermarkt.co.uk/manchester-city_southampton-fc/index/spielbericht/3429819
 en:2020/21:105:1,3429762,542586,Illan Meslier,starter,en:bdf:28704,https://www.transfermarkt.co.uk/west-ham-united_leeds-united/index/spielbericht/3429762
@@ -1856,7 +1858,7 @@ en:2022/23:35:17,3838625,72476,Bernd Leno,starter,wy:player:14768,https://www.tr
 en:2022/23:35:9,3838625,72476,Bernd Leno,starter,wy:player:14768,https://www.transfermarkt.co.uk/fulham-fc_leicester-city/index/spielbericht/3838625
 en:2022/23:362:3,3837826,258919,Dean Henderson,starter,en:bdf:25148,https://www.transfermarkt.co.uk/nottingham-forest_west-ham-united/index/spielbericht/3837826
 en:2022/23:368:7,3837824,249994,José Sá,starter,en:bdf:70091,https://www.transfermarkt.co.uk/wolverhampton-wanderers_fulham-fc/index/spielbericht/3837824
-en:2022/23:370:1,3837823,Alphonse Areola @ West Ham United,Alphonse Areola,substitute,OP00553,https://www.transfermarkt.co.uk/west-ham-united_manchester-city/index/spielbericht/3837823
+en:2022/23:370:1,3837823,120629,Alphonse Areola,substitute,OP00553,https://www.transfermarkt.co.uk/west-ham-united_manchester-city/index/spielbericht/3837823
 en:2022/23:373:2,3837821,130164,Jordan Pickford,starter,wy:player:10131,https://www.transfermarkt.co.uk/everton-fc_chelsea-fc/index/spielbericht/3837821
 en:2022/23:378:7,3837815,105470,Alisson,starter,wy:player:214220,https://www.transfermarkt.co.uk/fulham-fc_liverpool-fc/index/spielbericht/3837815
 en:2022/23:40:10,3838627,101118,Joel Robles,starter,OP00575,https://www.transfermarkt.co.uk/manchester-city_leeds-united/index/spielbericht/3838627
@@ -2095,7 +2097,7 @@ es:2013/14:176:5,2341033,42373,Diego Alves,starter,gk:diego-alves,https://www.tr
 es:2013/14:181:7,2341048,108390,Thibaut Courtois,starter,OP00520,https://www.transfermarkt.co.uk/atletico-de-madrid_sevilla-fc/index/spielbericht/2341048
 es:2013/14:183:10,2341036,15974,Esteban,starter,gk:esteban,https://www.transfermarkt.co.uk/villarreal-cf_ud-almeria/index/spielbericht/2341036
 es:2013/14:187:1,2341047,8184,Rubén Martínez,starter,OP00594,https://www.transfermarkt.co.uk/elche-cf_rayo-vallecano/index/spielbericht/2341047
-es:2013/14:193:12,2341045,33958,Asier Riesgo,substitute,gk:asier-riesgo,https://www.transfermarkt.co.uk/real-betis-balompie_ca-osasuna/index/spielbericht/2341045
+es:2013/14:193:12,2341045,23338,Asier Riesgo,substitute,gk:asier-riesgo,https://www.transfermarkt.co.uk/real-betis-balompie_ca-osasuna/index/spielbericht/2341045
 es:2013/14:198:15,2341057,15974,Esteban,starter,gk:esteban,https://www.transfermarkt.co.uk/athletic-bilbao_ud-almeria/index/spielbericht/2341057
 es:2013/14:200:18,2341231,51710,Sergio Asenjo,starter,OP00525,https://www.transfermarkt.co.uk/rayo-vallecano_villarreal-cf/index/spielbericht/2341231
 es:2013/14:204:2,2341216,35536,Toño,starter,gk:tono,https://www.transfermarkt.co.uk/fc-barcelona_elche-cf/index/spielbericht/2341216
@@ -2110,8 +2112,9 @@ es:2013/14:222:5,2341214,35242,Beto,starter,gk:beto,https://www.transfermarkt.co
 es:2013/14:224:0,2341215,27486,Kiko Casilla,starter,gk:kiko-casilla,https://www.transfermarkt.co.uk/ud-almeria_rcd-espanyol-barcelona/index/spielbericht/2341215
 es:2013/14:226:0,2341274,51710,Sergio Asenjo,starter,OP00525,https://www.transfermarkt.co.uk/fc-barcelona_villarreal-cf/index/spielbericht/2341274
 es:2013/14:232:8,2341204,35242,Beto,starter,gk:beto,https://www.transfermarkt.co.uk/granada-cf_sevilla-fc/index/spielbericht/2341204
-es:2013/14:243:4,2341245,37456,David Cobeno,substitute,gk:david-cobeno,https://www.transfermarkt.co.uk/rayo-vallecano_rcd-espanyol-barcelona/index/spielbericht/2341245
-es:2013/14:243:8,2341245,37456,David Cobeno,substitute,gk:david-cobeno,https://www.transfermarkt.co.uk/rayo-vallecano_rcd-espanyol-barcelona/index/spielbericht/2341245
+es:2013/14:243:4,2341245,37906,David Cobeño,substitute,gk:david-cobeno,https://www.transfermarkt.co.uk/rayo-vallecano_rcd-espanyol-barcelona/index/spielbericht/2341245
+es:2013/14:243:8,2341245,37906,David Cobeño,substitute,gk:david-cobeno,https://www.transfermarkt.co.uk/rayo-vallecano_rcd-espanyol-barcelona/index/spielbericht/2341245
+es:2013/14:244:2,2341289,69611,Javi Jiménez,substitute,gk:javi-jimenez,https://www.transfermarkt.co.uk/levante-ud_villarreal-cf/index/spielbericht/2341289
 es:2013/14:248:1,2341234,57800,Roberto Fernández,starter,gk:roberto-fernandez,https://www.transfermarkt.co.uk/fc-barcelona_granada-cf/index/spielbericht/2341234
 es:2013/14:248:5,2341234,57800,Roberto Fernández,starter,gk:roberto-fernandez,https://www.transfermarkt.co.uk/fc-barcelona_granada-cf/index/spielbericht/2341234
 es:2013/14:250:15,2341255,7589,Víctor Valdés,starter,gk:victor-valdes,https://www.transfermarkt.co.uk/real-betis-balompie_fc-barcelona/index/spielbericht/2341255
@@ -2240,13 +2243,13 @@ es:2014/15:267:14,2475299,89618,Xabi Irureta,starter,gk:xabi-irureta,https://www
 es:2014/15:26:6,2475537,42373,Diego Alves,starter,gk:diego-alves,https://www.transfermarkt.co.uk/real-madrid_valencia-cf/index/spielbericht/2475537
 es:2014/15:275:13,2475289,89618,Xabi Irureta,starter,gk:xabi-irureta,https://www.transfermarkt.co.uk/malaga-cf_sd-eibar/index/spielbericht/2475289
 es:2014/15:279:2,2475281,45882,Fabri,starter,OP00564,https://www.transfermarkt.co.uk/cordoba-cf_deportivo-de-la-coruna/index/spielbericht/2475281
-es:2014/15:280:2,2475279,37456,David Cobeno,substitute,gk:david-cobeno,https://www.transfermarkt.co.uk/rayo-vallecano_sd-eibar/index/spielbericht/2475279
+es:2014/15:280:2,2475279,37906,David Cobeño,substitute,gk:david-cobeno,https://www.transfermarkt.co.uk/rayo-vallecano_sd-eibar/index/spielbericht/2475279
 es:2014/15:281:15,2475273,33210,Przemyslaw Tyton,starter,gk:przemyslaw-tyton,https://www.transfermarkt.co.uk/elche-cf_rcd-espanyol-barcelona/index/spielbericht/2475273
 es:2014/15:28:10,2475534,120705,Juan Carlos,starter,OP00576,https://www.transfermarkt.co.uk/granada-cf_cordoba-cf/index/spielbericht/2475534
 es:2014/15:291:15,2475264,51710,Sergio Asenjo,starter,OP00525,https://www.transfermarkt.co.uk/sevilla-fc_villarreal-cf/index/spielbericht/2475264
 es:2014/15:293:9,2475269,35536,Toño,starter,gk:tono,https://www.transfermarkt.co.uk/malaga-cf_rayo-vallecano/index/spielbericht/2475269
 es:2014/15:297:4,2475267,40423,Claudio Bravo,starter,OP00557,https://www.transfermarkt.co.uk/real-madrid_fc-barcelona/index/spielbericht/2475267
-es:2014/15:2:2,2475557,396526,Ruben Blanco,substitute,OP00542,https://www.transfermarkt.co.uk/celta-de-vigo_rcd-espanyol-barcelona/index/spielbericht/2475557
+es:2014/15:2:2,2475557,199321,Rubén Blanco,substitute,OP00542,https://www.transfermarkt.co.uk/celta-de-vigo_rcd-espanyol-barcelona/index/spielbericht/2475557
 es:2014/15:305:2,2475250,120705,Juan Carlos,starter,OP00576,https://www.transfermarkt.co.uk/cordoba-cf_malaga-cf/index/spielbericht/2475250
 es:2014/15:307:0,2475256,45912,Sergio Álvarez,starter,OP00518,https://www.transfermarkt.co.uk/athletic-bilbao_celta-de-vigo/index/spielbericht/2475256
 es:2014/15:308:1,2475257,59349,Diego Mariño,starter,OP00561,https://www.transfermarkt.co.uk/levante-ud_real-madrid/index/spielbericht/2475257
@@ -2254,7 +2257,7 @@ es:2014/15:313:10,2475243,19979,Germán Lux,starter,gk:german-lux,https://www.tr
 es:2014/15:314:11,2475249,57800,Roberto Fernández,starter,gk:roberto-fernandez,https://www.transfermarkt.co.uk/malaga-cf_granada-cf/index/spielbericht/2475249
 es:2014/15:315:3,2475244,59343,Manu Herrera,starter,gk:manu-herrera,https://www.transfermarkt.co.uk/ud-almeria_elche-cf/index/spielbericht/2475244
 es:2014/15:318:5,2475242,42373,Diego Alves,starter,gk:diego-alves,https://www.transfermarkt.co.uk/valencia-cf_atletico-de-madrid/index/spielbericht/2475242
-es:2014/15:31:10,2475520,101983,Manu Herrera,substitute,gk:manu-herrera,https://www.transfermarkt.co.uk/malaga-cf_elche-cf/index/spielbericht/2475520
+es:2014/15:31:10,2475520,59343,Manu Herrera,substitute,gk:manu-herrera,https://www.transfermarkt.co.uk/malaga-cf_elche-cf/index/spielbericht/2475520
 es:2014/15:325:11,2475238,91885,Jesús Fernández,starter,gk:jesus-fernandez,https://www.transfermarkt.co.uk/levante-ud_rayo-vallecano/index/spielbericht/2475238
 es:2014/15:326:13,2475233,35242,Beto,starter,gk:beto,https://www.transfermarkt.co.uk/atletico-de-madrid_sevilla-fc/index/spielbericht/2475233
 es:2014/15:338:14,2475224,45912,Sergio Álvarez,starter,OP00518,https://www.transfermarkt.co.uk/celta-de-vigo_deportivo-de-la-coruna/index/spielbericht/2475224
@@ -2311,7 +2314,7 @@ es:2015/16:163:4,2594681,45912,Sergio Álvarez,starter,OP00518,https://www.trans
 es:2015/16:164:0,2594689,128969,Mathew Ryan,starter,OP00586,https://www.transfermarkt.co.uk/valencia-cf_sporting-gijon/index/spielbericht/2594689
 es:2015/16:167:4,2594686,57522,Andrés Fernández,starter,OP00548,https://www.transfermarkt.co.uk/villarreal-cf_granada-cf/index/spielbericht/2594686
 es:2015/16:175:7,2594675,71570,Iago Herrerín,starter,OP00534,https://www.transfermarkt.co.uk/athletic-bilbao_sd-eibar/index/spielbericht/2594675
-es:2015/16:182:2,2594661,261787,Iago Herrerin,substitute,OP00534,https://www.transfermarkt.co.uk/fc-barcelona_athletic-bilbao/index/spielbericht/2594661
+es:2015/16:182:2,2594661,71570,Iago Herrerín,substitute,OP00534,https://www.transfermarkt.co.uk/fc-barcelona_athletic-bilbao/index/spielbericht/2594661
 es:2015/16:187:6,2594666,19979,Germán Lux,starter,gk:german-lux,https://www.transfermarkt.co.uk/real-sociedad_deportivo-de-la-coruna/index/spielbericht/2594666
 es:2015/16:192:8,2594655,286415,Pau López,starter,OP00533,https://www.transfermarkt.co.uk/sd-eibar_rcd-espanyol-barcelona/index/spielbericht/2594655
 es:2015/16:199:5,2594657,7874,Gorka Iraizoz,starter,OP00532,https://www.transfermarkt.co.uk/sevilla-fc_athletic-bilbao/index/spielbericht/2594657
@@ -2320,7 +2323,7 @@ es:2015/16:201:5,2594644,27493,Iván Cuéllar,starter,OP00521,https://www.transf
 es:2015/16:202:2,2594642,79422,Keylor Navas,starter,wy:player:3915,https://www.transfermarkt.co.uk/valencia-cf_real-madrid/index/spielbericht/2594642
 es:2015/16:203:1,2594648,58341,Javi Varas,starter,gk:javi-varas,https://www.transfermarkt.co.uk/athletic-bilbao_ud-las-palmas/index/spielbericht/2594648
 es:2015/16:204:13,2594643,19979,Germán Lux,starter,gk:german-lux,https://www.transfermarkt.co.uk/deportivo-de-la-coruna_villarreal-cf/index/spielbericht/2594643
-es:2015/16:208:9,2594649,246201,Sergio Alvarez,substitute,OP00518,https://www.transfermarkt.co.uk/malaga-cf_celta-de-vigo/index/spielbericht/2594649
+es:2015/16:208:9,2594649,45912,Sergio Álvarez,substitute,OP00518,https://www.transfermarkt.co.uk/malaga-cf_celta-de-vigo/index/spielbericht/2594649
 es:2015/16:212:15,2594637,57522,Andrés Fernández,starter,OP00548,https://www.transfermarkt.co.uk/ud-las-palmas_granada-cf/index/spielbericht/2594637
 es:2015/16:214:2,2594635,44062,Antonio Adán,starter,wy:player:3296,https://www.transfermarkt.co.uk/fc-barcelona_real-betis-balompie/index/spielbericht/2594635
 es:2015/16:219:1,2594631,229604,Gerónimo Rulli,starter,OP00544,https://www.transfermarkt.co.uk/real-madrid_real-sociedad/index/spielbericht/2594631
@@ -2361,13 +2364,13 @@ es:2015/16:335:3,2594520,58497,Alberto García,starter,OP00531,https://www.trans
 es:2015/16:340:3,2594503,8184,Rubén Martínez,starter,OP00594,https://www.transfermarkt.co.uk/fc-barcelona_levante-ud/index/spielbericht/2594503
 es:2015/16:340:8,2594503,8184,Rubén Martínez,starter,OP00594,https://www.transfermarkt.co.uk/fc-barcelona_levante-ud/index/spielbericht/2594503
 es:2015/16:342:3,2594506,7874,Gorka Iraizoz,starter,OP00532,https://www.transfermarkt.co.uk/villarreal-cf_athletic-bilbao/index/spielbericht/2594506
-es:2015/16:345:5,2594508,101590,Oier Olazabal,substitute,OP00524,https://www.transfermarkt.co.uk/real-sociedad_rcd-espanyol-barcelona/index/spielbericht/2594508
-es:2015/16:352:2,2594491,477498,Raul Lizoain,substitute,wy:player:4350,https://www.transfermarkt.co.uk/celta-de-vigo_ud-las-palmas/index/spielbericht/2594491
+es:2015/16:345:5,2594508,8176,Oier Olazábal,substitute,OP00524,https://www.transfermarkt.co.uk/real-sociedad_rcd-espanyol-barcelona/index/spielbericht/2594508
+es:2015/16:352:2,2594491,167228,Raúl Lizoain,substitute,wy:player:4350,https://www.transfermarkt.co.uk/celta-de-vigo_ud-las-palmas/index/spielbericht/2594491
 es:2015/16:358:2,2594497,286415,Pau López,starter,OP00533,https://www.transfermarkt.co.uk/rcd-espanyol-barcelona_real-madrid/index/spielbericht/2594497
 es:2015/16:360:2,2594486,64399,Vicente Guaita,starter,OP00601,https://www.transfermarkt.co.uk/getafe-cf_granada-cf/index/spielbericht/2594486
 es:2015/16:364:2,2594485,7874,Gorka Iraizoz,starter,OP00532,https://www.transfermarkt.co.uk/sd-eibar_athletic-bilbao/index/spielbericht/2594485
 es:2015/16:365:11,2594488,79422,Keylor Navas,starter,wy:player:3915,https://www.transfermarkt.co.uk/real-madrid_real-betis-balompie/index/spielbericht/2594488
-es:2015/16:366:2,2594481,246422,Juan Carlos,substitute,OP00576,https://www.transfermarkt.co.uk/celta-de-vigo_rayo-vallecano/index/spielbericht/2594481
+es:2015/16:366:2,2594481,120705,Juan Carlos,substitute,OP00576,https://www.transfermarkt.co.uk/celta-de-vigo_rayo-vallecano/index/spielbericht/2594481
 es:2015/16:36:11,2594815,27493,Iván Cuéllar,starter,OP00521,https://www.transfermarkt.co.uk/fc-barcelona_sporting-gijon/index/spielbericht/2594815
 es:2015/16:36:14,2594815,27493,Iván Cuéllar,starter,OP00521,https://www.transfermarkt.co.uk/fc-barcelona_sporting-gijon/index/spielbericht/2594815
 es:2015/16:36:8,2594815,27493,Iván Cuéllar,starter,OP00521,https://www.transfermarkt.co.uk/fc-barcelona_sporting-gijon/index/spielbericht/2594815
@@ -2405,7 +2408,7 @@ es:2016/17:136:9,2718950,79422,Keylor Navas,starter,wy:player:3915,https://www.t
 es:2016/17:137:3,2718949,25508,Salvatore Sirigu,starter,wy:player:25421,https://www.transfermarkt.co.uk/ca-osasuna_villarreal-cf/index/spielbericht/2718949
 es:2016/17:137:6,2718949,57522,Andrés Fernández,starter,OP00548,https://www.transfermarkt.co.uk/ca-osasuna_villarreal-cf/index/spielbericht/2718949
 es:2016/17:141:12,2718951,58115,Yoel Rodríguez,starter,OP00545,https://www.transfermarkt.co.uk/real-sociedad_sd-eibar/index/spielbericht/2718951
-es:2016/17:142:9,2718939,Andrés Fernández @ Villarreal,Andrés Fernández,substitute,OP00548,https://www.transfermarkt.co.uk/villarreal-cf_real-madrid/index/spielbericht/2718939
+es:2016/17:142:9,2718939,57522,Andrés Fernández,substitute,OP00548,https://www.transfermarkt.co.uk/villarreal-cf_real-madrid/index/spielbericht/2718939
 es:2016/17:144:0,2718947,199321,Rubén Blanco,starter,OP00542,https://www.transfermarkt.co.uk/sporting-gijon_celta-de-vigo/index/spielbericht/2718947
 es:2016/17:146:5,2718938,25508,Salvatore Sirigu,starter,wy:player:25421,https://www.transfermarkt.co.uk/rcd-espanyol-barcelona_ca-osasuna/index/spielbericht/2718938
 es:2016/17:147:1,2718941,7914,Carlos Kameni,starter,gk:carlos-kameni,https://www.transfermarkt.co.uk/sd-eibar_malaga-cf/index/spielbericht/2718941
@@ -2816,7 +2819,7 @@ es:2020/21:208:2,3451082,284342,Conan Ledesma,starter,OP00572,https://www.transf
 es:2020/21:218:3,3451072,234811,Rui Silva,starter,OP00596,https://www.transfermarkt.co.uk/sd-eibar_granada-cf/index/spielbericht/3451072
 es:2020/21:223:7,3451075,207834,Bono,starter,OP00517,https://www.transfermarkt.co.uk/real-betis-balompie_sevilla-fc/index/spielbericht/3451075
 es:2020/21:223:9,3451075,207834,Bono,starter,OP00517,https://www.transfermarkt.co.uk/real-betis-balompie_sevilla-fc/index/spielbericht/3451075
-es:2020/21:225:12,3451068,Sergio Herrera @ Osasuna,Sergio Herrera,substitute,OP00598,https://www.transfermarkt.co.uk/ca-osasuna_deportivo-alaves/index/spielbericht/3451068
+es:2020/21:225:12,3451068,248738,Sergio Herrera,substitute,OP00598,https://www.transfermarkt.co.uk/ca-osasuna_deportivo-alaves/index/spielbericht/3451068
 es:2020/21:227:2,3451065,108390,Thibaut Courtois,starter,OP00520,https://www.transfermarkt.co.uk/elche-cf_real-madrid/index/spielbericht/3451065
 es:2020/21:232:18,3451067,118997,Aitor Fernández,starter,OP00541,https://www.transfermarkt.co.uk/levante-ud_real-betis-balompie/index/spielbericht/3451067
 es:2020/21:233:0,3451062,94308,Marko Dmitrović,starter,OP00425,https://www.transfermarkt.co.uk/fc-barcelona_sd-eibar/index/spielbericht/3451062
@@ -3012,7 +3015,7 @@ es:2021/22:360:2,3605056,144128,Matías Dituro,starter,OP00587,https://www.trans
 es:2021/22:364:4,3605057,165467,Stole Dimitrievski,starter,OP00543,https://www.transfermarkt.co.uk/real-sociedad_rayo-vallecano/index/spielbericht/3605057
 es:2021/22:367:11,3605053,284430,Aarón Escandell,starter,OP00549,https://www.transfermarkt.co.uk/granada-cf_valencia-cf/index/spielbericht/3605053
 es:2021/22:369:1,3605051,234811,Rui Silva,starter,OP00596,https://www.transfermarkt.co.uk/real-betis-balompie_cadiz-cf/index/spielbericht/3605051
-es:2021/22:372:2,3605044,Stole Dimitrievski @ Rayo Vallecano,Stole Dimitrievski,substitute,OP00543,https://www.transfermarkt.co.uk/sevilla-fc_rayo-vallecano/index/spielbericht/3605044
+es:2021/22:372:2,3605044,165467,Stole Dimitrievski,substitute,OP00543,https://www.transfermarkt.co.uk/sevilla-fc_rayo-vallecano/index/spielbericht/3605044
 es:2021/22:374:3,3605040,121483,Jan Oblak,starter,OP00535,https://www.transfermarkt.co.uk/celta-de-vigo_atletico-de-madrid/index/spielbericht/3605040
 es:2021/22:376:8,3605038,108390,Thibaut Courtois,starter,OP00520,https://www.transfermarkt.co.uk/deportivo-alaves_real-madrid/index/spielbericht/3605038
 es:2021/22:379:1,3605045,226012,David Soria,starter,OP00526,https://www.transfermarkt.co.uk/valencia-cf_getafe-cf/index/spielbericht/3605045
@@ -3476,7 +3479,7 @@ fr:2013/14:362:0,2353765,5686,Laurent Pionnier,starter,gk:laurent-pionnier,https
 fr:2013/14:369:1,2353764,60561,Anthony Lopes,starter,wy:player:25382,https://www.transfermarkt.co.uk/fc-sochaux-montbeliard_olympique-lyon/index/spielbericht/2353764
 fr:2013/14:370:6,2353771,23951,Steve Mandanda,starter,wy:player:25552,https://www.transfermarkt.co.uk/ea-guingamp_olympique-marseille/index/spielbericht/2353771
 fr:2013/14:373:3,2353760,126767,Ali Ahamada,starter,gk:ali-ahamada,https://www.transfermarkt.co.uk/valenciennes-fc_fc-toulouse/index/spielbericht/2353760
-fr:2013/14:43:4,2331118,33109,Laurent Pionnier,substitute,gk:laurent-pionnier,https://www.transfermarkt.co.uk/fc-lorient_montpellier-hsc/index/spielbericht/2331118
+fr:2013/14:43:4,2331118,5686,Laurent Pionnier,substitute,gk:laurent-pionnier,https://www.transfermarkt.co.uk/fc-lorient_montpellier-hsc/index/spielbericht/2331118
 fr:2013/14:45:10,2331117,72422,Mamadou Samassa,starter,wy:player:25930,https://www.transfermarkt.co.uk/fc-girondins-bordeaux_ea-guingamp/index/spielbericht/2331117
 fr:2013/14:4:4,2331177,5578,Nicolas Penneteau,starter,gk:nicolas-penneteau,https://www.transfermarkt.co.uk/fc-toulouse_valenciennes-fc/index/spielbericht/2331177
 fr:2013/14:60:12,2331125,127188,Maxime Dupé,starter,wy:player:25519,https://www.transfermarkt.co.uk/as-monaco_fc-nantes/index/spielbericht/2331125
@@ -3576,7 +3579,7 @@ fr:2014/15:327:13,2482164,5338,Rémy Vercoutre,starter,wy:player:25384,https://w
 fr:2014/15:327:3,2482164,5338,Rémy Vercoutre,starter,wy:player:25384,https://www.transfermarkt.co.uk/fc-toulouse_sm-caen/index/spielbericht/2482164
 fr:2014/15:32:4,2482448,5687,Rudy Riou,starter,gk:rudy-riou,https://www.transfermarkt.co.uk/losc-lille_rc-lens/index/spielbericht/2482448
 fr:2014/15:331:1,2482147,5308,Cédric Carrasso,starter,gk:cedric-carrasso,https://www.transfermarkt.co.uk/ea-guingamp_fc-girondins-bordeaux/index/spielbericht/2482147
-fr:2014/15:33:3,2482451,103468,Johny Placide,substitute,gk:johny-placide,https://www.transfermarkt.co.uk/ea-guingamp_stade-reims/index/spielbericht/2482451
+fr:2014/15:33:3,2482451,51035,Johny Placide,substitute,gk:johny-placide,https://www.transfermarkt.co.uk/ea-guingamp_stade-reims/index/spielbericht/2482451
 fr:2014/15:341:6,2482140,60561,Anthony Lopes,starter,wy:player:25382,https://www.transfermarkt.co.uk/fc-metz_olympique-lyon/index/spielbericht/2482140
 fr:2014/15:346:10,2482137,51035,Johny Placide,starter,gk:johny-placide,https://www.transfermarkt.co.uk/rc-lens_stade-reims/index/spielbericht/2482137
 fr:2014/15:346:15,2482137,51035,Johny Placide,starter,gk:johny-placide,https://www.transfermarkt.co.uk/rc-lens_stade-reims/index/spielbericht/2482137
@@ -3652,7 +3655,7 @@ fr:2015/16:210:9,2600623,22628,Benoît Costil,starter,wy:player:25632,https://ww
 fr:2015/16:216:7,2600616,37760,Vincent Enyeama,starter,gk:vincent-enyeama,https://www.transfermarkt.co.uk/sm-caen_losc-lille/index/spielbericht/2600616
 fr:2015/16:219:3,2600620,241231,Yoan Cardinale,starter,gk:yoan-cardinale,https://www.transfermarkt.co.uk/ogc-nice_paris-saint-germain/index/spielbericht/2600620
 fr:2015/16:232:12,2587018,48870,Jonas Lössl,starter,wy:player:56038,https://www.transfermarkt.co.uk/as-saint-etienne_ea-guingamp/index/spielbericht/2587018
-fr:2015/16:234:3,2587010,510569,Yoan Cardinale,substitute,gk:yoan-cardinale,https://www.transfermarkt.co.uk/fc-toulouse_ogc-nice/index/spielbericht/2587010
+fr:2015/16:234:3,2587010,241231,Yoan Cardinale,substitute,gk:yoan-cardinale,https://www.transfermarkt.co.uk/fc-toulouse_ogc-nice/index/spielbericht/2587010
 fr:2015/16:235:3,2587015,63226,Jules Goda,starter,gk:jules-goda,https://www.transfermarkt.co.uk/gfc-ajaccio_fc-lorient/index/spielbericht/2587015
 fr:2015/16:238:2,2587012,318507,Paul Bernardoni,starter,gk:paul-bernardoni,https://www.transfermarkt.co.uk/paris-saint-germain_estac-troyes/index/spielbericht/2587012
 fr:2015/16:241:15,2587000,5308,Cédric Carrasso,starter,gk:cedric-carrasso,https://www.transfermarkt.co.uk/stade-rennais-fc_fc-girondins-bordeaux/index/spielbericht/2587000
@@ -3684,13 +3687,13 @@ fr:2015/16:318:10,2586877,48870,Jonas Lössl,starter,wy:player:56038,https://www
 fr:2015/16:320:4,2586841,23951,Steve Mandanda,starter,wy:player:25552,https://www.transfermarkt.co.uk/olympique-marseille_olympique-lyon/index/spielbericht/2586841
 fr:2015/16:326:3,2586846,28356,Denis Petric,starter,gk:denis-petric,https://www.transfermarkt.co.uk/angers-sco_estac-troyes/index/spielbericht/2586846
 fr:2015/16:327:2,2586840,5338,Rémy Vercoutre,starter,wy:player:25384,https://www.transfermarkt.co.uk/sm-caen_montpellier-hsc/index/spielbericht/2586840
-fr:2015/16:329:9,2586839,466439,Mike Maignan,substitute,wy:player:134496,https://www.transfermarkt.co.uk/stade-rennais-fc_losc-lille/index/spielbericht/2586839
+fr:2015/16:329:9,2586839,182906,Mike Maignan,substitute,wy:player:134496,https://www.transfermarkt.co.uk/stade-rennais-fc_losc-lille/index/spielbericht/2586839
 fr:2015/16:332:1,2586805,148597,Clément Maury,starter,gk:clement-maury,https://www.transfermarkt.co.uk/gfc-ajaccio_as-monaco/index/spielbericht/2586805
 fr:2015/16:341:3,2586798,18940,Rémy Riou,starter,gk:remy-riou,https://www.transfermarkt.co.uk/fc-girondins-bordeaux_fc-nantes/index/spielbericht/2586798
 fr:2015/16:347:8,2586804,72578,Mauro Goicoechea,starter,gk:mauro-goicoechea,https://www.transfermarkt.co.uk/stade-rennais-fc_fc-toulouse/index/spielbericht/2586804
 fr:2015/16:349:1,2586799,23951,Steve Mandanda,starter,wy:player:25552,https://www.transfermarkt.co.uk/ea-guingamp_olympique-marseille/index/spielbericht/2586799
 fr:2015/16:35:7,2609813,27490,Jean-Louis Leca,starter,gk:jean-louis-leca,https://www.transfermarkt.co.uk/gfc-ajaccio_sc-bastia/index/spielbericht/2609813
-fr:2015/16:361:11,2586777,277348,Thomas Vincensini,substitute,gk:thomas-vincensini,https://www.transfermarkt.co.uk/fc-lorient_sc-bastia/index/spielbericht/2586777
+fr:2015/16:361:11,2586777,149239,Thomas Vincensini,substitute,gk:thomas-vincensini,https://www.transfermarkt.co.uk/fc-lorient_sc-bastia/index/spielbericht/2586777
 fr:2015/16:364:2,2586783,28356,Denis Petric,starter,gk:denis-petric,https://www.transfermarkt.co.uk/estac-troyes_ogc-nice/index/spielbericht/2586783
 fr:2015/16:373:3,2586768,318507,Paul Bernardoni,starter,gk:paul-bernardoni,https://www.transfermarkt.co.uk/estac-troyes_gfc-ajaccio/index/spielbericht/2586768
 fr:2015/16:39:2,2609816,57367,Johann Carrasso,starter,gk:johann-carrasso,https://www.transfermarkt.co.uk/ogc-nice_stade-reims/index/spielbericht/2609816
@@ -3973,13 +3976,13 @@ fr:2018/19:90:2,3047815,182906,Mike Maignan,starter,wy:player:134496,https://www
 fr:2018/19:90:6,3047815,127188,Maxime Dupé,starter,wy:player:25519,https://www.transfermarkt.co.uk/fc-nantes_losc-lille/index/spielbericht/3047815
 fr:2018/19:94:11,3047813,6270,Yohann Pelé,starter,wy:player:25781,https://www.transfermarkt.co.uk/olympique-marseille_angers-sco/index/spielbericht/3047813
 fr:2018/19:94:4,3047813,6270,Yohann Pelé,starter,wy:player:25781,https://www.transfermarkt.co.uk/olympique-marseille_angers-sco/index/spielbericht/3047813
-fr:2018/19:96:19,3047809,Yohann Pelé @ Marseille,Yohann Pelé,substitute,wy:player:25781,https://www.transfermarkt.co.uk/paris-saint-germain_olympique-marseille/index/spielbericht/3047809
+fr:2018/19:96:19,3047809,6270,Yohann Pelé,substitute,wy:player:25781,https://www.transfermarkt.co.uk/paris-saint-germain_olympique-marseille/index/spielbericht/3047809
 fr:2018/19:99:7,3047806,127181,Benjamin Lecomte,starter,wy:player:26016,https://www.transfermarkt.co.uk/olympique-lyon_montpellier-hsc/index/spielbericht/3047806
 fr:2019/20:100:10,3199543,190263,Predrag Rajkovic,starter,OP00591,https://www.transfermarkt.co.uk/stade-reims_olympique-lyon/index/spielbericht/3199543
 fr:2019/20:100:5,3199543,60561,Anthony Lopes,starter,wy:player:25382,https://www.transfermarkt.co.uk/stade-reims_olympique-lyon/index/spielbericht/3199543
 fr:2019/20:102:7,3199529,39910,Stéphane Ruffier,starter,wy:player:25845,https://www.transfermarkt.co.uk/as-saint-etienne_paris-saint-germain/index/spielbericht/3199529
 fr:2019/20:109:4,3199537,296802,Walter Benítez,starter,wy:player:86745,https://www.transfermarkt.co.uk/stade-brestois-29_ogc-nice/index/spielbericht/3199537
-fr:2019/20:110:5,3199535,Yohann Pelé @ Marseille,Yohann Pelé,substitute,wy:player:25781,https://www.transfermarkt.co.uk/fc-metz_olympique-marseille/index/spielbericht/3199535
+fr:2019/20:110:5,3199535,6270,Yohann Pelé,substitute,wy:player:25781,https://www.transfermarkt.co.uk/fc-metz_olympique-marseille/index/spielbericht/3199535
 fr:2019/20:111:11,3199534,229604,Gerónimo Rulli,starter,OP00544,https://www.transfermarkt.co.uk/losc-lille_montpellier-hsc/index/spielbericht/3199534
 fr:2019/20:111:2,3199534,229604,Gerónimo Rulli,starter,OP00544,https://www.transfermarkt.co.uk/losc-lille_montpellier-hsc/index/spielbericht/3199534
 fr:2019/20:116:3,3199519,81543,Paul Delecroix,starter,gk:paul-delecroix,https://www.transfermarkt.co.uk/ogc-nice_fc-metz/index/spielbericht/3199519
@@ -4014,6 +4017,7 @@ fr:2019/20:198:3,3199439,23951,Steve Mandanda,starter,wy:player:25552,https://ww
 fr:2019/20:1:16,3199647,229604,Gerónimo Rulli,starter,OP00544,https://www.transfermarkt.co.uk/stade-rennais-fc_montpellier-hsc/index/spielbericht/3199647
 fr:2019/20:1:9,3199647,229604,Gerónimo Rulli,starter,OP00544,https://www.transfermarkt.co.uk/stade-rennais-fc_montpellier-hsc/index/spielbericht/3199647
 fr:2019/20:201:5,3199433,127202,Matz Sels,starter,en:bdf:20413,https://www.transfermarkt.co.uk/rc-strasbourg-alsace_montpellier-hsc/index/spielbericht/3199433
+fr:2019/20:202:5,3199430,170911,Donovan Léon,substitute,gk:donovan-leon,https://www.transfermarkt.co.uk/as-monaco_stade-brestois-29/index/spielbericht/3199430
 fr:2019/20:203:9,3199431,190786,Baptiste Reynet,starter,wy:player:26365,https://www.transfermarkt.co.uk/fc-metz_fc-toulouse/index/spielbericht/3199431
 fr:2019/20:211:11,3199419,442531,Edouard Mendy,starter,en:bdf:20427,https://www.transfermarkt.co.uk/fc-nantes_stade-rennais-fc/index/spielbericht/3199419
 fr:2019/20:211:2,3199419,357117,Alban Lafont,starter,wy:player:404213,https://www.transfermarkt.co.uk/fc-nantes_stade-rennais-fc/index/spielbericht/3199419
@@ -4106,7 +4110,7 @@ fr:2020/21:216:3,3394729,33781,Vito Mannone,starter,gk:vito-mannone,https://www.
 fr:2020/21:217:9,3394733,247915,Jonas Omlin,starter,gk:jonas-omlin,https://www.transfermarkt.co.uk/montpellier-hsc_losc-lille/index/spielbericht/3394733
 fr:2020/21:220:10,3394732,318507,Paul Bernardoni,starter,gk:paul-bernardoni,https://www.transfermarkt.co.uk/angers-sco_olympique-marseille/index/spielbericht/3394732
 fr:2020/21:222:15,3394726,296802,Walter Benítez,starter,wy:player:86745,https://www.transfermarkt.co.uk/ogc-nice_fc-lorient/index/spielbericht/3394726
-fr:2020/21:224:14,3394724,Wuilker Faríñez @ Lens,Wuilker Faríñez,substitute,gk:wuilker-farinez,https://www.transfermarkt.co.uk/rc-lens_stade-brestois-29/index/spielbericht/3394724
+fr:2020/21:224:14,3394724,373714,Wuilker Fariñez,substitute,gk:wuilker-farinez,https://www.transfermarkt.co.uk/rc-lens_stade-brestois-29/index/spielbericht/3394724
 fr:2020/21:224:3,3394724,357047,Gautier Larsonneur,starter,gk:gautier-larsonneur,https://www.transfermarkt.co.uk/rc-lens_stade-brestois-29/index/spielbericht/3394724
 fr:2020/21:228:6,3394718,190786,Baptiste Reynet,starter,wy:player:26365,https://www.transfermarkt.co.uk/as-saint-etienne_nimes-olympique/index/spielbericht/3394718
 fr:2020/21:228:9,3394718,33925,Jessy Moulin,starter,wy:player:26216,https://www.transfermarkt.co.uk/as-saint-etienne_nimes-olympique/index/spielbericht/3394718
@@ -4157,7 +4161,7 @@ fr:2020/21:305:4,3394638,127181,Benjamin Lecomte,starter,wy:player:26016,https:/
 fr:2020/21:305:9,3394638,60561,Anthony Lopes,starter,wy:player:25382,https://www.transfermarkt.co.uk/olympique-lyon_as-monaco/index/spielbericht/3394638
 fr:2020/21:308:11,3394641,190786,Baptiste Reynet,starter,wy:player:26365,https://www.transfermarkt.co.uk/fc-girondins-bordeaux_nimes-olympique/index/spielbericht/3394641
 fr:2020/21:309:1,3394635,247915,Jonas Omlin,starter,gk:jonas-omlin,https://www.transfermarkt.co.uk/montpellier-hsc_stade-reims/index/spielbericht/3394635
-fr:2020/21:309:8,3394635,Dimitry Bertaud @ Montpellier,Dimitry Bertaud,substitute,gk:dimitry-bertaud,https://www.transfermarkt.co.uk/montpellier-hsc_stade-reims/index/spielbericht/3394635
+fr:2020/21:309:8,3394635,371816,Dimitry Bertaud,substitute,gk:dimitry-bertaud,https://www.transfermarkt.co.uk/montpellier-hsc_stade-reims/index/spielbericht/3394635
 fr:2020/21:310:2,3394634,357047,Gautier Larsonneur,starter,gk:gautier-larsonneur,https://www.transfermarkt.co.uk/stade-brestois-29_rc-strasbourg-alsace/index/spielbericht/3394634
 fr:2020/21:316:8,3394623,247915,Jonas Omlin,starter,gk:jonas-omlin,https://www.transfermarkt.co.uk/as-monaco_montpellier-hsc/index/spielbericht/3394623
 fr:2020/21:318:3,3394622,56809,Alexandre Oukidja,starter,wy:player:26676,https://www.transfermarkt.co.uk/angers-sco_fc-metz/index/spielbericht/3394622
@@ -4284,7 +4288,7 @@ fr:2021/22:289:7,3589125,127202,Matz Sels,starter,en:bdf:20413,https://www.trans
 fr:2021/22:28:9,3589573,371816,Dimitry Bertaud,starter,gk:dimitry-bertaud,https://www.transfermarkt.co.uk/clermont-foot-63_montpellier-hsc/index/spielbericht/3589573
 fr:2021/22:292:4,3589120,195778,Alexander Nübel,starter,gk:alexander-nubel,https://www.transfermarkt.co.uk/olympique-lyon_as-monaco/index/spielbericht/3589120
 fr:2021/22:294:11,3589124,318507,Paul Bernardoni,starter,gk:paul-bernardoni,https://www.transfermarkt.co.uk/paris-saint-germain_angers-sco/index/spielbericht/3589124
-fr:2021/22:295:15,3589116,Julian Pollersbeck @ Lyon,Julian Pollersbeck,substitute,gk:julian-pollersbeck,https://www.transfermarkt.co.uk/as-saint-etienne_olympique-lyon/index/spielbericht/3589116
+fr:2021/22:295:15,3589116,228975,Julian Pollersbeck,substitute,gk:julian-pollersbeck,https://www.transfermarkt.co.uk/as-saint-etienne_olympique-lyon/index/spielbericht/3589116
 fr:2021/22:297:6,3589111,22628,Benoît Costil,starter,wy:player:25632,https://www.transfermarkt.co.uk/as-monaco_fc-girondins-bordeaux/index/spielbericht/3589111
 fr:2021/22:299:4,3589113,193256,Gauthier Gallon,starter,gk:gauthier-gallon,https://www.transfermarkt.co.uk/fc-nantes_estac-troyes/index/spielbericht/3589113
 fr:2021/22:2:4,3589600,60561,Anthony Lopes,starter,wy:player:25382,https://www.transfermarkt.co.uk/clermont-foot-63_olympique-lyon/index/spielbericht/3589600
@@ -4295,7 +4299,7 @@ fr:2021/22:307:6,3589106,193256,Gauthier Gallon,starter,gk:gauthier-gallon,https
 fr:2021/22:308:5,3589098,56809,Alexandre Oukidja,starter,wy:player:26676,https://www.transfermarkt.co.uk/stade-brestois-29_fc-metz/index/spielbericht/3589098
 fr:2021/22:313:4,3589105,127202,Matz Sels,starter,en:bdf:20413,https://www.transfermarkt.co.uk/rc-strasbourg-alsace_losc-lille/index/spielbericht/3589105
 fr:2021/22:315:4,3588931,189744,Paul Nardi,starter,gk:paul-nardi,https://www.transfermarkt.co.uk/fc-lorient_ogc-nice/index/spielbericht/3588931
-fr:2021/22:320:10,3588934,Stefan Bajic @ Saint-Etienne,Stefan Bajic,substitute,gk:stefan-bajic,https://www.transfermarkt.co.uk/as-monaco_as-saint-etienne/index/spielbericht/3588934
+fr:2021/22:320:10,3588934,465836,Stefan Bajic,substitute,gk:stefan-bajic,https://www.transfermarkt.co.uk/as-monaco_as-saint-etienne/index/spielbericht/3588934
 fr:2021/22:323:8,3588930,226073,Ivo Grbic,starter,OP00568,https://www.transfermarkt.co.uk/losc-lille_stade-reims/index/spielbericht/3588930
 fr:2021/22:325:4,3588917,60561,Anthony Lopes,starter,wy:player:25382,https://www.transfermarkt.co.uk/paris-saint-germain_olympique-lyon/index/spielbericht/3588917
 fr:2021/22:329:1,3588912,318507,Paul Bernardoni,starter,gk:paul-bernardoni,https://www.transfermarkt.co.uk/angers-sco_fc-nantes/index/spielbericht/3588912
@@ -4710,7 +4714,7 @@ it:2013/14:0:2,2359584,27807,Daniele Padelli,starter,gk:daniele-padelli,https://
 it:2013/14:103:12,2359477,28862,Michael Agazzi,starter,gk:michael-agazzi,https://www.transfermarkt.co.uk/acf-fiorentina_chievo-verona/index/spielbericht/2359477
 it:2013/14:104:7,2359479,5023,Gianluigi Buffon,starter,wy:player:20455,https://www.transfermarkt.co.uk/genoa-cfc_juventus-fc/index/spielbericht/2359479
 it:2013/14:105:13,2359482,22141,Antonio Mirante,starter,wy:player:20483,https://www.transfermarkt.co.uk/ac-milan_parma-fc/index/spielbericht/2359482
-it:2013/14:105:2,2359482,30713,Marco Amelia,substitute,gk:marco-amelia,https://www.transfermarkt.co.uk/ac-milan_parma-fc/index/spielbericht/2359482
+it:2013/14:105:2,2359482,16810,Marco Amelia,substitute,gk:marco-amelia,https://www.transfermarkt.co.uk/ac-milan_parma-fc/index/spielbericht/2359482
 it:2013/14:106:7,2359480,22318,Federico Marchetti,starter,gk:federico-marchetti,https://www.transfermarkt.co.uk/cagliari-calcio_ss-lazio/index/spielbericht/2359480
 it:2013/14:107:15,2359475,110925,Francesco Bardi,starter,gk:francesco-bardi,https://www.transfermarkt.co.uk/as-livorno_bologna-fc-1909/index/spielbericht/2359475
 it:2013/14:112:1,2359468,110923,Mattia Perin,starter,wy:player:21468,https://www.transfermarkt.co.uk/chievo-verona_genoa-cfc/index/spielbericht/2359468
@@ -4736,7 +4740,7 @@ it:2013/14:172:5,2359405,35865,Andrea Consigli,starter,wy:player:20832,https://w
 it:2013/14:174:6,2359413,110925,Francesco Bardi,starter,gk:francesco-bardi,https://www.transfermarkt.co.uk/as-livorno_us-sassuolo/index/spielbericht/2359413
 it:2013/14:176:10,2359406,82693,Angelo da Costa,starter,wy:player:20604,https://www.transfermarkt.co.uk/uc-sampdoria_bologna-fc-1909/index/spielbericht/2359406
 it:2013/14:177:13,2359412,84467,Rafael,starter,wy:player:21299,https://www.transfermarkt.co.uk/hellas-verona_as-roma/index/spielbericht/2359412
-it:2013/14:178:2,2359410,27615,Marco Storari,substitute,gk:marco-storari,https://www.transfermarkt.co.uk/ss-lazio_juventus-fc/index/spielbericht/2359410
+it:2013/14:178:2,2359410,19136,Marco Storari,substitute,gk:marco-storari,https://www.transfermarkt.co.uk/ss-lazio_juventus-fc/index/spielbericht/2359410
 it:2013/14:17:2,2359571,16810,Marco Amelia,starter,gk:marco-amelia,https://www.transfermarkt.co.uk/atalanta-bc_ac-milan/index/spielbericht/2359571
 it:2013/14:180:6,2359397,84467,Rafael,starter,wy:player:21299,https://www.transfermarkt.co.uk/ac-milan_hellas-verona/index/spielbericht/2359397
 it:2013/14:184:1,2359402,48003,Christian Puggioni,starter,wy:player:20632,https://www.transfermarkt.co.uk/chievo-verona_parma-fc/index/spielbericht/2359402
@@ -4754,11 +4758,11 @@ it:2013/14:203:1,2359378,21872,Gianluca Pegolo,starter,gk:gianluca-pegolo,https:
 it:2013/14:203:15,2359378,21872,Gianluca Pegolo,starter,gk:gianluca-pegolo,https://www.transfermarkt.co.uk/genoa-cfc_us-sassuolo/index/spielbericht/2359378
 it:2013/14:209:4,2359376,48003,Christian Puggioni,starter,wy:player:20632,https://www.transfermarkt.co.uk/chievo-verona_cagliari-calcio/index/spielbericht/2359376
 it:2013/14:20:1,2359557,85528,Marco Silvestri,starter,gk:marco-silvestri,https://www.transfermarkt.co.uk/ssc-napoli_cagliari-calcio/index/spielbericht/2359557
-it:2013/14:20:6,2359557,42478,Vlada Avramov,substitute,gk:vlada-avramov,https://www.transfermarkt.co.uk/ssc-napoli_cagliari-calcio/index/spielbericht/2359557
+it:2013/14:20:6,2359557,22185,Vlada Avramov,substitute,gk:vlada-avramov,https://www.transfermarkt.co.uk/ssc-napoli_cagliari-calcio/index/spielbericht/2359557
 it:2013/14:218:3,2359367,22185,Vlada Avramov,starter,gk:vlada-avramov,https://www.transfermarkt.co.uk/cagliari-calcio_ssc-napoli/index/spielbericht/2359367
 it:2013/14:21:2,2359563,6442,Antonio Rosati,starter,gk:antonio-rosati,https://www.transfermarkt.co.uk/acf-fiorentina_us-sassuolo/index/spielbericht/2359563
 it:2013/14:21:8,2359563,21872,Gianluca Pegolo,starter,gk:gianluca-pegolo,https://www.transfermarkt.co.uk/acf-fiorentina_us-sassuolo/index/spielbericht/2359563
-it:2013/14:220:6,2359361,265273,Gabriel,substitute,gk:gabriel,https://www.transfermarkt.co.uk/ac-milan_as-roma/index/spielbericht/2359361
+it:2013/14:220:6,2359361,79242,Gabriel,substitute,gk:gabriel,https://www.transfermarkt.co.uk/ac-milan_as-roma/index/spielbericht/2359361
 it:2013/14:221:15,2359362,28021,Samir Handanovic,starter,wy:player:20571,https://www.transfermarkt.co.uk/ssc-napoli_fc-internazionale/index/spielbericht/2359362
 it:2013/14:233:12,2359347,35865,Andrea Consigli,starter,wy:player:20832,https://www.transfermarkt.co.uk/hellas-verona_atalanta-bc/index/spielbericht/2359347
 it:2013/14:23:20,2359558,84467,Rafael,starter,wy:player:21299,https://www.transfermarkt.co.uk/ss-lazio_hellas-verona/index/spielbericht/2359558
@@ -4777,7 +4781,7 @@ it:2013/14:294:1,2359289,110923,Mattia Perin,starter,wy:player:21468,https://www
 it:2013/14:297:0,2359291,27807,Daniele Padelli,starter,gk:daniele-padelli,https://www.transfermarkt.co.uk/ssc-napoli_torino-fc/index/spielbericht/2359291
 it:2013/14:297:1,2359291,27807,Daniele Padelli,starter,gk:daniele-padelli,https://www.transfermarkt.co.uk/ssc-napoli_torino-fc/index/spielbericht/2359291
 it:2013/14:29:1,2359560,28007,Luca Anania,starter,gk:luca-anania,https://www.transfermarkt.co.uk/udinese-calcio_as-livorno/index/spielbericht/2359560
-it:2013/14:300:2,2359284,25735,Juan Pablo Carrizo,substitute,gk:juan-pablo-carrizo,https://www.transfermarkt.co.uk/torino-fc_fc-internazionale/index/spielbericht/2359284
+it:2013/14:300:2,2359284,39118,Juan Pablo Carrizo,substitute,gk:juan-pablo-carrizo,https://www.transfermarkt.co.uk/torino-fc_fc-internazionale/index/spielbericht/2359284
 it:2013/14:301:10,2359277,5023,Gianluigi Buffon,starter,wy:player:20455,https://www.transfermarkt.co.uk/acf-fiorentina_juventus-fc/index/spielbericht/2359277
 it:2013/14:301:5,2359277,111819,Neto,starter,OP00527,https://www.transfermarkt.co.uk/acf-fiorentina_juventus-fc/index/spielbericht/2359277
 it:2013/14:303:16,2359279,120175,Pavol Bajza,starter,gk:pavol-bajza,https://www.transfermarkt.co.uk/hellas-verona_parma-fc/index/spielbericht/2359279
@@ -4791,7 +4795,7 @@ it:2013/14:309:8,2359282,7825,Pepe Reina,starter,OP00590,https://www.transfermar
 it:2013/14:313:7,2359265,84467,Rafael,starter,wy:player:21299,https://www.transfermarkt.co.uk/bologna-fc-1909_hellas-verona/index/spielbericht/2359265
 it:2013/14:314:11,2359273,82693,Angelo da Costa,starter,wy:player:20604,https://www.transfermarkt.co.uk/uc-sampdoria_torino-fc/index/spielbericht/2359273
 it:2013/14:314:17,2359273,27807,Daniele Padelli,starter,gk:daniele-padelli,https://www.transfermarkt.co.uk/uc-sampdoria_torino-fc/index/spielbericht/2359273
-it:2013/14:317:6,2359272,176682,Pavol Bajza,substitute,gk:pavol-bajza,https://www.transfermarkt.co.uk/parma-fc_us-sassuolo/index/spielbericht/2359272
+it:2013/14:317:6,2359272,120175,Pavol Bajza,substitute,gk:pavol-bajza,https://www.transfermarkt.co.uk/parma-fc_us-sassuolo/index/spielbericht/2359272
 it:2013/14:318:6,2359268,28021,Samir Handanovic,starter,wy:player:20571,https://www.transfermarkt.co.uk/fc-internazionale_as-roma/index/spielbericht/2359268
 it:2013/14:31:7,2359548,110923,Mattia Perin,starter,wy:player:21468,https://www.transfermarkt.co.uk/atalanta-bc_genoa-cfc/index/spielbericht/2359548
 it:2013/14:325:9,2359260,110925,Francesco Bardi,starter,gk:francesco-bardi,https://www.transfermarkt.co.uk/hellas-verona_as-livorno/index/spielbericht/2359260
@@ -4831,10 +4835,10 @@ it:2013/14:94:8,2359486,22185,Vlada Avramov,starter,gk:vlada-avramov,https://www
 it:2013/14:97:4,2359494,21872,Gianluca Pegolo,starter,gk:gianluca-pegolo,https://www.transfermarkt.co.uk/udinese-calcio_us-sassuolo/index/spielbericht/2359494
 it:2013/14:97:9,2359494,238993,Simone Scuffet,starter,wy:player:239288,https://www.transfermarkt.co.uk/udinese-calcio_us-sassuolo/index/spielbericht/2359494
 it:2014/15:100:1,2478869,7797,Albano Bizzarri,starter,wy:player:20540,https://www.transfermarkt.co.uk/us-sassuolo_chievo-verona/index/spielbericht/2478869
-it:2014/15:108:8,2478861,162885,Eugenio Lamanna,substitute,gk:eugenio-lamanna,https://www.transfermarkt.co.uk/juventus-fc_genoa-cfc/index/spielbericht/2478861
+it:2014/15:108:8,2478861,85240,Eugenio Lamanna,substitute,gk:eugenio-lamanna,https://www.transfermarkt.co.uk/juventus-fc_genoa-cfc/index/spielbericht/2478861
 it:2014/15:110:12,2478859,37278,Zeljko Brkic,starter,gk:zeljko-brkic,https://www.transfermarkt.co.uk/ac-milan_cagliari-calcio/index/spielbericht/2478859
 it:2014/15:111:6,2478864,21891,Stefano Sorrentino,starter,wy:player:20633,https://www.transfermarkt.co.uk/chievo-verona_us-palermo/index/spielbericht/2478864
-it:2014/15:119:12,2478855,182843,Alessandro Iacobucci,substitute,gk:alessandro-iacobucci,https://www.transfermarkt.co.uk/us-sassuolo_parma-fc/index/spielbericht/2478855
+it:2014/15:119:12,2478855,104290,Alessandro Iacobucci,substitute,gk:alessandro-iacobucci,https://www.transfermarkt.co.uk/us-sassuolo_parma-fc/index/spielbericht/2478855
 it:2014/15:11:9,2478957,27807,Daniele Padelli,starter,gk:daniele-padelli,https://www.transfermarkt.co.uk/ac-milan_torino-fc/index/spielbericht/2478957
 it:2014/15:123:8,2478840,111819,Neto,starter,OP00527,https://www.transfermarkt.co.uk/ss-lazio_acf-fiorentina/index/spielbericht/2478840
 it:2014/15:124:12,2478843,35491,Mariano Andújar,starter,gk:mariano-andujar,https://www.transfermarkt.co.uk/ssc-napoli_inter-milan/index/spielbericht/2478843
@@ -4846,7 +4850,7 @@ it:2014/15:150:9,2478813,136111,Nicola Leali,starter,gk:nicola-leali,https://www
 it:2014/15:153:0,2478812,199976,Marco Sportiello,starter,wy:player:23705,https://www.transfermarkt.co.uk/atalanta-bc_inter-milan/index/spielbericht/2478812
 it:2014/15:156:1,2478814,16408,Orestis Karnezis,starter,wy:player:92864,https://www.transfermarkt.co.uk/udinese-calcio_ss-lazio/index/spielbericht/2478814
 it:2014/15:15:10,2478951,22141,Antonio Mirante,starter,wy:player:20483,https://www.transfermarkt.co.uk/parma-fc_hellas-verona/index/spielbericht/2478951
-it:2014/15:161:5,2478801,150747,Etrit Berisha,substitute,wy:player:50849,https://www.transfermarkt.co.uk/ss-lazio_genoa-cfc/index/spielbericht/2478801
+it:2014/15:161:5,2478801,77825,Etrit Berisha,substitute,wy:player:50849,https://www.transfermarkt.co.uk/ss-lazio_genoa-cfc/index/spielbericht/2478801
 it:2014/15:169:4,2478806,21829,Francesco Benussi,starter,gk:francesco-benussi,https://www.transfermarkt.co.uk/hellas-verona_torino-fc/index/spielbericht/2478806
 it:2014/15:170:0,2478796,22141,Antonio Mirante,starter,wy:player:20483,https://www.transfermarkt.co.uk/ac-milan_parma-fc/index/spielbericht/2478796
 it:2014/15:174:3,2478797,24316,Emiliano Viviano,starter,wy:player:20802,https://www.transfermarkt.co.uk/torino-fc_uc-sampdoria/index/spielbericht/2478797
@@ -4871,7 +4875,7 @@ it:2014/15:217:3,2478756,22141,Antonio Mirante,starter,wy:player:20483,https://w
 it:2014/15:222:5,2478738,21891,Stefano Sorrentino,starter,wy:player:20633,https://www.transfermarkt.co.uk/atalanta-bc_us-palermo/index/spielbericht/2478738
 it:2014/15:227:7,2478746,136111,Nicola Leali,starter,gk:nicola-leali,https://www.transfermarkt.co.uk/us-sassuolo_ac-cesena/index/spielbericht/2478746
 it:2014/15:228:2,2478743,22141,Antonio Mirante,starter,wy:player:20483,https://www.transfermarkt.co.uk/ssc-napoli_parma-fc/index/spielbericht/2478743
-it:2014/15:234:4,2478731,162885,Eugenio Lamanna,substitute,gk:eugenio-lamanna,https://www.transfermarkt.co.uk/genoa-cfc_as-roma/index/spielbericht/2478731
+it:2014/15:234:4,2478731,85240,Eugenio Lamanna,substitute,gk:eugenio-lamanna,https://www.transfermarkt.co.uk/genoa-cfc_as-roma/index/spielbericht/2478731
 it:2014/15:23:0,2478941,110923,Mattia Perin,starter,wy:player:21468,https://www.transfermarkt.co.uk/atalanta-bc_genoa-cfc/index/spielbericht/2478941
 it:2014/15:240:1,2478722,84467,Rafael,starter,wy:player:21299,https://www.transfermarkt.co.uk/hellas-verona_uc-sampdoria/index/spielbericht/2478722
 it:2014/15:248:11,2478726,35865,Andrea Consigli,starter,wy:player:20832,https://www.transfermarkt.co.uk/as-roma_us-sassuolo/index/spielbericht/2478726
@@ -4892,14 +4896,14 @@ it:2014/15:293:15,2478668,199976,Marco Sportiello,starter,wy:player:23705,https:
 it:2014/15:297:8,2478673,30690,Sergio Romero,starter,gk:sergio-romero,https://www.transfermarkt.co.uk/inter-milan_uc-sampdoria/index/spielbericht/2478673
 it:2014/15:299:5,2478676,41914,Davide Bassi,starter,gk:davide-bassi,https://www.transfermarkt.co.uk/us-sassuolo_fc-empoli/index/spielbericht/2478676
 it:2014/15:29:4,2478942,28021,Samir Handanovic,starter,wy:player:20571,https://www.transfermarkt.co.uk/inter-milan_juventus-fc/index/spielbericht/2478942
-it:2014/15:301:3,2478658,27658,Federico Agliardi,substitute,gk:federico-agliardi,https://www.transfermarkt.co.uk/ac-cesena_inter-milan/index/spielbericht/2478658
+it:2014/15:301:3,2478658,16888,Federico Agliardi,substitute,gk:federico-agliardi,https://www.transfermarkt.co.uk/ac-cesena_inter-milan/index/spielbericht/2478658
 it:2014/15:303:15,2478664,84467,Rafael,starter,wy:player:21299,https://www.transfermarkt.co.uk/ssc-napoli_hellas-verona/index/spielbericht/2478664
 it:2014/15:304:12,2478659,110925,Francesco Bardi,starter,gk:francesco-bardi,https://www.transfermarkt.co.uk/chievo-verona_genoa-cfc/index/spielbericht/2478659
 it:2014/15:309:3,2478660,41914,Davide Bassi,starter,gk:davide-bassi,https://www.transfermarkt.co.uk/fc-empoli_cagliari-calcio/index/spielbericht/2478660
-it:2014/15:313:7,2478649,109060,Sergio Romero,substitute,gk:sergio-romero,https://www.transfermarkt.co.uk/cagliari-calcio_uc-sampdoria/index/spielbericht/2478649
+it:2014/15:313:7,2478649,30690,Sergio Romero,substitute,gk:sergio-romero,https://www.transfermarkt.co.uk/cagliari-calcio_uc-sampdoria/index/spielbericht/2478649
 it:2014/15:316:6,2478654,21891,Stefano Sorrentino,starter,wy:player:20633,https://www.transfermarkt.co.uk/us-palermo_ac-cesena/index/spielbericht/2478654
 it:2014/15:319:2,2478655,110925,Francesco Bardi,starter,gk:francesco-bardi,https://www.transfermarkt.co.uk/as-roma_chievo-verona/index/spielbericht/2478655
-it:2014/15:31:10,2478932,150747,Etrit Berisha,substitute,wy:player:50849,https://www.transfermarkt.co.uk/ss-lazio_inter-milan/index/spielbericht/2478932
+it:2014/15:31:10,2478932,77825,Etrit Berisha,substitute,wy:player:50849,https://www.transfermarkt.co.uk/ss-lazio_inter-milan/index/spielbericht/2478932
 it:2014/15:322:1,2478641,80894,Lukasz Skorupski,starter,gk:lukasz-skorupski,https://www.transfermarkt.co.uk/juventus-fc_as-roma/index/spielbericht/2478641
 it:2014/15:322:4,2478641,5023,Gianluigi Buffon,starter,wy:player:20455,https://www.transfermarkt.co.uk/juventus-fc_as-roma/index/spielbericht/2478641
 it:2014/15:322:9,2478641,80894,Lukasz Skorupski,starter,gk:lukasz-skorupski,https://www.transfermarkt.co.uk/juventus-fc_as-roma/index/spielbericht/2478641
@@ -5007,7 +5011,7 @@ it:2015/16:238:14,2604123,44058,Wojciech Szczesny,starter,OP00603,https://www.tr
 it:2015/16:23:21,2604328,110925,Francesco Bardi,starter,gk:francesco-bardi,https://www.transfermarkt.co.uk/ac-milan_frosinone-calcio/index/spielbericht/2604328
 it:2015/16:23:9,2604328,110925,Francesco Bardi,starter,gk:francesco-bardi,https://www.transfermarkt.co.uk/ac-milan_frosinone-calcio/index/spielbericht/2604328
 it:2015/16:244:9,2604111,5880,Morgan De Sanctis,starter,gk:morgan-de-sanctis,https://www.transfermarkt.co.uk/as-roma_atalanta-bc/index/spielbericht/2604111
-it:2015/16:247:3,2604106,553849,Pierluigi Gollini,substitute,gk:pierluigi-gollini,https://www.transfermarkt.co.uk/frosinone-calcio_hellas-verona/index/spielbericht/2604106
+it:2015/16:247:3,2604106,244192,Pierluigi Gollini,substitute,gk:pierluigi-gollini,https://www.transfermarkt.co.uk/frosinone-calcio_hellas-verona/index/spielbericht/2604106
 it:2015/16:248:13,2604108,315858,Gianluigi Donnarumma,starter,wy:player:350999,https://www.transfermarkt.co.uk/ac-milan_uc-sampdoria/index/spielbericht/2604108
 it:2015/16:248:2,2604108,24316,Emiliano Viviano,starter,wy:player:20802,https://www.transfermarkt.co.uk/ac-milan_uc-sampdoria/index/spielbericht/2604108
 it:2015/16:255:7,2604102,21891,Stefano Sorrentino,starter,wy:player:20633,https://www.transfermarkt.co.uk/ss-lazio_us-palermo/index/spielbericht/2604102
@@ -5017,7 +5021,7 @@ it:2015/16:259:6,2604095,22141,Antonio Mirante,starter,wy:player:20483,https://w
 it:2015/16:260:3,2604091,24316,Emiliano Viviano,starter,wy:player:20802,https://www.transfermarkt.co.uk/uc-sampdoria_acf-fiorentina/index/spielbericht/2604091
 it:2015/16:262:1,2604090,22318,Federico Marchetti,starter,gk:federico-marchetti,https://www.transfermarkt.co.uk/as-roma_ss-lazio/index/spielbericht/2604090
 it:2015/16:277:3,2604077,43237,Massimo Zappino,starter,gk:massimo-zappino,https://www.transfermarkt.co.uk/acf-fiorentina_frosinone-calcio/index/spielbericht/2604077
-it:2015/16:293:3,2604060,414788,Gianluca Pegolo,substitute,gk:gianluca-pegolo,https://www.transfermarkt.co.uk/ac-milan_us-sassuolo/index/spielbericht/2604060
+it:2015/16:293:3,2604060,21872,Gianluca Pegolo,substitute,gk:gianluca-pegolo,https://www.transfermarkt.co.uk/ac-milan_us-sassuolo/index/spielbericht/2604060
 it:2015/16:294:13,2604058,199976,Marco Sportiello,starter,wy:player:23705,https://www.transfermarkt.co.uk/juventus-fc_atalanta-bc/index/spielbericht/2604058
 it:2015/16:2:1,2604346,16408,Orestis Karnezis,starter,wy:player:92864,https://www.transfermarkt.co.uk/udinese-calcio_carpi-fc-1909/index/spielbericht/2604346
 it:2015/16:2:11,2604346,57285,Simone Colombi,starter,gk:simone-colombi,https://www.transfermarkt.co.uk/udinese-calcio_carpi-fc-1909/index/spielbericht/2604346
@@ -5255,7 +5259,7 @@ it:2018/19:214:7,3081194,303657,Andrei Radu,starter,gk:andrei-radu,https://www.t
 it:2018/19:215:0,3081193,256339,Emil Audero,starter,gk:emil-audero,https://www.transfermarkt.co.uk/fc-empoli_uc-sampdoria/index/spielbericht/3081193
 it:2018/19:218:4,3081201,242359,Juan Musso,starter,gk:juan-musso,https://www.transfermarkt.co.uk/udinese-calcio_frosinone-calcio/index/spielbericht/3081201
 it:2018/19:219:11,3081196,222209,Thomas Strakosha,starter,wy:player:166534,https://www.transfermarkt.co.uk/ss-lazio_cagliari-calcio/index/spielbericht/3081196
-it:2018/19:228:4,3081191,Salvador Ichazo @ Torino,Salvador Ichazo,substitute,gk:salvador-ichazo,https://www.transfermarkt.co.uk/torino-fc_juventus-fc/index/spielbericht/3081191
+it:2018/19:228:4,3081191,131098,Salvador Ichazo,substitute,gk:salvador-ichazo,https://www.transfermarkt.co.uk/torino-fc_juventus-fc/index/spielbericht/3081191
 it:2018/19:229:5,3081187,242359,Juan Musso,starter,gk:juan-musso,https://www.transfermarkt.co.uk/inter-milan_udinese-calcio/index/spielbericht/3081187
 it:2018/19:231:4,3081174,163568,Alfred Gomis,starter,wy:player:21098,https://www.transfermarkt.co.uk/genoa-cfc_spal/index/spielbericht/3081174
 it:2018/19:236:16,3081176,256339,Emil Audero,starter,gk:emil-audero,https://www.transfermarkt.co.uk/ss-lazio_uc-sampdoria/index/spielbericht/3081176
@@ -5348,7 +5352,7 @@ it:2019/20:129:4,3229424,57285,Simone Colombi,starter,gk:simone-colombi,https://
 it:2019/20:12:9,3229534,42744,Samir Ujkani,starter,gk:samir-ujkani,https://www.transfermarkt.co.uk/torino-fc_as-roma/index/spielbericht/3229534
 it:2019/20:130:17,3229423,286415,Pau López,starter,OP00533,https://www.transfermarkt.co.uk/cagliari-calcio_as-roma/index/spielbericht/3229423
 it:2019/20:135:14,3229408,222209,Thomas Strakosha,starter,wy:player:166534,https://www.transfermarkt.co.uk/genoa-cfc_ss-lazio/index/spielbericht/3229408
-it:2019/20:136:10,3229410,Asmir Begovic @ AC Milan,Asmir Begovic,substitute,wy:player:8726,https://www.transfermarkt.co.uk/acf-fiorentina_ac-milan/index/spielbericht/3229410
+it:2019/20:136:10,3229410,33873,Asmir Begovic,substitute,wy:player:8726,https://www.transfermarkt.co.uk/acf-fiorentina_ac-milan/index/spielbericht/3229410
 it:2019/20:137:6,3229407,44058,Wojciech Szczesny,starter,OP00603,https://www.transfermarkt.co.uk/spal_juventus-fc/index/spielbericht/3229407
 it:2019/20:139:2,3229411,131758,Jesse Joronen,starter,gk:jesse-joronen,https://www.transfermarkt.co.uk/brescia-calcio_ssc-napoli/index/spielbericht/3229411
 it:2019/20:141:2,3229400,27807,Daniele Padelli,starter,gk:daniele-padelli,https://www.transfermarkt.co.uk/ss-lazio_inter-milan/index/spielbericht/3229400
@@ -5369,7 +5373,7 @@ it:2019/20:167:9,3229377,208166,Bartlomiej Dragowski,starter,gk:bartlomiej-drago
 it:2019/20:168:13,3229383,35865,Andrea Consigli,starter,wy:player:20832,https://www.transfermarkt.co.uk/us-sassuolo_as-roma/index/spielbericht/3229383
 it:2019/20:169:4,3229382,57285,Simone Colombi,starter,gk:simone-colombi,https://www.transfermarkt.co.uk/cagliari-calcio_parma-calcio-1913/index/spielbericht/3229382
 it:2019/20:170:2,3229376,80894,Lukasz Skorupski,starter,gk:lukasz-skorupski,https://www.transfermarkt.co.uk/bologna-fc-1909_brescia-calcio/index/spielbericht/3229376
-it:2019/20:173:12,3229372,Mauro Vigorito @ Lecce,Mauro Vigorito,substitute,gk:mauro-vigorito,https://www.transfermarkt.co.uk/hellas-verona_us-lecce/index/spielbericht/3229372
+it:2019/20:173:12,3229372,88595,Mauro Vigorito,substitute,gk:mauro-vigorito,https://www.transfermarkt.co.uk/hellas-verona_us-lecce/index/spielbericht/3229372
 it:2019/20:177:14,3229366,25508,Salvatore Sirigu,starter,wy:player:25421,https://www.transfermarkt.co.uk/torino-fc_atalanta-bc/index/spielbericht/3229366
 it:2019/20:177:4,3229366,25508,Salvatore Sirigu,starter,wy:player:25421,https://www.transfermarkt.co.uk/torino-fc_atalanta-bc/index/spielbericht/3229366
 it:2019/20:178:1,3229369,208166,Bartlomiej Dragowski,starter,gk:bartlomiej-dragowski,https://www.transfermarkt.co.uk/acf-fiorentina_genoa-cfc/index/spielbericht/3229369
@@ -5580,7 +5584,7 @@ it:2020/21:23:4,3433537,390304,Federico Ravaglia,starter,gk:federico-ravaglia,ht
 it:2020/21:241:5,3433330,28021,Samir Handanovic,starter,wy:player:20571,https://www.transfermarkt.co.uk/inter-milan_fc-crotone/index/spielbericht/3433330
 it:2020/21:242:1,3433318,7825,Pepe Reina,starter,OP00590,https://www.transfermarkt.co.uk/ac-milan_ss-lazio/index/spielbericht/3433318
 it:2020/21:242:3,3433318,315858,Gianluigi Donnarumma,starter,wy:player:350999,https://www.transfermarkt.co.uk/ac-milan_ss-lazio/index/spielbericht/3433318
-it:2020/21:243:19,3433320,Pau López @ AS Roma,Pau López,substitute,OP00533,https://www.transfermarkt.co.uk/as-roma_cagliari-calcio/index/spielbericht/3433320
+it:2020/21:243:19,3433320,286415,Pau López,substitute,OP00533,https://www.transfermarkt.co.uk/as-roma_cagliari-calcio/index/spielbericht/3433320
 it:2020/21:244:1,3433315,82693,Angelo da Costa,starter,wy:player:20604,https://www.transfermarkt.co.uk/bologna-fc-1909_atalanta-bc/index/spielbericht/3433315
 it:2020/21:246:12,3433322,197929,Ivan Provedel,starter,gk:ivan-provedel,https://www.transfermarkt.co.uk/spezia-calcio_genoa-cfc/index/spielbericht/3433322
 it:2020/21:24:1,3433539,25508,Salvatore Sirigu,starter,wy:player:25421,https://www.transfermarkt.co.uk/torino-fc_ac-milan/index/spielbericht/3433539
@@ -5640,7 +5644,7 @@ it:2020/21:42:8,3433523,256339,Emil Audero,starter,gk:emil-audero,https://www.tr
 it:2020/21:43:7,3433521,238993,Simone Scuffet,starter,wy:player:239288,https://www.transfermarkt.co.uk/udinese-calcio_juventus-fc/index/spielbericht/3433521
 it:2020/21:44:1,3433518,80894,Lukasz Skorupski,starter,gk:lukasz-skorupski,https://www.transfermarkt.co.uk/bologna-fc-1909_acf-fiorentina/index/spielbericht/3433518
 it:2020/21:45:14,3433515,35865,Andrea Consigli,starter,wy:player:20832,https://www.transfermarkt.co.uk/us-sassuolo_atalanta-bc/index/spielbericht/3433515
-it:2020/21:45:9,3433515,Marco Sportiello @ Atalanta,Marco Sportiello,substitute,wy:player:23705,https://www.transfermarkt.co.uk/us-sassuolo_atalanta-bc/index/spielbericht/3433515
+it:2020/21:45:9,3433515,199976,Marco Sportiello,substitute,wy:player:23705,https://www.transfermarkt.co.uk/us-sassuolo_atalanta-bc/index/spielbericht/3433515
 it:2020/21:47:17,3433519,7825,Pepe Reina,starter,OP00590,https://www.transfermarkt.co.uk/ss-lazio_genoa-cfc/index/spielbericht/3433519
 it:2020/21:47:3,3433519,110923,Mattia Perin,starter,wy:player:21468,https://www.transfermarkt.co.uk/ss-lazio_genoa-cfc/index/spielbericht/3433519
 it:2020/21:53:2,3433505,80894,Lukasz Skorupski,starter,gk:lukasz-skorupski,https://www.transfermarkt.co.uk/atalanta-bc_bologna-fc-1909/index/spielbericht/3433505
@@ -5650,7 +5654,7 @@ it:2020/21:59:11,3433506,57285,Simone Colombi,starter,gk:simone-colombi,https://
 it:2020/21:61:1,3433500,7825,Pepe Reina,starter,OP00590,https://www.transfermarkt.co.uk/ssc-napoli_ss-lazio/index/spielbericht/3433500
 it:2020/21:63:1,3433496,110923,Mattia Perin,starter,wy:player:21468,https://www.transfermarkt.co.uk/genoa-cfc_benevento-calcio/index/spielbericht/3433496
 it:2020/21:68:2,3433497,242359,Juan Musso,starter,gk:juan-musso,https://www.transfermarkt.co.uk/udinese-calcio_cagliari-calcio/index/spielbericht/3433497
-it:2020/21:6:14,3433563,Daniele Padelli @ Internazionale,Daniele Padelli,substitute,gk:daniele-padelli,https://www.transfermarkt.co.uk/inter-milan_udinese-calcio/index/spielbericht/3433563
+it:2020/21:6:14,3433563,27807,Daniele Padelli,substitute,gk:daniele-padelli,https://www.transfermarkt.co.uk/inter-milan_udinese-calcio/index/spielbericht/3433563
 it:2020/21:6:5,3433563,242359,Juan Musso,starter,gk:juan-musso,https://www.transfermarkt.co.uk/inter-milan_udinese-calcio/index/spielbericht/3433563
 it:2020/21:70:1,3433498,85528,Marco Silvestri,starter,gk:marco-silvestri,https://www.transfermarkt.co.uk/hellas-verona_acf-fiorentina/index/spielbericht/3433498
 it:2020/21:74:0,3433492,197929,Ivan Provedel,starter,gk:ivan-provedel,https://www.transfermarkt.co.uk/bologna-fc-1909_spezia-calcio/index/spielbericht/3433492
@@ -5773,7 +5777,7 @@ it:2021/22:353:2,3614543,25508,Salvatore Sirigu,starter,wy:player:25421,https://
 it:2021/22:357:10,3614541,96254,Pietro Terracciano,starter,gk:pietro-terracciano,https://www.transfermarkt.co.uk/atalanta-bc_acf-fiorentina/index/spielbericht/3614541
 it:2021/22:357:3,3614541,199976,Marco Sportiello,starter,wy:player:23705,https://www.transfermarkt.co.uk/atalanta-bc_acf-fiorentina/index/spielbericht/3614541
 it:2021/22:357:6,3614541,199976,Marco Sportiello,starter,wy:player:23705,https://www.transfermarkt.co.uk/atalanta-bc_acf-fiorentina/index/spielbericht/3614541
-it:2021/22:359:19,3614544,Niki Mäenpää @ Venezia,Niki Mäenpää,substitute,gk:niki-maenpaa,https://www.transfermarkt.co.uk/fc-empoli_venezia-fc/index/spielbericht/3614544
+it:2021/22:359:19,3614544,12359,Niki Mäenpää,substitute,gk:niki-maenpaa,https://www.transfermarkt.co.uk/fc-empoli_venezia-fc/index/spielbericht/3614544
 it:2021/22:35:15,3614880,286047,Guglielmo Vicario,starter,en:bdf:86027,https://www.transfermarkt.co.uk/fc-empoli_torino-fc/index/spielbericht/3614880
 it:2021/22:35:18,3614880,286047,Guglielmo Vicario,starter,en:bdf:86027,https://www.transfermarkt.co.uk/fc-empoli_torino-fc/index/spielbericht/3614880
 it:2021/22:360:7,3614537,258482,Boris Radunović,starter,gk:boris-radunovic,https://www.transfermarkt.co.uk/ac-milan_cagliari-calcio/index/spielbericht/3614537

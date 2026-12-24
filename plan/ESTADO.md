@@ -455,3 +455,23 @@ Petición del promotor: seguir con los porteros. El 2026-12-24 vio el diff y apr
 - **Pruebas:** `check_tests` 125/125 (diez nuevas), `check_web` 14 rutas y 15 recorridos, `validate` con `parity_ok`, los seis `--check`, P0 y simulacro de revocación. Capturas de portada, ranking, un tiro y la ficha de Buffon a 1366 y 390 px, en claro y oscuro. SQLite intacta (`53cb19c0b0cb`). Versión `2026.12.24-v5`.
 - **Publicación:** commit `9db02a2` en `main`; CI en verde ([ejecución 51593392130](https://github.com/Xatpy/open-penalty/actions/runs/51593392130)).
 - **Despliegue:** `55bcc39` en `gh-pages`, con la puerta P0 superada (8/8) y la CI en verde antes de subir. Los 2.149 ficheros de https://xatpy.github.io/open-penalty/ coinciden por SHA-256 y pasan los 15 recorridos con clics.
+
+## Sesión 25 · 2026-12-24 · Los 930 penaltis sin portero y las fotos de los porteros
+
+Petición del promotor: seguir con todo. El 2026-12-24 vio el diff y aprobó («vamos con todas tus recomendaciones») publicar 11footy, retirar European Soccer Database, unir dos parejas de fichas, y hacer commit, push y despliegue.
+
+- **Porteros:** de 9.964 a **10.768** de 10.894. LaLiga 2.433 de 2.484, Premier 2.020 de 2.025, Bundesliga 1.698 de 1.704, Serie A 2.526 de 2.578 y Ligue 1 2.091 de 2.103. Con portero y lado del tiro: 7.339. Hay 817 nuevos y 13 que se quedan sin él.
+- **Fuente nueva:** alineaciones de 11footy (`fm-devlab/11footy-dataset`, CC BY-NC 4.0), en `config/history/match_keepers_11footy.csv`. Cubre las cinco ligas desde 2001/02. Misma regla que en la Sesión 24.
+- **Fuente retirada:** European Soccer Database (ODbL), por su posible choque con las licencias no comerciales. Se quita el CSV, el lector y el registro de derechos. Los ID publicados que salieron de su forma de escribir los nombres se conservan con la tabla `PUBLISHED` de `scripts/build_match_keepers.py`.
+- **Lo que cuesta retirarla:** los 13 tiros sin portero citados, y la ficha `gk:manu-fernandez`, que solo tenía uno. Tres tiros en los que contradecía a ESPN siguen en blanco (`DOUBTFUL`), porque retirar la fuente no resuelve la duda.
+- **Fiabilidad de 11footy:** 1.613 de 1.613 coinciden con los porteros ya documentados. En un conjunto independiente de 2005/06 coinciden 287 de 289; los otros dos (Molina y Juanjo Valencia) eran errores de ese conjunto.
+- **Identificadores confusos en 11footy:** se descartan los que están de portero en los dos equipos de un partido. Llama «Julio César De León» al Júlio César del Inter: corregido. Dos fichas solo se unen con el mismo nombre completo y la misma fecha de nacimiento, o un club en común si falta una fecha.
+- **Error publicado que se corrige:** en tres penaltis contra el Schalke de 2003/04 figuraba de portero Michael Delura, jugador de campo. Son de Frank Rost (`de:2003/04:23:4`) y Christofer Heimeroth (`de:2003/04:50:9` y `de:2003/04:69:2`). La ficha `gk:michael-delura` desaparece.
+- **Fichas unidas por decisión humana, con enlace:** `gk:manuel-riemann` pasa a `sc:de:riemann-m` (Manuel Riemann) y `sc:es:adrian` a `OP00332` (Adrián González). Los ID antiguos quedan en `former_ids`.
+- **Fichas:** de 2.909 a 2.978: 73 nuevas, dos unidas y dos que desaparecen. 23 nombres se completan o se escriben mejor sin cambiar de ID (Leo Franco, Francesc Arnau, Sergio Aragoneses, Armando Ribeiro, Ricardo Pereira…).
+- **Fotos:** de 2.008 a **2.506**, ninguna perdida. Tienen foto 680 de 863 porteros (antes 214 de 792). La fecha de nacimiento de las alineaciones ayuda a identificar y no se guarda. Las nuevas se revisaron a la vista.
+- **Fotos rechazadas a mano** (`config/photos/review.csv`): Esteban (sale Cristiano Ronaldo), Patrick Kenny, Manu Fernández y Jérôme Alonzo (grupos).
+- **Fallos de fotos corregidos en la regla:** Júlio César, del Granada, recibía la foto del Júlio César del Inter, porque 11footy le da su fecha de nacimiento; Luiz Júnior se confundía con otro jugador nacido el mismo día; y Marchesín perdía la suya porque Wikidata dice que nació en 1945. Los dos primeros tienen prueba.
+- **No cambia** ningún resultado, zona ni clave, ni ningún lanzador salvo el nombre de los dos unidos. Diff en `data/reports/diff_porteros_sesion25.csv` y `data/reports/fotos_nuevas_sesion25.csv` (fuera de git).
+- **Límites:** 126 tiros sin portero: 15 de LaLiga 2000/01, que ninguna fuente cubre, y casos dudosos por cambio, expulsión, alineación incompleta o desacuerdo entre fuentes.
+- **Pruebas:** `check_tests` 129/129 (cuatro nuevas), `check_web`, `validate` con `parity_ok`, los seis `--check`, P0 y simulacro de revocación. Capturas de portada, rankings, dos fichas y un tiro a 1366 y 390 px, en claro y oscuro. SQLite intacta (`53cb19c0b0cb`). Versión `2026.12.24-v6`.

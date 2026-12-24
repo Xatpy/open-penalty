@@ -36,7 +36,7 @@ def validate_snapshot(path):
         src.backup(candidate)
         result = build_canonical_v2(candidate)
         reconcile.require(result["v2_attempts_view"] == (10894, 10894), result)
-        reconcile.require(result["v2_laliga_with_keeper"] == 2306 and result["v2_premier_with_keeper"] == 2016, result)
+        reconcile.require(result["v2_laliga_with_keeper"] == 2433 and result["v2_premier_with_keeper"] == 2020, result)
         return result
 
 

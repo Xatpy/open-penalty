@@ -100,7 +100,8 @@ def judge(name: str, seasons: set, cand: dict, club_names: dict[str, str]) -> tu
     birth = cand.get("birth", "unknown")
     if birth == "same":
         if fits or (surname and any(surname[0] in tokens(label) for label in cand["names"])):
-            return (6 if dated or undated else 5), dated, "birth_date"
+            # A shared last word alone ("Júnior") is weaker than the whole name.
+            return (8 if fits else 6) - (0 if dated or undated else 1), dated, "birth_date"
         return None
     if birth == "differs":  # same year is a known kind of typo between sources; anything else is another person
         return None
@@ -126,6 +127,19 @@ def decide(people: dict[str, str], seasons: dict[str, set], candidates: dict[str
         judged.sort(key=lambda x: (-x[0][0], -x[0][1], x[1]["id"]))
         if judged and (len(judged) == 1 or judged[0][0][:2] != judged[1][0][:2]):
             chosen[pid] = (judged[0][1], judged[0][0][2])
+    # Two of our people cannot be the same Wikidata person at two clubs in one season: a source mixed them up.
+    # Whoever has a club there that fits keeps the photo.
+    same = defaultdict(list)
+    for pid, (cand, _) in chosen.items():
+        same[cand["id"]].append(pid)
+    for pids in same.values():
+        clubs = {pid: {(c, y) for c, y in seasons.get(pid, ())} for pid in pids}
+        clash = {a for a in pids for b in pids if a != b
+                 and any(y == z and c != d for c, y in clubs[a] for d, z in clubs[b])}
+        for pid in clash:
+            cand = chosen[pid][0]
+            if not any(c == club and season_fits(s, e, year) for c, s, e in cand["stints"] for club, year in clubs[pid]):
+                del chosen[pid]
     return chosen
 
 

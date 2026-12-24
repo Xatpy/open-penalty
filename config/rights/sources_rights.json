@@ -691,37 +691,6 @@
       "conclusion": "La licencia la declara quien recopiló los datos, no Transfermarkt. Publicación aprobada por el promotor el 2026-12-24. Uso comercial pendiente."
     },
     {
-      "id": "european_soccer_database",
-      "artefactos": [
-        "config/history/match_keepers_esd.csv"
-      ],
-      "titular": "Hugo Mathien (European Soccer Database)",
-      "url": "https://www.kaggle.com/datasets/hugomathien/soccer",
-      "version": "10",
-      "fecha_consulta": "2026-12-24",
-      "huella_condiciones": "Kaggle declara Open Database License (ODbL) para la base; contenidos de sus autores",
-      "alcance": "Portero titular de las cinco ligas de 2008/09 a 2015/16.",
-      "acceso_gratuito": true,
-      "coste_eur": 0,
-      "atribucion": "Hugo Mathien (European Soccer Database), Kaggle hugomathien/soccer, versión 10",
-      "modificaciones": "Se conserva solo el portero de cada penalti, con los cambios y expulsiones que anota Schoch.",
-      "compartir_igual": true,
-      "operaciones": {
-        "descargar": "permitida",
-        "guardar": "permitida",
-        "analizar": "permitida",
-        "mostrar_agregados": "permitida",
-        "mostrar_filas": "permitida",
-        "reexportar": "permitida",
-        "uso_comercial": "pendiente",
-        "video": "denegada",
-        "entrenamiento": "denegada"
-      },
-      "caducidad": null,
-      "responsable": "Open Penalty",
-      "conclusion": "La ODbL permite publicar con atribución; una base derivada se comparte con la misma licencia. El fichero match_keepers_esd.csv la conserva. Publicación aprobada por el promotor el 2026-12-24. Uso comercial pendiente."
-    },
-    {
       "id": "espn_lineups_european_clubs",
       "artefactos": [
         "config/history/match_keepers_espn.csv"
@@ -751,6 +720,37 @@
       "caducidad": null,
       "responsable": "Open Penalty",
       "conclusion": "Mismo conjunto que espn_commentary_european_clubs, ya autorizado para las zonas; aquí se usan sus alineaciones. Publicación aprobada por el promotor el 2026-12-24. Uso comercial pendiente."
+    },
+    {
+      "id": "11footy_lineups",
+      "artefactos": [
+        "config/history/match_keepers_11footy.csv"
+      ],
+      "titular": "11footy (fm-devlab)",
+      "url": "https://github.com/fm-devlab/11footy-dataset",
+      "version": "11footy-2026-11-10",
+      "fecha_consulta": "2026-12-24",
+      "huella_condiciones": "CC BY-NC 4.0, según el fichero LICENSE de la publicación",
+      "alcance": "Portero titular y suplentes de las cinco ligas desde 2001/02.",
+      "acceso_gratuito": true,
+      "coste_eur": 0,
+      "atribucion": "11footy (https://github.com/fm-devlab/11footy-dataset), versión 11footy-2026-11-10, CC BY-NC 4.0",
+      "modificaciones": "Se conserva solo el portero de cada penalti, con los cambios y expulsiones que anota Schoch.",
+      "compartir_igual": false,
+      "operaciones": {
+        "descargar": "permitida",
+        "guardar": "permitida",
+        "analizar": "permitida",
+        "mostrar_agregados": "permitida",
+        "mostrar_filas": "permitida",
+        "reexportar": "permitida",
+        "uso_comercial": "denegada",
+        "video": "denegada",
+        "entrenamiento": "denegada"
+      },
+      "caducidad": null,
+      "responsable": "Open Penalty",
+      "conclusion": "La licencia permite publicar con atribución, indicando los cambios y sin uso comercial. El fichero match_keepers_11footy.csv y los porteros que aporta conservan CC BY-NC 4.0. Publicación aprobada por el promotor el 2026-12-24."
     }
   ]
 }

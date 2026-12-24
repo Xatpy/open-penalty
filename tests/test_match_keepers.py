@@ -14,7 +14,7 @@ from pipeline.match_keepers import KEEPER_SOURCES, METHODS, keeper_of, load_matc
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data/open-penalty.sqlite"
-TRANSFERMARKT, ESD, ESPN = KEEPER_SOURCES
+TRANSFERMARKT, ESPN, FOOTY = KEEPER_SOURCES
 ROWS = ("mostrar_filas", "reexportar", "mostrar_agregados")
 
 spec = importlib.util.spec_from_file_location("build_match_keepers", ROOT / "scripts/build_match_keepers.py")
@@ -59,8 +59,8 @@ class Agreement(unittest.TestCase):
     def test_two_sources(self):
         def row(person, role="starter"):
             return dict(person_id=person, role=role)
-        self.assertEqual(keeper_of({ESD: row("a"), TRANSFERMARKT: row("a", "substitute")}), ("a", METHODS["substitute"]))
-        self.assertIsNone(keeper_of({ESD: row("a"), ESPN: row("b")}))
+        self.assertEqual(keeper_of({FOOTY: row("a"), TRANSFERMARKT: row("a", "substitute")}), ("a", METHODS["substitute"]))
+        self.assertIsNone(keeper_of({FOOTY: row("a"), ESPN: row("b")}))
         self.assertIsNone(keeper_of({}))
 
 
@@ -85,7 +85,7 @@ class Published(unittest.TestCase):
             if person and method not in METHODS.values():
                 for source, row in sources.items():
                     seen[source, row["person_id"] == person] += 1
-        self.assertEqual(seen, {(TRANSFERMARKT, True): 1601, (ESPN, True): 967})
+        self.assertEqual(seen, {(TRANSFERMARKT, True): 1601, (ESPN, True): 967, (FOOTY, True): 1613})
 
     def test_only_blanks_are_filled_and_disagreements_stay_blank(self):
         for key, (person, method, *_) in self.rows.items():
@@ -94,14 +94,33 @@ class Published(unittest.TestCase):
                 self.assertEqual((person, method), told, key)
             elif person is None:
                 self.assertIsNone(told, key)
-        self.assertEqual(self.disputed, {"es:2008/09:371:c68", "es:2010/11:326:c64", "es:2010/11:153:11", "fr:2014/15:356:1"})
+        self.assertEqual(self.disputed, {"fr:2014/15:356:1"})
+        self.assertEqual(script.DOUBTFUL, {"es:2008/09:371:c68", "es:2010/11:326:c64", "es:2010/11:153:11"})
+        self.assertEqual({self.rows[k][0] for k in script.DOUBTFUL}, {None})
 
     def test_coverage(self):
-        self.assertEqual(sum(bool(r[0]) for r in self.rows.values()), 9964)
+        self.assertEqual(sum(bool(r[0]) for r in self.rows.values()), 10768)
         without = {(c, s) for *_, c, s in self.rows.values()} - {(c, s) for p, _, c, s in self.rows.values() if p}
-        self.assertEqual(without, {("LaLiga", f"200{y}/0{y + 1}") for y in range(4)}
-                         | {("Serie A", f"200{y}/0{y + 1}") for y in range(3, 8)}
-                         | {("Ligue 1", f"200{y}/0{y + 1}") for y in range(4, 8)})
+        self.assertEqual(without, {("LaLiga", "2000/01")})
+
+    def test_players_with_the_same_name_stay_apart(self):
+        """Raúl Fernández of Nice was born in 1985 and the one of Granada in 1988; Juan Carlos, in 1987 and 1988."""
+        def clubs(person):
+            return {(c, s) for p, _, c, s in self.rows.values() if p == person}
+        self.assertEqual(clubs("gk:raul-fernandez"), {("Ligue 1", "2011/12")})
+        self.assertNotIn(("Ligue 1", "2011/12"), clubs("OP00592"))
+        self.assertEqual(self.rows["es:2014/15:1:1"][0], "gk:juan-carlos")
+        self.assertEqual(self.rows["es:2014/15:342:17"][0], "OP00576")
+        # Júlio César of Inter, whom 11footy calls "Julio César De León", and the one of Granada, both in 2011/12
+        self.assertEqual({c for c, _ in clubs("gk:julio-cesar-2008")}, {"Serie A", "Premier League"})
+        self.assertEqual(clubs("gk:julio-cesar-2011"), {("LaLiga", "2011/12")})
+        self.assertEqual([self.people[p] for p in ("gk:ricardo-2005", "gk:ricardo-2007")], ["Ricardo López Felipe", "Ricardo Pereira"])
+
+    def test_outfield_players_are_not_goalkeepers(self):
+        """ESPN lists Michael Delura in goal; 11footy has one id for several goalkeepers, "Fausto Rossini"."""
+        names = {self.people[r[0]] for r in self.rows.values() if r[0]}
+        self.assertFalse(names & {"Michael Delura", "Fausto Rossini", "Lukas Sinkiebicz", "Winfried Sanou"})
+        self.assertEqual(self.rows["de:2003/04:23:4"][0], "gk:frank-rost")
 
     def test_nobody_has_a_second_record(self):
         """"G. Buffon", from the season that Wyscout gives, and "Gianluigi Buffon", from the line-ups."""
@@ -116,6 +135,9 @@ class Published(unittest.TestCase):
 
     def test_one_record_for_emiliano_martinez(self):
         self.assertEqual(self.former["wy:player:7848"], "en:bdf:84032")
+        self.assertEqual(self.former["gk:manuel-riemann"], "sc:de:riemann-m")
+        self.assertEqual(self.former["sc:es:adrian"], "OP00332")
+        self.assertTrue({"gk:manuel-riemann", "sc:es:adrian"}.isdisjoint(self.people))
         self.assertNotIn("wy:player:7848", self.people)
         self.assertIn("en:bdf:84032", self.people)
 
@@ -124,7 +146,7 @@ class Published(unittest.TestCase):
         policy = json.loads((ROOT / "config/rights/sources_rights.json").read_text(encoding="utf-8"))
         policy = copy.deepcopy(policy)
         for source in policy["sources"]:
-            if source["artefactos"][0] in (ESD, ESPN):
+            if source["artefactos"][0] in (ESPN, FOOTY):
                 source["operaciones"].update(dict.fromkeys(ROWS, "pendiente"))
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "policy.json"
@@ -142,8 +164,8 @@ class Published(unittest.TestCase):
             for path in (Path(tmp) / "out").rglob("*.json"):
                 if path.name not in ("manifest.json",):
                     text = path.read_text(encoding="utf-8")
-                    self.assertNotIn(f'"{ESD}"', text, path.name)
                     self.assertNotIn(f'"{ESPN}"', text, path.name)
+                    self.assertNotIn(f'"{FOOTY}"', text, path.name)
 
 
 if __name__ == "__main__":
