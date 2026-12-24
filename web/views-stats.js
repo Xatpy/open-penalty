@@ -314,7 +314,8 @@ export function viewDatos() {
         <li><strong>Paradas por intento:</strong> paradas acreditadas / tiros directos válidos con portero y resultado clasificable (incluye madera y fuera). Nunca se calcula como <code>100% − conversión</code>.</li>
         <li><strong>Paradas entre goles y paradas:</strong> paradas / (goles + paradas).</li>
         <li><strong>Incertidumbre:</strong> se acompaña del intervalo de Wilson al 95 % y advertencia cuando <code>n &lt; 10</code>.</li>
-        <li><strong>Dirección del tiro:</strong> en 2017/18 la da Wyscout. En las demás temporadas sale de la narración de cada partido, que dice el lado, si fue abajo o arriba y el pie. Izquierda y derecha son las del lanzador. Donde se pueden comparar las dos fuentes, nunca se contradicen entre izquierda y derecha; sí a veces entre un lado y el centro. Si dos narraciones no dicen lo mismo, el tiro queda sin dirección.</li>
+        <li><strong>Dirección del tiro:</strong> en 2017/18 la da Wyscout. En las demás temporadas sale de la narración de cada partido, que dice el lado, si fue abajo o arriba y el pie, o de anotaciones hechas a mano viendo el vídeo (Premier 2016/17 y 2023/24, Serie A 2020/21 y 2022/23). Izquierda y derecha son las del lanzador. Donde se pueden comparar Wyscout y la narración, nunca se contradicen entre izquierda y derecha; sí a veces entre un lado y el centro. Si dos narraciones no dicen lo mismo, el tiro queda sin dirección.</li>
+        <li><strong>Movimiento del portero:</strong> solo consta en esas tres últimas temporadas anotadas a mano. No se deduce de la dirección del balón.</li>
       </ul>
     </section>
 

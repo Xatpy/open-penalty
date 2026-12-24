@@ -1,6 +1,6 @@
 """Public data contract. Never copy a mixed historical row to the public site."""
 from .rights import EVENTS, LEAGUE, SPORT, allowed
-from .zones import ZONE_FIELDS, ZONE_SOURCES, miss_outcome, resolve
+from .zones import ZONE_FIELDS, ZONE_SOURCES, dive, miss_outcome, resolve
 
 SCHOCH_ID = "schoch_football_data_6ba5e7e"
 
@@ -118,7 +118,7 @@ def without_withdrawn_zones(all_rows, observations, mapping, zones):
             told = {s: z for s, z in zones.get(r["event_key"], {}).items() if s in permitted}
             zone = resolve(told) or dict.fromkeys(ZONE_FIELDS)
             r = {**r, "provider_side": zone["side"], "height": zone["height"], "foot": zone["foot"],
-                 "target": zone["target"]}
+                 "target": zone["target"], "keeper_direction": dive(told)}
             if r["outcome_method"] == "match_commentary":
                 before = [o["method"] for o in observations[r["execution_id"]]
                           if o["field_name"] == "outcome" and o["normalized_value"] == "not_scored_inferred"]

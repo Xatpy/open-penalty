@@ -420,3 +420,18 @@ Petición del promotor: preparar los penaltis que faltan. Schoch apenas anota lo
 - **Pruebas:** `check_tests` 112/112, `check_web` 14 rutas y 15 recorridos, `validate` con `parity_ok`, los cinco `--check`, P0 y simulacro de revocación. Capturas de portada, rankings, una ficha de jugador y un tiro nuevo a 1366 y 390 px, en claro y oscuro. SQLite intacta (`53cb19c0b0cb`). Versión `2026.12.24-v3`.
 - **Publicación:** commit `3b6787a` en `main`; CI en verde ([ejecución 51546910380](https://github.com/Xatpy/open-penalty/actions/runs/51546910380)).
 - **Despliegue:** `5393497` en `gh-pages`, con la puerta P0 superada (8/8) y la CI en verde antes de subir. Los 2.149 ficheros de https://xatpy.github.io/open-penalty/ coinciden por SHA-256 y pasan los 15 recorridos con clics.
+
+## Sesión 23 · 2026-12-24 · Dirección en 2022–2024, estirada del portero y desconocidos
+
+Petición del promotor: seguir con todos los penaltis. Vio el diff y autorizó publicar la fuente nueva el 2026-12-24.
+
+- **Dirección del tiro:** de 7.157 a **7.374** de 10.894. La Premier 2023/24 (107 de 107) y la Serie A 2022/23 (107 de 108) no tenían ninguna. Cole Palmer pasa de 5 a 14 de 14; Haaland, de 13 a 21 de 29.
+- **Fuente nueva:** Penalty Kick Dataset 2020–2025 de Rodrigo Arede (Kaggle, CC BY-NC-SA 4.0), anotado viendo los vídeos. `config/history/shot_zones_arede.csv`, 364 tiros, generado y comprobado por `scripts/build_shot_zones.py`. El archivo no da fecha: cada tiro se cruza por liga, temporada, lanzador, minuto, marcador y resultado, uno a uno.
+- **Fiabilidad:** en la Serie A 2020/21, 149 tiros tienen además narración con lado: 129 coinciden, 18 difieren entre un lado y el centro y 2 son contrarios. Donde hay narración, manda ella.
+- **Estirada:** `keeper_direction` deja de estar vacía: 364 tiros. En 26 de las 28 paradas el portero va al lado del balón, así que izquierda y derecha son también las del lanzador. Nunca se deduce de la zona.
+- **Desconocidos:** de 32 a 1. Son 22 goles y 9 fallos, por el marcador final y la lista de goles (`_settled_by_the_goals` en `pipeline/v2_build.py`). Queda `es:2000/01:118:4`, en disputa. La conversión total pasa del 81,45 % al 81,42 %; la de las temporadas comparables no cambia.
+- **Lanzadores corregidos**, decisión humana con enlace en `outcome_decisions.csv`: `de:2009/10:178:7` es de Ivica Banović, no de Daniel Caligiuri, a quien hicieron la falta; `it:2011/12:112:6` es de Claudio Terzi, no de Erjon Bogdani, y fue parada. Ganan zona y pie.
+- **Regla de zonas:** si la narración dice «alto» o «fuera» sin lado, la anotación a mano solo añade el lado. Cuatro tiros de la Premier 2016/17 recuperan así la altura.
+- **Derechos:** sin permiso para `arede_manual` desaparecen esos lados y estiradas y nada más (con prueba). La puerta P0 compara cada estirada con su fuente. La licencia obliga a citar, a no usar esos valores comercialmente y a compartirlos igual; consta en el README de la descarga.
+- **Límites:** 911 tiros de 2022/23 y 2023/24 siguen sin lado (LaLiga, Bundesliga, Ligue 1, Premier 2022/23 y Serie A 2023/24). No se ha encontrado ninguna fuente abierta que los cubra. Un penalti de la fuente nueva (Daniele Verde, 2022/23) no está en el archivo y no se ha añadido.
+- **Pruebas:** `check_tests` 115/115 (tres nuevas), `check_web` 14 rutas y 15 recorridos, `validate` con `parity_ok`, los cinco `--check`, P0 y simulacro de revocación. Capturas de un tiro, un lanzador, un portero, el tiro de Banović y rankings a 1366 y 390 px, en claro y oscuro. SQLite intacta (`53cb19c0b0cb`). Versión `2026.12.24-v4`.

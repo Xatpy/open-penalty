@@ -2,7 +2,8 @@
 
 Built by scripts/build_shot_zones.py. Each source keeps its own file so that it can be allowed or
 withdrawn by itself in config/rights/sources_rights.json. Sides are the taker's: the author of the
-hand-made 2016/17 file states it, and the commentary and Wyscout use the same left and right.
+hand-made 2016/17 file states it, and the commentary and Wyscout use the same left and right. The
+hand-made 2020-24 file agrees with the commentary (tests/test_shot_zones.py).
 """
 import csv
 import re
@@ -14,10 +15,12 @@ ZONE_SOURCES = {
     "config/history/shot_zones_espn_2024.csv": "match_commentary",
     "config/history/shot_zones_football_events.csv": "match_commentary",
     "config/history/shot_zones_premier_2016.csv": "manual_video",
+    "config/history/shot_zones_arede.csv": "manual_video",
 }
 ZONE_FIELDS = ("side", "height", "foot", "target")
 CSV_FIELDS = ("event_key", "source_match_id", "source_date", "source_minute", "source_player",
               "source_zone", *ZONE_FIELDS, "evidence_url")
+DIVE = "keeper_side"  # extra column of the files that also say where the goalkeeper went
 SIDES = {"left": "left", "right": "right", "centre": "center"}
 
 
@@ -68,15 +71,25 @@ def miss_outcome(rows: dict) -> str | None:
     return told.pop() if len(told) == 1 else None
 
 
+def dive(rows: dict) -> str | None:
+    """Where the goalkeeper went, seen by the taker like the ball. Only what a source says, never from the ball."""
+    return next((rows[s][DIVE] for s in ZONE_SOURCES if s in rows and rows[s].get(DIVE)), None)
+
+
 def resolve(rows: dict) -> dict | None:
     """The zone of a shot from what its sources say. None when two commentaries disagree on the side.
 
     The side leads: the first source that gives one also gives height, foot and target, so a
-    published zone never mixes two descriptions.
+    published zone never mixes two descriptions. One exception: when the commentary tells the height
+    or the target but no side ("too high"), a hand-made file only adds what it leaves empty.
     """
     ordered = [rows[s] for s in ZONE_SOURCES if s in rows]
     if len({rows[s]["side"] for s, how in ZONE_SOURCES.items()
             if how == "match_commentary" and s in rows and rows[s]["side"]}) > 1:
         return None
     best = next((r for r in ordered if r["side"]), ordered[0] if ordered else None)
-    return best and {f: best[f] or None for f in ZONE_FIELDS}
+    if best is None:
+        return None
+    # Same order, so a commentary found before "best" is one without a side.
+    first = ordered[0] if ordered[0]["target"] in ("out", "post") else best
+    return {f: first[f] or best[f] or None for f in ZONE_FIELDS}

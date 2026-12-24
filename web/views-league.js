@@ -342,7 +342,7 @@ export async function viewPersona(personId, params) {
       ${renderAttemptsTable(activeRows, 250, `Penaltis de ${person.name}`)}
     </section>
 
-    ${defaultTab === "keeper" && stats.withKeeperDir === 0 ? `<p class="note"><strong>Hacia dónde se lanzó el portero no consta</strong> en ninguna fuente de este archivo. La zona del balón, cuando la hay, no equivale a la estirada.</p>` : ""}
+    ${defaultTab === "keeper" ? `<p class="note">${stats.withKeeperDir ? `<strong>Hacia dónde se lanzó el portero</strong> consta en ${fmtN(stats.withKeeperDir)} de ${fmtN(stats.valid)} tiros; está en la página de cada uno.` : `<strong>Hacia dónde se lanzó el portero no consta</strong> en estos tiros.`} La zona del balón no equivale a la estirada.</p>` : ""}
     ${(() => {
       const byName = asTaker.filter((r) => (r.evidence || []).some((ev) => ev.field === "taker" && NAME_BASED_IDENTITY.has(ev.method)));
       if (!byName.length) return "";
@@ -498,7 +498,7 @@ export async function viewIntento(eventKey) {
             <tr><th scope="row">Cómo se sabe el portero</th><td>${esc(human(KEEPER_METHOD_ES, r.keeper_method))}</td></tr>
             <tr><th scope="row">Pie</th><td>${r.foot ? (r.foot === "left" ? "Izquierdo" : "Derecho") : `<span class="muted">Sin datos</span>`}</td></tr>
             <tr><th scope="row">Zona del balón</th><td>${zoneCell}</td></tr>
-            <tr><th scope="row">Movimiento portero</th><td>${r.keeper_direction ? esc(r.keeper_direction) : `<span class="muted">Sin datos (ninguna fuente lo registra aún)</span>`}</td></tr>
+            <tr><th scope="row">Movimiento del portero</th><td>${r.keeper_direction ? `${SIDE_ES[displaySide(r.keeper_direction, state.perspective)]} <span class="muted">(vista del ${state.perspective === "keeper" ? "portero" : "lanzador"})</span>` : `<span class="muted">Sin datos</span>`}</td></tr>
           </tbody>
         </table>
       </section>

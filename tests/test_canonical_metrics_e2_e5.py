@@ -464,8 +464,11 @@ class SchochLeaguesTests(unittest.TestCase):
                    OR identity_basis NOT IN ('goals_csv_fullname','goals_csv_club_season','schoch_fullname','schoch_name_league',
                                              'schoch_name_only','ambiguous_name','commentary_club_season','commentary_full_name',
                                              'commentary_confirmed','commentary_new_record')
+                       AND event_key NOT IN ('de:2009/10:178:7','it:2011/12:112:6')
                    OR (identity_basis = 'ambiguous_name') != (taker_person_id IS NULL))""")
         self.assertEqual(bad, [])
+        self.assertEqual(self.rows("SELECT event_key, taker_person_id FROM v2_attempts_view WHERE identity_basis='correction' AND event_key NOT LIKE 'es:%' ORDER BY 1"),
+                         [("de:2009/10:178:7", "sc:ivica-banovic"), ("it:2011/12:112:6", "sc:claudio-terzi")])
         # Homonyms that cannot be told apart keep the source name only.
         self.assertEqual(self.rows(f"SELECT count(*) FROM v2_attempts_view WHERE {scope} AND taker_person_id IS NULL"), [(1,)])
         # A row whose full name comes from the goals CSV cites that CSV.
@@ -595,14 +598,15 @@ class SchochLeaguesTests(unittest.TestCase):
         for obs in per_exec.values():
             self.assertTrue(any(f == "outcome" and s in schoch for f, s in obs))
             self.assertTrue(any(f == "taker" and s in schoch for f, s in obs))
-            self.assertTrue(all(s in {"ball_zone": ZONE_SOURCES.keys(), "outcome": ZONE_SOURCES.keys() | schoch | goals | {"config/history/outcome_decisions.csv"}}.get(f, schoch | goals)
+            self.assertTrue(all(s in {"ball_zone": ZONE_SOURCES.keys(), "keeper_direction": ZONE_SOURCES.keys(),
+                                      "taker": schoch | goals | {"config/history/outcome_decisions.csv"}, "outcome": ZONE_SOURCES.keys() | schoch | goals | {"config/history/outcome_decisions.csv"}}.get(f, schoch | goals)
                                 for f, s in obs))
         methods = dict(self.rows("""
             SELECT outcome_method, count(*) FROM v2_attempts_view
             WHERE event_key NOT GLOB '*:c[0-9]*' AND (substr(event_key,1,3) IN ('de:','it:','fr:') OR (event_key LIKE 'en:%' AND season < '2018/19'))
             GROUP BY 1"""))
         self.assertEqual(sum(methods.values()), 7067)
-        self.assertLessEqual(methods.get("unknown", 0), 20)
+        self.assertEqual(methods.get("unknown", 0), 0)
 
 
 class UnderrecordedMissesTests(unittest.TestCase):

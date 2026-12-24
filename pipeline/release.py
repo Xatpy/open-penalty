@@ -17,7 +17,7 @@ from .sources import digest
 from .tournaments_shootouts import ALL_SHOOTOUT_CSV_COLS, export_all_shootouts
 from .tournament_penalties import CSV_COLS as TOURNAMENT_PENALTY_COLS, export_tournament_penalties
 from .wc2018_shootouts import export_wc2018_shootouts
-from .zones import ZONE_FIELDS, ZONE_SOURCES, load_zones, miss_outcome, resolve
+from .zones import ZONE_FIELDS, ZONE_SOURCES, dive, load_zones, miss_outcome, resolve
 
 LEAGUE_ROWS = 10894
 WEB_MODULES = ("app.js", "core.js", "components.js", "views-league.js", "views-stats.js", "views-tournaments.js")
@@ -33,11 +33,10 @@ def photos_allowed(registry: dict) -> bool:
 
 def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: dict, all_so_summary: dict, tp_summary: dict) -> None:
     flagged = sum(a["misses_underrecorded"] for a in data_manifest["historical_aggregates"])
-    with_zone = sum(e["with_zone"] for e in data_manifest["editions"].values())
-    told = sum((site_dir / "data" / e["path"]).read_text(encoding="utf-8").count('"outcome_method":"match_commentary"')
-               for e in data_manifest["editions"].values())
-    extra = sum((site_dir / "data" / e["path"]).read_text(encoding="utf-8").count('"outcome_method":"commentary_only"')
-                for e in data_manifest["editions"].values())
+    with (site_dir / "data/attempts.csv").open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    extra = sum(r["outcome_method"] == "commentary_only" for r in rows)
+    dives = sum(bool(r["keeper_direction"]) for r in rows)
     readme_es = f"""# Open Penalty · Distribución pública ({EXPORT_VERSION})
 
 - **Presupuesto y acceso:** 0 € · Consulta y descarga abiertas sin registro ni claves de API.
@@ -49,7 +48,8 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
   - **Registros excluidos por derechos:** {data_manifest['records_excluded_by_rights']}. Los resultados marcados como inferidos (`goal_inferred`, `not_scored_inferred`) se deducen del marcador y no de una observación directa del tiro.
 - **Limitaciones conocidas:**
   - En {flagged} temporadas antiguas la fuente apenas anota los penaltis fallados. Sus tiros se publican con `misses_underrecorded = 1`, pero no deben usarse para medir la conversión.
-  - 0 observaciones de movimiento del portero (`keeper_direction`) en esta versión; la zona reportada del balón nunca sustituye a la estirada.
+  - El lado al que va el portero (`keeper_direction`) solo consta en {dives} tiros, de Premier League 2023/24 y Serie A 2020/21 y 2022/23. La zona del balón nunca sustituye a la estirada.
+  - Los valores tomados del Penalty Kick Dataset de Rodrigo Arede (`shot_zones_arede.csv` en la evidencia de cada tiro) conservan su licencia, CC BY-NC-SA 4.0: con atribución, sin uso comercial y compartiendo igual.
   - Perspectiva geométrica de las etiquetas de zona del proveedor pendiente de validación visual asimétrica.
   - No es una plataforma en tiempo real ni actualizada jornada a jornada.
 - **Cómo usarlo en local:** descomprime el ZIP y ejecuta `python3 -m http.server 8080` dentro de la carpeta extraída; abre `http://localhost:8080/`.
@@ -64,7 +64,7 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
   - **International Tournament Penalty Shootouts (1976–2026):** {all_so_summary['total_kicks']} kicks ({all_so_summary['total_goals']} goals) across {all_so_summary['shootouts_count']} shootouts checked by the local rules engine: men's World Cups 1982–2026, women's World Cups 1995–2023, Euros 1976–2024 and Copa América 1993–2024. Shootouts before 2016, Copa América and World Cup 2026 are documented from Wikipedia lists (CC BY-SA 4.0, pinned revision); misses there are `not_scored` because the source does not tell saves from misses.
   - **International Tournament In-Match Penalties:** {tp_summary['total_kicks']} kicks ({tp_summary['total_goals']} goals) in {', '.join(tp_summary['competitions'])}, kept separate from shootouts.
   - **Records excluded by rights:** {data_manifest['records_excluded_by_rights']}. Outcomes flagged as inferred (`goal_inferred`, `not_scored_inferred`) are deduced from the score, not observed directly.
-- **Known limitations:** in {flagged} older seasons the source barely logs missed penalties (rows flagged `misses_underrecorded = 1`; do not use them for conversion rates); 0 goalkeeper dive-direction observations (`keeper_direction`); provider shot zones remain labeled as provider zones pending independent visual orientation validation.
+- **Known limitations:** in {flagged} older seasons the source barely logs missed penalties (rows flagged `misses_underrecorded = 1`; do not use them for conversion rates); the goalkeeper's dive (`keeper_direction`) is known for {dives} attempts only, in Premier League 2023/24 and Serie A 2020/21 and 2022/23; values taken from Rodrigo Arede's Penalty Kick Dataset (`shot_zones_arede.csv` in the evidence of each attempt) keep its CC BY-NC-SA 4.0 licence (attribution, non-commercial, share-alike); provider shot zones remain labeled as provider zones pending independent visual orientation validation.
 - **Run locally:** unzip and run `python3 -m http.server 8080`, then open `http://localhost:8080/`.
 - **Photos:** {data_manifest['photos']['people_with_photo']} of {data_manifest['people_count']} player records carry a freely licensed photo from Wikimedia Commons; author and licence of each are in `data/people_photos.json`. The licence covers copyright, not personality rights. Photos are withdrawn on request.
 - **Credits & licenses:** see `data/CREDITS_AND_LICENSES.md` and `data/data_dictionary.csv`.
@@ -72,8 +72,14 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
     changes_md = f"""# Historial de cambios · Open Penalty
 
 ## {EXPORT_VERSION}
-- {extra} penaltis nuevos, casi todos fallados entre 2007/08 y 2012/13, que la fuente base no anota y la narración del partido sí (`outcome_method = commentary_only`). Su clave termina en `:c` y el minuto. Las filas anteriores no cambian de clave.
-- Las temporadas con la marca `misses_underrecorded` pasan de 42 a {flagged}: con los fallos añadidos, la conversión de 11 temporadas ya se puede comparar.
+- Dirección del tiro en Premier League 2023/24 y Serie A 2022/23, que no la tenían, y en uno más de Serie A 2020/21. Sale de una anotación hecha viendo los vídeos (Rodrigo Arede, CC BY-NC-SA 4.0).
+- `keeper_direction` deja de estar vacía: {dives} tiros de esas tres temporadas dicen hacia dónde fue el portero, con izquierda y derecha vistas por el lanzador.
+- 31 penaltis de resultado desconocido (`unknown`) lo tienen ya: 22 goles y 9 fallos, deducidos del marcador final y de la lista de goles.
+- Corrección del lanzador en dos penaltis: Ivica Banović, no Daniel Caligiuri, en el Wolfsburgo-Friburgo de 2009/10, y Claudio Terzi, no Erjon Bogdani, en el Cesena-Siena de 2011/12.
+
+## 2026.12.24-v3
+- 294 penaltis nuevos, casi todos fallados entre 2007/08 y 2012/13, que la fuente base no anota y la narración del partido sí (`outcome_method = commentary_only`). Su clave termina en `:c` y el minuto. Las filas anteriores no cambian de clave.
+- Las temporadas con la marca `misses_underrecorded` pasan de 42 a 31: con los fallos añadidos, la conversión de 11 temporadas ya se puede comparar.
 
 ## 2026.12.24-v2
 - 11 penaltis de resultado desconocido (`unknown`) lo tienen ya: 2 goles, 8 paradas y 1 fuera. Constan en la narración del partido y cuadran con el marcador final.
@@ -81,11 +87,11 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
 - La conversión total pasa del 83,25 % al 83,16 %.
 
 ## 2026.12.24-v1
-- {told} fallos que constaban como `not_scored_inferred` dicen ahora si fueron parada, palo o fuera, según la narración del partido (`outcome_method = match_commentary`). Los goles y la conversión no cambian. Cambian las paradas y el ranking de porteros.
+- 1134 fallos que constaban como `not_scored_inferred` dicen ahora si fueron parada, palo o fuera, según la narración del partido (`outcome_method = match_commentary`). Los goles y la conversión no cambian. Cambian las paradas y el ranking de porteros.
 - Corrección: los tiros que la narración describe como cerca de una esquina, pero fuera, figuraban en `target` como a puerta. Ahora son `out`.
 
 ## 2026.12.23-v4
-- {with_zone} de {data_manifest['records_exported']} penaltis de liga dicen a qué lado fue el balón. Se rellenan `provider_side`, `height`, `foot` y `target` fuera de 2017/18, y la evidencia de cada tiro enlaza su fuente. Los nombres y el orden de las columnas no cambian.
+- 6898 de 10600 penaltis de liga dicen a qué lado fue el balón. Se rellenan `provider_side`, `height`, `foot` y `target` fuera de 2017/18, y la evidencia de cada tiro enlaza su fuente. Los nombres y el orden de las columnas no cambian.
 
 ## 2026.12.23-v3
 - {data_manifest['photos']['people_with_photo']} fichas de jugador llevan una foto con licencia libre de Wikimedia Commons, con autor, licencia, año y enlace al original (`data/people_photos.json` y `data/photos/`). El resto muestra una silueta.
@@ -364,6 +370,9 @@ def check_collections(site_dir, manifest, meta, registry_path=None) -> list[str]
     reject("tiros cuya zona no es la de sus fuentes",
            [r["event_key"] for r in partitions if not r["event_key"].startswith("wy:")
             and [r["provider_side"], r["height"], r["foot"], r["target"]] != zone_of(r["event_key"])])
+    reject("estiradas que no son las de sus fuentes",
+           [r["event_key"] for r in partitions if r["keeper_direction"] !=
+            dive({s: z for s, z in described.get(r["event_key"], {}).items() if s in zone_files})])
     reject("fallos cuyo desenlace no es el de la narración que citan",
            [r["event_key"] for r in partitions if r["outcome_method"] == "match_commentary" and r["outcome"] !=
             miss_outcome({s: z for s, z in described.get(r["event_key"], {}).items() if s in zone_files})])

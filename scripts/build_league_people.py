@@ -35,6 +35,8 @@ from the same pinned source and the archive itself, never from memory:
      name; both lists carry the club history that settles them. The joined record must pass the
      calendar check. The surviving id is the one that existed before the league history (OP, wy, en),
      or else the one with more rows; the retired id is published as former_ids.
+     Where another source shows that the match file names the wrong player, the documented decision in
+     config/history/outcome_decisions.csv (field_name = taker) gives the full name of the right one.
   7. Names. A Wyscout or BDFutbol record shown as "C. Immobile" or "Haaland" takes the full name of
      the scorers list when all its rows lead to the same one. LaLiga names (OP) are not touched.
 
@@ -44,6 +46,7 @@ Basis per row (column `basis`):
   schoch_name_league   inherited from the same short name in the same league
   goals_csv_club_season  the only scorer of that club and season with that surname and initial
   schoch_name_only     no full name anywhere: the record is the short name
+  correction           the match file names another player: decision with its source
   ambiguous_name       homonyms that cannot be told apart: no person
 
 Usage:
@@ -75,6 +78,7 @@ from scripts.build_person_merges import calendar_conflict  # noqa: E402
 RAW = ROOT / "data/raw"
 CFG = ROOT / "config/history/leagues.json"
 OUT = ROOT / "config/history/league_takers.csv"
+DECISIONS = ROOT / "config/history/outcome_decisions.csv"
 MERGES_OUT = ROOT / "config/history/league_person_merges.csv"
 DB = ROOT / "data/open-penalty.sqlite"
 COMP = {"en": "Premier League", "de": "Bundesliga", "it": "Serie A", "fr": "Ligue 1"}
@@ -175,6 +179,8 @@ def slug(s: str) -> str:
 
 def league_rows():
     cfg = json.loads(CFG.read_text(encoding="utf-8"))
+    with DECISIONS.open(encoding="utf-8", newline="") as f:
+        right = {r["event_key"]: r["decided_value"] for r in csv.DictReader(f) if r["field_name"] == "taker"}
     rows = []
     for lg in cfg["leagues"]:
         key = lg["key"]
@@ -192,7 +198,8 @@ def league_rows():
                     if inc.get("incident_type") != "Penalty Awarded":
                         continue
                     full, goal_row = None, None
-                    if "home_score" in inc and game["home"] in names and game["away"] in names:
+                    decided = right.pop(f"{key}:{season}:{gidx}:{inc_idx}", None)
+                    if not decided and "home_score" in inc and game["home"] in names and game["away"] in names:
                         hit = _goal_match(goals, game, names, inc)
                         if hit is not None:
                             label = f"{names[game['home']]} vs. {names[game['away']]} {game['GH']}:{game['GA']}"
@@ -201,8 +208,10 @@ def league_rows():
                     rows.append(dict(
                         event_key=f"{key}:{season}:{gidx}:{inc_idx}", league=key, season=season,
                         date=game["date"], team=lg["teams"][game[inc["team"]]],
-                        name=inc["player_name"].strip(), full=full, goal_row=goal_row,
+                        name=decided or inc["player_name"].strip(), full=full, goal_row=goal_row, decided=bool(decided),
                     ))
+    if right:
+        raise SystemExit(f"Decisiones sobre lanzadores que no existen: {sorted(right)}")
     return rows
 
 
@@ -279,6 +288,9 @@ def resolve(rows, scorers, ex_rows, ex_display, ex_full, ex_names):
             ident[i] = norm(hit[0])
         # A record known only by its short name keeps its id here; step 6 uses the full name.
         basis[i], r["full"], r["goal_row"] = "goals_csv_club_season", *hit
+    for i, r in enumerate(rows):
+        if r["decided"]:
+            basis[i] = "correction"
     # 3. Single-word names stay inside their league.
     for i, f in list(ident.items()):
         if " " not in f and not f.startswith("short:"):
@@ -362,7 +374,7 @@ def resolve(rows, scorers, ex_rows, ex_display, ex_full, ex_names):
     for i, pid in person_of.items():
         if rows[i]["full"]:
             spellings[pid][rows[i]["full"].strip()] += 1
-        elif basis[i] == "schoch_fullname":
+        elif basis[i] in ("schoch_fullname", "correction"):
             spellings[pid][rows[i]["name"]] += 1
     for i, pid in person_of.items():
         if pid in display:

@@ -10,11 +10,11 @@ from contextlib import closing
 from pathlib import Path
 
 from pipeline.export_static import _ensure_v2_connection, export_bundle
-from pipeline.zones import ZONE_SOURCES, classify, load_zones, miss_outcome, resolve
+from pipeline.zones import DIVE, ZONE_SOURCES, classify, dive, load_zones, miss_outcome, resolve
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data/open-penalty.sqlite"
-EUROPEAN, SEASON_2024, EVENTS, MANUAL = ZONE_SOURCES
+EUROPEAN, SEASON_2024, EVENTS, MANUAL, AREDE = ZONE_SOURCES
 ROWS = ("mostrar_filas", "reexportar", "mostrar_agregados")
 
 spec = importlib.util.spec_from_file_location("build_shot_zones", ROOT / "scripts/build_shot_zones.py")
@@ -88,6 +88,12 @@ class Resolve(unittest.TestCase):
         self.assertEqual(resolve({EVENTS: zone("left"), MANUAL: zone("right")})["side"], "left")
         self.assertEqual(resolve({MANUAL: zone("right", "")}), dict(side="right", height=None, foot="right", target="goal"))
         self.assertIsNone(resolve({}))
+        self.assertEqual(resolve({EUROPEAN: zone("", "high", target="out"), AREDE: zone("left", "", target="")}),
+                         dict(side="left", height="high", foot="right", target="out"))
+
+    def test_the_dive_is_never_taken_from_the_ball(self):
+        self.assertIsNone(dive({EUROPEAN: zone("left"), AREDE: {**zone("left"), DIVE: ""}}))
+        self.assertEqual(dive({EUROPEAN: zone("left"), AREDE: {**zone("left"), DIVE: "right"}}), "right")
 
     def test_how_a_miss_ended(self):
         for target, outcome in (("goal", "save_confirmed"), ("post", "woodwork"), ("out", "off_target")):
@@ -104,7 +110,8 @@ class Archive(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, closing(_ensure_v2_connection(DB, Path(tmp), ROOT)) as db:
             cls.rows, cls.outcomes = {}, {}
             with (ROOT / "config/history/outcome_decisions.csv").open(encoding="utf-8", newline="") as f:
-                cls.cited = {r["event_key"]: r for r in csv.DictReader(f) if "espn.com/soccer/commentary" in r["evidence_url"]}
+                cls.cited = {r["event_key"]: r for r in csv.DictReader(f)
+                             if r["field_name"] == "outcome" and "espn.com/soccer/commentary" in r["evidence_url"]}
             for k, side, person, outcome, method in db.execute(
                     "SELECT event_key, provider_side, taker_person_id, outcome, outcome_method FROM v2_attempts_view"):
                 cls.rows[k], cls.outcomes[k] = (side, person), (outcome, method)
@@ -124,6 +131,20 @@ class Archive(unittest.TestCase):
         self.assertEqual(seen["left", "left"] + seen["right", "right"], 63)
         self.assertEqual(seen["left", "right"] + seen["right", "left"], 7)
 
+    def test_the_file_with_the_dives_uses_the_view_of_the_taker(self):
+        seen, saves = Counter(), Counter()
+        for key, sources in self.zones.items():
+            if AREDE in sources:
+                told = resolve({s: z for s, z in sources.items() if s not in (MANUAL, AREDE)})
+                seen[sources[AREDE]["side"], told and told["side"]] += 1
+                # A saved shot is where the goalkeeper went, except when a leg or the rebound saves it.
+                if self.outcomes[key][0].startswith("save"):
+                    saves[sources[AREDE]["side"] == sources[AREDE][DIVE]] += 1
+        self.assertEqual(sum(seen.values()), 364)
+        self.assertEqual(seen["left", "left"] + seen["right", "right"], 117)
+        self.assertEqual(seen["left", "right"] + seen["right", "left"], 2)  # the commentary is kept
+        self.assertEqual(saves, {True: 26, False: 2})
+
     def test_the_commentary_agrees_with_the_misses_already_known(self):
         seen = Counter()
         for key, sources in self.zones.items():
@@ -140,10 +161,10 @@ class Archive(unittest.TestCase):
     def test_only_unexplained_misses_change(self):
         changed = Counter(outcome for outcome, method in self.outcomes.values() if method == "match_commentary")
         self.assertEqual(changed.keys(), {"save_confirmed", "woodwork", "off_target"})
-        self.assertEqual(sum(outcome in ("goal", "goal_inferred") for outcome, method in self.outcomes.values() if method != "commentary_only"), 8787)
+        self.assertEqual(sum(outcome in ("goal", "goal_inferred") for outcome, method in self.outcomes.values() if method != "commentary_only"), 8809)
 
     def test_the_documented_outcomes_agree_with_the_commentary_they_cite(self):
-        self.assertEqual(len(self.cited), 13)
+        self.assertEqual(len(self.cited), 13)  # and one taker, which is not an outcome
         for key, row in self.cited.items():
             zone = self.zones[key][EUROPEAN]
             self.assertEqual(zone["evidence_url"], row["evidence_url"])
@@ -161,6 +182,13 @@ class Archive(unittest.TestCase):
             if key in self.zones and row["outcome"] != "goal":
                 self.assertEqual(miss_outcome(self.zones[key]), row["outcome"], key)
         self.assertEqual(len(added.keys() - self.zones.keys()), 1)  # Javier Hernández, "Chicharito" here
+
+    def test_unknown_results_settled_by_the_goals(self):
+        self.assertEqual([k for k, (outcome, _) in self.outcomes.items() if outcome == "unknown"], ["es:2000/01:118:4"])
+        for key, told in (("es:2000/01:236:2", ("goal_inferred", "goals_csv")), ("es:2001/02:16:5", ("goal_inferred", "goals_csv")), ("en:2003/04:170:0", ("goal_inferred", "goals_csv")),
+                          ("de:2004/05:212:8", ("not_scored_inferred", "score_balance")),
+                          ("es:2007/08:273:8", ("not_scored_inferred", "score_balance"))):
+            self.assertEqual(self.outcomes[key], told, key)
 
     def test_coverage(self):
         self.assertGreater(sum(bool(side) for side, _ in self.rows.values()), 6800)
@@ -189,6 +217,7 @@ class Archive(unittest.TestCase):
                 self.assertEqual(len(manifest["historical_aggregates"]), 113)
                 with (Path(tmp) / name / "attempts.csv").open(encoding="utf-8", newline="") as f:
                     rows = list(csv.DictReader(f))
+                self.assertFalse([r for r in rows if r["keeper_direction"]])
                 permitted[name] = {r["event_key"]: r["provider_side"] for r in rows}
                 told = {r["event_key"]: r["outcome"] for r in rows if r["outcome_method"] == "match_commentary"}
                 self.assertEqual(bool(told), bool(allowed))

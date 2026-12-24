@@ -626,6 +626,37 @@
       "caducidad": null,
       "responsable": "Open Penalty",
       "conclusion": "Trabajo propio del autor con dedicación al dominio público. Sirve además para validar la orientación de las otras fuentes. Publicación autorizada por el promotor el 2026-12-23. Uso comercial pendiente."
+    },
+    {
+      "id": "arede_manual",
+      "artefactos": [
+        "config/history/shot_zones_arede.csv"
+      ],
+      "titular": "Rodrigo Arede (Penalty Kick Dataset 2020–2025)",
+      "url": "https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025",
+      "version": "2",
+      "fecha_consulta": "2026-12-24",
+      "huella_condiciones": "Kaggle declara CC BY-NC-SA 4.0; el autor anotó cada penalti viendo los resúmenes oficiales",
+      "alcance": "Lado del tiro, pie y lado al que va el portero en Premier League 2023/24 y Serie A 2020/21 y 2022/23.",
+      "acceso_gratuito": true,
+      "coste_eur": 0,
+      "atribucion": "Rodrigo Arede (Penalty Kick Dataset 2020–2025), Kaggle rodrigoarede2003/penalty-kick-dataset-20202025, versión 2, CC BY-NC-SA 4.0",
+      "modificaciones": "Se usan solo las tres temporadas de liga del archivo, cruzadas con sus partidos, y solo los hechos de cada tiro.",
+      "compartir_igual": true,
+      "operaciones": {
+        "descargar": "permitida",
+        "guardar": "permitida",
+        "analizar": "permitida",
+        "mostrar_agregados": "permitida",
+        "mostrar_filas": "permitida",
+        "reexportar": "permitida",
+        "uso_comercial": "denegada",
+        "video": "denegada",
+        "entrenamiento": "denegada"
+      },
+      "caducidad": null,
+      "responsable": "Open Penalty",
+      "conclusion": "La licencia permite publicar con atribución, sin uso comercial y con la misma licencia para lo que derive de ella. El fichero config/history/shot_zones_arede.csv y los valores que aporta conservan CC BY-NC-SA 4.0. Publicación autorizada por el promotor el 2026-12-24."
     }
   ]
 }

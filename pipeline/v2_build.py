@@ -10,7 +10,7 @@ from pathlib import Path
 from .history import inspect_score, read_goals, tokens
 from .keepers import MatchClock
 from .reconcile import clock
-from .zones import ZONE_SOURCES, load_zones, miss_outcome, resolve
+from .zones import DIVE, ZONE_SOURCES, dive, load_zones, miss_outcome, resolve
 
 COMPETITION_META = {
     "LaLiga": ("es-primera-m", "España", "male", "club_league", "Europe/Madrid"),
@@ -55,6 +55,41 @@ def _missing_from_goals(goals, game, names, inc) -> bool:
     return all(m is not None and abs(m - clock(inc["minute"])) > 1 for m in minutes)
 
 
+def _settled_by_the_goals(goals, game, names, incidents, inc_idx, takers):
+    """(outcome, method, row of the list of goals) of a penalty that the match file leaves without a result.
+
+    The old match files name the scorers but carry no running score. The penalty was scored when the
+    other goals of its team and its penalties add up to the final score and the list of goals has one of
+    the same player within five minutes, apart from the ones that the match file has as ordinary goals.
+    It was not when the other goals already add up and the list has no other goal of that player.
+    """
+    inc = incidents[inc_idx]
+    final = int(game["GH" if inc["team"] == "home" else "GA"])
+    label = f"{names[game['home']]} vs. {names[game['away']]} {game['GH']}:{game['GA']}"
+    listed = goals.get((game["date"], label, names[game[inc["team"]]]), [])
+    if len(listed) != final:
+        return None
+    own = [x for x in incidents if x["team"] == inc["team"]]
+    others = [x for x in own if x["incident_type"] in ("Goal", "Own goal")]
+    penalties = sum(x["incident_type"] == "Penalty Awarded" for x in own)
+    called = set().union(*(tokens(t) for t in takers if t))
+    left = {i: _csv_minute(g["time"]) for i, g in listed if tokens(g["scoring_player"]) & called}
+    if None in left.values():
+        return None
+    scorers = {i: tokens(g["scoring_player"]) for i, g in listed}
+    for x in others:
+        surname = tokens(x["player_name"].split()[-1])
+        if x["incident_type"] == "Goal" and (
+                same := [i for i in left if surname & scorers[i] or scorers[i] <= tokens(x["player_name"])]):
+            del left[min(same, key=lambda i: abs(left[i] - clock(x["minute"])))]
+    near = [i for i, m in left.items() if abs(m - clock(inc["minute"])) <= 5]
+    if len(others) + penalties == final and len(near) == 1:
+        return "goal_inferred", "goals_csv", near[0]
+    if len(others) == final and not left:
+        return "not_scored_inferred", "score_balance", None
+    return None
+
+
 def _score_complete(incidents, final) -> bool:
     """Tolerant version of history.inspect_score: an inconsistent sequence counts as incomplete."""
     try:
@@ -96,6 +131,7 @@ class ModelBuilder:
         self.people_roles: dict[str, set[str]] = {}
         self.verified_keepers_by_key: dict[str, tuple[dict, str]] = {}
         self.outcome_decisions_by_key: dict[str, dict] = {}
+        self.taker_decisions_by_key: dict[str, dict] = {}
         self.league_takers: dict[str, dict] = {}
         self.obs_counter = 0
 
@@ -350,6 +386,8 @@ class ModelBuilder:
                 for row in csv.DictReader(f):
                     if row.get("field_name") == "outcome" and row.get("status") == "documented":
                         self.outcome_decisions_by_key[row["event_key"]] = row
+                    elif row.get("field_name") == "taker":
+                        self.taker_decisions_by_key[row["event_key"]] = row
 
     def laliga(self) -> None:
         """LaLiga 2000-2025."""
@@ -365,6 +403,10 @@ class ModelBuilder:
             LEFT JOIN evidence e ON e.attempt_id = l.attempt_id
             ORDER BY l.season, l.game_idx, l.incident_idx
         """).fetchall()
+
+        goals_fn = self.spain_cfg["goals"]["schoch"]
+        goals, games = read_goals(self.raw_dir / goals_fn), {}
+        files = {f"{s['year']}/{(s['year'] + 1) % 100:02d}": s["schoch"] for s in self.spain_cfg["seasons"]}
 
         for r in es_rows:
             (
@@ -389,6 +431,15 @@ class ModelBuilder:
 
             # Apply documented field-level outcome refinement (never altering v1 tables)
             source_outcome, source_method = outcome, method
+            settled = None
+            if outcome == "unknown" and id_basis != "disputed":
+                if season not in games:
+                    games[season] = json.loads((self.raw_dir / files[season]).read_text(encoding="utf-8"))
+                game = games[season][gidx]
+                settled = _settled_by_the_goals(goals, game, self.spain_cfg["teams"], game["incident"]["incidents"],
+                                                inc_idx, (raw_name, taker_name))
+                if settled:
+                    outcome, method = settled[:2]
             decision = None if attempt_id else self.outcome_decisions_by_key.get(event_key)
             if decision:
                 outcome, method, is_valid, excl_reason = _decided(decision, is_valid, excl_reason)
@@ -435,6 +486,9 @@ class ModelBuilder:
             # Field observations
             # The source is cited with what it says; the documented decision is a separate observation.
             self._add_obs(exec_id, "outcome", "e.zip" if attempt_id else source_file, source_outcome, source_outcome, source_method, url=ref_url)
+            if settled:
+                self._add_obs(exec_id, "outcome", goals_fn, f"row {settled[2]}" if settled[2] is not None else f"{game['GH']}-{game['GA']}",
+                              *settled[:2])
             if decision:
                 self._add_obs(exec_id, "outcome", "config/history/outcome_decisions.csv",
                               decision["decided_value"], outcome, "documented_outcome", url=decision["evidence_url"])
@@ -714,6 +768,13 @@ class ModelBuilder:
                                     goal_row = _goal_match(goals, game, csv_names, inc)
                                 outcome, out_method = ("goal_inferred", "goals_csv") if goal_row is not None else ("unknown", "unknown")
                             source_outcome, source_method = outcome, out_method
+                            settled = None
+                            if outcome == "unknown" and in_goals_csv:
+                                settled = _settled_by_the_goals(
+                                    goals, game, csv_names, incs, inc_idx,
+                                    (inc["player_name"], (self.league_takers.get(event_key) or {}).get("display_name")))
+                                if settled:
+                                    outcome, out_method, goal_row = settled
                             # The incident file counts a goal that the final score does not have.
                             contradicted = ("home_score" in inc and not complete and in_goals_csv
                                             and _missing_from_goals(goals, game, csv_names, inc))
@@ -751,11 +812,18 @@ class ModelBuilder:
                                 self._add_review(exec_id, "medium", "outcome", "source_contradiction")
                             if goal_row is not None:
                                 self._add_obs(exec_id, "outcome", goals_fn, f"row {goal_row}", deduced, "goals_csv")
+                            elif settled:
+                                self._add_obs(exec_id, "outcome", goals_fn, f"{hg}-{ag}", *settled[:2])
                             if decision:
                                 self._add_obs(exec_id, "outcome", "config/history/outcome_decisions.csv",
                                               decision["decided_value"], outcome, "documented_outcome", url=decision["evidence_url"])
                             from_goals = bool(lt and lt["goals_row"])
-                            self._add_obs(exec_id, "taker", schoch_fn, name, taker_pid, "schoch_name" if from_goals else id_basis)
+                            corrected = self.taker_decisions_by_key.get(event_key)
+                            self._add_obs(exec_id, "taker", schoch_fn, name, None if corrected else taker_pid,
+                                          "schoch_name" if from_goals or corrected else id_basis)
+                            if corrected:
+                                self._add_obs(exec_id, "taker", "config/history/outcome_decisions.csv",
+                                              corrected["decided_value"], taker_pid, id_basis, url=corrected["evidence_url"])
                             if from_goals:
                                 self._add_obs(exec_id, "taker", goals_fn, lt["full_name"], taker_pid, id_basis)
                             if outcome == "unknown":
@@ -842,7 +910,12 @@ class ModelBuilder:
                     "UPDATE v2_executions SET provider_side=?, canonical_ball_side=?, height=?, foot=?, target=? "
                     "WHERE execution_id=?",
                     (zone["side"], zone["side"], zone["height"], zone["foot"], zone["target"], exec_id))
+            if moved := dive(sources):
+                self.db.execute("UPDATE v2_executions SET keeper_direction=? WHERE execution_id=?", (moved, exec_id))
             for source, row in sources.items():
+                if row.get(DIVE):
+                    self._add_obs(exec_id, "keeper_direction", source, row[DIVE], row[DIVE], ZONE_SOURCES[source],
+                                  perspective="taker", url=row["evidence_url"])
                 self._add_obs(exec_id, "ball_zone", source, row["source_zone"], row["side"] or None,
                               ZONE_SOURCES[source], perspective="taker", url=row["evidence_url"])
 

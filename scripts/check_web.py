@@ -23,7 +23,7 @@ ROUTES = {
     "tandas?id=wc2018%3A2058004&turn=2": "Turno 2",
     "torneos?comp=Mundial%202018&fase=eliminatoria": "Penaltis en los torneos",
     "persona/OP00129": "Messi",
-    "intento/wy%3A247586643": "Movimiento portero",
+    "intento/wy%3A247586643": "Movimiento del portero",
     "duelo": "Karim Benzema contra Matías Dituro",
     "datos": "Cobertura por competición y temporada",
 }

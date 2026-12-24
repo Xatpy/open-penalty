@@ -300,7 +300,7 @@ de:2009/10:155:0,OP00280,Ciprian Marica,goals_csv_fullname,Ciprian Marica,43718
 de:2009/10:163:10,sc:eugen-polanski,Eugen Polański,goals_csv_fullname,Eugen Polański,43690
 de:2009/10:168:0,wy:player:15812,Sejad Salihović,goals_csv_fullname,Sejad Salihović,43667
 de:2009/10:171:9,sc:de:rafinha,Rafinha,schoch_fullname,,
-de:2009/10:178:7,wy:player:14989,Daniel Caligiuri,schoch_name_league,,
+de:2009/10:178:7,sc:ivica-banovic,Ivica Banović,correction,,
 de:2009/10:181:14,sc:de:kiessling-s,Stefan Kießling,goals_csv_club_season,Stefan Kießling,43323
 de:2009/10:186:9,sc:nuri-sahin,Nuri Şahin,goals_csv_fullname,Nuri Şahin,43630
 de:2009/10:192:12,wy:player:14762,Vedad Ibišević,goals_csv_fullname,Vedad Ibišević,43611
@@ -5396,7 +5396,7 @@ it:2011/12:106:1,sc:david-di-michele,David Di Michele,goals_csv_fullname,David D
 it:2011/12:107:3,OP00096,Mauricio Pinilla,goals_csv_fullname,Mauricio Pinilla,18604
 it:2011/12:107:7,OP00096,Mauricio Pinilla,goals_csv_fullname,Mauricio Pinilla,18605
 it:2011/12:109:1,OP00182,Zlatan Ibrahimović,goals_csv_fullname,Zlatan Ibrahimović,18596
-it:2011/12:112:6,sc:it:bogdani-e,Erjon Bogdani,goals_csv_club_season,Erjon Bogdani,18526
+it:2011/12:112:6,sc:claudio-terzi,Claudio Terzi,correction,,
 it:2011/12:115:1,sc:francesco-lodi,Francesco Lodi,goals_csv_fullname,Francesco Lodi,18584
 it:2011/12:118:0,OP00109,Diego Milito,schoch_name_league,,
 it:2011/12:119:9,sc:ezequiel-lavezzi,Ezequiel Lavezzi,goals_csv_fullname,Ezequiel Lavezzi,18576

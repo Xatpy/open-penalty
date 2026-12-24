@@ -1,0 +1,365 @@
+event_key,source_match_id,source_date,source_minute,source_player,source_zone,side,height,foot,target,evidence_url,keeper_side
+en:2023/24:103:3,182,2023/24,50,Mac Allister,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:108:1,218,2023/24,14,Solanke,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:111:0,180,2023/24,12,Bruno F.,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:111:3,181,2023/24,36,Rashford,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:117:0,217,2023/24,45,Beto,kick right,right,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:128:8,179,2023/24,79,Mateta,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:12:11,199,2023/24,90,Haaland,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:136:3,177,2023/24,41,Saka,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:138:3,178,2023/24,58,Gordon,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:144:3,175,2023/24,41,Saka,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:148:4,174,2023/24,36,McAtee,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:148:6,176,2023/24,52,Morris,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:149:0,173,2023/24,17,Grob,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:155:16,172,2023/24,82,Cunha,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:160:6,171,2023/24,59,Morris,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:162:7,170,2023/24,71,Sarabia,kick centre,center,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:163:1,169,2023/24,61,James W.,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:164:6,216,2023/24,45,Darwin,kick right,right,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:174:18,168,2023/24,90,McBrunie,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:174:9,167,2023/24,79,James W.,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:180:1,166,2023/24,45,Palmer,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:183:1,215,2023/24,22,Salah,kick centre,center,,left,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,center
+en:2023/24:183:21,164,2023/24,86,Salah,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:187:15,165,2023/24,89,Douglas L.,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:192:8,214,2023/24,90,Said,kick right,right,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:193:14,162,2023/24,75,João Pedro,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:193:2,158,2023/24,23,João Pedro,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:194:7,161,2023/24,64,Alvarez,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:196:11,163,2023/24,89,Madueke,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:199:2,160,2023/24,62,Solanke,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:201:0,159,2023/24,23,Isak,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:217:9,157,2023/24,90,Olise,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:220:13,156,2023/24,85,Son,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:229:5,155,2023/24,57,Mateta,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:22:15,208,2023/24,90,Alvarez,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:233:0,213,2023/24,9,Bruno F.,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:234:1,154,2023/24,27,Mbeumo,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:242:15,153,2023/24,65,Enzo,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:250:13,152,2023/24,90,Willian,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:250:5,148,2023/24,59,Willian,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:250:7,149,2023/24,75,Hee-chang,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:251:3,147,2023/24,56,Rashford,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:254:3,146,2023/24,49,Jay R.,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:257:16,151,2023/24,73,Morgan G.,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:257:7,150,2023/24,58,João Pedro,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:25:5,220,2023/24,87,João Pedro,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:260:19,145,2023/24,90,Palmer,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:260:2,144,2023/24,25,Haaland,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:266:1,143,2023/24,5,Eze,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,center
+en:2023/24:270:4,141,2023/24,35,Palmer,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:278:13,142,2023/24,90,Oliver N.,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:27:0,203,2023/24,12,Haaland,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:27:4,207,2023/24,45,Haaland,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:280:1,138,2023/24,26,Haaland,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:285:2,139,2023/24,45,Callum W.,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:287:15,140,2023/24,88,Fabio Viera,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:291:1,136,2023/24,51,Douglas L.,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:292:1,135,2023/24,34,McBrunie,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:293:2,134,2023/24,15,Palmer,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:299:10,137,2023/24,75,Salah,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,center
+en:2023/24:29:7,219,2023/24,52,Isak,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:301:2,132,2023/24,45,Salah,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:305:10,133,2023/24,50,Palmer,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:30:1,204,2023/24,17,Diaz,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:314:2,130,2023/24,44,Odegard,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:314:3,131,2023/24,53,Kai,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:317:10,129,2023/24,76,Isak,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:31:1,206,2023/24,45,Saka,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:323:8,127,2023/24,54,Saka,kick centre,center,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:325:0,128,2023/24,16,Salah,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:329:6,126,2023/24,65,Morris,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:32:1,205,2023/24,24,Dominic,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:334:4,125,2023/24,64,Callum W.,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:335:12,124,2023/24,90,Douglas L.,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:348:10,123,2023/24,70,Haaland,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:353:1,212,2023/24,37,Haaland,kick right,right,,left,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:355:8,121,2023/24,70,Saka,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:358:13,122,2023/24,76,Bruno F.,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:361:1,120,2023/24,53,Odegard,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:362:18,119,2023/24,90,Paqueta,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:362:6,211,2023/24,43,Enzo,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:363:3,118,2023/24,24,Douglas L.,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:366:6,117,2023/24,66,Mbeumo,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,center
+en:2023/24:367:6,210,2023/24,35,Salah,kick left,left,,left,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:36:12,202,2023/24,87,Son,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:372:3,116,2023/24,26,Mbeumo,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:375:13,115,2023/24,81,Morris,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:375:7,114,2023/24,71,João Pedro,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:40:9,201,2023/24,87,Amdouni,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:41:4,200,2023/24,61,Isak,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,center
+en:2023/24:47:6,184,2023/24,61,Bruno F.,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:51:1,198,2023/24,31,Solanke,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:57:12,195,2023/24,64,Palmer,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:61:6,196,2023/24,65,Bruno F.,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:64:4,197,2023/24,76,Haaland,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:69:12,194,2023/24,84,Salah,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:70:0,191,2023/24,33,Saka,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:75:1,192,2023/24,33,Sarabia,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:75:7,193,2023/24,63,Paqueta,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:77:1,188,2023/24,19,Palmer,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:77:17,190,2023/24,90,Palmer,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:7:4,209,2023/24,45,Morris,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:85:8,189,2023/24,88,Dominic,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:92:4,186,2023/24,44,Palmer,kick centre,center,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+en:2023/24:96:0,185,2023/24,6,Isak,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:96:12,187,2023/24,77,Isak,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+en:2023/24:99:1,183,2023/24,10,Jacob,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:0:0,452,2020/21,43,Franck Kessié,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,center
+it:2020/21:0:15,456,2020/21,90,Franck Kessié,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:100:2,417,2020/21,26,Lorenzo Pellegrini,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:108:2,415,2020/21,33,Ruslan Malinovskyi,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:10:9,471,2020/21,84,Ciro Immobile,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:110:4,416,2020/21,40,Simy,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:114:3,410,2020/21,25,Cristiano Ronaldo,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:115:4,414,2020/21,62,Romelu Lukaku,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:116:4,413,2020/21,55,Hernani,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:118:3,411,2020/21,30,Rodrigo De Paul,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:122:4,412,2020/21,50,Simy,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:126:1,408,2020/21,32,Juraj Kucka,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:127:0,407,2020/21,27,Simy,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:130:5,409,2020/21,60,Álvaro Morata,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:135:14,406,2020/21,90,Franck Kessié,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:13:0,445,2020/21,25,Manuel Locatelli,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:140:19,404,2020/21,90,Lorenzo Insigne,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:140:20,405,2020/21,90,Francesco Caputo,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:140:4,403,2020/21,45,Domenico Berardi,kick centre,center,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:141:14,472,2020/21,90,Andrey Galabinov,kick right,right,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:142:1,401,2020/21,42,Franck Kessié,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:144:8,402,2020/21,60,João Pedro,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:149:1,470,2020/21,17,Ciro Immobile,kick right,right,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:155:5,400,2020/21,32,Juraj Kucka,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:15:10,451,2020/21,88,Fabio Quagliarella,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:161:1,395,2020/21,8,Juraj Kucka,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:162:1,396,2020/21,22,Romelu Lukaku,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:163:3,399,2020/21,49,Francesco Caputo,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:166:1,397,2020/21,25,Jordan Veretout,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:168:2,398,2020/21,31,Lorenzo Insigne,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:16:5,479,2020/21,56,Lorenzo Insigne,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:178:6,469,2020/21,42,Andrea Belotti,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:186:4,393,2020/21,52,Rodrigo De Paul,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:189:1,468,2020/21,26,Zlatan Ibrahimović,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:189:4,394,2020/21,55,Franck Kessié,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,center
+it:2020/21:18:18,450,2020/21,88,Juan Cuadrado,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,center
+it:2020/21:18:3,478,2020/21,24,Cristiano Ronaldo,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:18:5,446,2020/21,38,Romelu Lukaku,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:197:4,392,2020/21,53,Josip Iličić,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:19:13,449,2020/21,67,Goran Pandev,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:200:1,391,2020/21,31,Nicolas Viola,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:202:0,386,2020/21,7,Zlatan Ibrahimović,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:206:14,390,2020/21,90,Filip Djuričić,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:207:7,389,2020/21,72,Lorenzo Insigne,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:208:5,388,2020/21,67,Antonio Candreva,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:20:4,447,2020/21,41,M'Bala Nzola,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:20:6,448,2020/21,54,Andrea Belotti,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:210:0,387,2020/21,18,Riccardo Orsolini,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:212:5,385,2020/21,61,M'Bala Nzola,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:214:0,467,2020/21,37,João Pedro,kick right,right,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:217:0,383,2020/21,15,Lorenzo Insigne,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:219:3,384,2020/21,36,Franck Kessié,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:223:6,381,2020/21,68,M'Bala Nzola,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:226:4,380,2020/21,35,Henrikh Mkhitaryan,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:228:14,382,2020/21,88,Dušan Vlahović,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:229:0,466,2020/21,12,Alexis Sánchez,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:229:3,379,2020/21,23,Antonio Candreva,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:233:0,375,2020/21,15,Franck Kessié,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:233:8,465,2020/21,61,Gianluca Caprari,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:237:15,378,2020/21,86,Lorenzo Insigne,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:238:0,376,2020/21,15,Ciro Immobile,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:23:4,444,2020/21,61,Gianluca Scamacca,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:241:5,377,2020/21,36,Vladimir Golemić,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:242:1,371,2020/21,17,Hakan Çalhanoğlu,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:242:3,464,2020/21,27,Ciro Immobile,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:243:19,374,2020/21,90,João Pedro,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:244:1,372,2020/21,22,Luis Muriel,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:246:12,373,2020/21,73,Domenico Criscito,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:24:1,443,2020/21,26,Franck Kessié,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:254:14,370,2020/21,89,Marco Sal,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:256:7,369,2020/21,71,Romelu Lukaku,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:260:4,368,2020/21,45,Simy,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:261:0,366,2020/21,8,Miguel Veloso,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:261:2,367,2020/21,19,Dušan Vlahović,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:262:6,363,2020/21,43,Jordan Veretout,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:263:5,362,2020/21,35,Dušan Vlahović,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:265:11,364,2020/21,70,Mattia Zaccagni,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:266:6,365,2020/21,73,Romelu Lukaku,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:268:19,463,2020/21,90,Musa Barrow,kick right,right,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:269:8,462,2020/21,61,Cristiano Ronaldo,kick right,right,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:273:16,361,2020/21,89,Cristiano Ronaldo,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:273:9,360,2020/21,78,Cristiano Ronaldo,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:281:0,359,2020/21,8,Domenico Berardi,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:283:3,358,2020/21,45,Franck Kessié,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:28:0,477,2020/21,16,Domenico Berardi,kick right,right,,left,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:294:16,357,2020/21,90,M'Bala Nzola,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:295:2,354,2020/21,28,Franck Kessié,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:295:3,461,2020/21,38,Franck Kessié,kick right,right,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:297:14,356,2020/21,74,Ciro Immobile,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:298:8,355,2020/21,62,Miguel Veloso,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:305:14,353,2020/21,84,Romelu Lukaku,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:305:6,352,2020/21,62,Cristian Ansaldi,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:311:9,460,2020/21,66,Zlatan Ibrahimović,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:319:3,351,2020/21,48,João Pedro,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:31:3,476,2020/21,58,Franck Kessié,kick right,right,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:325:1,348,2020/21,59,Manuel Locatelli,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:326:17,350,2020/21,90,Ciro Immobile,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:326:2,346,2020/21,24,Andrea Belotti,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:327:14,349,2020/21,76,Cristiano Ronaldo,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:328:4,347,2020/21,48,Rodrigo De Paul,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:332:11,343,2020/21,79,Zlatan Ibrahimović,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:332:5,342,2020/21,71,Jordan Veretout,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:336:16,345,2020/21,90,Juraj Kucka,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:340:17,344,2020/21,80,Duván Zapata,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:340:3,459,2020/21,45,Fabio Quagliarella,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:343:10,341,2020/21,69,Jordan Veretout,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:343:7,458,2020/21,55,Gianluca Lapadula,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:345:0,339,2020/21,4,Andrea Belotti,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:348:1,340,2020/21,12,Simy,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:349:0,457,2020/21,13,Zlatan Ibrahimović,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:358:3,336,2020/21,49,Simy,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:358:7,337,2020/21,58,Francesco Caputo,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:359:1,335,2020/21,42,Fabio Quagliarella,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,center
+it:2020/21:364:1,331,2020/21,31,Jordan Veretout,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:364:3,332,2020/21,44,Cristiano Ronaldo,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:365:1,333,2020/21,45,Franck Kessié,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:368:7,334,2020/21,64,Domenico Berardi,kick centre,center,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:373:5,330,2020/21,51,Zlatan Ibrahimović,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:38:15,441,2020/21,70,Lautaro Martínez,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:3:9,454,2020/21,78,Domenico Berardi,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:40:9,442,2020/21,82,Riccardo Orsolini,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:42:8,474,2020/21,71,Edin Džeko,kick right,right,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:43:7,440,2020/21,83,Cristiano Ronaldo,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:44:1,436,2020/21,21,Dušan Vlahović,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:45:14,475,2020/21,77,Luis Muriel,kick centre,center,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:45:9,438,2020/21,52,Domenico Berardi,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,center
+it:2020/21:47:17,439,2020/21,80,Gianluca Scamacca,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:47:3,437,2020/21,43,Ciro Immobile,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:53:2,434,2020/21,44,Luis Muriel,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,center
+it:2020/21:55:0,432,2020/21,29,Dušan Vlahović,kick centre,center,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:57:5,433,2020/21,34,Nicolas Viola,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:59:11,435,2020/21,69,Simy,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:61:1,429,2020/21,7,Lorenzo Insigne,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:63:1,428,2020/21,5,Nicolas Viola,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:68:2,431,2020/21,55,João Pedro,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:6:14,455,2020/21,79,Roberto Pereyra,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:6:5,453,2020/21,55,Lautaro Martínez,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:70:1,430,2020/21,45,Dušan Vlahović,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:74:0,421,2020/21,12,Riccardo Orsolini,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:75:15,424,2020/21,62,Nicolas Viola,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:75:3,422,2020/21,36,Joaquín Correa,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:75:9,473,2020/21,55,Ciro Immobile,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:78:8,423,2020/21,59,Domenico Berardi,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:78:9,425,2020/21,62,Domenico Berardi,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:79:3,426,2020/21,68,Simy,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2020/21:80:10,427,2020/21,73,Manolo Gabbiadini,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:82:10,420,2020/21,70,Josip Iličić,kick centre,center,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:88:2,419,2020/21,61,Andrea Belotti,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:92:13,338,2020/21,90,Lorenzo Insigne,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2020/21:99:15,418,2020/21,88,Felipe Caicedo,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:102:4,281,2022/23,62,Francesco Caputo,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:104:15,282,2022/23,88,Paulo Dybala,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:10:12,304,2022/23,71,Domenico Berardi,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:110:6,280,2022/23,56,Daniel Ciofani,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:114:2,277,2022/23,35,Khvicha Kvaratskhelia,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:116:3,278,2022/23,45,Zlatan Ibrahimović,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:120:5,279,2022/23,71,Domenico Berardi,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:122:9,323,2022/23,69,Dušan Vlahović,kick left,left,,left,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:123:5,274,2022/23,45,Domenico Berardi,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:130:14,275,2022/23,83,Romelu Lukaku,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:130:15,276,2022/23,87,M'Bala Nzola,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:130:2,322,2022/23,14,Lautaro Martínez,kick right,right,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:137:3,273,2022/23,49,Nico González,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:13:13,329,2022/23,84,Christian Gytkjær,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:13:17,300,2022/23,90,Lorenzo Colombo,kick centre,center,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:142:16,272,2022/23,83,Daniel Ciofani,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:151:0,269,2022/23,41,Antonio Sanabria,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:155:15,321,2022/23,90,Luis Alberto,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:155:5,271,2022/23,69,Ciro Immobile,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:157:1,268,2022/23,20,Romelu Lukaku,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:159:11,270,2022/23,68,Abdelhamid Sabiri,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:159:12,320,2022/23,71,Abdelhamid Sabiri,kick right,right,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:168:2,266,2022/23,17,Paulo Dybala,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:169:3,267,2022/23,25,Daniele Verde,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:171:2,263,2022/23,26,Dušan Vlahović,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:172:19,265,2022/23,90,Matteo Pessina,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:175:0,262,2022/23,14,Riccardo Orsolini,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:177:3,264,2022/23,47,Khvicha Kvaratskhelia,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:185:10,261,2022/23,47,Armand Laurienté,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:191:9,260,2022/23,67,Luis Alberto,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:193:2,259,2022/23,50,David Okereke,kick centre,center,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:194:2,258,2022/23,25,Ángel Di María,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:1:0,302,2022/23,45,Olivier Giroud,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:203:2,255,2022/23,20,Ademola Lookman,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:203:5,318,2022/23,38,Teun Koopmeiners,kick right,right,,left,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:204:1,256,2022/23,28,M'Bala Nzola,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:206:5,257,2022/23,45,Mattia Zaccagni,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:209:3,254,2022/23,19,Gianluca Caprari,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:214:1,317,2022/23,6,Matteo Politano,kick right,right,,left,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:214:15,252,2022/23,82,Eljif Elmas,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:21:0,296,2022/23,18,Francesco Caputo,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:220:14,253,2022/23,90,Nico González,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:220:8,251,2022/23,57,Domenico Berardi,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:225:0,249,2022/23,6,Lorenzo Pellegrini,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:229:6,250,2022/23,64,Domenico Berardi,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:233:10,248,2022/23,76,Matteo Pessina,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:234:15,316,2022/23,90,Andrea Belotti,kick centre,center,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:236:0,247,2022/23,25,Ademola Lookman,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:23:3,299,2022/23,61,Ciro Immobile,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:245:13,245,2022/23,59,Hakan Çalhanoğlu,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:250:10,246,2022/23,69,Hirving Lozano,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:255:2,244,2022/23,26,Saša Lukić,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:257:0,243,2022/23,19,Ademola Lookman,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:259:16,315,2022/23,89,Daniel Ciofani,kick centre,center,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,center
+it:2022/23:261:5,242,2022/23,57,Andrea Petagna,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:267:3,314,2022/23,42,Teun Koopmeiners,kick centre,center,,left,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:272:1,313,2022/23,7,Cyriel Dessers,kick right,right,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:275:0,239,2022/23,13,Marko Arnautovic,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:277:15,241,2022/23,73,Lautaro Martínez,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:277:3,240,2022/23,33,Arthur Cabral,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:27:4,297,2022/23,29,Olivier Giroud,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:282:0,238,2022/23,9,Lorenzo Pellegrini,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:292:6,236,2022/23,48,Paulo Dybala,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:293:1,235,2022/23,26,Matteo Politano,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:295:4,237,2022/23,56,Luis Muriel,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:2:18,305,2022/23,90,Paulo Dybala,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:305:1,233,2022/23,39,Andrea Pinamonti,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:306:1,232,2022/23,19,Daniel Ciofani,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:306:3,234,2022/23,42,Gabriel Strefezza,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:307:1,312,2022/23,3,Ciro Immobile,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:30:4,298,2022/23,45,Domenico Berardi,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:311:5,231,2022/23,55,Matteo Politano,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:313:3,311,2022/23,26,Cristiano Biraghi,kick right,right,,left,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:315:1,230,2022/23,21,Ciro Immobile,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:321:9,309,2022/23,80,Lorenzo Pellegrini,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:322:19,310,2022/23,90,Leonardo Bonucci,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:322:5,228,2022/23,45,Krzysztof Piatek,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:328:8,229,2022/23,67,Olivier Giroud,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:340:4,308,2022/23,44,Luka Jovic,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:341:15,227,2022/23,84,Teun Koopmeiners,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:341:3,225,2022/23,45,Teun Koopmeiners,kick centre,center,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:342:4,226,2022/23,52,Marko Arnautovic,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:344:1,307,2022/23,25,Lorenzo Colombo,kick right,right,,left,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:350:0,306,2022/23,23,Domenico Berardi,kick left,left,,left,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:356:3,224,2022/23,45,M'Bala Nzola,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:371:5,223,2022/23,43,Dušan Vlahović,kick centre,center,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:376:3,222,2022/23,38,Marko Arnautovic,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:379:2,221,2022/23,11,Theo Hernández,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:40:2,328,2022/23,23,Gabriel Strefezza,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:45:4,327,2022/23,48,Victor Osimhen,kick right,right,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:45:7,295,2022/23,74,Victor Osimhen,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:51:16,294,2022/23,88,Riccardo Orsolini,kick left,left,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:58:3,292,2022/23,37,Assan Ceesay,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:60:17,293,2022/23,81,Boulaye Dia,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:61:1,289,2022/23,10,Riccardo Orsolini,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:63:16,291,2022/23,90,Domenico Berardi,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:6:2,303,2022/23,64,Victor Osimhen,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:70:4,290,2022/23,62,Gabriel Strefezza,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:74:8,288,2022/23,59,Matteo Pessina,kick right,right,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:80:6,287,2022/23,45,Simone Verdi,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:81:3,286,2022/23,56,Arthur Cabral,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:82:1,324,2022/23,37,Bryan Cristante,kick right,right,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:82:8,325,2022/23,69,Roberto Pereyra,kick left,left,,right,,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:89:2,285,2022/23,36,Ciro Immobile,kick left,left,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,right
+it:2022/23:8:2,301,2022/23,26,Cristian Buonaiuto,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:92:1,283,2022/23,8,Paulo Dybala,kick centre,center,,left,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
+it:2022/23:97:16,284,2022/23,90,Beto,kick right,right,,right,goal,https://www.kaggle.com/datasets/rodrigoarede2003/penalty-kick-dataset-20202025,left
