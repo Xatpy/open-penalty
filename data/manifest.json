@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.24-v1",
+  "version": "2026.12.24-v2",
   "mode": "public-release",
   "budget_eur": 0,
   "records_exported": 10600,
@@ -12,37 +12,37 @@
       "direct_valid": 10598,
       "excluded": 2,
       "passes": 1,
-      "known_outcome": 10555,
-      "unknown_outcome": 43,
+      "known_outcome": 10566,
+      "unknown_outcome": 32,
       "goals": 8787,
-      "saves": 1112,
-      "saves_confirmed": 1001,
+      "saves": 1122,
+      "saves_confirmed": 1011,
       "saves_inferred": 111,
       "woodwork": 159,
-      "off_target": 198,
+      "off_target": 199,
       "keeper_faced_classifiable": 2158
     },
     "rates": {
       "conversion": {
-        "n": 10555,
+        "n": 10566,
         "k": 8787,
         "pct": 83.2,
-        "low_pct": 82.5,
+        "low_pct": 82.4,
         "high_pct": 83.9
       },
       "save_per_attempt": {
-        "n": 10555,
-        "k": 1112,
-        "pct": 10.5,
+        "n": 10566,
+        "k": 1122,
+        "pct": 10.6,
         "low_pct": 10.0,
-        "high_pct": 11.1
+        "high_pct": 11.2
       },
       "save_among_goals_and_saves": {
-        "n": 9899,
-        "k": 1112,
-        "pct": 11.2,
-        "low_pct": 10.6,
-        "high_pct": 11.9
+        "n": 9909,
+        "k": 1122,
+        "pct": 11.3,
+        "low_pct": 10.7,
+        "high_pct": 12.0
       },
       "keeper_save_per_faced": {
         "n": 2158,
@@ -62,11 +62,11 @@
     },
     "coverage": {
       "ball_side": {
-        "known": 6895,
+        "known": 6897,
         "eligible": 10598
       },
       "ball_height": {
-        "known": 6086,
+        "known": 6087,
         "eligible": 10598
       },
       "keeper_identified": {
@@ -85,8 +85,8 @@
     "distributions": {
       "perspective": "taker",
       "ball_side": {
-        "left": 3031,
-        "center": 1249,
+        "left": 3032,
+        "center": 1250,
         "right": 2615
       },
       "ball_side_pct": {
@@ -95,7 +95,7 @@
         "right": 37.9
       },
       "cells_3x3": {
-        "low_left": 2469,
+        "low_left": 2470,
         "low_right": 2092,
         "high_left": 396,
         "high_center": 336,
@@ -106,7 +106,7 @@
         "center_left": 68
       },
       "targets": {
-        "goal": 6701,
+        "goal": 6703,
         "out": 187,
         "post": 147
       },
@@ -193,7 +193,7 @@
       "season": "2007/08",
       "direct_valid": 48,
       "goals": 47,
-      "saves_confirmed": 0,
+      "saves_confirmed": 1,
       "saves_inferred": 0,
       "woodwork": 0,
       "off_target": 0,
@@ -207,10 +207,10 @@
       "season": "2008/09",
       "direct_valid": 56,
       "goals": 53,
-      "saves_confirmed": 0,
+      "saves_confirmed": 2,
       "saves_inferred": 0,
       "woodwork": 0,
-      "off_target": 0,
+      "off_target": 1,
       "not_scored_unclassified": 0,
       "with_keeper": 0,
       "conversion_pct": 94.6,
@@ -542,28 +542,28 @@
       "competition": "LaLiga",
       "season": "2007/08",
       "direct_valid": 93,
-      "goals": 87,
-      "saves_confirmed": 1,
+      "goals": 88,
+      "saves_confirmed": 2,
       "saves_inferred": 0,
       "woodwork": 0,
       "off_target": 1,
       "not_scored_unclassified": 0,
       "with_keeper": 0,
-      "conversion_pct": 93.5,
+      "conversion_pct": 94.6,
       "misses_underrecorded": true
     },
     {
       "competition": "LaLiga",
       "season": "2008/09",
       "direct_valid": 93,
-      "goals": 87,
-      "saves_confirmed": 0,
+      "goals": 88,
+      "saves_confirmed": 4,
       "saves_inferred": 0,
       "woodwork": 1,
       "off_target": 0,
       "not_scored_unclassified": 0,
       "with_keeper": 0,
-      "conversion_pct": 93.5,
+      "conversion_pct": 94.6,
       "misses_underrecorded": true
     },
     {
@@ -598,14 +598,14 @@
       "competition": "LaLiga",
       "season": "2011/12",
       "direct_valid": 92,
-      "goals": 80,
-      "saves_confirmed": 9,
+      "goals": 79,
+      "saves_confirmed": 10,
       "saves_inferred": 0,
       "woodwork": 2,
       "off_target": 1,
       "not_scored_unclassified": 0,
       "with_keeper": 0,
-      "conversion_pct": 87.0,
+      "conversion_pct": 85.9,
       "misses_underrecorded": false
     },
     {
@@ -1242,14 +1242,14 @@
       "competition": "Premier League",
       "season": "2013/14",
       "direct_valid": 87,
-      "goals": 74,
-      "saves_confirmed": 10,
+      "goals": 73,
+      "saves_confirmed": 11,
       "saves_inferred": 0,
       "woodwork": 1,
       "off_target": 2,
       "not_scored_unclassified": 0,
       "with_keeper": 0,
-      "conversion_pct": 85.1,
+      "conversion_pct": 83.9,
       "misses_underrecorded": false
     },
     {
@@ -1943,8 +1943,8 @@
       "records": 48,
       "with_keeper": 0,
       "with_zone": 47,
-      "sha256": "6bf1c72250cd21a8a2681738f23d0688ad433b659f16a967df07965ea47b23de",
-      "bytes": 68884
+      "sha256": "14a3175316289ab2f0d73b0d4f9c18f21065bc0bd1b59c2423889720df4d07f3",
+      "bytes": 69085
     },
     "bundesliga_2008-09": {
       "path": "editions/bundesliga_2008-09.json",
@@ -1953,8 +1953,8 @@
       "records": 56,
       "with_keeper": 0,
       "with_zone": 54,
-      "sha256": "b10e5f953872675b12284d84a9b05833e54324123fdff7a91cd0ec5c6b8a2403",
-      "bytes": 80126
+      "sha256": "342b83b5677f42eeb9497d6609b471f8ed91b4da7487f13518497cdc96be9cae",
+      "bytes": 80725
     },
     "bundesliga_2009-10": {
       "path": "editions/bundesliga_2009-10.json",
@@ -2193,8 +2193,8 @@
       "records": 93,
       "with_keeper": 0,
       "with_zone": 47,
-      "sha256": "bd0d085023b93c4c87db4589ef67a360674acd82b0cad3ffa00a65e0cc1207f0",
-      "bytes": 111769
+      "sha256": "4b1506e4b376910bf6665ba2b871aa2a0a7f1fbdef3bec878d5b85fcf1b260bd",
+      "bytes": 112161
     },
     "laliga_2008-09": {
       "path": "editions/laliga_2008-09.json",
@@ -2203,8 +2203,8 @@
       "records": 93,
       "with_keeper": 0,
       "with_zone": 87,
-      "sha256": "51168acc695dfc2a2e2fd25905bd3c49f9c7e0b37522b0a6ff6585c5d8c951b2",
-      "bytes": 119683
+      "sha256": "b6561d5b42e6e22a9d4baa0ca0c90bda3ff6c18a2fbe49bd86ca9848377363d5",
+      "bytes": 120678
     },
     "laliga_2009-10": {
       "path": "editions/laliga_2009-10.json",
@@ -2232,9 +2232,9 @@
       "season": "2011/12",
       "records": 92,
       "with_keeper": 0,
-      "with_zone": 86,
-      "sha256": "dec48f82ca0f7a2bbe84d128967aa3ed33acf61f93e739d912ffc3febff8da9f",
-      "bytes": 138884
+      "with_zone": 87,
+      "sha256": "afca531e8ff7b63abdef783248dc54fd07cee3fec506d2549bd9242c64d270ec",
+      "bytes": 139479
     },
     "laliga_2012-13": {
       "path": "editions/laliga_2012-13.json",
@@ -2692,9 +2692,9 @@
       "season": "2013/14",
       "records": 87,
       "with_keeper": 0,
-      "with_zone": 85,
-      "sha256": "516c8fc8cd2d5f662c426bbe2c1d161d10a8622b47a9b127e61955b9c7f6b9cc",
-      "bytes": 142930
+      "with_zone": 86,
+      "sha256": "4d20ab426f4f97bf755da78753775e04a8a35a0801308156371bb0e34a1ce077",
+      "bytes": 143322
     },
     "premier-league_2014-15": {
       "path": "editions/premier-league_2014-15.json",
@@ -3033,23 +3033,23 @@
       "bytes": 548187
     },
     "coverage.json": {
-      "sha256": "e45703e665e27d164867a6b00ce3e4e4ebdbdc6cbac4304d354083b5b34fab1b",
+      "sha256": "f17d4b3faea94a23bff3516c0563cda5110cd955505489a7f7d36539b9e0abe3",
       "bytes": 36630
     },
     "coverage.csv": {
-      "sha256": "9e404e63b6b15321b4b374863631e9b9c3d1c5de89797ec519fd1cb21a66c12f",
+      "sha256": "fc8035075ae8347817f5eb2c6f0801f64853a951027c2aacf5b4183c0f483b35",
       "bytes": 5727
     },
     "attempts.csv": {
-      "sha256": "66e1d2ee26f3d526bc3f4f2f39190b642c2ea11ff72fe9a96064080a45a58754",
-      "bytes": 3303885
+      "sha256": "45ca896526e909885c160ade78ddabc23a3324735a612ad9fd214517391e7d7a",
+      "bytes": 3304106
     },
     "data_dictionary.csv": {
       "sha256": "51875f9b666c13549169568f212b2a5372cdf4188cc1d45119460eac97201739",
       "bytes": 6772
     },
     "CREDITS_AND_LICENSES.md": {
-      "sha256": "e299a5620e3e12e0b63afc31b34a2789659a6d04804178da78ddcc83eb9341e0",
+      "sha256": "d03470f53831f1a8869fbb109b75d9d2ea19493a81d7890f4515aaa3e3b38bfc",
       "bytes": 4679
     },
     "people_photos.json": {

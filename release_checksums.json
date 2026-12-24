@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.24-v1",
+  "version": "2026.12.24-v2",
   "mode": "public-release",
   "budget_eur": 0,
   "league_records": 10600,
@@ -34,15 +34,15 @@
   "files_count": 2149,
   "files": {
     "CHANGES.md": {
-      "sha256": "28da1daca7f918e52ace1a921500da73b62f65268128f9d00a245b44532c9f3b",
-      "bytes": 2917
+      "sha256": "3c107811c22e79f1159184122a966eabadefb42c625486f7be3228e9009d237a",
+      "bytes": 3336
     },
     "README.en.md": {
-      "sha256": "5b9a23f8e1ffb93f60e370aa18f090f2e16fb32172feeced6180018c723653ab",
+      "sha256": "daaefcaaa5b3486ca2484b81e52023a5e7a67336d6a76f8a87f12b6d890e22a5",
       "bytes": 2524
     },
     "README.es.md": {
-      "sha256": "f06d54207f4181e5e6e15a1fe35c4cbde034d4ff1f8077dd9a83118560f18c92",
+      "sha256": "734c21725003128b0c0ef795ff8d1718cd8107ceb67bec0c310c278b7820d77f",
       "bytes": 3371
     },
     "app.js": {
@@ -58,19 +58,19 @@
       "bytes": 13088
     },
     "data/CREDITS_AND_LICENSES.md": {
-      "sha256": "e299a5620e3e12e0b63afc31b34a2789659a6d04804178da78ddcc83eb9341e0",
+      "sha256": "d03470f53831f1a8869fbb109b75d9d2ea19493a81d7890f4515aaa3e3b38bfc",
       "bytes": 4679
     },
     "data/attempts.csv": {
-      "sha256": "66e1d2ee26f3d526bc3f4f2f39190b642c2ea11ff72fe9a96064080a45a58754",
-      "bytes": 3303885
+      "sha256": "45ca896526e909885c160ade78ddabc23a3324735a612ad9fd214517391e7d7a",
+      "bytes": 3304106
     },
     "data/coverage.csv": {
-      "sha256": "9e404e63b6b15321b4b374863631e9b9c3d1c5de89797ec519fd1cb21a66c12f",
+      "sha256": "fc8035075ae8347817f5eb2c6f0801f64853a951027c2aacf5b4183c0f483b35",
       "bytes": 5727
     },
     "data/coverage.json": {
-      "sha256": "e45703e665e27d164867a6b00ce3e4e4ebdbdc6cbac4304d354083b5b34fab1b",
+      "sha256": "f17d4b3faea94a23bff3516c0563cda5110cd955505489a7f7d36539b9e0abe3",
       "bytes": 36630
     },
     "data/data_dictionary.csv": {
@@ -94,12 +94,12 @@
       "bytes": 59630
     },
     "data/editions/bundesliga_2007-08.json": {
-      "sha256": "6bf1c72250cd21a8a2681738f23d0688ad433b659f16a967df07965ea47b23de",
-      "bytes": 68884
+      "sha256": "14a3175316289ab2f0d73b0d4f9c18f21065bc0bd1b59c2423889720df4d07f3",
+      "bytes": 69085
     },
     "data/editions/bundesliga_2008-09.json": {
-      "sha256": "b10e5f953872675b12284d84a9b05833e54324123fdff7a91cd0ec5c6b8a2403",
-      "bytes": 80126
+      "sha256": "342b83b5677f42eeb9497d6609b471f8ed91b4da7487f13518497cdc96be9cae",
+      "bytes": 80725
     },
     "data/editions/bundesliga_2009-10.json": {
       "sha256": "40f3d3af0be98e4097b39048a8d6719caed47e910f0eb07362d01f41663abf47",
@@ -194,12 +194,12 @@
       "bytes": 98404
     },
     "data/editions/laliga_2007-08.json": {
-      "sha256": "bd0d085023b93c4c87db4589ef67a360674acd82b0cad3ffa00a65e0cc1207f0",
-      "bytes": 111769
+      "sha256": "4b1506e4b376910bf6665ba2b871aa2a0a7f1fbdef3bec878d5b85fcf1b260bd",
+      "bytes": 112161
     },
     "data/editions/laliga_2008-09.json": {
-      "sha256": "51168acc695dfc2a2e2fd25905bd3c49f9c7e0b37522b0a6ff6585c5d8c951b2",
-      "bytes": 119683
+      "sha256": "b6561d5b42e6e22a9d4baa0ca0c90bda3ff6c18a2fbe49bd86ca9848377363d5",
+      "bytes": 120678
     },
     "data/editions/laliga_2009-10.json": {
       "sha256": "a1a3dbea1647e7ff514ec21e7edc9a86322aabaddb07bc0db8f6adffeb1fafaf",
@@ -210,8 +210,8 @@
       "bytes": 125228
     },
     "data/editions/laliga_2011-12.json": {
-      "sha256": "dec48f82ca0f7a2bbe84d128967aa3ed33acf61f93e739d912ffc3febff8da9f",
-      "bytes": 138884
+      "sha256": "afca531e8ff7b63abdef783248dc54fd07cee3fec506d2549bd9242c64d270ec",
+      "bytes": 139479
     },
     "data/editions/laliga_2012-13.json": {
       "sha256": "fcf199cda29592d0086b0f7d82a339f2c2f297589586c0507c3068f0616bd07c",
@@ -394,8 +394,8 @@
       "bytes": 118286
     },
     "data/editions/premier-league_2013-14.json": {
-      "sha256": "516c8fc8cd2d5f662c426bbe2c1d161d10a8622b47a9b127e61955b9c7f6b9cc",
-      "bytes": 142930
+      "sha256": "4d20ab426f4f97bf755da78753775e04a8a35a0801308156371bb0e34a1ce077",
+      "bytes": 143322
     },
     "data/editions/premier-league_2014-15.json": {
       "sha256": "4b3a0d0eac5dead13da6ae85bf23b33c46f0fe1d6bca521b24dacf129d6b77e4",
@@ -530,8 +530,8 @@
       "bytes": 143423
     },
     "data/manifest.json": {
-      "sha256": "f7b5592a47364e80ae349e019016302e93a2e11ee56790e3843f5c84e45f29c0",
-      "bytes": 83705
+      "sha256": "d532948558bba86a5eadca43c3d75160b8b2a575d041992c163786b4d373e728",
+      "bytes": 83706
     },
     "data/people_index.json": {
       "sha256": "a60a028135f7b73b0f00c4ed677ddab0b727c91fe5e458bb033b0257f82a1f0b",
