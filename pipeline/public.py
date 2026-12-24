@@ -1,5 +1,6 @@
 """Public data contract. Never copy a mixed historical row to the public site."""
 from .rights import EVENTS, LEAGUE, SPORT, allowed
+from .match_keepers import KEEPER_SOURCES, METHODS, keeper_of
 from .zones import ZONE_FIELDS, ZONE_SOURCES, dive, miss_outcome, resolve
 
 SCHOCH_ID = "schoch_football_data_6ba5e7e"
@@ -127,6 +128,24 @@ def without_withdrawn_zones(all_rows, observations, mapping, zones):
                 r["outcome_method"] = "match_commentary" if outcome else before[-1]
         rows.append(r)
     return rows, observations
+
+
+def without_withdrawn_keepers(rows, observations, mapping, keepers):
+    """(rows, observations) without what the line-ups that lost their permission say. The shot stays."""
+    permitted = {s for s in KEEPER_SOURCES if allowed(mapping, [s])}
+    if len(permitted) == len(KEEPER_SOURCES):
+        return rows, observations
+    observations = {key: [o for o in obs if o["source_id"] not in KEEPER_SOURCES or o["source_id"] in permitted]
+                    for key, obs in observations.items()}
+    kept = []
+    for r in rows:
+        if r["keeper_method"] in METHODS.values():
+            told = keeper_of({s: k for s, k in keepers[r["event_key"]].items() if s in permitted})
+            r = {**r, "keeper_method": told[1]} if told else {
+                **r, "keeper_person_id": None, "keeper": None, "keeper_role": "unknown", "keeper_method": "unknown",
+                "keeper_status": "insufficient_source"}
+        kept.append(r)
+    return kept, observations
 
 
 def public_history_attempts(all_rows, observations, mapping, columns):

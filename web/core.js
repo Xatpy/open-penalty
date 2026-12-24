@@ -128,6 +128,8 @@ export const KEEPER_METHOD_ES = {
   "emergency+event": "Jugador de campo en portería (evento)",
   "documented_starter+schoch_subs": "Titular documentado, sin cambio de portero antes del tiro",
   "documented_sub+schoch_subs": "Suplente documentado que ya había entrado",
+  "lineup+schoch_subs": "Titular según la alineación publicada, sin cambio de portero antes del tiro",
+  "lineup_sub+schoch_subs": "Suplente de la alineación publicada que ya había entrado",
   documented_list: "Lista documentada de la tanda",
   unknown: "Sin portero identificado",
 };

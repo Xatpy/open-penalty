@@ -300,6 +300,7 @@
         "config/history/league_takers.csv",
         "config/history/league_person_merges.csv",
         "config/history/person_names.csv",
+        "config/history/match_keeper_people.csv",
         "config/history/spain.json",
         "config/history/person_merges.csv",
         "config/identity_links",
@@ -657,6 +658,99 @@
       "caducidad": null,
       "responsable": "Open Penalty",
       "conclusion": "La licencia permite publicar con atribución, sin uso comercial y con la misma licencia para lo que derive de ella. El fichero config/history/shot_zones_arede.csv y los valores que aporta conservan CC BY-NC-SA 4.0. Publicación autorizada por el promotor el 2026-12-24."
+    },
+    {
+      "id": "transfermarkt_lineups",
+      "artefactos": [
+        "config/history/match_keepers_transfermarkt.csv"
+      ],
+      "titular": "David Cariboo (Football Data from Transfermarkt)",
+      "url": "https://www.kaggle.com/datasets/davidcariboo/player-scores",
+      "version": "679",
+      "fecha_consulta": "2026-12-24",
+      "huella_condiciones": "Kaggle declara CC0 1.0",
+      "alcance": "Portero titular y suplentes de las cinco ligas desde 2013/14.",
+      "acceso_gratuito": true,
+      "coste_eur": 0,
+      "atribucion": "David Cariboo (Football Data from Transfermarkt), Kaggle davidcariboo/player-scores, versión 679",
+      "modificaciones": "Se conserva solo el portero de cada penalti, con los cambios y expulsiones que anota Schoch.",
+      "compartir_igual": false,
+      "operaciones": {
+        "descargar": "permitida",
+        "guardar": "permitida",
+        "analizar": "permitida",
+        "mostrar_agregados": "permitida",
+        "mostrar_filas": "permitida",
+        "reexportar": "permitida",
+        "uso_comercial": "pendiente",
+        "video": "denegada",
+        "entrenamiento": "denegada"
+      },
+      "caducidad": null,
+      "responsable": "Open Penalty",
+      "conclusion": "La licencia la declara quien recopiló los datos, no Transfermarkt. Publicación aprobada por el promotor el 2026-12-24. Uso comercial pendiente."
+    },
+    {
+      "id": "european_soccer_database",
+      "artefactos": [
+        "config/history/match_keepers_esd.csv"
+      ],
+      "titular": "Hugo Mathien (European Soccer Database)",
+      "url": "https://www.kaggle.com/datasets/hugomathien/soccer",
+      "version": "10",
+      "fecha_consulta": "2026-12-24",
+      "huella_condiciones": "Kaggle declara Open Database License (ODbL) para la base; contenidos de sus autores",
+      "alcance": "Portero titular de las cinco ligas de 2008/09 a 2015/16.",
+      "acceso_gratuito": true,
+      "coste_eur": 0,
+      "atribucion": "Hugo Mathien (European Soccer Database), Kaggle hugomathien/soccer, versión 10",
+      "modificaciones": "Se conserva solo el portero de cada penalti, con los cambios y expulsiones que anota Schoch.",
+      "compartir_igual": true,
+      "operaciones": {
+        "descargar": "permitida",
+        "guardar": "permitida",
+        "analizar": "permitida",
+        "mostrar_agregados": "permitida",
+        "mostrar_filas": "permitida",
+        "reexportar": "permitida",
+        "uso_comercial": "pendiente",
+        "video": "denegada",
+        "entrenamiento": "denegada"
+      },
+      "caducidad": null,
+      "responsable": "Open Penalty",
+      "conclusion": "La ODbL permite publicar con atribución; una base derivada se comparte con la misma licencia. El fichero match_keepers_esd.csv la conserva. Publicación aprobada por el promotor el 2026-12-24. Uso comercial pendiente."
+    },
+    {
+      "id": "espn_lineups_european_clubs",
+      "artefactos": [
+        "config/history/match_keepers_espn.csv"
+      ],
+      "titular": "Joseph Mohr (European Club Football Dataset, recopilado de ESPN)",
+      "url": "https://www.kaggle.com/datasets/josephvm/european-club-football-dataset",
+      "version": "29",
+      "fecha_consulta": "2026-12-24",
+      "huella_condiciones": "Kaggle declara CC0 1.0",
+      "alcance": "Portero titular de las cinco ligas hasta 2021/22, según la alineación de ESPN.",
+      "acceso_gratuito": true,
+      "coste_eur": 0,
+      "atribucion": "Joseph Mohr (European Club Football Dataset, recopilado de ESPN), Kaggle josephvm/european-club-football-dataset, versión 29",
+      "modificaciones": "Se conserva solo el portero de cada penalti, con los cambios y expulsiones que anota Schoch.",
+      "compartir_igual": false,
+      "operaciones": {
+        "descargar": "permitida",
+        "guardar": "permitida",
+        "analizar": "permitida",
+        "mostrar_agregados": "permitida",
+        "mostrar_filas": "permitida",
+        "reexportar": "permitida",
+        "uso_comercial": "pendiente",
+        "video": "denegada",
+        "entrenamiento": "denegada"
+      },
+      "caducidad": null,
+      "responsable": "Open Penalty",
+      "conclusion": "Mismo conjunto que espn_commentary_european_clubs, ya autorizado para las zonas; aquí se usan sus alineaciones. Publicación aprobada por el promotor el 2026-12-24. Uso comercial pendiente."
     }
   ]
 }

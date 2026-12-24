@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .history import inspect_score, read_goals, tokens
 from .keepers import MatchClock
+from .match_keepers import KEEPER_SOURCES, METHODS, PEOPLE, keeper_of, load_match_keepers
 from .reconcile import clock
 from .zones import DIVE, ZONE_SOURCES, dive, load_zones, miss_outcome, resolve
 
@@ -115,11 +116,11 @@ def _decided(decision, is_valid, excl_reason):
 
 
 class ModelBuilder:
-    STEPS = ("editions", "teams", "fixtures", "people", "documents", "laliga", "pilot", "premier", "leagues", "commentary", "zones", "merged_records")
+    STEPS = ("editions", "teams", "fixtures", "people", "documents", "laliga", "pilot", "premier", "leagues", "commentary", "zones", "merged_records", "keepers")
 
-    def __init__(self, db: sqlite3.Connection, root: Path, league_people: bool, person_merges: bool):
+    def __init__(self, db: sqlite3.Connection, root: Path, league_people: bool, person_merges: bool, match_keepers: bool = True):
         self.db, self.root, self.raw_dir = db, root, root / "data/raw"
-        self.league_people, self.person_merges = league_people, person_merges
+        self.league_people, self.person_merges, self.match_keepers = league_people, person_merges, match_keepers
         self.spain_cfg = json.loads((root / "config/history/spain.json").read_text(encoding="utf-8"))
         self.laliga_pilot_cfg = json.loads((root / "config/laliga-2017-18.json").read_text(encoding="utf-8"))
         self.editions_map: dict[tuple[str, str], str] = {}
@@ -938,3 +939,56 @@ class ModelBuilder:
                     if self.db.execute("UPDATE v2_people SET display_name=? WHERE person_id=? AND display_name=?",
                                   (row["display_name"], row["person_id"], row["previous_name"])).rowcount != 1:
                         raise ValueError(f"person_names: {row['person_id']} no se llama {row['previous_name']}")
+
+    def keepers(self) -> None:
+        """Goalkeepers of the line-ups (config/history/match_keepers_*.csv) where nobody else gives one."""
+        path = self.root / PEOPLE
+        if not self.match_keepers or not path.exists():
+            return
+        with path.open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                pid = row["person_id"]
+                known = self.db.execute("SELECT display_name FROM v2_people WHERE person_id=?", (pid,)).fetchone()
+                if known is None:
+                    if not pid.startswith("gk:"):
+                        raise ValueError(f"Persona existente desconocida: {pid}")
+                    self._add_person(pid, row["display_name"], None, "GK")
+                elif known[0] != (row["previous_name"] or row["display_name"]):
+                    raise ValueError(f"{PEOPLE}: {pid} no se llama {row['previous_name'] or row['display_name']}")
+                else:
+                    self.db.execute("UPDATE v2_people SET display_name=? WHERE person_id=?", (row["display_name"], pid))
+                if row["former_id"]:
+                    self._retire(row["former_id"], pid)
+        for key, sources in load_match_keepers(self.root).items():
+            found = self.db.execute("SELECT execution_id, keeper_person_id FROM v2_executions WHERE legacy_event_key=?", (key,)).fetchone()
+            if found is None:
+                raise ValueError(f"Portero de un penalti desconocido: {key}")
+            exec_id, known = found
+            if known:
+                continue
+            keeper = keeper_of(sources)
+            if keeper is None:
+                self._add_review(exec_id, "medium", "keeper", "lineups_disagree")
+            else:
+                self.db.execute("UPDATE v2_executions SET keeper_person_id=?, keeper_role='gk', keeper_method=?, "
+                                "keeper_status='inferred_intervals' WHERE execution_id=?", (*keeper, exec_id))
+                self.db.execute("DELETE FROM v2_review_items WHERE execution_id=? AND reason='keeper_not_sourced'", (exec_id,))
+                self._grant_role(keeper[0], "keeper")
+            for source in KEEPER_SOURCES:
+                if row := sources.get(source):
+                    self._add_obs(exec_id, "keeper", source, row["source_player"], row["person_id"], METHODS[row["role"]],
+                                  url=row["evidence_url"])
+
+    def _retire(self, former: str, pid: str) -> None:
+        """Join two records of one player: the retired id stays as a former id."""
+        wyscout, = self.db.execute("SELECT wyscout_id FROM v2_people WHERE person_id=?", (former,)).fetchone()
+        for table, column in (("v2_executions", "taker_person_id"), ("v2_executions", "keeper_person_id"),
+                              ("v2_field_observations", "normalized_value"), ("v2_person_external_ids", "person_id")):
+            self.db.execute(f"UPDATE {table} SET {column}=? WHERE {column}=?", (pid, former))
+        for (role,) in self.db.execute("SELECT role FROM v2_person_roles WHERE person_id=?", (former,)).fetchall():
+            self._grant_role(pid, role)
+        self.db.execute("DELETE FROM v2_person_roles WHERE person_id=?", (former,))
+        self.db.execute("DELETE FROM v2_people WHERE person_id=?", (former,))
+        if wyscout is not None:
+            self.db.execute("UPDATE v2_people SET wyscout_id=? WHERE person_id=? AND wyscout_id IS NULL", (wyscout, pid))
+        self.db.execute("INSERT INTO v2_person_external_ids VALUES (?,?,?)", ("open_penalty_former_id", former, pid))

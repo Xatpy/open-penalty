@@ -36,11 +36,12 @@ def drop_canonical_v2(db: sqlite3.Connection) -> None:
 
 
 def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT, league_people: bool = True,
-                       person_merges: bool = True) -> dict:
+                       person_merges: bool = True, match_keepers: bool = True) -> dict:
     """Populate additive v2_* canonical tables from v1 tables + versioned keeper configs (idempotent).
 
     league_people=False skips config/history/league_takers.csv, league_person_merges.csv and person_names.csv (used by the script that generates it).
     person_merges=False skips config/history/person_merges.csv (used by scripts/build_person_merges.py).
+    match_keepers=False skips the goalkeepers of the line-ups (used by scripts/build_match_keepers.py). They need the other two.
     """
     from .preflight import prepare_all, verify_snapshot_inputs
     prepare_all(root)
@@ -48,7 +49,7 @@ def build_canonical_v2(db: sqlite3.Connection, root: Path = ROOT, league_people:
     drop_canonical_v2(db)
     db.executescript(SCHEMA_V2.read_text(encoding="utf-8"))
 
-    ModelBuilder(db, root, league_people, person_merges).run()
+    ModelBuilder(db, root, league_people, person_merges, match_keepers and league_people and person_merges).run()
     parity = verify_v1_v2_parity(db)
     if (not parity["parity_ok"] or parity["v2_fixtures"] != EXPECTED_FIXTURES
             or parity["v2_additive_premier"] != 713 or parity["v2_additive_schoch_leagues"] != EXPECTED_SCHOCH_LEAGUES):

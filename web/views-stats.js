@@ -223,6 +223,7 @@ export async function viewRankings(params) {
           <p class="note">
             Paradas, confirmadas o inferidas, entre los tiros cuyo desenlace se conoce con detalle: gol, parada, palo o fuera.
             De algunos fallos no se sabe si fueron parada, palo o fuera. No entran en el porcentaje: están en «Sin desglose», y al lado se indica entre qué valores quedaría si ninguno o todos fueran paradas.
+            El portero sale de la alineación y de los cambios de cada partido. Solo cuentan las temporadas en que la fuente registra también los fallos.
             Con menos de 10 tiros, el orden puede cambiar mucho con un solo resultado.
           </p>
           <div class="table-wrap" role="region" aria-label="Ranking de porteros" tabindex="0">

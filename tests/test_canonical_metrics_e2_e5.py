@@ -8,6 +8,7 @@ import unittest
 from contextlib import closing
 from pathlib import Path
 
+from pipeline.match_keepers import KEEPER_SOURCES
 from pipeline.zones import ZONE_SOURCES
 from pipeline.audit import diff_snapshots
 from pipeline.canonical import build_canonical_v2, drop_canonical_v2, verify_v1_v2_parity, withdraw_source
@@ -30,6 +31,8 @@ from pipeline.sources import digest
 ROOT = Path(__file__).resolve().parents[1]
 REAL_DB = ROOT / "data/open-penalty.sqlite"
 
+
+LALIGA, PREMIER = 2306, 2016  # penalties with a goalkeeper; all of them since 2017/18
 
 class MetricsAndFiltersTests(unittest.TestCase):
     """Acceptance tests M01 through M07 and P03."""
@@ -246,9 +249,9 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
                 self.assertEqual(parity["v2_fixtures"], 40989)  # 10946 v1 + 2660 Premier 2018/19-2024/25 + 27383 leagues.json
                 self.assertEqual(parity["v2_additive_schoch_leagues"], 7067)
                 self.assertEqual(parity["v2_additive_commentary"], 294)
-                self.assertEqual(parity["v2_laliga_with_keeper"], 1018)  # 113 (2017/18) + 905 (100% of 2018/19-2024/25)
+                self.assertEqual(parity["v2_laliga_with_keeper"], LALIGA)
                 self.assertEqual(parity["v2_premier_total"], 2025)  # 80 (2017/18) + 713 (2018/19-2024/25) + 1143 (2002/03-2016/17) + 89 commentary
-                self.assertEqual(parity["v2_premier_with_keeper"], 793)
+                self.assertEqual(parity["v2_premier_with_keeper"], PREMIER)
 
                 # Cross-league unification: Cristiano Ronaldo OP00175 appears in BOTH LaLiga and Premier League
                 cr7_comps = {
@@ -305,11 +308,11 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
                 after = db.execute(
                     "SELECT count(keeper_person_id) FROM v2_attempts_view WHERE competition='LaLiga'"
                 ).fetchone()[0]
-                self.assertEqual(after, 1018 - 260)
+                self.assertEqual(after, LALIGA - 260)
                 after_pl = db.execute(
                     "SELECT count(keeper_person_id) FROM v2_attempts_view WHERE competition='Premier League'"
                 ).fetchone()[0]
-                self.assertEqual(after_pl, 793 - 83)
+                self.assertEqual(after_pl, PREMIER - 83)
 
                 # OP-02.12: Full rollback leaves v1 100% unchanged
                 drop_canonical_v2(db)
@@ -460,7 +463,8 @@ class SchochLeaguesTests(unittest.TestCase):
         scope = """(substr(event_key,1,3) IN ('de:','it:','fr:') OR (event_key LIKE 'en:%' AND season < '2018/19'))"""
         bad = self.rows(f"""
             SELECT event_key FROM v2_attempts_view WHERE {scope}
-              AND (keeper_person_id IS NOT NULL OR keeper_role != 'unknown' OR length(trim(taker)) = 0
+              AND ((keeper_person_id IS NULL) != (keeper_method = 'unknown') OR (keeper_person_id IS NULL) != (keeper_role = 'unknown')
+                   OR keeper_method NOT IN ('unknown','lineup+schoch_subs','lineup_sub+schoch_subs') OR length(trim(taker)) = 0
                    OR identity_basis NOT IN ('goals_csv_fullname','goals_csv_club_season','schoch_fullname','schoch_name_league',
                                              'schoch_name_only','ambiguous_name','commentary_club_season','commentary_full_name',
                                              'commentary_confirmed','commentary_new_record')
@@ -598,7 +602,7 @@ class SchochLeaguesTests(unittest.TestCase):
         for obs in per_exec.values():
             self.assertTrue(any(f == "outcome" and s in schoch for f, s in obs))
             self.assertTrue(any(f == "taker" and s in schoch for f, s in obs))
-            self.assertTrue(all(s in {"ball_zone": ZONE_SOURCES.keys(), "keeper_direction": ZONE_SOURCES.keys(),
+            self.assertTrue(all(s in {"ball_zone": ZONE_SOURCES.keys(), "keeper_direction": ZONE_SOURCES.keys(), "keeper": set(KEEPER_SOURCES),
                                       "taker": schoch | goals | {"config/history/outcome_decisions.csv"}, "outcome": ZONE_SOURCES.keys() | schoch | goals | {"config/history/outcome_decisions.csv"}}.get(f, schoch | goals)
                                 for f, s in obs))
         methods = dict(self.rows("""

@@ -146,7 +146,7 @@ const CHECKS = {
     const want = new Map();
     for (const r of lines) {
       const id = r[col.keeper_person_id];
-      if (!id || r[col.is_valid] !== "1") continue;
+      if (!id || r[col.is_valid] !== "1" || r[col.misses_underrecorded] === "1") continue;
       const t = want.get(id) || { saves: 0, n: 0, unclass: 0 };
       const outcome = r[col.outcome];
       if (/^save/.test(outcome)) t.saves++;

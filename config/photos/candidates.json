@@ -17707,6 +17707,35 @@
 "image":"240609 FC 서울 팬사인회 (Jesse Lingard).jpg"
 }
 ],
+"en:bdf:84032":[
+{
+"id":"Q3275904",
+"names":[
+"Damian Emiliano Martinez",
+"Damian Martinez",
+"Damián Emiliano Martínez",
+"Damián Emiliano Martínez Romero",
+"Damián Martínez",
+"Damián Martínez Romero",
+"E. Martínez",
+"Emi Martinez",
+"Emi Martínez",
+"Emiliano Martinez",
+"Emiliano Martínez",
+"Emiliano Martínez Romero"
+],
+"stints":[
+[
+"Getafe CF",
+"2017",
+"2018"
+]
+],
+"birth":"same",
+"categories":[],
+"image":"Emiliano Martinez Argentina v Spain 19 July 2026-269.jpg"
+}
+],
 "en:bdf:84077":[
 {
 "id":"Q8338725",
@@ -54345,35 +54374,6 @@
 "birth":"same",
 "categories":[],
 "image":"Łukasz Fabiański, 2021 (cropped).jpeg"
-}
-],
-"wy:player:7848":[
-{
-"id":"Q3275904",
-"names":[
-"Damian Emiliano Martinez",
-"Damian Martinez",
-"Damián Emiliano Martínez",
-"Damián Emiliano Martínez Romero",
-"Damián Martínez",
-"Damián Martínez Romero",
-"E. Martínez",
-"Emi Martinez",
-"Emi Martínez",
-"Emiliano Martinez",
-"Emiliano Martínez",
-"Emiliano Martínez Romero"
-],
-"stints":[
-[
-"Getafe CF",
-"2017",
-"2018"
-]
-],
-"birth":"same",
-"categories":[],
-"image":"Emiliano Martinez Argentina v Spain 19 July 2026-269.jpg"
 }
 ],
 "wy:player:7882":[

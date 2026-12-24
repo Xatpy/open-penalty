@@ -17,6 +17,7 @@ from .sources import digest
 from .tournaments_shootouts import ALL_SHOOTOUT_CSV_COLS, export_all_shootouts
 from .tournament_penalties import CSV_COLS as TOURNAMENT_PENALTY_COLS, export_tournament_penalties
 from .wc2018_shootouts import export_wc2018_shootouts
+from .match_keepers import KEEPER_SOURCES, METHODS, keeper_of, load_match_keepers
 from .zones import ZONE_FIELDS, ZONE_SOURCES, dive, load_zones, miss_outcome, resolve
 
 LEAGUE_ROWS = 10894
@@ -37,11 +38,12 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
         rows = list(csv.DictReader(f))
     extra = sum(r["outcome_method"] == "commentary_only" for r in rows)
     dives = sum(bool(r["keeper_direction"]) for r in rows)
+    keepers = sum(bool(r["keeper"]) for r in rows)
     readme_es = f"""# Open Penalty · Distribución pública ({EXPORT_VERSION})
 
 - **Presupuesto y acceso:** 0 € · Consulta y descarga abiertas sin registro ni claves de API.
 - **Alcance de esta versión pública:**
-  - **Penaltis de liga:** {data_manifest['records_exported']} lanzamientos de las cinco grandes ligas: LaLiga 2000/01–2024/25, Premier League 2002/03–2024/25, Bundesliga y Serie A 2003/04–2024/25 y Ligue 1 2004/05–2024/25. Las cinco ligas de 2017/18 proceden de Wyscout Open Data (CC BY 4.0). El resto se basa en football-data de David Schoch (ODC-By 1.0). En LaLiga y Premier 2018/19–2024/25 Open Penalty añade porteros y desenlaces documentados, cada uno con su enlace de referencia; en las demás temporadas no hay portero y el lanzador se une a su ficha por nombre: el nombre completo de la lista de goleadores de la misma fuente y el nombre abreviado dentro de cada liga (un tiro de homónimos sin distinguir queda sin ficha; la columna `taker_identity_basis` dice cómo se atribuyó cada uno). {extra} penaltis que esa fuente no anota, casi todos fallados entre 2007/08 y 2012/13, constan en la narración minuto a minuto de cada partido (`outcome_method = commentary_only`). Se excluyen las temporadas en que la fuente no registra incidencias y los partidos de promoción.
+  - **Penaltis de liga:** {data_manifest['records_exported']} lanzamientos de las cinco grandes ligas: LaLiga 2000/01–2024/25, Premier League 2002/03–2024/25, Bundesliga y Serie A 2003/04–2024/25 y Ligue 1 2004/05–2024/25. Las cinco ligas de 2017/18 proceden de Wyscout Open Data (CC BY 4.0). El resto se basa en football-data de David Schoch (ODC-By 1.0). En LaLiga y Premier 2018/19–2024/25 Open Penalty añade porteros y desenlaces documentados, cada uno con su enlace de referencia; en las demás temporadas el portero sale de la alineación publicada del partido y de los cambios anotados antes del tiro ({keepers} tiros tienen portero; falta en LaLiga hasta 2003/04, en Serie A y Ligue 1 hasta 2007/08 y donde dos alineaciones no coinciden) y el lanzador se une a su ficha por nombre: el nombre completo de la lista de goleadores de la misma fuente y el nombre abreviado dentro de cada liga (un tiro de homónimos sin distinguir queda sin ficha; la columna `taker_identity_basis` dice cómo se atribuyó cada uno). {extra} penaltis que esa fuente no anota, casi todos fallados entre 2007/08 y 2012/13, constan en la narración minuto a minuto de cada partido (`outcome_method = commentary_only`). Se excluyen las temporadas en que la fuente no registra incidencias y los partidos de promoción.
   - **Tandas de penaltis de grandes torneos internacionales (1976–2026):** {all_so_summary['total_kicks']} lanzamientos ({all_so_summary['total_goals']} goles) en {all_so_summary['shootouts_count']} tandas verificadas turno a turno: Mundiales masculinos 1982–2026 y femeninos 1995–2023, Eurocopas 1976–2024 y Copas América 1993–2024. Las tandas anteriores a 2016 y las de la Copa América y el Mundial 2026 se documentan con listas de Wikipedia (CC BY-SA 4.0, revisión fijada); en ellas un fallo figura como `not_scored` porque la fuente no distingue parada, palo o fuera.
   - **Penaltis en juego de torneos internacionales:** {tp_summary['total_kicks']} lanzamientos ({tp_summary['total_goals']} goles) en {', '.join(tp_summary['competitions'])}, en colección separada de las tandas.
   - **Agregados históricos numéricos permitidos:** conversión por liga y temporada en las cinco ligas y comparativa LaLiga vs Premier League 2017/18–2024/25.
@@ -50,6 +52,7 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
   - En {flagged} temporadas antiguas la fuente apenas anota los penaltis fallados. Sus tiros se publican con `misses_underrecorded = 1`, pero no deben usarse para medir la conversión.
   - El lado al que va el portero (`keeper_direction`) solo consta en {dives} tiros, de Premier League 2023/24 y Serie A 2020/21 y 2022/23. La zona del balón nunca sustituye a la estirada.
   - Los valores tomados del Penalty Kick Dataset de Rodrigo Arede (`shot_zones_arede.csv` en la evidencia de cada tiro) conservan su licencia, CC BY-NC-SA 4.0: con atribución, sin uso comercial y compartiendo igual.
+  - Los porteros tomados de European Soccer Database (`match_keepers_esd.csv` en la evidencia de cada tiro) conservan su licencia, ODbL 1.0: con atribución y compartiendo igual.
   - Perspectiva geométrica de las etiquetas de zona del proveedor pendiente de validación visual asimétrica.
   - No es una plataforma en tiempo real ni actualizada jornada a jornada.
 - **Cómo usarlo en local:** descomprime el ZIP y ejecuta `python3 -m http.server 8080` dentro de la carpeta extraída; abre `http://localhost:8080/`.
@@ -60,11 +63,11 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
 
 - **Budget & access:** 0 EUR · Free consultation and download without registration or API keys.
 - **Scope of this public release:**
-  - **League penalties:** {data_manifest['records_exported']} attempts across the big five leagues: LaLiga 2000/01–2024/25, Premier League 2002/03–2024/25, Bundesliga and Serie A 2003/04–2024/25 and Ligue 1 2004/05–2024/25. The five 2017/18 leagues come from Wyscout Open Data (CC BY 4.0); the rest builds on David Schoch's football-data (ODC-By 1.0). For LaLiga and Premier League 2018/19–2024/25 Open Penalty adds documented goalkeepers and outcomes with reference links; elsewhere no goalkeeper is given and takers are linked to a person record by name: the full name in the same source's scorer list and the short name within each league (one attempt by indistinguishable namesakes stays unlinked; column `taker_identity_basis` says how each one was linked). {extra} penalties that source does not log, most of them missed between 2007/08 and 2012/13, come from each match's commentary (`outcome_method = commentary_only`). Seasons without incident data and relegation play-offs are excluded.
+  - **League penalties:** {data_manifest['records_exported']} attempts across the big five leagues: LaLiga 2000/01–2024/25, Premier League 2002/03–2024/25, Bundesliga and Serie A 2003/04–2024/25 and Ligue 1 2004/05–2024/25. The five 2017/18 leagues come from Wyscout Open Data (CC BY 4.0); the rest builds on David Schoch's football-data (ODC-By 1.0). For LaLiga and Premier League 2018/19–2024/25 Open Penalty adds documented goalkeepers and outcomes with reference links; elsewhere the goalkeeper comes from the published line-up and the substitutions logged before the kick ({keepers} attempts have one; none for LaLiga up to 2003/04, nor Serie A and Ligue 1 up to 2007/08, nor where two line-ups disagree) and takers are linked to a person record by name: the full name in the same source's scorer list and the short name within each league (one attempt by indistinguishable namesakes stays unlinked; column `taker_identity_basis` says how each one was linked). {extra} penalties that source does not log, most of them missed between 2007/08 and 2012/13, come from each match's commentary (`outcome_method = commentary_only`). Seasons without incident data and relegation play-offs are excluded.
   - **International Tournament Penalty Shootouts (1976–2026):** {all_so_summary['total_kicks']} kicks ({all_so_summary['total_goals']} goals) across {all_so_summary['shootouts_count']} shootouts checked by the local rules engine: men's World Cups 1982–2026, women's World Cups 1995–2023, Euros 1976–2024 and Copa América 1993–2024. Shootouts before 2016, Copa América and World Cup 2026 are documented from Wikipedia lists (CC BY-SA 4.0, pinned revision); misses there are `not_scored` because the source does not tell saves from misses.
   - **International Tournament In-Match Penalties:** {tp_summary['total_kicks']} kicks ({tp_summary['total_goals']} goals) in {', '.join(tp_summary['competitions'])}, kept separate from shootouts.
   - **Records excluded by rights:** {data_manifest['records_excluded_by_rights']}. Outcomes flagged as inferred (`goal_inferred`, `not_scored_inferred`) are deduced from the score, not observed directly.
-- **Known limitations:** in {flagged} older seasons the source barely logs missed penalties (rows flagged `misses_underrecorded = 1`; do not use them for conversion rates); the goalkeeper's dive (`keeper_direction`) is known for {dives} attempts only, in Premier League 2023/24 and Serie A 2020/21 and 2022/23; values taken from Rodrigo Arede's Penalty Kick Dataset (`shot_zones_arede.csv` in the evidence of each attempt) keep its CC BY-NC-SA 4.0 licence (attribution, non-commercial, share-alike); provider shot zones remain labeled as provider zones pending independent visual orientation validation.
+- **Known limitations:** in {flagged} older seasons the source barely logs missed penalties (rows flagged `misses_underrecorded = 1`; do not use them for conversion rates); the goalkeeper's dive (`keeper_direction`) is known for {dives} attempts only, in Premier League 2023/24 and Serie A 2020/21 and 2022/23; values taken from Rodrigo Arede's Penalty Kick Dataset (`shot_zones_arede.csv` in the evidence of each attempt) keep its CC BY-NC-SA 4.0 licence (attribution, non-commercial, share-alike); goalkeepers taken from the European Soccer Database (`match_keepers_esd.csv` in the evidence) keep its ODbL 1.0 licence (attribution, share-alike); provider shot zones remain labeled as provider zones pending independent visual orientation validation.
 - **Run locally:** unzip and run `python3 -m http.server 8080`, then open `http://localhost:8080/`.
 - **Photos:** {data_manifest['photos']['people_with_photo']} of {data_manifest['people_count']} player records carry a freely licensed photo from Wikimedia Commons; author and licence of each are in `data/people_photos.json`. The licence covers copyright, not personality rights. Photos are withdrawn on request.
 - **Credits & licenses:** see `data/CREDITS_AND_LICENSES.md` and `data/data_dictionary.csv`.
@@ -72,8 +75,13 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
     changes_md = f"""# Historial de cambios · Open Penalty
 
 ## {EXPORT_VERSION}
+- {keepers} penaltis de liga tienen portero; antes eran 2159. Sale de las alineaciones publicadas de cada partido y de los cambios y expulsiones anteriores al tiro (`keeper_method = lineup+schoch_subs` o `lineup_sub+schoch_subs`). La evidencia de cada tiro cita su fuente. Donde dos alineaciones no coinciden no se pone portero.
+- Corrección del portero en cuatro penaltis: Álvaro Fernández, no André Ferreira (Premier 2021/22), Joel Robles, no Pau López (LaLiga 2018/19), y Stole Dimitrievski, no Alberto García, en dos (LaLiga 2018/19).
+- Emiliano Martínez tenía dos fichas y ahora comparte una (`en:bdf:84032`). El ID `wy:player:7848` sigue funcionando (`former_ids`). Varias fichas de portero pasan de inicial o apellido a nombre completo.
+
+## 2026.12.24-v4
 - Dirección del tiro en Premier League 2023/24 y Serie A 2022/23, que no la tenían, y en uno más de Serie A 2020/21. Sale de una anotación hecha viendo los vídeos (Rodrigo Arede, CC BY-NC-SA 4.0).
-- `keeper_direction` deja de estar vacía: {dives} tiros de esas tres temporadas dicen hacia dónde fue el portero, con izquierda y derecha vistas por el lanzador.
+- `keeper_direction` deja de estar vacía: 364 tiros de esas tres temporadas dicen hacia dónde fue el portero, con izquierda y derecha vistas por el lanzador.
 - 31 penaltis de resultado desconocido (`unknown`) lo tienen ya: 22 goles y 9 fallos, deducidos del marcador final y de la lista de goles.
 - Corrección del lanzador en dos penaltis: Ivica Banović, no Daniel Caligiuri, en el Wolfsburgo-Friburgo de 2009/10, y Claudio Terzi, no Erjon Bogdani, en el Cesena-Siena de 2011/12.
 
@@ -309,7 +317,7 @@ def check_collections(site_dir, manifest, meta, registry_path=None) -> list[str]
     expect("filas excluidas por derechos", manifest["records_excluded_by_rights"], 0)
     expect("filas por liga", dict(sorted(Counter(r["competition"] for r in attempts).items())), dict(sorted(LEAGUE_COUNTS.items())))
     expect("goles observados", sum(r["outcome"] == "goal" for r in attempts), 455)
-    expect("filas con portero", sum(bool(r["keeper"]) for r in attempts), 2159)
+    expect("filas con portero", sum(bool(r["keeper"]) for r in attempts), 9964)
     expect("filas de Wyscout", sum(k.startswith("wy:") for k in keys), WYSCOUT_ROWS)
     reject("filas de 2017/18 que no son de Wyscout, o al revés",
            [r["event_key"] for r in attempts if r["event_key"].startswith("wy:") != (r["season"] == "2017/18")])
@@ -379,6 +387,23 @@ def check_collections(site_dir, manifest, meta, registry_path=None) -> list[str]
     reject("tiros que citan una fuente de zonas sin permiso",
            [r["event_key"] for r in partitions
             if {e["source_id"] for e in r["evidence"]} & (ZONE_SOURCES.keys() - zone_files)])
+
+    # Goalkeepers of the line-ups: what the allowed ones say, and blank where they disagree
+    lineup_files = {s for s in KEEPER_SOURCES if allowed(artifact_map(registry), [s])}
+    lineups = load_match_keepers(ROOT)
+
+    def lineup_keeper(key, sources):
+        return keeper_of({s: k for s, k in lineups.get(key, {}).items() if s in sources})
+
+    reject("porteros que no son los de sus alineaciones",
+           [r["event_key"] for r in partitions if r["keeper_method"] in METHODS.values()
+            and (r["keeper_person_id"], r["keeper_method"]) != lineup_keeper(r["event_key"], lineup_files)])
+    reject("tiros sin el portero que dan las alineaciones",
+           [r["event_key"] for r in partitions if not r["keeper_person_id"]
+            and lineup_keeper(r["event_key"], KEEPER_SOURCES) and lineup_keeper(r["event_key"], lineup_files)])
+    reject("tiros que citan una alineación sin permiso",
+           [r["event_key"] for r in partitions
+            if {e["source_id"] for e in r["evidence"]} & (set(KEEPER_SOURCES) - lineup_files)])
 
     # Shoot-outs
     for name, count, groups, goals in (("shootouts_wc2018", 39, 4, 26), ("shootouts_all", 1054, 108, 770)):

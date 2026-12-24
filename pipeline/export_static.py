@@ -13,13 +13,14 @@ from .canonical import build_canonical_v2
 from .dictionary import HEADER, PUBLIC_ATTEMPT_COLUMNS, dictionary_rows
 from .metrics import compute_metrics, export_filtered_csv
 from .rights import EVENTS, SPORT, allowed, artifact_map, load_registry
-from .public import FIELD_SOURCES, public_attempts, public_history_attempts, without_withdrawn_zones
+from .match_keepers import load_match_keepers
+from .public import FIELD_SOURCES, public_attempts, public_history_attempts, without_withdrawn_keepers, without_withdrawn_zones
 from .sources import digest
 from .zones import load_zones
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "data/open-penalty.sqlite"
-EXPORT_VERSION = "2026.12.24-v4"
+EXPORT_VERSION = "2026.12.24-v5"
 
 MISS_BIAS_PCT = 90.0
 # First season whose commentary covers 95% of the matches or more: from there the misses that Schoch does not
@@ -131,6 +132,7 @@ def export_bundle(
             selected_rows = []
             if mode == "public-release":
                 all_rows, obs_by_exec = without_withdrawn_zones(all_rows, obs_by_exec, mapping, load_zones(root))
+                all_rows, obs_by_exec = without_withdrawn_keepers(all_rows, obs_by_exec, mapping, load_match_keepers(root))
                 selected_rows = public_attempts(db, obs_by_exec, mapping, PUBLIC_ATTEMPT_COLUMNS)
                 selected_rows += public_history_attempts(all_rows, obs_by_exec, mapping, PUBLIC_ATTEMPT_COLUMNS)
                 order = {r["execution_id"]: i for i, r in enumerate(all_rows)}
