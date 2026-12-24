@@ -19,7 +19,7 @@ from .zones import load_zones
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "data/open-penalty.sqlite"
-EXPORT_VERSION = "2026.12.24-v1"
+EXPORT_VERSION = "2026.12.24-v2"
 
 MISS_BIAS_PCT = 90.0
 

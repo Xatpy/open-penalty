@@ -44,7 +44,7 @@ Abre [la web local](http://127.0.0.1:8080/). Para el primer arranque hace falta 
 - `data/open-penalty.sqlite` contiene la base v1 de 2.820 registros. La construcción valida v2 en memoria. El exportador materializa el modelo ampliado en una copia temporal.
 - `data/reports/validate_manifest.json` registra fuentes, huellas, auditoría de CSV y cobertura. Los informes de porteros se generan en `data/reports/e1/`.
 - `web/data/demo/` contiene material de trabajo. Evita publicar el directorio web de desarrollo o la raíz del repositorio.
-- `dist/public-site-v1/` y `dist/open-penalty-public-v1.zip` son las salidas comprobadas. Los nombres se conservan por compatibilidad. La versión interna del corte es `2026.12.24-v1`.
+- `dist/public-site-v1/` y `dist/open-penalty-public-v1.zip` son las salidas comprobadas. Los nombres se conservan por compatibilidad. La versión interna del corte es `2026.12.24-v2`.
 - `python3 -m pipeline.export_static --mode public-release` genera opcionalmente los datos sueltos en `dist/public-v1/` con las mismas comprobaciones.
 
 ## Verificación y contribuciones

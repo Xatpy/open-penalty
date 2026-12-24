@@ -387,3 +387,15 @@ Petición del promotor: usar la narración para saber si cada fallo fue parada, 
 - **Pruebas:** `check_tests` 110/110 (tres nuevas), `check_web` 14 rutas y 15 recorridos, `validate` con `parity_ok`, los cuatro `--check`, P0 y simulacro de revocación. Capturas a 1366 y 390 px en claro y oscuro. SQLite sin cambios (`53cb19c0b0cb`). Versión `2026.12.24-v1`. El texto de Rankings ya no atribuye los fallos sin desglose solo a LaLiga 2018–2023.
 - **Publicación:** autorizada por el promotor el 2026-12-24. Commit `ec1883b` en `main`; CI en verde ([ejecución 51462839401](https://github.com/Xatpy/open-penalty/actions/runs/51462839401)).
 - **Despliegue:** `2906049` en `gh-pages`, versión 2026.12.24-v1, con la puerta P0 superada (8/8) y la CI en verde antes de subir. En https://xatpy.github.io/open-penalty/ los 2.149 ficheros coinciden por SHA-256 con los de `dist/public-site-v1`, y pasan los 15 recorridos con clics sobre la web publicada.
+
+## Sesión 21 · 2026-12-24 · Trece resultados revisados con la narración
+
+Petición del promotor: revisar los cuatro goles y los once desconocidos de la sesión 20; vio el diff y autorizó publicar.
+
+- **Cambios:** 13 filas de `config/history/outcome_decisions.csv`, decisión humana con enlace y motivo en cada una. De 43 desconocidos quedan 32: 8 pasan a parada, 1 a fuera y 2 a gol. Benteke (`en:2013/14:375:3`) y Tamudo (`es:2011/12:346:10`) pasan de gol a parada, porque marcaron en el rechace.
+- **Evidencia:** en los once desconocidos el marcador final cuadra con la narración. Benteke y Tamudo se contrastaron con otra fuente, citada en la decisión.
+- **Corrección de la sesión 20:** Van der Vaart (`en:2010/11:133:0`) y David López (`es:2010/11:10:7`) no eran goles dudosos. Marcaron ese penalti; el fallado es otro del mismo partido que no está en el archivo.
+- **Antes y después:** goles 8.787 (−2 +2), paradas confirmadas 1.001 → 1.011, fuera 198 → 199. Conversión total del 83,25 % al 83,16 %. Benteke y Tamudo ganan además zona y pie. No cambian nombres, ID, número de filas ni el ranking de porteros.
+- **Código:** `pipeline/v2_build.py` aplica las decisiones documentadas también en las ligas que solo tienen Schoch. Hasta ahora solo lo hacía en LaLiga y en la Premier desde 2018/19.
+- **Pruebas:** `check_tests` 111/111 (una nueva: cada decisión coincide con la narración que cita), `check_web` 14 rutas y 15 recorridos, `validate` con `parity_ok`, los `--check`, P0 y simulacro de revocación. Sin cambios visuales. SQLite intacta (`53cb19c0b0cb`). Versión `2026.12.24-v2`.
+- **Límite:** la narración describe unos 320 penaltis que el archivo no tiene, casi todos entre 2007 y 2012. Es una lista sin depurar.

@@ -593,7 +593,7 @@ class SchochLeaguesTests(unittest.TestCase):
         for obs in per_exec.values():
             self.assertTrue(any(f == "outcome" and s in schoch for f, s in obs))
             self.assertTrue(any(f == "taker" and s in schoch for f, s in obs))
-            self.assertTrue(all(s in {"ball_zone": ZONE_SOURCES.keys(), "outcome": ZONE_SOURCES.keys() | schoch | goals}.get(f, schoch | goals)
+            self.assertTrue(all(s in {"ball_zone": ZONE_SOURCES.keys(), "outcome": ZONE_SOURCES.keys() | schoch | goals | {"config/history/outcome_decisions.csv"}}.get(f, schoch | goals)
                                 for f, s in obs))
         methods = dict(self.rows("""
             SELECT outcome_method, count(*) FROM v2_attempts_view

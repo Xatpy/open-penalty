@@ -103,6 +103,8 @@ class Archive(unittest.TestCase):
         cls.zones = load_zones(ROOT)
         with tempfile.TemporaryDirectory() as tmp, closing(_ensure_v2_connection(DB, Path(tmp), ROOT)) as db:
             cls.rows, cls.outcomes = {}, {}
+            with (ROOT / "config/history/outcome_decisions.csv").open(encoding="utf-8", newline="") as f:
+                cls.cited = {r["event_key"]: r for r in csv.DictReader(f) if "espn.com/soccer/commentary" in r["evidence_url"]}
             for k, side, person, outcome, method in db.execute(
                     "SELECT event_key, provider_side, taker_person_id, outcome, outcome_method FROM v2_attempts_view"):
                 cls.rows[k], cls.outcomes[k] = (side, person), (outcome, method)
@@ -125,6 +127,8 @@ class Archive(unittest.TestCase):
     def test_the_commentary_agrees_with_the_misses_already_known(self):
         seen = Counter()
         for key, sources in self.zones.items():
+            if key in self.cited:  # known from the commentary itself
+                continue
             outcome, method = self.outcomes[key]
             told = miss_outcome(sources)
             if told and method != "match_commentary" and outcome in ("save_confirmed", "save_inferred", "woodwork", "off_target"):
@@ -137,6 +141,14 @@ class Archive(unittest.TestCase):
         changed = Counter(outcome for outcome, method in self.outcomes.values() if method == "match_commentary")
         self.assertEqual(changed.keys(), {"save_confirmed", "woodwork", "off_target"})
         self.assertEqual(sum(outcome in ("goal", "goal_inferred") for outcome, _ in self.outcomes.values()), 8787)
+
+    def test_the_documented_outcomes_agree_with_the_commentary_they_cite(self):
+        self.assertEqual(len(self.cited), 13)
+        for key, row in self.cited.items():
+            zone = self.zones[key][EUROPEAN]
+            self.assertEqual(zone["evidence_url"], row["evidence_url"])
+            scored = row["decided_value"] == "goal_confirmed"
+            self.assertEqual(self.outcomes[key], ("goal" if scored else miss_outcome({EUROPEAN: zone}), "documented_outcome"), key)
 
     def test_coverage(self):
         self.assertGreater(sum(bool(side) for side, _ in self.rows.values()), 6800)

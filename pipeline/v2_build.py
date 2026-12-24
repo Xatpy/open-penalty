@@ -716,6 +716,10 @@ class ModelBuilder:
                                             and _missing_from_goals(goals, game, csv_names, inc))
                             if contradicted:
                                 outcome, out_method = "not_scored_inferred", "score_balance"
+                            deduced, deduced_method, is_valid, excl_reason = outcome, out_method, 1, None
+                            decision = self.outcome_decisions_by_key.get(event_key)
+                            if decision:
+                                outcome, out_method, is_valid, excl_reason = _decided(decision, is_valid, excl_reason)
                             name = inc["player_name"].strip()
                             if not name:
                                 raise ValueError(f"Lanzador vacío: {event_key}")
@@ -735,15 +739,18 @@ class ModelBuilder:
                                 event_key, taker_pid, name, id_basis,
                                 None, "unknown", "unknown", "insufficient_source",
                                 None, None, None, None, None, None,
-                                "direct_shot", 1, None, outcome, out_method,
+                                "direct_shot", is_valid, excl_reason, outcome, out_method,
                             )
                             self.db.execute("INSERT INTO v2_legacy_keys VALUES (?,?,?)", (event_key, exec_id, alias_source))
                             self._add_obs(exec_id, "outcome", schoch_fn, source_outcome, source_outcome, source_method)
                             if contradicted:
-                                self._add_obs(exec_id, "outcome", goals_fn, f"{hg}-{ag}", outcome, out_method)
+                                self._add_obs(exec_id, "outcome", goals_fn, f"{hg}-{ag}", deduced, deduced_method)
                                 self._add_review(exec_id, "medium", "outcome", "source_contradiction")
                             if goal_row is not None:
-                                self._add_obs(exec_id, "outcome", goals_fn, f"row {goal_row}", outcome, "goals_csv")
+                                self._add_obs(exec_id, "outcome", goals_fn, f"row {goal_row}", deduced, "goals_csv")
+                            if decision:
+                                self._add_obs(exec_id, "outcome", "config/history/outcome_decisions.csv",
+                                              decision["decided_value"], outcome, "documented_outcome", url=decision["evidence_url"])
                             from_goals = bool(lt and lt["goals_row"])
                             self._add_obs(exec_id, "taker", schoch_fn, name, taker_pid, "schoch_name" if from_goals else id_basis)
                             if from_goals:

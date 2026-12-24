@@ -70,6 +70,11 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
     changes_md = f"""# Historial de cambios · Open Penalty
 
 ## {EXPORT_VERSION}
+- 11 penaltis de resultado desconocido (`unknown`) lo tienen ya: 2 goles, 8 paradas y 1 fuera. Constan en la narración del partido y cuadran con el marcador final.
+- Corrección: los penaltis de Benteke en el Arsenal-Aston Villa de 2013/14 y de Tamudo en el Rayo-Levante de 2011/12 figuraban como gol. Fueron parados y el gol llegó en el rechace.
+- La conversión total pasa del 83,25 % al 83,16 %.
+
+## 2026.12.24-v1
 - {told} fallos que constaban como `not_scored_inferred` dicen ahora si fueron parada, palo o fuera, según la narración del partido (`outcome_method = match_commentary`). Los goles y la conversión no cambian. Cambian las paradas y el ranking de porteros.
 - Corrección: los tiros que la narración describe como cerca de una esquina, pero fuera, figuraban en `target` como a puerta. Ahora son `out`.
 
@@ -291,7 +296,7 @@ def check_collections(site_dir, manifest, meta, registry_path=None) -> list[str]
     expect("league_records", meta["league_records"], LEAGUE_ROWS)
     expect("filas excluidas por derechos", manifest["records_excluded_by_rights"], 0)
     expect("filas por liga", dict(sorted(Counter(r["competition"] for r in attempts).items())), dict(sorted(LEAGUE_COUNTS.items())))
-    expect("goles observados", sum(r["outcome"] == "goal" for r in attempts), 395)
+    expect("goles observados", sum(r["outcome"] == "goal" for r in attempts), 397)
     expect("filas con portero", sum(bool(r["keeper"]) for r in attempts), 2159)
     expect("filas de Wyscout", sum(k.startswith("wy:") for k in keys), WYSCOUT_ROWS)
     reject("filas de 2017/18 que no son de Wyscout, o al revés",
