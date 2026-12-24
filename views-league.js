@@ -25,7 +25,7 @@ export async function viewInicio() {
     .sort((a, b) => b.taker_records - a.taker_records).slice(0, 12);
   const covNote = isPublic
     ? `<p>La temporada 2017/18 procede de Wyscout Open Data (<strong>CC BY 4.0</strong>). El histórico de las cinco ligas se basa en football-data de David Schoch (<strong>ODC-By 1.0</strong>). En LaLiga y Premier League 2018/19–2024/25, Open Penalty añade el portero y el desenlace documentados, con enlace a la fuente. Los penaltis que esa base no anota, casi todos fallados, salen de la narración de cada partido.</p>
-       <p>En el resto de temporadas la ficha del lanzador se deduce de su nombre y no se conoce el portero. En las temporadas más antiguas la fuente apenas anota los penaltis fallados: se publican, pero no cuentan en las tasas de conversión. Cuando el resultado aparece como «inferido» se ha deducido del marcador.</p>
+       <p>En el resto de temporadas la ficha del lanzador se deduce de su nombre, y el portero sale de la alineación del partido y de los cambios anotados antes del tiro. Falta en LaLiga hasta 2003/04 y en Serie A y Ligue 1 hasta 2007/08. En las temporadas más antiguas la fuente apenas anota los penaltis fallados: se publican, pero no cuentan en las tasas de conversión. Cuando el resultado aparece como «inferido» se ha deducido del marcador.</p>
        <p><a href="#datos">Ver fuentes, licencias y descargas</a></p>`
     : `<p>El archivo histórico español es parcial en 2000/01–2002/03 y sesgado hacia goles en 2003/04. Consulta la cobertura antes de comparar épocas en <a href="#datos">Datos</a>.</p>`;
 

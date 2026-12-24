@@ -1,5 +1,10 @@
 # Historial de cambios · Open Penalty
 
+## 2026.12.24-v5
+- 9964 penaltis de liga tienen portero; antes eran 2159. Sale de las alineaciones publicadas de cada partido y de los cambios y expulsiones anteriores al tiro (`keeper_method = lineup+schoch_subs` o `lineup_sub+schoch_subs`). La evidencia de cada tiro cita su fuente. Donde dos alineaciones no coinciden no se pone portero.
+- Corrección del portero en cuatro penaltis: Álvaro Fernández, no André Ferreira (Premier 2021/22), Joel Robles, no Pau López (LaLiga 2018/19), y Stole Dimitrievski, no Alberto García, en dos (LaLiga 2018/19).
+- Emiliano Martínez tenía dos fichas y ahora comparte una (`en:bdf:84032`). El ID `wy:player:7848` sigue funcionando (`former_ids`). Varias fichas de portero pasan de inicial o apellido a nombre completo.
+
 ## 2026.12.24-v4
 - Dirección del tiro en Premier League 2023/24 y Serie A 2022/23, que no la tenían, y en uno más de Serie A 2020/21. Sale de una anotación hecha viendo los vídeos (Rodrigo Arede, CC BY-NC-SA 4.0).
 - `keeper_direction` deja de estar vacía: 364 tiros de esas tres temporadas dicen hacia dónde fue el portero, con izquierda y derecha vistas por el lanzador.
