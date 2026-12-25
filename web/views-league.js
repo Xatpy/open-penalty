@@ -24,8 +24,8 @@ export async function viewInicio() {
   const faces = state.people.filter((p) => p.taker_records && photos[p.person_id])
     .sort((a, b) => b.taker_records - a.taker_records).slice(0, 12);
   const covNote = isPublic
-    ? `<p>La temporada 2017/18 procede de Wyscout Open Data (<strong>CC BY 4.0</strong>). El histórico de las cinco ligas se basa en football-data de David Schoch (<strong>ODC-By 1.0</strong>). En LaLiga y Premier League 2018/19–2024/25, Open Penalty añade el portero y el desenlace documentados, con enlace a la fuente. Los penaltis que esa base no anota, casi todos fallados, salen de la narración de cada partido.</p>
-       <p>En el resto de temporadas la ficha del lanzador se deduce de su nombre, y el portero sale de la alineación del partido y de los cambios anotados antes del tiro. Falta en LaLiga 2000/01 y donde no consta qué portero siguió tras un cambio o una expulsión. En las temporadas más antiguas la fuente apenas anota los penaltis fallados: se publican, pero no cuentan en las tasas de conversión. Cuando el resultado aparece como «inferido» se ha deducido del marcador.</p>
+    ? `<p>La temporada 2017/18 procede de Wyscout Open Data (<strong>CC BY 4.0</strong>). El histórico de las cinco ligas se basa en football-data de David Schoch (<strong>ODC-By 1.0</strong>). En LaLiga y Premier League 2018/19–2024/25, Open Penalty añade el portero y el desenlace documentados, con enlace a la fuente. Los penaltis que esa base no anota, casi todos fallados, salen de la narración y de las incidencias de cada partido. La temporada 2025/26 procede de 11footy (<strong>CC BY-NC 4.0</strong>).</p>
+       <p>En el resto de temporadas la ficha del lanzador se deduce de su nombre, y el portero sale de la alineación del partido y de los cambios anotados antes del tiro. Donde eso no basta, sale de una crónica del partido, enlazada en la ficha del tiro. Falta solo donde ninguna fuente lo dice. En las temporadas más antiguas la fuente apenas anota los penaltis fallados: se publican, pero no cuentan en las tasas de conversión. Cuando el resultado aparece como «inferido» se ha deducido del marcador.</p>
        <p><a href="#datos">Ver fuentes, licencias y descargas</a></p>`
     : `<p>El archivo histórico español es parcial en 2000/01–2002/03 y sesgado hacia goles en 2003/04. Consulta la cobertura antes de comparar épocas en <a href="#datos">Datos</a>.</p>`;
 
@@ -348,7 +348,7 @@ export async function viewPersona(personId, params) {
       if (!byName.length) return "";
       const comps = [...new Set(byName.map((r) => r.competition))].join(", ");
       return `<p class="note"><strong>Identidad por nombre en ${byName.length === asTaker.length ? "todo el historial" : `${fmtN(byName.length)} de ${fmtN(asTaker.length)} penaltis`}</strong> (${esc(comps)}).
-        La fuente de esas temporadas no trae un identificador de jugador: se han unido por el nombre completo de la lista de goleadores y por el nombre abreviado dentro de cada liga.
+        Las fuentes no comparten un identificador de jugador: sus penaltis se han unido por el identificador de una de ellas, por el nombre completo o por el abreviado dentro de cada liga.
         Puede haber algún error con jugadores homónimos; la ficha de cada penalti explica cómo se atribuyó.</p>`;
     })()}
     <p class="note">Identificador de la ficha: <span class="mono">${esc(person.person_id)}</span></p>

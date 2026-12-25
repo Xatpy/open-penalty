@@ -210,6 +210,7 @@ def league_rows():
                         date=game["date"], team=lg["teams"][game[inc["team"]]],
                         name=decided or inc["player_name"].strip(), full=full, goal_row=goal_row, decided=bool(decided),
                     ))
+    right = {k for k in right if not k.startswith("es:")}  # those of LaLiga are applied by pipeline/v2_build.py
     if right:
         raise SystemExit(f"Decisiones sobre lanzadores que no existen: {sorted(right)}")
     return rows

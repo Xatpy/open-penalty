@@ -50,6 +50,8 @@ sys.path.insert(0, str(ROOT))
 
 from pipeline.canonical import build_canonical_v2  # noqa: E402
 from pipeline.keepers import MatchClock  # noqa: E402
+from pipeline.match_keepers import DECISIONS, keeper_of, load_match_keepers  # noqa: E402
+from pipeline.recent import load_recent  # noqa: E402
 from scripts import build_shot_zones as zones  # noqa: E402
 from scripts.build_league_people import fold  # noqa: E402
 from scripts.build_person_merges import calendar_conflict  # noqa: E402
@@ -107,6 +109,7 @@ DOUBTFUL = {
     "es:2008/09:371:c68",  # Esteban or Diego Alves (Almería)
     "es:2010/11:153:11",  # Jordi Codina or Óscar Ustari (Getafe)
     "es:2010/11:326:c64",  # Francesc Arnau or Rubén (Málaga)
+    "fr:2007/08:8:c45",  # Stéphane Cassard, replaced in added time of that half (Strasbourg)
 }
 # Three clubs in one season, one after the other, with one id in 11footy: Southampton, Liverpool (January) and Wolves.
 THREE_CLUBS = {"gk:paul-jones": "2003/04"}
@@ -320,6 +323,8 @@ def load_incidents() -> dict:
                 if i not in skip:
                     found[g["date"], teams[g["home"]], teams[g["away"]]] = (
                         key, spec["year"], (g["GH"], g["GA"]), g["incident"]["incidents"])
+    for m in load_recent(ROOT):
+        found[m["date"], m["home"], m["away"]] = m["league"], m["year"], m["score"], m["incidents"]
     return found
 
 
@@ -358,12 +363,23 @@ def tie(matches: list, fixtures: dict) -> dict:
 
 # ---------- who was in goal ----------
 
-def is_short_for(short: str, full: str) -> bool:
-    """"Bajza P." and "Pavol Bajza"."""
-    m = re.match(r"^(.+?)\s+([^\s.]{1,3})\.(?:\s*[^\s.]{1,3}\.)*$", short.strip())
-    surname, initial = (m[1], words(m[2] + "a")[0][0]) if m else (short, "")
-    full = words(full)
-    return bool(set(words(surname)) & set(full)) and (len(full) == 1 or any(w.startswith(initial) for w in full))
+PARTICLES = {"da", "de", "del", "den", "der", "di", "do", "dos", "el", "la", "le", "van"}
+SWAPPED = 3  # minutes: some matches log the new goalkeeper before the red card that brought him in
+
+
+def is_short_for(short: str, full: str, first: bool = False) -> bool:
+    """"Bajza P." and "Pavol Bajza". "De Rossi D." is not "Morgan De Sanctis", nor "Diego Godin" "Diego López".
+
+    "Kameni I. C." is Carlos Kameni; with `first`, only the first initial counts ("Lopez R. A.", López Rekarte)."""
+    m = re.match(r"^(.+?)\s+((?:[^\s.]{1,3}\.\s*)+)$", short.strip())
+    surname, initials = (m[1], [words(i + "a")[0][0] for i in re.findall(r"[^\s.]+", m[2])[:1 if first else None]]) if m else (short, [])
+    ours, full = [w for w in words(surname) if w not in PARTICLES], [w for w in words(full) if w not in PARTICLES]
+    common = set(ours) & set(full)
+    if not common or len(full) == 1:
+        return bool(common)
+    if initials:
+        return any(w.startswith(i) for i in initials for w in set(full) - common)
+    return len(common) > 1 or len(ours) == 1 or ours[-1] == full[-1] and ours[0][0] == full[0][0]
 
 
 def in_goal(incidents: list, side: str, label: str, starter: tuple, known: list, who=lambda k: k[0]) -> tuple:
@@ -372,7 +388,7 @@ def in_goal(incidents: list, side: str, label: str, starter: tuple, known: list,
         c = MatchClock.from_label(text)
         return c.base_minute, c.added_minute
 
-    now, keeper, role, sent_off = at(label), starter, "starter", False
+    now, keeper, role, sent_off, dismissed = at(label), starter, "starter", False, False
     events = []
     for inc in incidents:
         if inc["team"] != side or not inc.get("minute"):
@@ -390,15 +406,18 @@ def in_goal(incidents: list, side: str, label: str, starter: tuple, known: list,
         if kind == 0:
             sent_off = sent_off or is_short_for(out, keeper[1])
             continue
-        gone = bool(out) and is_short_for(out, keeper[1])
         found = {k for k in known if came and k != keeper and is_short_for(came, k[1])}
+        gone = bool(out) and is_short_for(out, keeper[1], first=not found)
         if not gone and not sent_off:
             if found and not is_short_for(came, keeper[1]):
-                return None, "cambio dudoso"
-            continue
+                if not any(k == 0 and is_short_for(name, keeper[1]) and 0 <= t[0] - when[0] <= SWAPPED and t <= now for t, k, name, _ in events):
+                    return None, "cambio dudoso"
+                gone, dismissed = True, True
+            else:
+                continue
         if sent_off and not found:
             continue  # another change; the goalkeeper may come in later
-        if when == now and not sent_off and now != (46, 0):
+        if when == now and not sent_off and not dismissed and now != (46, 0):
             return None, "cambio en el mismo minuto"
         if len({fold(k[1]) for k in found}) != 1 and len({who(k) for k in found}) != 1:
             return None, "suplente sin identificar"
@@ -604,7 +623,9 @@ def build(raw: Path = zones.RAW) -> tuple:
             keeper, role = in_goal(incidents, side, r["clock"], ((name, pid), player), sorted(pool[club, year]),
                                    lambda k: groups.find(k[0]))
             left = m.get("left", {}).get(side)
-            if role == "starter" and left is not None and left <= int(re.match(r"\d+", r["clock"])[0]):
+            logged = any(i["team"] == side and i["incident_type"].startswith("Substitution") and
+                         is_short_for(i.get("player_out") or i.get("player_name") or "", player) for i in incidents)
+            if role == "starter" and left is not None and left <= int(re.match(r"\d+", r["clock"])[0]) and not logged:
                 keeper, role = None, "salió antes según la alineación"
             why[name, role] += 1
             if keeper:
@@ -657,6 +678,31 @@ def build(raw: Path = zones.RAW) -> tuple:
     return files, report
 
 
+def check_decisions(ours: dict, fixtures: dict, people: set) -> int:
+    """The penalties settled one by one: none that the line-ups already settle, and a red card before an outfield player."""
+    lineups = load_match_keepers(ROOT)
+    with (ROOT / DECISIONS).open(encoding="utf-8", newline="") as f:
+        decisions = list(csv.DictReader(f))
+    if [d["event_key"] for d in decisions] != sorted({d["event_key"] for d in decisions}):
+        raise SystemExit(f"{DECISIONS}: claves repetidas o sin ordenar")
+    called = {}
+    for d in decisions:
+        key, r = d["event_key"], ours[d["event_key"]]
+        if keeper_of({s: row for s, row in lineups[key].items() if s != DECISIONS}):
+            raise SystemExit(f"{DECISIONS} {key}: las alineaciones ya dan el portero")
+        if not d["evidence_url"].startswith("https://") or not d["rationale"]:
+            raise SystemExit(f"{DECISIONS} {key}: sin evidencia")
+        if d["person_id"] not in people and called.setdefault(d["person_id"], d["source_player"]) != d["source_player"]:
+            raise SystemExit(f"{DECISIONS} {key}: {d['person_id']} con dos nombres")
+        side = "away" if r["team"] == r["home"] else "home"
+        minute = int(re.match(r"\d+", r["clock"])[0])
+        sent_off = any(i["team"] == side and "Red Card" in i["incident_type"] and int(re.match(r"\d+", i["minute"])[0]) <= minute + 1
+                       for i in fixtures[r["local_date"], r["home"], r["away"]][3])
+        if d["role"] not in ("documented", "outfield") or (d["role"] == "outfield" and not sent_off):
+            raise SystemExit(f"{DECISIONS} {key}: jugador de campo sin expulsión anterior")
+    return len(decisions)
+
+
 def check_rows() -> int:
     """What can be proved without the archives: the match, the change of goalkeeper and the records."""
     fixtures = load_incidents()
@@ -679,7 +725,7 @@ def check_rows() -> int:
             if c["person_id"] not in people:
                 raise SystemExit(f"{name} {c['event_key']}: sin ficha")
         total += len(claims)
-    return total
+    return total + check_decisions(ours, fixtures, people)
 
 
 def main():

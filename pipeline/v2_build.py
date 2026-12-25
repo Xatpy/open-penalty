@@ -9,10 +9,11 @@ from pathlib import Path
 
 from .history import inspect_score, read_goals, tokens
 from .keepers import MatchClock
-from .match_keepers import KEEPER_SOURCES, METHODS, PEOPLE, keeper_of, load_match_keepers
+from .match_keepers import DECISIONS, KEEPER_SOURCES, METHODS, PEOPLE, keeper_of, load_match_keepers
 from .reconcile import clock
 from .public import COMMENTARY_PENALTIES, FOOTY_PENALTIES
-from .zones import DIVE, ZONE_SOURCES, dive, load_zones, miss_outcome, resolve
+from .recent import MATCHES, PENALTIES, load_recent
+from .zones import DIVE, ZONE_SOURCES, dive, load_zones, miss_ending, resolve
 
 COMPETITION_META = {
     "LaLiga": ("es-primera-m", "España", "male", "club_league", "Europe/Madrid"),
@@ -23,8 +24,8 @@ COMPETITION_META = {
 }
 
 
-# 13,606 fixtures before the Schoch-only leagues + 27,383 league games in config/history/leagues.json.
-EXPECTED_FIXTURES = 13606 + 27383
+# 13,606 fixtures before the Schoch-only leagues + 27,383 league games in config/history/leagues.json + 1,752 of 2025/26.
+EXPECTED_FIXTURES = 13606 + 27383 + 1752
 EXPECTED_SCHOCH_LEAGUES = 7067
 
 
@@ -117,7 +118,7 @@ def _decided(decision, is_valid, excl_reason):
 
 
 class ModelBuilder:
-    STEPS = ("editions", "teams", "fixtures", "people", "documents", "laliga", "pilot", "premier", "leagues", "commentary", "zones", "merged_records", "keepers")
+    STEPS = ("editions", "teams", "fixtures", "people", "documents", "laliga", "pilot", "premier", "leagues", "recent", "commentary", "zones", "merged_records", "keepers")
 
     def __init__(self, db: sqlite3.Connection, root: Path, league_people: bool, person_merges: bool, match_keepers: bool = True):
         self.db, self.root, self.raw_dir = db, root, root / "data/raw"
@@ -469,6 +470,11 @@ class ModelBuilder:
                 keeper_status = "inferred_intervals"
                 self._grant_role(keeper_pid, "keeper")
 
+            source_basis = id_basis or "unknown"
+            corrected = None if attempt_id else self.taker_decisions_by_key.get(event_key)
+            if corrected:
+                (person_id,), = self.db.execute("SELECT person_id FROM v2_people WHERE display_name=?", (corrected["decided_value"],))
+                id_basis = "correction"
             if person_id:
                 self._grant_role(person_id, "taker")
 
@@ -497,7 +503,10 @@ class ModelBuilder:
             if attempt_id:
                 self._add_obs(exec_id, "taker", "e.zip", wy_taker_id, person_id, "wyscout")
             else:
-                self._add_obs(exec_id, "taker", source_file, raw_name, person_id, id_basis or "unknown", url=id_url)
+                self._add_obs(exec_id, "taker", source_file, raw_name, None if corrected else person_id, "schoch_name" if corrected else source_basis, url=id_url)
+                if corrected:
+                    self._add_obs(exec_id, "taker", "config/history/outcome_decisions.csv", corrected["decided_value"], person_id,
+                                  id_basis, url=corrected["evidence_url"])
             if wy_keeper_id is not None:
                 self._add_obs(exec_id, "keeper", "matches.zip", wy_keeper_id, keeper_pid, keeper_method)
                 if provider_side:
@@ -836,13 +845,28 @@ class ModelBuilder:
                     if events != spec["events"]:
                         raise ValueError(f"Penaltis {comp} {season}: {events} != {spec['events']}")
 
+    def recent(self) -> None:
+        """The matches of the seasons that Schoch does not have yet (scripts/build_recent_seasons.py)."""
+        for m in load_recent(self.root):
+            comp = LEAGUE_OF_KEY[m["league"]]
+            country = COMPETITION_META[comp][1]
+            clubs = 18 if m["league"] in ("de", "fr") else 20
+            ed_id = self._ensure_edition(comp, m["season"], clubs * (clubs - 1))
+            home, away = self._ensure_team(country, m["home"]), self._ensure_team(country, m["away"])
+            fid = _stable_id("fix", ed_id, m["date"], home, away)
+            self.db.execute("INSERT INTO v2_fixtures VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                            (fid, ed_id, m["date"], home, away, *m["score"], "played", 1, 1, None))
+            self.db.execute("INSERT INTO v2_fixture_sources VALUES (?,?,?)", (fid, "11footy", m["prefix"]))
+
     def commentary(self) -> None:
         """Penalties that Schoch does not log. The match is Schoch's; the penalty, of the commentary
-        (scripts/build_commentary_penalties.py) or of the match events of 11footy (scripts/build_11footy_penalties.py)."""
+        (scripts/build_commentary_penalties.py) or of the match events of 11footy (scripts/build_11footy_penalties.py).
+        In the seasons that Schoch does not have yet the match is of 11footy too."""
         if not self.league_takers:
             return
         for source, part, method in ((COMMENTARY_PENALTIES, "commentary", "commentary_only"),
-                                     (FOOTY_PENALTIES, "11footy", "event_list_only")):
+                                     (FOOTY_PENALTIES, "11footy", "event_list_only"),
+                                     (PENALTIES, "11footy", "event_list")):
             if (self.root / source).exists():
                 self._added_penalties(source, part, method)
 
@@ -855,9 +879,10 @@ class ModelBuilder:
         with (self.root / source).open(encoding="utf-8", newline="") as f:
             for row in csv.DictReader(f):
                 key, season, gidx, _ = row["event_key"].split(":")
+                log, place = (f"schoch_{key}", f"{season}:{gidx}") if source != PENALTIES else ("11footy", f"{key}:{season}:{gidx}")
                 fid, home, away = self.db.execute(
                     "SELECT f.fixture_id, f.home_team_id, f.away_team_id FROM v2_fixture_sources s JOIN v2_fixtures f USING(fixture_id) "
-                    "WHERE s.source_system=? AND s.external_key=?", (f"schoch_{key}", f"{season}:{gidx}")).fetchone()
+                    "WHERE s.source_system=? AND s.external_key=?", (log, place)).fetchone()
                 team = self.teams_by_name[COMPETITION_META[LEAGUE_OF_KEY[key]][1], row["team"]]
                 if team not in (home, away):
                     raise ValueError(f"{row['event_key']}: {row['team']} no jugó ese partido")
@@ -870,8 +895,10 @@ class ModelBuilder:
                 if row["former_id"]:
                     self._retire(row["former_id"], pid)
                 basis = f"{part}_{row['basis']}"
-                minute = int(row["minute"])  # league games have no extra time: 91 is 90+1
-                clock = MatchClock.from_label(f"{minute}'" if minute <= 90 else f"90+{minute - 90}'")
+                minute = row["minute"]
+                if minute.isdigit() and int(minute) > 90:  # league games have no extra time: 91 is 90+1
+                    minute = f"90+{int(minute) - 90}"
+                clock = MatchClock.from_label(f"{minute}'")
                 exec_id = self._add_shot(
                     fid, team, away if team == home else home, clock, part,
                     row["event_key"], pid, row["source_player"], basis,
@@ -880,7 +907,10 @@ class ModelBuilder:
                     "direct_shot", 1, None, row["outcome"], method,
                 )
                 self.db.execute("INSERT INTO v2_legacy_keys VALUES (?,?,?)", (row["event_key"], exec_id, part))
-                self._add_obs(exec_id, "fixture", files[key, int(season[:4])], gidx, fid, "schoch_fixture")
+                if source == PENALTIES:
+                    self._add_obs(exec_id, "fixture", MATCHES, gidx, fid, "11footy_fixture", url=row["evidence_url"])
+                else:
+                    self._add_obs(exec_id, "fixture", files[key, int(season[:4])], gidx, fid, "schoch_fixture")
                 self._add_obs(exec_id, "outcome", row["source_id"], row["outcome"], row["outcome"], method, url=row["evidence_url"])
                 self._add_obs(exec_id, "taker", source, row["source_player"], pid, basis, url=row["evidence_url"])
                 self._add_review(exec_id, "low", "identity", "identity_by_name")
@@ -890,7 +920,7 @@ class ModelBuilder:
         """Side, height and foot from the shot descriptions (config/history/shot_zones_*.csv).
 
         Wyscout keeps its own zones in 2017/18; there the other sources only serve to compare.
-        The same commentary tells how a miss ended when no other source does. Documented outcomes stay.
+        The same commentary, or the coordinates, tells how a miss ended when no other source does. Documented outcomes stay.
         """
         for key, sources in load_zones(self.root).items():
             found = self.db.execute("SELECT execution_id, outcome FROM v2_executions WHERE legacy_event_key=?",
@@ -902,13 +932,13 @@ class ModelBuilder:
             if key.startswith("wy:"):
                 continue
             exec_id, outcome = found
-            told = miss_outcome(sources) if outcome == "not_scored_inferred" else None
-            if told:
-                self.db.execute("UPDATE v2_executions SET outcome=?, outcome_method='match_commentary' WHERE execution_id=?",
-                                (told, exec_id))
+            ending = miss_ending(sources) if outcome == "not_scored_inferred" else None
+            if ending:
+                told, method = ending
+                self.db.execute("UPDATE v2_executions SET outcome=?, outcome_method=? WHERE execution_id=?", (told, method, exec_id))
                 for source, row in sources.items():
-                    if ZONE_SOURCES[source] == "match_commentary":
-                        self._add_obs(exec_id, "outcome", source, row["source_zone"], told, "match_commentary",
+                    if ZONE_SOURCES[source] == method:
+                        self._add_obs(exec_id, "outcome", source, row["source_zone"], told, method,
                                       url=row["evidence_url"])
             zone = resolve(sources)
             if zone is None:
@@ -947,6 +977,12 @@ class ModelBuilder:
                                   (row["display_name"], row["person_id"], row["previous_name"])).rowcount != 1:
                         raise ValueError(f"person_names: {row['person_id']} no se llama {row['previous_name']}")
 
+        recent_path = self.root / PENALTIES
+        if self.league_takers and recent_path.exists():  # a record known by an initial takes the full name
+            with recent_path.open(encoding="utf-8", newline="") as f:
+                self.db.executemany("UPDATE v2_people SET display_name=? WHERE person_id=? AND display_name LIKE '_. %'",
+                                    [(row["display_name"], row["person_id"]) for row in csv.DictReader(f)])
+
     def keepers(self) -> None:
         """Goalkeepers of the line-ups (config/history/match_keepers_*.csv) where nobody else gives one."""
         path = self.root / PEOPLE
@@ -966,7 +1002,13 @@ class ModelBuilder:
                     self.db.execute("UPDATE v2_people SET display_name=? WHERE person_id=?", (row["display_name"], pid))
                 if row["former_id"]:
                     self._retire(row["former_id"], pid)
-        for key, sources in load_match_keepers(self.root).items():
+        lineups = load_match_keepers(self.root)
+        for row in (s[DECISIONS] for s in lineups.values() if DECISIONS in s):  # who only appears in a decision
+            if self.db.execute("SELECT 1 FROM v2_people WHERE person_id=?", (row["person_id"],)).fetchone() is None:
+                if not row["person_id"].startswith("gk:"):
+                    raise ValueError(f"Persona existente desconocida: {row['person_id']}")
+                self._add_person(row["person_id"], row["source_player"], None, "GK")
+        for key, sources in lineups.items():
             found = self.db.execute("SELECT execution_id, keeper_person_id FROM v2_executions WHERE legacy_event_key=?", (key,)).fetchone()
             if found is None:
                 raise ValueError(f"Portero de un penalti desconocido: {key}")
@@ -977,10 +1019,12 @@ class ModelBuilder:
             if keeper is None:
                 self._add_review(exec_id, "medium", "keeper", "lineups_disagree")
             else:
-                self.db.execute("UPDATE v2_executions SET keeper_person_id=?, keeper_role='gk', keeper_method=?, "
-                                "keeper_status='inferred_intervals' WHERE execution_id=?", (*keeper, exec_id))
+                outfield = keeper[1] == METHODS["outfield"]
+                status = "documented" if DECISIONS in sources else "inferred_intervals"
+                self.db.execute("UPDATE v2_executions SET keeper_person_id=?, keeper_method=?, keeper_role=?, keeper_status=? WHERE execution_id=?",
+                                (*keeper, "emergency_gk" if outfield else "gk", status, exec_id))
                 self.db.execute("DELETE FROM v2_review_items WHERE execution_id=? AND reason='keeper_not_sourced'", (exec_id,))
-                self._grant_role(keeper[0], "keeper")
+                self._grant_role(keeper[0], "emergency_keeper" if outfield else "keeper")
             for source in KEEPER_SOURCES:
                 if row := sources.get(source):
                     self._add_obs(exec_id, "keeper", source, row["source_player"], row["person_id"], METHODS[row["role"]],

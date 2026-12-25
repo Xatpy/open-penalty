@@ -143,7 +143,8 @@ def described(name: str, archive: zipfile.ZipFile):
     def with_club(text, **shot):
         found = plain(text, **shot)
         if found:
-            m = CLUB.search(text[zones.TAKER.search(text).end(1):])
+            taker = zones.TAKER.search(text)  # the wording of 2007/08 (zones.KICK) names no club
+            m = taker and CLUB.search(text[taker.end(1):])
             clubs[found["match"], found["minute"], found["player"], found["zone"]] = zones.repair(m[1]) if m else ""
         return found
 
@@ -162,7 +163,7 @@ def described(name: str, archive: zipfile.ZipFile):
         key = s["match"], s["minute"], s["player"], s["zone"]
         if key not in seen:  # some matches repeat their commentary
             seen.add(key)
-            yield dict(s, club=clubs[key], score=scores.get(s["match"]))
+            yield dict(s, club=clubs.get(key, ""), score=scores.get(s["match"]))
 
 
 def fixture_of(shot: dict, fixtures: dict) -> dict | None:

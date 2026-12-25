@@ -73,13 +73,13 @@ NAMES = {
 }
 
 
-def load_archive() -> list:
-    """Our league penalties without the ones this script adds."""
+def load_archive(everything: bool = False) -> list:
+    """Our league penalties without the ones this script adds nor the seasons of build_recent_seasons.py, unless everything is asked for."""
     cols = ("event_key", "competition", "season", "local_date", "home", "away", "team", "base_minute", "taker_person_id", "taker",
             "outcome", "outcome_method")
     with tempfile.TemporaryDirectory() as tmp, closing(_ensure_v2_connection(zones.DB, Path(tmp), ROOT)) as db:
         rows = [dict(zip(cols, r)) for r in db.execute(f"SELECT {','.join(cols)} FROM v2_attempts_view ORDER BY event_key")]
-    return [r for r in rows if r["outcome_method"] != "event_list_only"]
+    return [r for r in rows if everything or r["outcome_method"] != "event_list_only" and int(r["season"][:4]) < 2025]
 
 
 def load_fixtures() -> dict:
@@ -108,7 +108,7 @@ def read_penalties(fixtures: dict):
             home = {m["match_id"]: m["home_team_id"] for m in zones.table(z, "matches.csv")}
             seen = set()
             for e in zones.table(z, "match_events.csv"):
-                if not e["kind"].startswith("penalty_") or e["layer"] == "play_by_play" or e["match_id"] not in matches:
+                if not e["kind"].startswith("penalty_") or e["layer"] == "play_by_play" or matches.get(e["match_id"]) not in fixtures:
                     continue
                 same = tuple(e[c] for c in ("match_id", "player_id", "minute", "added_minute", "kind"))
                 if same in seen:

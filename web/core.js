@@ -19,6 +19,7 @@ export const TARGET_ES = { goal: "a puerta", post: "al palo", out: "fuera" };
 export const EVIDENCE_METHOD_ES = {
   wyscout: "Dato de Wyscout", goal_log: "Nombre según el registro de goles", provider_tag: "Etiqueta del proveedor",
   match_commentary: "Narración minuto a minuto del partido", manual_video: "Anotado a mano viendo el vídeo",
+  event_list: "Lista de incidencias del partido", shot_coordinates: "Punto de la portería medido en metros", "11footy_fixture": "Fecha, equipos y marcador del partido",
   shortName: "Nombre corto del proveedor", record_name: "Nombre de la ficha en Open Penalty", name: "Nombre del proveedor",
   goals_csv_fullname: "Nombre completo según la lista de goleadores de la misma fuente",
   goals_csv_club_season: "Único goleador de ese club y temporada con ese apellido e inicial",
@@ -125,6 +126,8 @@ export const OUTCOME_METHOD_ES = {
   documented_outcome: "Documentado con referencia",
   match_commentary: "Según la narración minuto a minuto del partido",
   commentary_only: "Penalti que solo consta en la narración minuto a minuto del partido",
+  shot_coordinates: "Según el registro de coordenadas del tiro",
+  event_list: "Según la lista de incidencias del partido de 11footy",
   event_list_only: "Penalti que solo consta en la lista de incidencias del partido de 11footy",
   pass: "Pase indirecto",
   unknown: "Sin evidencia suficiente",
@@ -137,6 +140,8 @@ export const KEEPER_METHOD_ES = {
   "documented_sub+schoch_subs": "Suplente documentado que ya había entrado",
   "lineup+schoch_subs": "Titular según la alineación publicada, sin cambio de portero antes del tiro",
   "lineup_sub+schoch_subs": "Suplente de la alineación publicada que ya había entrado",
+  documented_report: "Portero según la crónica o ficha del partido",
+  "emergency+documented": "Jugador de campo en portería (crónica del partido)",
   documented_list: "Lista documentada de la tanda",
   unknown: "Sin portero identificado",
 };

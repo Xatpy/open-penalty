@@ -10,11 +10,11 @@ from contextlib import closing
 from pathlib import Path
 
 from pipeline.export_static import _ensure_v2_connection, export_bundle
-from pipeline.match_keepers import KEEPER_SOURCES, METHODS, keeper_of, load_match_keepers
+from pipeline.match_keepers import KEEPER_SOURCES, METHODS, keeper_allowed, keeper_of, load_match_keepers
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data/open-penalty.sqlite"
-TRANSFERMARKT, ESPN, FOOTY = KEEPER_SOURCES
+DECISIONS, TRANSFERMARKT, ESPN, FOOTY = KEEPER_SOURCES
 ROWS = ("mostrar_filas", "reexportar", "mostrar_agregados")
 
 spec = importlib.util.spec_from_file_location("build_match_keepers", ROOT / "scripts/build_match_keepers.py")
@@ -46,6 +46,15 @@ class InGoal(unittest.TestCase):
     def test_the_penalty_that_sends_him_off_is_faced_by_the_substitute(self):
         self.assertEqual(self.at("30", red("30", "Casillas"), change("31", "Raúl", "Dudek")), (self.BENCH, "substitute"))
 
+    def test_the_change_logged_just_before_the_red_card(self):
+        self.assertEqual(self.at("33", change("31", "Raúl", "Dudek"), red("32", "Casillas")), (self.BENCH, "substitute"))
+
+    def test_names_of_the_base(self):
+        for short, full in (("Bajza P.", "Pavol Bajza"), ("Kameni I. C.", "Carlos Kameni"), ("Casillas", "Iker Casillas")):
+            self.assertTrue(script.is_short_for(short, full), short)
+        for short, full in (("De Rossi D.", "Morgan De Sanctis"), ("Diego Godin", "Diego López")):
+            self.assertFalse(script.is_short_for(short, full), short)
+
     def test_blank_when_in_doubt(self):
         for incidents in ([change("30", "Casillas", "Dudek")],   # the same minute: before or after?
                           [change("20", "Casillas", "Nobody")],  # not in the line-up
@@ -62,6 +71,8 @@ class Agreement(unittest.TestCase):
         self.assertEqual(keeper_of({FOOTY: row("a"), TRANSFERMARKT: row("a", "substitute")}), ("a", METHODS["substitute"]))
         self.assertIsNone(keeper_of({FOOTY: row("a"), ESPN: row("b")}))
         self.assertIsNone(keeper_of({}))
+        # A decision settles what two line-ups leave open
+        self.assertEqual(keeper_of({FOOTY: row("a"), ESPN: row("b"), DECISIONS: row("a", "documented")}), ("a", METHODS["documented"]))
 
 
 @unittest.skipUnless(DB.exists(), "Requiere base local compilada")
@@ -85,7 +96,7 @@ class Published(unittest.TestCase):
             if person and method not in METHODS.values():
                 for source, row in sources.items():
                     seen[source, row["person_id"] == person] += 1
-        self.assertEqual(seen, {(TRANSFERMARKT, True): 1601, (ESPN, True): 967, (FOOTY, True): 1613})
+        self.assertEqual(seen, {(TRANSFERMARKT, True): 1603, (ESPN, True): 968, (FOOTY, True): 1616})
 
     def test_only_blanks_are_filled_and_disagreements_stay_blank(self):
         for key, (person, method, *_) in self.rows.items():
@@ -94,14 +105,23 @@ class Published(unittest.TestCase):
                 self.assertEqual((person, method), told, key)
             elif person is None:
                 self.assertIsNone(told, key)
-        self.assertEqual(self.disputed, {"fr:2014/15:356:1"})
-        self.assertEqual(script.DOUBTFUL, {"es:2008/09:371:c68", "es:2010/11:326:c64", "es:2010/11:153:11"})
-        self.assertEqual({self.rows[k][0] for k in script.DOUBTFUL}, {None})
+        self.assertEqual(self.disputed, set())  # the one of fr:2014/15:356:1 has a decision
+        self.assertEqual(script.DOUBTFUL, {"es:2008/09:371:c68", "es:2010/11:326:c64", "es:2010/11:153:11", "fr:2007/08:8:c45"})
+        self.assertEqual({k for k in script.DOUBTFUL if self.rows[k][0] is None}, {"fr:2007/08:8:c45"})
+
+    def test_decisions_fill_what_the_line_ups_leave_open(self):
+        decided = {k: s[DECISIONS] for k, s in self.keepers.items() if DECISIONS in s}
+        self.assertEqual(Counter(d["role"] for d in decided.values()), {"documented": 106, "outfield": 18})
+        for key, row in decided.items():
+            self.assertEqual(self.rows[key][:2], (row["person_id"], METHODS[row["role"]]), key)
+        # Lemmens got hurt in the foul and Ceballos came on to face the kick
+        self.assertEqual(self.people[self.rows["es:2000/01:227:9"][0]], "José Ceballos")
+        self.assertEqual(self.people[self.rows["es:2003/04:351:13"][0]], "Samuel Eto'o")
 
     def test_coverage(self):
-        self.assertEqual(sum(bool(r[0]) for r in self.rows.values()), 11330)
+        self.assertEqual(sum(bool(r[0]) for r in self.rows.values()), 12018)
         without = {(c, s) for *_, c, s in self.rows.values()} - {(c, s) for p, _, c, s in self.rows.values() if p}
-        self.assertEqual(without, {("LaLiga", "2000/01")})
+        self.assertEqual(without, set())
 
     def test_players_with_the_same_name_stay_apart(self):
         """Raúl Fernández of Nice was born in 1985 and the one of Granada in 1988; Juan Carlos, in 1987 and 1988."""
@@ -146,18 +166,18 @@ class Published(unittest.TestCase):
         policy = json.loads((ROOT / "config/rights/sources_rights.json").read_text(encoding="utf-8"))
         policy = copy.deepcopy(policy)
         for source in policy["sources"]:
-            if source["artefactos"][0] in (ESPN, FOOTY):
+            if source["artefactos"][0] in (DECISIONS, ESPN, FOOTY):
                 source["operaciones"].update(dict.fromkeys(ROWS, "pendiente"))
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "policy.json"
             path.write_text(json.dumps(policy), encoding="utf-8")
-            self.assertEqual(export_bundle(DB, Path(tmp) / "out", "public-release", ROOT, path)["records_exported"], 11484)
+            self.assertEqual(export_bundle(DB, Path(tmp) / "out", "public-release", ROOT, path)["records_exported"], 12038)
             with (Path(tmp) / "out/attempts.csv").open(encoding="utf-8", newline="") as f:
                 rows = list(csv.DictReader(f))
             for r in rows:
                 person, method, *_ = self.rows[r["event_key"]]
                 if method in METHODS.values():
-                    told = keeper_of({s: k for s, k in self.keepers[r["event_key"]].items() if s == TRANSFERMARKT})
+                    told = keeper_allowed(self.keepers[r["event_key"]], {TRANSFERMARKT})
                     self.assertEqual((r["keeper_person_id"], r["keeper_method"]), told or ("", "unknown"), r["event_key"])
                 else:
                     self.assertEqual(r["keeper_person_id"], person or "", r["event_key"])

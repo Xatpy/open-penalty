@@ -1,0 +1,624 @@
+event_key,source_match_id,source_date,source_minute,source_player,source_zone,side,height,foot,target,evidence_url
+de:2006/07:188:6,3719,2006-11-24,66,Levan Kobiashvili,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+de:2016/17:259:8,6719,2016-10-01,70,Vedad Ibisevic,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+en:2004/05:222:4,49883,2004-12-05,58,Andrew Johnson,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+en:2004/05:59:3,50048,2005-04-16,58,Steven Gerrard,missed,,,,out,https://github.com/fm-devlab/11footy-dataset
+en:2006/07:347:6,50519,2006-09-09,84,Frank Lampard,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+en:2010/11:40:1,52349,2011-04-30,36,Mikel Arteta,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+en:2010/11:44:3,52341,2011-04-24,47,Kevin Davies,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+en:2012/13:111:4,53033,2013-02-24,52,Frank Lampard,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+en:2012/13:162:1,52983,2013-01-13,10,Edin Dzeko,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+en:2012/13:201:13,52944,2012-12-23,89,Lucas Piazon,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+en:2012/13:351:6,52794,2012-09-02,69,Robin van Persie,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+en:2015/16:118:2,54167,2016-02-27,51,Marko Arnautovic,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+es:2005/06:114:2,40199,2006-03-12,18,Nenê,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+es:2005/06:64:8,40248,2006-04-09,68,John Aloisi,missed,,,,out,https://github.com/fm-devlab/11footy-dataset
+es:2005/06:85:3,40230,2006-03-26,76,Jordi Lopez,woodwork,,,,post,https://github.com/fm-devlab/11footy-dataset
+es:2005/06:97:9,40215,2006-03-22,82,Juan Román Riquelme,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+es:2006/07:161:1,40531,2007-02-11,26,Ezequiel Garay,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+es:2006/07:20:4,40672,2007-05-27,52,Frédéric Kanouté,missed,,,,out,https://github.com/fm-devlab/11footy-dataset
+es:2006/07:257:1,40435,2006-12-02,53,Edu,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+es:2006/07:257:2,40435,2006-12-02,69,Fernando Fernandez,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+es:2006/07:40:4,40652,2007-05-13,28,David Villa,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+es:2006/07:71:0,40621,2007-04-22,9,Luis Fabiano,woodwork,,,,post,https://github.com/fm-devlab/11footy-dataset
+es:2006/07:86:3,40606,2007-04-15,39,Daniel Güiza,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+es:2007/08:224:15,40849,2007-12-16,90,Kepa Arrizabalaga,missed,,,,out,https://github.com/fm-devlab/11footy-dataset
+es:2007/08:273:8,40796,2007-11-04,49,Maxi Rodríguez,missed,,,,out,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:102:c90,31707,2009-03-15,90,Cédric Hengbart,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:103:3,31705,2009-03-14,24,Habib Bamogo,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:105:c69,31700,2009-03-14,69,Fabrice Abriel,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:110:1,31698,2009-03-08,11,Aruajo Ilan,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:115:c81,31694,2009-03-07,81,Rafik Saifi,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:135:c50,31672,2009-02-21,50,Youssouf Hadji,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:13:7,31790,2009-05-23,61,Mamadou Bagayoko,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:155:c75,31653,2009-02-08,75,Karim Benzema,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:156:c41,31652,2009-02-07,41,Vaclav Sverkos,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:161:3,31646,2009-02-07,36,Djamel Abdoun,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:174:3,31633,2009-01-18,45,Guillaume Hoarau,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:184:c22,31619,2009-01-10,22,André-Pierre Gignac,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:18:0,31791,2009-05-23,34,Juninho,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:204:8,31600,2008-12-13,87,Cédric Hengbart,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:20:0,31788,2009-05-17,31,Karim Benzema,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:215:14,31593,2008-12-06,89,Ivan Klasnic,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:217:1,31590,2008-12-06,45,Mamadou Niang,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:242:7,31567,2008-11-16,72,Leandro Cufré,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:244:11,31562,2008-11-15,90,Guillaume Hoarau,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:249:4,31563,2008-11-15,60,Mamadou Niang,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:252:0,31556,2008-11-09,15,Benjamin Gavanon,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:25:7,31781,2009-05-16,73,Aruajo Ilan,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:262:0,31547,2008-11-02,2,Jimmy Briand,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:263:6,31545,2008-11-01,38,Hatem Ben Arfa,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:266:3,31541,2008-11-01,59,Fabrice Abriel,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:278:c85,31535,2008-10-29,85,Loïc Rémy,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:287:16,31520,2008-10-25,90,Loïc Rémy,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:287:4,31520,2008-10-25,58,Fernando Cavenaghi,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:289:3,31522,2008-10-25,34,Mathieu Coutadeur,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:294:5,31511,2008-10-18,39,Leandro Cufré,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:299:2,31510,2008-10-18,24,Steve Savidan,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:30:2,31778,2009-05-13,22,Gaël Danic,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:310:c45,31498,2008-09-28,45,Fernando Cavenaghi,woodwork,,,right,post,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:324:1,31482,2008-09-20,45,Ederson,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:326:2,31479,2008-09-20,40,Mamadou Bagayoko,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:326:c10,31479,2008-09-20,10,Gaël Danic,saved,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:327:7,31483,2008-09-20,63,André-Pierre Gignac,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:330:0,31478,2008-09-14,7,Mateja Kezman,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:336:8,31469,2008-09-13,86,Grégory Pujol,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:338:c90,31473,2008-09-13,90,Karim Benzema,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:350:c6,31458,2008-08-24,6,Fernando Cavenaghi,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:362:c10,31446,2008-08-17,10,Sofiane Feghouli,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:364:1,31443,2008-08-16,18,Pascal Feindouno,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:367:4,31442,2008-08-16,45,Benjamin Gavanon,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:376:1,31437,2008-08-09,27,Gaël Danic,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:378:0,31432,2008-08-09,58,Christophe Jallet,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:51:c41,31757,2009-04-26,41,Michel Bastos,saved,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:55:10,31756,2009-04-26,90,Vaclav Sverkos,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:64:8,31740,2009-04-18,78,Jerko Leko,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:72:3,31736,2009-04-12,52,Taye Taiwo,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:76:14,31729,2009-04-11,90,Youssouf Hadji,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:80:2,31728,2009-04-05,60,Mamadou Niang,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:81:1,31726,2009-04-05,36,Ryad Boudebouz,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:85:3,31719,2009-04-04,45,Michel Bastos,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:86:7,31721,2009-04-04,70,Jean Claude Darcheville,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2008/09:98:0,31710,2009-03-21,12,Michel Bastos,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:111:6,32077,2010-03-13,64,Ryad Boudebouz,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:113:1,32075,2010-03-07,33,Tino Costa,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:113:5,32075,2010-03-07,42,Victor Montaño,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:135:1,32053,2010-02-20,23,Guillaume Hoarau,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:138:0,32049,2010-02-20,57,Loïc Rémy,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:141:9,32047,2010-02-14,71,Gonzalo Bergessio,missed,,,,out,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:145:3,32038,2010-02-13,37,Mamadou Niang,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:14:14,32171,2010-05-08,81,Renaud Cohade,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:154:2,32034,2010-02-06,17,Jimmy Briand,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:158:0,32030,2010-02-06,24,Marama Vahirua,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:15:6,32170,2010-05-08,66,Wendel,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:171:1,32017,2010-01-20,37,Jeremy Blayac,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:173:5,32009,2010-01-20,24,Yohan Cabaye,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:177:7,32014,2010-01-20,55,Mamadou Niang,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:17:2,32174,2010-05-08,30,Victor Montaño,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:17:3,32174,2010-05-08,43,Souleymane Camara,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:194:10,31989,2009-12-23,60,Pierre-Alain Frau,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:19:5,32176,2010-05-08,28,Yohan Cabaye,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:1:c48,32183,2010-05-15,48,Yohan Cabaye,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:205:2,31984,2009-12-20,14,Florent Balmont,woodwork,,,right,post,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:208:3,31979,2009-12-19,52,Franco Sosa,woodwork,,,right,post,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:215:0,31972,2009-12-16,53,Marama Vahirua,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:216:3,31973,2009-12-16,30,Yoann Gourcuff,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:221:11,31965,2009-12-13,72,Yohan Cabaye,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:222:5,31964,2009-12-13,43,Danijel Ljuboja,saved,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:226:5,31961,2009-12-12,63,Silva do Nascimento Andre Luiz,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:228:1,31959,2009-12-12,54,Taye Taiwo,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:231:2,31957,2009-12-10,58,Yohan Cabaye,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:232:14,31956,2009-12-06,70,Yohan Cabaye,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:238:5,31948,2009-12-05,50,Nenê,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:242:13,31946,2009-12-02,82,Johann Ramaré,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:242:7,31946,2009-12-02,63,Peguy Luyindula,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:246:5,31942,2009-11-28,62,Yohan Demont,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:250:14,31938,2009-11-28,87,Yohan Cabaye,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:254:0,31935,2009-11-22,51,Loïc Rémy,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:263:8,31926,2009-11-08,87,Florent Balmont,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:269:9,31922,2009-11-07,87,Anthony Tallec,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:271:3,31917,2009-11-01,35,Mevlut Erdinç,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:287:10,31901,2009-10-24,89,Youssouf Hadji,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:291:6,31896,2009-10-18,67,Nenê,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:294:5,31891,2009-10-17,73,Valter Birsa,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:294:c32,31891,2009-10-17,32,Fernando Cavenaghi,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:296:c78,31889,2009-10-17,78,Mamadou Samassa,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:297:9,31893,2009-10-17,71,Gonzalo Bergessio,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:29:3,32166,2010-05-05,54,Laurent Courtois,saved,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:304:6,31884,2009-10-03,69,Jussie,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:305:4,31879,2009-10-03,66,Vaclav Sverkos,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:307:4,31881,2009-10-03,40,Mamadou Samassa,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:316:0,31874,2009-09-26,3,Youssouf Hadji,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:323:13,31865,2009-09-19,88,Souleymane Camara,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:327:c61,31864,2009-09-19,61,Asamoah Gyan,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:328:0,31861,2009-09-19,8,Nenê,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:346:0,31843,2009-08-29,20,Vaclav Sverkos,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:348:1,31842,2009-08-29,21,Yohan Demont,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:353:0,31835,2009-08-22,37,Jerome Leroy,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:361:3,31827,2009-08-16,45,Asamoah Gyan,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:36:11,32153,2010-05-02,83,Sylvain Marveaux,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:375:10,31810,2009-08-08,67,Gaël Danic,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:375:11,31810,2009-08-08,71,Bakaye Traore,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:378:5,31816,2009-08-08,59,Mathieu Coutadeur,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:40:8,32148,2010-04-27,57,Nenê,saved,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:49:13,32139,2010-04-24,79,Yohan Cabaye,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:53:1,32135,2010-04-18,45,Yohan Cabaye,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:55:15,32131,2010-04-17,89,Cédric Hengbart,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:60:14,32129,2010-04-17,90,Taye Taiwo,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:6:0,32179,2010-05-15,41,Mamadou Niang,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:71:3,32120,2010-04-10,34,Souleymane Camara,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:73:1,32115,2010-04-07,27,Hatem Ben Arfa,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:85:5,32103,2010-03-28,54,Yohan Cabaye,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:86:16,32101,2010-03-28,90,Issam Jemaa,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:89:0,32100,2010-03-28,51,Ismaël Bangoura,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:93:6,32095,2010-03-21,66,Jussie,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2009/10:9:0,32188,2010-05-15,20,Gregory Thil,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:0:1,32565,2011-05-29,18,Ryad Boudebouz,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:101:c43,32466,2011-03-20,43,Park Chu-Young,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:115:1,32451,2011-03-12,35,Bakary Sako,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:132:0,32437,2011-02-27,17,Paulo Machado,missed,,,,out,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:133:5,32435,2011-02-26,53,Anthony Modeste,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:135:1,32434,2011-02-26,35,Park Chu-Young,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:140:9,32428,2011-02-20,88,Victor Montaño,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:143:12,32425,2011-02-19,61,Arnold Mvuemba,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:148:9,32422,2011-02-19,89,Jonathan Ayité,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:149:3,32419,2011-02-18,45,Youssouf Hadji,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:155:13,32410,2011-02-12,90,Park Chu-Young,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:177:c73,32390,2011-01-29,73,Ryad Boudebouz,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:178:3,32393,2011-01-29,51,Milan Bisevac,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:181:c40,32387,2011-01-19,40,Yohan Cabaye,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:182:8,32386,2011-01-16,74,Anthony Modeste,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:185:7,32385,2011-01-15,80,Olivier Giroud,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:189:7,32382,2011-01-15,82,Sébastien Roudet,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:190:4,32379,2011-01-15,45,Bruno Grougi,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:190:9,32379,2011-01-15,81,Youssef El Arabi,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:191:14,32384,2011-01-15,90,Yann M'vila,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:198:7,32371,2010-12-22,75,Bakary Sako,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:206:3,32363,2010-12-18,60,Paulo Machado,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:20:0,32547,2011-05-18,6,Cheick Diabaté,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:213:4,32355,2010-12-11,40,Valter Birsa,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:229:3,32339,2010-12-04,64,Victor Montaño,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:231:1,32337,2010-12-01,5,Jires Kembo-Ekoko,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:233:9,32335,2010-11-28,82,Guillaume Hoarau,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:237:6,32331,2010-11-27,76,Park Chu-Young,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:243:2,32324,2010-11-21,35,Anthony Modeste,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:249:1,32318,2010-11-20,55,Taye Taiwo,woodwork,,,left,post,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:251:10,32319,2010-11-20,90,Bruno Grougi,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:252:2,32316,2010-11-14,37,Michel Bastos,saved,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:267:10,32301,2010-11-06,76,Kaba Diawara,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:270:c55,32300,2010-11-06,55,Jussie,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:276:0,32291,2010-10-30,5,Paulo Machado,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:278:2,32292,2010-10-30,36,Youssouf Hadji,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:282:7,32286,2010-10-24,68,Nenê,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:286:10,32279,2010-10-23,90,Dimitri Payet,missed,,,,out,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:287:8,32284,2010-10-23,68,Nolan Roux,woodwork,,,right,post,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:291:2,32276,2010-10-17,13,Kevin Gameiro,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:292:0,32277,2010-10-17,11,Dimitri Payet,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:300:8,32268,2010-10-03,81,Sylvain Marveaux,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:301:2,32266,2010-10-03,23,Olivier Giroud,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:312:3,32256,2010-09-26,72,Grégory Pujol,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:316:4,32250,2010-09-25,48,Olivier Giroud,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:331:14,32236,2010-09-12,90,Anthony Modeste,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:344:9,32224,2010-08-28,78,Mario Licka,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:348:0,32219,2010-08-28,8,Kevin Gameiro,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:368:13,32200,2010-08-14,82,Taye Taiwo,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:36:6,32533,2011-05-11,79,Anthony Modeste,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:373:9,32193,2010-08-07,85,Paulo Machado,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:378:13,32195,2010-08-07,90,Issam Jemaa,saved,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:38:c18,32530,2011-05-10,18,Bakary Sako,saved,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:39:2,32529,2011-05-10,21,Landry N'Guemo,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:3:6,32567,2011-05-29,90,Mathieu Bodmer,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:43:2,32524,2011-05-07,32,Alejandro Alonso,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:56:2,32510,2011-04-30,56,Bakaye Traore,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:57:6,32511,2011-04-30,49,Mathieu Debuchy,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:58:13,32509,2011-04-30,90,Morgan Amalfitano,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:61:10,32508,2011-04-27,85,Habib Bamogo,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:68:2,32503,2011-04-24,39,Moussa Sissoko,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:69:3,32501,2011-04-24,37,Bruno Grougi,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:72:11,32497,2011-04-17,82,Taye Taiwo,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:77:11,32489,2011-04-16,75,Park Chu-Young,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:7:1,32564,2011-05-29,35,Moussa Sow,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:80:10,32488,2011-04-10,90,Ederson,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:81:6,32487,2011-04-10,68,John Utaka,woodwork,,,right,post,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:84:12,32479,2011-04-09,80,Dariusz Dudka,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:92:15,32476,2011-04-03,90,Eric Mouloungui,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:92:7,32476,2011-04-03,50,Danijel Ljuboja,saved,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:96:0,32470,2011-04-02,7,Ryad Boudebouz,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:96:7,32470,2011-04-02,62,Bruno Grougi,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2010/11:97:1,32473,2011-04-02,26,Yohan Cabaye,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2011/12:208:9,32739,2011-12-17,60,Benjamin Nivet,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2011/12:318:4,32633,2011-09-21,45,Benjamin Nivet,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2011/12:328:12,32619,2011-09-17,87,Fabián Monzón,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2011/12:328:4,32619,2011-09-17,45,Fabián Monzón,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2011/12:357:14,32593,2011-08-20,90,Eric Mouloungui,saved,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2011/12:96:9,32852,2012-03-24,76,Fabián Monzón,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2015/16:0:2,34465,2016-05-14,32,Fabinho,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2015/16:1:0,34462,2016-05-14,41,Éder,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2015/16:3:11,34464,2016-05-14,82,Steven Fletcher,saved,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2015/16:7:0,34460,2016-05-14,14,Andy Delort,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2015/16:8:10,34463,2016-05-14,56,Grejohn Kyei,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:103:6,34747,2017-03-05,59,Fabinho,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:104:10,34746,2017-03-05,84,Martin Braithwaite,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:110:6,34740,2017-03-04,48,Thomas Mangani,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:111:9,34739,2017-03-04,80,Edinson Cavani,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:118:7,34731,2017-02-25,66,Nicolas de Préville,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:11:5,34843,2017-05-20,69,Adama Diakhaby,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:121:11,34729,2017-02-25,86,Fabinho,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:123:5,34727,2017-02-24,59,Emiliano Sala,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:127:13,34723,2017-02-19,84,Alexandre Lacazette,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:130:11,34720,2017-02-18,90,Cheick Diabaté,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:141:12,34709,2017-02-11,76,Martin Braithwaite,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:147:7,34701,2017-02-08,66,Cheick Diabaté,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:149:4,34700,2017-02-08,54,Alexandre Lacazette,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:156:6,34694,2017-02-05,56,Martin Braithwaite,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:164:4,34686,2017-01-29,81,Edinson Cavani,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:165:10,34685,2017-01-29,67,Nolan Roux,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:168:13,34681,2017-01-28,76,Majeed Waris,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:168:6,34681,2017-01-28,60,Majeed Waris,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:169:2,34680,2017-01-28,45,Ronny Rodelin,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:16:7,34836,2017-05-14,81,Andy Delort,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:172:10,34678,2017-01-28,86,Alexandre Lacazette,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:172:8,34678,2017-01-28,80,Yassine Benzia,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:173:14,34677,2017-01-27,88,Florian Thauvin,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:24:4,34825,2017-05-07,65,Nabil Fekir,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:31:9,34818,2017-05-06,80,Edinson Cavani,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:32:1,34817,2017-05-05,42,Adam Ounas,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:36:6,34813,2017-04-29,86,Romain Hamouma,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:371:14,34479,2016-08-19,90,Alexandre Lacazette,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:39:0,34810,2017-04-29,13,Nicolas de Préville,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:46:6,34799,2017-04-22,68,Thomas Mangani,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:47:2,34802,2017-04-22,32,Cheick Diabaté,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:49:3,34801,2017-04-22,35,Nicolas de Préville,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:58:1,34792,2017-04-15,53,Jimmy Briand,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:58:5,34792,2017-04-15,67,Andy Delort,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:62:4,34788,2017-04-15,51,Jean Michaël Seri,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:69:4,34781,2017-04-08,50,Valentin Vada,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:6:12,34846,2017-05-20,90,Jean Michaël Seri,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:75:1,34775,2017-04-02,16,Mario Balotelli,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:79:1,34771,2017-04-02,6,Alexandre Lacazette,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:85:2,34765,2017-03-19,49,Fabinho,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:86:2,34762,2017-03-18,42,Issiar Dia,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:88:2,34763,2017-03-18,32,Valentin Vada,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:88:3,34763,2017-03-18,47,Ryad Boudebouz,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:8:5,34845,2017-05-20,53,Nicolas de Préville,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:96:4,34753,2017-03-11,63,Nicolas de Préville,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2016/17:9:4,34840,2017-05-20,75,Ronny Rodelin,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2023/24:195:16,37151,2023-11-29,87,Téji Savanier,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+fr:2025/26:37919:c28,37919,2026-04-25,28,Achraf Hakimi,woodwork,,,right,post,https://github.com/fm-devlab/11footy-dataset
+it:2007/08:120:7,60480,2008-03-02,75,Marcelo Zalayeta,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+it:2007/08:219:9,60385,2007-12-23,49,Maurizio Domizzi,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+it:2007/08:277:8,60325,2007-11-04,77,Emanuele Calaiò,saved,,,,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:105:c70,60878,2009-03-15,70,Júlio Baptista,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:106:0,60876,2009-03-15,7,Andrea Pirlo,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:120:8,60860,2009-03-01,63,Mario Balotelli,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:121:11,60854,2009-03-01,89,Sergio Pellissier,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:13:12,60967,2009-05-24,88,Giuseppe Mascara,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:143:8,60834,2009-02-15,56,Diego Milito,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:143:9,60834,2009-02-15,60,Adrian Mutu,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:144:0,60833,2009-02-15,12,Pablo Ledesma,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:147:c50,60839,2009-02-15,50,Massimo Maccarone,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:158:10,60822,2009-02-07,67,Kaká,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:15:2,60964,2009-05-24,32,Diego Milito,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:166:2,60816,2009-02-01,43,Bernardo Corradi,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:166:c57,60816,2009-02-01,57,David Pizarro,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:169:3,60811,2009-01-31,32,Antonio Di Natale,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:16:0,60970,2009-05-24,13,Gaetano D'Agostino,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:16:3,60970,2009-05-24,44,Antonio Cassano,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:178:c64,60805,2009-01-28,64,Claudio Bellucci,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:179:6,60804,2009-01-28,77,Vincenzo Iaquinta,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:182:0,60796,2009-01-25,9,Marco Di Vaio,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:182:2,60796,2009-01-25,17,Kaká,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:183:5,60794,2009-01-25,21,Robert Acquafresca,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:183:c52,60794,2009-01-25,52,Mauro Zárate,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:184:c52,60799,2009-01-25,52,Fabio Quagliarella,woodwork,,,right,post,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:193:c68,60785,2009-01-18,68,Giuseppe Mascara,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:194:1,60786,2009-01-18,32,Michele Marcolini,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:194:13,60786,2009-01-18,74,Michele Marcolini,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:1:9,60980,2009-05-31,83,Francesco Totti,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:203:6,60772,2009-01-11,45,Marco Di Vaio,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:206:1,60777,2009-01-11,4,Bernardo Corradi,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:207:c66,60775,2009-01-11,66,Marek Hamsik,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:213:6,60763,2008-12-21,61,Franco Brienza,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:221:0,60759,2008-12-14,16,Alessandro Del Piero,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:227:7,60756,2008-12-14,75,Claudio Bellucci,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:229:2,60751,2008-12-13,11,Marek Hamsik,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:22:4,60955,2009-05-17,58,Diego Milito,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:230:14,60750,2008-12-13,68,Marco Bernacci,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:230:17,60750,2008-12-13,79,Marco Di Vaio,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:235:8,60748,2008-12-07,77,Alessandro Rosina,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:241:10,60739,2008-11-30,83,Ronaldinho,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:241:c27,60739,2008-11-30,27,Ronaldinho,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:249:11,60731,2008-11-29,74,Alessandro Del Piero,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:251:11,60729,2008-11-23,78,Alessandro Rosina,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:252:10,60723,2008-11-23,88,Massimo Maccarone,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:252:6,60723,2008-11-23,83,Daniele Galloppa,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:25:1,60956,2009-05-17,6,Fabrizio Miccoli,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:260:15,60720,2008-11-22,83,Antonio Di Natale,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:260:7,60720,2008-11-22,52,Adrian Mutu,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:262:2,60715,2008-11-16,15,Kaká,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:263:7,60712,2008-11-16,73,Marek Hamsik,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:264:2,60713,2008-11-16,31,Robert Acquafresca,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:265:4,60714,2008-11-16,50,Nicola Amoruso,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:267:1,60717,2008-11-16,45,Marco Di Vaio,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:270:11,60710,2008-11-13,89,Diego Milito,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:272:c77,60704,2008-11-09,77,Sergio Floccari,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:274:6,60705,2008-11-09,54,Diego Milito,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:275:c53,60703,2008-11-09,53,Vincenzo Iaquinta,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:281:c85,60699,2008-11-02,85,Kaká,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:285:1,60695,2008-11-02,23,Fabrizio Miccoli,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:288:1,60698,2008-11-02,4,Gaetano D'Agostino,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:28:2,60952,2009-05-16,31,Gaetano D'Agostino,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:292:5,60687,2008-10-29,65,Kaká,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:305:10,60677,2008-10-26,90,Bernardo Corradi,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:305:4,60677,2008-10-26,60,Bernardo Corradi,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:307:0,60679,2008-10-26,10,Antonio Di Natale,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:307:12,60679,2008-10-26,74,Francesco Totti,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:309:6,60671,2008-10-25,80,Giuseppe Mascara,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:311:6,60668,2008-10-19,55,Ronaldinho,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:312:8,60664,2008-10-19,87,Giuseppe Mascara,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:319:3,60661,2008-10-18,40,Giampaolo Pazzini,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:321:9,60653,2008-10-05,54,Antonio Cassano,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:328:2,60652,2008-10-04,50,Adriano,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:334:12,60649,2008-09-28,84,Mauro Zárate,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:334:15,60649,2008-09-28,90,Nicola Amoruso,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:342:2,60633,2008-09-24,40,Rolando Bianchi,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:343:1,60632,2008-09-24,14,Gaetano D'Agostino,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:349:11,60638,2008-09-24,83,Fabrizio Miccoli,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:35:15,60943,2009-05-10,86,Marco Di Vaio,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:35:2,60943,2009-05-10,37,Alessandro Rosina,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:361:13,60614,2008-09-14,90,Diego Milito,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:374:7,60604,2008-08-31,62,Mauro Zárate,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:376:6,60606,2008-08-31,72,Bernardo Corradi,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:376:7,60606,2008-08-31,76,Michele Marcolini,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:377:2,60609,2008-08-31,29,Alessandro Rosina,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:37:2,60947,2009-05-10,44,Andrea Zanchetta,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:38:10,60942,2009-05-09,86,Fabio Quagliarella,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:51:0,60926,2009-04-26,10,Kaká,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:51:8,60926,2009-04-26,56,Kaká,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:52:1,60929,2009-04-26,15,Marco Di Vaio,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:55:5,60925,2009-04-26,48,Alessandro Del Piero,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:56:8,60923,2009-04-26,67,Robert Acquafresca,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:59:1,60921,2009-04-25,35,Gaetano D'Agostino,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:60:11,60920,2009-04-19,68,Kaká,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:61:6,60916,2009-04-19,59,Francesco Totti,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:64:1,60919,2009-04-19,39,Giuseppe Mascara,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:67:2,60915,2009-04-19,47,Gaetano D'Agostino,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:70:c82,60910,2009-04-12,82,Franco Brienza,saved,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:71:3,60909,2009-04-11,45,Alessandro Del Piero,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:76:2,60905,2009-04-11,39,Zlatan Ibrahimovic,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:79:14,60907,2009-04-11,88,Antonio Cassano,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:79:4,60907,2009-04-11,30,Antonio Cassano,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:79:7,60907,2009-04-11,59,Fabio Caserta,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:82:0,60892,2009-04-05,12,Francesco Totti,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:82:6,60892,2009-04-05,58,Francesco Totti,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:89:9,60891,2009-04-05,59,Stevan Jovetic,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:96:2,60886,2009-03-22,10,Zlatan Ibrahimovic,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:97:15,60883,2009-03-22,90,Fabio Caserta,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:99:c61,60881,2009-03-21,61,Goran Pandev,saved,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2008/09:9:3,60972,2009-05-31,55,Robert Acquafresca,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:0:10,61354,2010-05-16,90,Edinson Cavani,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:101:11,61257,2010-03-14,55,Alessandro Matri,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:101:5,61257,2010-03-14,36,Alberto Zapater,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:103:13,61259,2010-03-14,74,Abdelkader Ghezzal,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:104:10,61253,2010-03-14,77,Aleksandar Kolarov,saved,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:105:12,61256,2010-03-14,71,Cristiano Lucarelli,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:105:c40,61256,2010-03-14,40,David Pizarro,woodwork,,,right,post,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:109:11,61251,2010-03-12,81,Giuseppe Mascara,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:112:3,61248,2010-03-07,31,Giuseppe Mascara,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:117:c90,61249,2010-03-07,90,Massimo Donati,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:11:13,61348,2010-05-09,83,Francesco Totti,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:121:6,61233,2010-02-28,61,Ronaldinho,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:122:10,61235,2010-02-28,79,Martins Adailton,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:124:1,61239,2010-02-28,10,Cristiano Lucarelli,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:126:11,61238,2010-02-28,90,Marek Hamsik,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:126:2,61238,2010-02-28,59,Júlio Baptista,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:127:6,61234,2010-02-28,52,Antonio Di Natale,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:129:c64,61231,2010-02-27,64,Paulo Barreto,woodwork,,,right,post,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:132:c89,61228,2010-02-21,89,Paulo Barreto,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:138:3,61221,2010-02-21,28,Fabrizio Miccoli,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:141:7,61219,2010-02-20,53,Robert Acquafresca,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:146:10,61216,2010-02-14,78,Alessandro Del Piero,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:150:11,61210,2010-02-13,80,Fabrizio Miccoli,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:160:c7,61204,2010-02-07,7,Antonio Di Natale,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:163:4,61197,2010-01-31,70,Alessandro Del Piero,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:171:11,61189,2010-01-30,62,Paulo Barreto,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:176:c54,61187,2010-01-24,54,Cristiano Lucarelli,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:178:9,61183,2010-01-24,80,Alessandro Matri,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:179:0,61185,2010-01-24,7,Antonio Di Natale,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:179:4,61185,2010-01-24,27,Giampaolo Pazzini,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:17:1,61345,2010-05-09,54,Giampaolo Pazzini,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:17:4,61345,2010-05-09,68,Fabrizio Miccoli,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:180:5,61180,2010-01-23,68,Francesco Totti,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:184:2,61176,2010-01-17,22,Fabrizio Miccoli,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:186:2,61173,2010-01-17,12,Ronaldinho,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:190:1,61174,2010-01-17,25,Nicola Amoruso,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:191:1,61170,2010-01-17,45,Giampaolo Pazzini,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:192:2,61168,2010-01-16,60,Paulo Barreto,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:192:4,61168,2010-01-16,63,Paulo Barreto,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:192:9,61168,2010-01-16,74,Diego Milito,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:199:5,61162,2010-01-10,70,Edinson Cavani,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:19:0,61343,2010-05-09,16,Paulo Barreto,missed,,,,out,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:203:c56,61157,2010-01-09,56,David Pizarro,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:206:1,61155,2010-01-06,52,David Pizarro,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:208:16,61152,2010-01-06,90,Aleksandar Kolarov,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:211:16,61153,2010-01-06,84,Massimo Maccarone,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:216:1,61145,2009-12-20,23,Jorge Martínez,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:219:1,61142,2009-12-20,7,Marek Hamsik,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:21:2,61339,2010-05-02,15,Jaime Valdés,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:226:c73,61134,2009-12-13,73,Nicola Amoruso,woodwork,,,right,post,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:228:5,61132,2009-12-12,44,Paulo Barreto,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:228:c68,61132,2009-12-12,68,Diego,missed,,,right,out,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:233:7,61129,2009-12-06,65,Marco Di Vaio,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:244:10,61116,2009-11-29,85,Diego Milito,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:246:11,61113,2009-11-29,86,Nicola Amoruso,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:248:0,61112,2009-11-28,10,Omar Milanetto,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:248:16,61112,2009-11-28,75,Raffaele Palladino,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:251:7,61106,2009-11-22,62,Ronaldinho,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:252:0,61104,2009-11-22,6,Francesco Totti,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:256:4,61105,2009-11-22,68,Robert Acquafresca,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:256:c79,61105,2009-11-22,79,Michele Paolucci,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:273:4,61084,2009-11-01,45,Alessandro Matri,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:280:0,61080,2009-10-29,7,Samuel Eto'o,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:281:3,61073,2009-10-28,42,Giuseppe Mascara,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:281:c36,61073,2009-10-28,36,Michele Marcolini,woodwork,,,left,post,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:28:8,61332,2010-05-01,78,Ronaldinho,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:291:c80,61068,2009-10-25,80,Fabio Quagliarella,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:293:1,61067,2009-10-25,43,Jaime Valdés,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:294:14,61069,2009-10-25,78,Nenê,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:298:10,61062,2009-10-24,84,Giuseppe Mascara,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:300:5,61060,2009-10-18,56,Ronaldinho,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:315:0,61044,2009-10-04,11,Houssine Kharja,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:315:14,61044,2009-10-04,85,Marco Di Vaio,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:317:3,61047,2009-10-04,39,Massimo Maccarone,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:31:5,61327,2010-04-25,51,Juan Manuel Vargas,saved,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:326:c64,61037,2009-09-27,64,Marek Hamsik,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:328:c76,61032,2009-09-26,76,Stevan Jovetic,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:335:3,61025,2009-09-23,42,Mauro Zárate,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:335:6,61025,2009-09-23,45,Nicola Amoruso,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:336:16,61024,2009-09-23,88,Francesco Totti,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:340:1,61020,2009-09-20,27,Francesco Totti,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:344:1,61015,2009-09-20,5,Michele Marcolini,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:344:10,61015,2009-09-20,65,Sergio Floccari,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:344:c90,61015,2009-09-20,90,Sergio Floccari,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:347:c52,61017,2009-09-20,52,Paulo Barreto,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:34:10,61326,2010-04-25,69,Alessandro Del Piero,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:350:17,61010,2009-09-13,88,Houssine Kharja,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:350:7,61010,2009-09-13,45,Sergio Floccari,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:357:11,61009,2009-09-13,69,Antonio Di Natale,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:357:4,61009,2009-09-13,34,Giuseppe Mascara,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:35:2,61328,2010-04-25,50,Cristiano Lucarelli,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:363:5,60996,2009-08-30,41,Julio Cruz,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:365:c86,60999,2009-08-30,86,Antonio Cassano,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:368:4,60992,2009-08-29,36,Diego Milito,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:375:7,60989,2009-08-23,75,Fabrizio Miccoli,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:376:5,60984,2009-08-23,45,Antonio Di Natale,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:377:4,60983,2009-08-23,56,Samuel Eto'o,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:37:12,61325,2010-04-25,81,Antonio Di Natale,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:40:11,61320,2010-04-18,53,Mirko Vucinic,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:40:9,61320,2010-04-18,47,Sergio Floccari,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:43:9,61315,2010-04-18,60,Maxi López,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:45:8,61316,2010-04-18,54,Antonio Cassano,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:56:4,61308,2010-04-11,39,Fabrizio Miccoli,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:70:1,61290,2010-03-28,18,Marco Borriello,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:78:c43,61282,2010-03-27,43,Fabrizio Miccoli,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:80:c47,61280,2010-03-25,47,Marek Hamsik,woodwork,,,right,post,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:81:8,61273,2010-03-24,64,Jaime Valdés,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:81:c80,61273,2010-03-24,80,Andrea Cossu,woodwork,,,right,post,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:83:22,61274,2010-03-24,90,Houssine Kharja,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:94:8,61269,2010-03-21,74,Maxi López,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:97:3,61262,2010-03-20,38,Antonio Di Natale,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:97:6,61262,2010-03-20,66,Mirko Vucinic,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:98:1,61263,2010-03-20,11,Diego Milito,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2009/10:99:10,61261,2010-03-20,73,Alberto Gilardino,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:103:0,61634,2011-03-06,29,Marco Di Vaio,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:106:8,61639,2011-03-06,76,Antonio Di Natale,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:107:15,61633,2011-03-06,90,Massimo Maccarone,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:109:12,61631,2011-03-04,90,David Pizarro,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:110:2,61630,2011-02-28,49,Zlatan Ibrahimovic,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:112:9,61627,2011-02-27,90,Luis Jimenez,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:113:1,61628,2011-02-27,19,Francesco Totti,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:116:12,61625,2011-02-27,60,Antonio Di Natale,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:118:c76,61622,2011-02-27,76,Miguel Veloso,saved,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:121:c11,61619,2011-02-20,11,Edinson Cavani,woodwork,,,right,post,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:126:6,61618,2011-02-20,64,Hernán Crespo,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:141:6,61599,2011-02-12,49,Edinson Cavani,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:143:6,61597,2011-02-06,63,Samuel Eto'o,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:144:0,61593,2011-02-06,17,Alessandro Diamanti,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:147:5,61591,2011-02-06,49,Gaetano D'Agostino,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:164:c42,61575,2011-01-30,42,Gergely Rudolf,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:164:c89,61575,2011-01-30,89,Robert Acquafresca,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:165:0,61573,2011-01-30,16,Rodrigo Palacio,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:166:11,61574,2011-01-30,76,Samuel Eto'o,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:166:c63,61574,2011-01-30,63,Javier Pastore,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:167:5,61572,2011-01-30,45,Edinson Cavani,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:168:c82,61576,2011-01-30,82,Igor Budan,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:171:7,61569,2011-01-29,69,Libor Kozák,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:173:c41,61564,2011-01-23,41,David Di Michele,woodwork,,,right,post,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:179:2,61561,2011-01-22,21,Francesco Totti,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:17:7,61723,2011-05-15,55,Marco Di Vaio,missed,,,,out,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:186:1,61551,2011-01-16,29,Maxi López,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:202:8,61538,2011-01-09,58,Nicola Pozzi,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:20:0,61720,2011-05-09,13,Alessandro Del Piero,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:212:9,61528,2011-01-06,62,Hernán Crespo,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:214:c16,61524,2010-12-19,16,Michele Marcolini,saved,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:216:8,61527,2010-12-19,54,Andrea Masiello,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:222:c20,61515,2010-12-12,20,Francesco Totti,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:226:c78,61514,2010-12-12,78,Marco Di Vaio,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:235:0,61504,2010-12-05,24,Hernán Crespo,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:236:1,61503,2010-12-05,17,Giampaolo Pazzini,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:245:7,61497,2010-11-28,62,Giuseppe Colucci,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:246:1,61494,2010-11-28,16,Antonio Di Natale,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:246:c65,61494,2010-11-28,65,Marek Hamsik,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:252:0,61487,2010-11-21,20,Andrea Caracciolo,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:256:3,61485,2010-11-21,40,Giampaolo Pazzini,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:266:11,61477,2010-11-14,90,David Di Michele,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:268:3,61472,2010-11-13,45,Francesco Totti,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:26:7,61715,2011-05-08,67,Mauro Zárate,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:272:8,61464,2010-11-10,77,Zlatan Ibrahimovic,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:27:3,61717,2011-05-08,49,Daniele Corvia,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:281:3,61458,2010-11-07,31,Alessandro Del Piero,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:282:12,61455,2010-11-07,87,Mirko Vucinic,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:282:4,61455,2010-11-07,52,Marco Borriello,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:288:5,61452,2010-11-06,72,Samuel Eto'o,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:295:c50,61447,2010-10-31,50,Paulo Barreto,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:29:8,61711,2011-05-07,65,Fabrizio Miccoli,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:2:5,61740,2011-05-22,74,Antonio Di Natale,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:304:c36,61434,2010-10-24,36,Vincenzo Iaquinta,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:306:5,61437,2010-10-24,54,Antonio Di Natale,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:307:c60,61435,2010-10-24,60,David Di Michele,woodwork,,,right,post,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:314:3,61429,2010-10-17,34,Felipe Melo,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:31:0,61709,2011-05-01,25,Simone Bentivoglio,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:31:7,61709,2011-05-01,57,Francesco Totti,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:31:c79,61709,2011-05-01,79,Francesco Totti,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:321:c64,61419,2010-10-03,64,Adem Ljajic,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:322:5,61417,2010-10-03,52,Paulo Barreto,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:331:2,61405,2010-09-26,61,Adem Ljajic,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:332:c40,61404,2010-09-26,40,Marco Di Vaio,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:336:4,61409,2010-09-26,55,Paulo Barreto,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:337:10,61403,2010-09-26,81,Marek Hamsik,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:341:9,61396,2010-09-22,65,Andrea Caracciolo,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:346:4,61394,2010-09-22,50,Samuel Eto'o,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:346:8,61394,2010-09-22,63,Samuel Eto'o,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:350:8,61390,2010-09-19,78,Antonio Cassano,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:355:1,61389,2010-09-19,28,Luca Toni,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:359:0,61381,2010-09-18,19,Adem Ljajic,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:361:0,61378,2010-09-12,12,Giuseppe Mascara,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:364:11,61375,2010-09-12,90,Hernanes,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:366:4,61374,2010-09-12,43,Andrea Caracciolo,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:367:7,61373,2010-09-11,86,Zlatan Ibrahimovic,woodwork,,,right,post,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:368:4,61372,2010-09-11,23,Alessandro Matri,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:369:c67,61371,2010-09-11,67,Samuel Eto'o,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:373:8,61365,2010-08-29,83,Sergio Pellissier,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:376:4,61367,2010-08-29,60,Antonio Cassano,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:3:10,61737,2011-05-22,54,Mauro Zárate,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:40:1,61700,2011-04-23,19,Alessandro Del Piero,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:45:2,61698,2011-04-23,24,Mauro Zárate,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:46:0,61697,2011-04-23,2,Edinson Cavani,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:46:7,61697,2011-04-23,45,Cesare Bovo,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:47:5,61693,2011-04-23,59,Nicola Pozzi,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:50:c89,61690,2011-04-17,89,Edinson Cavani,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:57:3,61682,2011-04-16,54,Antonio Cassano,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:59:1,61681,2011-04-16,20,Francesco Totti,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:59:4,61681,2011-04-16,43,Mauricio Pinilla,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:62:8,61677,2011-04-10,45,Marek Hamsik,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:68:3,61672,2011-04-09,57,Francesco Totti,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:77:12,61663,2011-04-03,82,Edinson Cavani,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:78:14,61662,2011-04-02,90,Antonio Cassano,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:79:9,61661,2011-04-02,65,Andrea Caracciolo,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:80:2,61660,2011-03-20,49,Edinson Cavani,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:85:4,61659,2011-03-20,41,Abdelkader Ghezzal,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:86:6,61658,2011-03-20,74,Antonio Di Natale,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:87:1,61653,2011-03-20,27,Francesco Totti,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:91:12,61647,2011-03-13,90,Francesco Totti,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:98:5,61642,2011-03-12,41,Luis Jimenez,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2010/11:99:c90,61641,2011-03-11,90,Andrea Caracciolo,saved,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2011/12:253:11,61866,2011-12-04,86,Santiago Silva,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2011/12:349:11,61771,2011-09-24,81,Diego Milito,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2011/12:349:6,61771,2011-09-24,66,Alessandro Diamanti,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2015/16:0:8,63639,2016-05-15,74,Miroslav Klose,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2015/16:2:1,63638,2016-05-15,36,Simone Verdi,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2015/16:2:11,63638,2016-05-15,79,Antonio Di Natale,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2015/16:9:2,63631,2016-05-14,15,Paulo Dybala,scored,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2016/17:312:10,63708,2016-10-02,69,Carlos Bacca,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset
+it:2019/20:280:1,64880,2019-11-02,26,Aleksandar Kolarov,saved,,,left,goal,https://github.com/fm-devlab/11footy-dataset
+it:2019/20:280:2,64880,2019-11-02,55,Jordan Veretout,scored,,,right,goal,https://github.com/fm-devlab/11footy-dataset

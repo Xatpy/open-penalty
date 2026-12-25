@@ -118,6 +118,7 @@ def verify_v1_v2_parity(db: sqlite3.Connection) -> dict:
     additive_commentary, additive_events = (
         db.execute("SELECT count(*) FROM v2_attempts_view WHERE event_key GLOB '*:c[0-9]*' AND outcome_method=?", (method,)).fetchone()[0]
         for method in ADDED_METHODS)
+    additive_recent = db.execute("SELECT count(*) FROM v2_attempts_view WHERE season >= '2025/26'").fetchone()[0]
     additive_leagues = db.execute(
         "SELECT count(*) FROM v2_attempts_view WHERE substr(event_key,1,3) IN ('en:','de:','it:','fr:') "
         "AND NOT (event_key LIKE 'en:%' AND season >= '2018/19') AND NOT event_key GLOB '*:c[0-9]*'"
@@ -129,10 +130,10 @@ def verify_v1_v2_parity(db: sqlite3.Connection) -> dict:
     return {
         "parity_ok": (
             v2_all[0] == v2_all[1]
-            and v1_all[0] + additive_en + additive_leagues + additive_commentary + additive_events == v2_all[0]
+            and v1_all[0] + additive_en + additive_leagues + additive_commentary + additive_events + additive_recent == v2_all[0]
             and v1_es == v2_es
             and missing_in_v2 == 0
-            and extra_in_v2 == additive_en + additive_leagues + additive_commentary + additive_events
+            and extra_in_v2 == additive_en + additive_leagues + additive_commentary + additive_events + additive_recent
             and integrity == [("ok",)]
             and len(fk) == 0
         ),
@@ -147,6 +148,7 @@ def verify_v1_v2_parity(db: sqlite3.Connection) -> dict:
         "v2_additive_schoch_leagues": additive_leagues,
         "v2_additive_commentary": additive_commentary,
         "v2_additive_event_list": additive_events,
+        "v2_additive_recent_seasons": additive_recent,
         "v2_fixtures": v2_fixtures,
         "v2_people": v2_people,
         "v2_review_items": v2_reviews_total,

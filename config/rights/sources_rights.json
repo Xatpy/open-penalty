@@ -483,7 +483,7 @@
       "version": "29",
       "fecha_consulta": "2026-12-23",
       "huella_condiciones": "Kaggle declara CC0 1.0",
-      "alcance": "Lado, altura y pie de penaltis de las cinco ligas, sobre todo de 2007/08 a 2021/22.",
+      "alcance": "Lado, altura y pie de penaltis de las cinco ligas, sobre todo de 2007/08 a 2021/22. En 40 los leyó una persona en la narración.",
       "acceso_gratuito": true,
       "coste_eur": 0,
       "atribucion": "Joseph Mohr (European Club Football Dataset, recopilado de ESPN), Kaggle josephvm/european-club-football-dataset, versión 29",
@@ -753,6 +753,37 @@
       "conclusion": "La licencia permite publicar con atribución, indicando los cambios y sin uso comercial. El fichero match_keepers_11footy.csv y los porteros que aporta conservan CC BY-NC 4.0. Publicación aprobada por el promotor el 2026-12-24."
     },
     {
+      "id": "keeper_reports",
+      "artefactos": [
+        "config/history/keeper_decisions.csv"
+      ],
+      "titular": "Crónicas y fichas de partido",
+      "url": "https://www.soccer-spain.com/",
+      "version": "2026-12-24",
+      "fecha_consulta": "2026-12-24",
+      "huella_condiciones": "Hechos sueltos leídos uno a uno en páginas públicas; no se copia ninguna base de datos ni el texto de las crónicas, salvo una frase corta como cita.",
+      "alcance": "Quién estaba en la portería en los penaltis que las alineaciones no resuelven.",
+      "acceso_gratuito": true,
+      "coste_eur": 0,
+      "atribucion": "Soccer-Spain, LazioWiki, Foot Mercato, Trivela, Maxifoot, clubes y prensa. Enlace por penalti en el campo evidence.url.",
+      "modificaciones": "Permitidas",
+      "compartir_igual": false,
+      "operaciones": {
+        "descargar": "permitida",
+        "guardar": "permitida",
+        "analizar": "permitida",
+        "mostrar_agregados": "permitida",
+        "mostrar_filas": "permitida",
+        "reexportar": "permitida",
+        "uso_comercial": "pendiente",
+        "video": "denegada",
+        "entrenamiento": "denegada"
+      },
+      "caducidad": null,
+      "responsable": "Open Penalty",
+      "conclusion": "Publicación aprobada por el promotor el 2026-12-25. Uso comercial pendiente."
+    },
+    {
       "id": "11footy_penalties",
       "artefactos": [
         "config/history/penalties_11footy.csv"
@@ -782,6 +813,101 @@
       "caducidad": null,
       "responsable": "Open Penalty",
       "conclusion": "Misma licencia que 11footy_lineups: permite publicar con atribución, indicando los cambios y sin uso comercial. El fichero penalties_11footy.csv y los penaltis que aporta conservan CC BY-NC 4.0. Publicación aprobada por el promotor el 2026-12-24."
+    },
+    {
+      "id": "11footy_recent_seasons",
+      "artefactos": [
+        "config/history/recent_matches.csv",
+        "config/history/recent_incidents.csv",
+        "config/history/recent_penalties.csv"
+      ],
+      "titular": "11footy (fm-devlab)",
+      "url": "https://github.com/fm-devlab/11footy-dataset",
+      "version": "11footy-2026-11-10",
+      "fecha_consulta": "2026-12-24",
+      "huella_condiciones": "CC BY-NC 4.0, según el fichero LICENSE de la publicación",
+      "alcance": "Temporada 2025/26 de las cinco ligas: partidos, cambios de portero y penaltis, con equipo, minuto, lanzador y desenlace.",
+      "acceso_gratuito": true,
+      "coste_eur": 0,
+      "atribucion": "11footy (https://github.com/fm-devlab/11footy-dataset), versión 11footy-2026-11-10, CC BY-NC 4.0",
+      "modificaciones": "Se conservan los partidos, los penaltis y los cambios y expulsiones de porteros de esos partidos. Los clubes y lanzadores llevan el nombre de su ficha. Los penaltis se comprueban con la narración de ESPN y con Transfermarkt.",
+      "compartir_igual": false,
+      "operaciones": {
+        "descargar": "permitida",
+        "guardar": "permitida",
+        "analizar": "permitida",
+        "mostrar_agregados": "permitida",
+        "mostrar_filas": "permitida",
+        "reexportar": "permitida",
+        "uso_comercial": "denegada",
+        "video": "denegada",
+        "entrenamiento": "denegada"
+      },
+      "caducidad": null,
+      "responsable": "Open Penalty",
+      "conclusion": "Misma licencia que 11footy_lineups: permite publicar con atribución, indicando los cambios y sin uso comercial. Los ficheros recent_*.csv y las filas que aportan conservan CC BY-NC 4.0. Publicación aprobada por el promotor el 2026-12-25."
+    },
+    {
+      "id": "11footy_shot_details",
+      "artefactos": [
+        "config/history/shot_zones_11footy.csv"
+      ],
+      "titular": "11footy (fm-devlab)",
+      "url": "https://github.com/fm-devlab/11footy-dataset",
+      "version": "11footy-2026-11-10",
+      "fecha_consulta": "2026-12-24",
+      "huella_condiciones": "CC BY-NC 4.0, según el fichero LICENSE de la publicación",
+      "alcance": "Pie del lanzador y forma en que acabó el fallo en penaltis donde ninguna otra fuente lo dice.",
+      "acceso_gratuito": true,
+      "coste_eur": 0,
+      "atribucion": "11footy (https://github.com/fm-devlab/11footy-dataset), versión 11footy-2026-11-10, CC BY-NC 4.0",
+      "modificaciones": "Se conservan solo el pie y el desenlace de esos penaltis, unidos a nuestras filas.",
+      "compartir_igual": false,
+      "operaciones": {
+        "descargar": "permitida",
+        "guardar": "permitida",
+        "analizar": "permitida",
+        "mostrar_agregados": "permitida",
+        "mostrar_filas": "permitida",
+        "reexportar": "permitida",
+        "uso_comercial": "denegada",
+        "video": "denegada",
+        "entrenamiento": "denegada"
+      },
+      "caducidad": null,
+      "responsable": "Open Penalty",
+      "conclusion": "Misma licencia que 11footy_lineups: permite publicar con atribución, indicando los cambios y sin uso comercial. El fichero shot_zones_11footy.csv y los valores que aporta conservan CC BY-NC 4.0. Publicación aprobada por el promotor el 2026-12-25."
+    },
+    {
+      "id": "fotmob_worldfootballr",
+      "artefactos": [
+        "config/history/shot_zones_fotmob.csv"
+      ],
+      "titular": "FotMob, recopilado por Jason Zivkovic (worldfootballR_data)",
+      "url": "https://github.com/JaseZiv/worldfootballR_data/releases/tag/fotmob_match_details",
+      "version": "fotmob_match_details, ficheros del 2024-09-18",
+      "fecha_consulta": "2026-12-24",
+      "huella_condiciones": "El repositorio es público y no declara licencia",
+      "alcance": "Punto de la portería, pie y desenlace de los penaltis de las cinco ligas de 2020/21 a 2023/24 y el inicio de 2024/25.",
+      "acceso_gratuito": true,
+      "coste_eur": 0,
+      "atribucion": "FotMob, a través de worldfootballR_data de Jason Zivkovic (https://github.com/JaseZiv/worldfootballR_data)",
+      "modificaciones": "Se conservan solo los hechos de cada penalti: metros al centro de la portería, altura, pie y desenlace.",
+      "compartir_igual": false,
+      "operaciones": {
+        "descargar": "permitida",
+        "guardar": "permitida",
+        "analizar": "permitida",
+        "mostrar_agregados": "permitida",
+        "mostrar_filas": "permitida",
+        "reexportar": "permitida",
+        "uso_comercial": "denegada",
+        "video": "denegada",
+        "entrenamiento": "denegada"
+      },
+      "caducidad": null,
+      "responsable": "Open Penalty",
+      "conclusion": "No hay licencia declarada: se usan solo hechos sueltos de cada tiro, sin textos ni la base completa, y se retira por separado si el titular lo pide. Publicación aprobada por el promotor el 2026-12-25."
     }
   ]
 }

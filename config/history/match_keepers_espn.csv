@@ -1344,6 +1344,7 @@ de:2021/22:80:0,608767,Marcel Laurenz Lotka @ Hertha Berlin,Marcel Laurenz Lotka
 de:2021/22:81:2,608764,Florian Müller @ VfB Stuttgart,Florian Müller,starter,wy:player:337647,https://www.espn.com/soccer/match/_/gameId/608764
 de:2021/22:98:0,608748,Marcel Laurenz Lotka @ Hertha Berlin,Marcel Laurenz Lotka,starter,gk:marcel-lotka,https://www.espn.com/soccer/match/_/gameId/608748
 de:2021/22:9:0,608837,Marvin Schwäbe @ FC Cologne,Marvin Schwäbe,starter,gk:marvin-schwabe,https://www.espn.com/soccer/match/_/gameId/608837
+en:2002/03:114:14,54675,Carlo Cudicini @ Chelsea,Carlo Cudicini,starter,gk:carlo-cudicini,https://www.espn.com/soccer/match/_/gameId/54675
 en:2002/03:114:9,54675,Nico Vaesen @ Birmingham City,Nico Vaesen,starter,gk:nico-vaesen,https://www.espn.com/soccer/match/_/gameId/54675
 en:2002/03:125:6,54673,Dean Kiely @ Charlton Athletic,Dean Kiely,starter,gk:dean-kiely,https://www.espn.com/soccer/match/_/gameId/54673
 en:2002/03:129:1,54669,Paul Robinson @ Leeds United,Paul Robinson,starter,gk:paul-robinson,https://www.espn.com/soccer/match/_/gameId/54669
@@ -2546,6 +2547,7 @@ en:2015/16:235:1,422521,Declan Rudd @ Norwich City,Declan Rudd,starter,gk:declan
 en:2015/16:240:1,422532,Lukasz Fabianski @ Swansea City,Lukasz Fabianski,starter,wy:player:7847,https://www.espn.com/soccer/match/_/gameId/422532
 en:2015/16:257:4,422537,Adam Federici @ AFC Bournemouth,Adam Federici,starter,gk:adam-federici,https://www.espn.com/soccer/match/_/gameId/422537
 en:2015/16:258:13,422535,Boaz Myhill @ West Bromwich Albion,Boaz Myhill,starter,gk:boaz-myhill,https://www.espn.com/soccer/match/_/gameId/422535
+en:2015/16:259:9,422540,David de Gea @ Manchester United,David de Gea,starter,wy:player:7910,https://www.espn.com/soccer/match/_/gameId/422540
 en:2015/16:264:3,422550,Costel Pantilimon @ Sunderland,Costel Pantilimon,starter,wy:player:8303,https://www.espn.com/soccer/match/_/gameId/422550
 en:2015/16:265:3,422553,Heurelho Gomes @ Watford,Heurelho Gomes,starter,wy:player:8266,https://www.espn.com/soccer/match/_/gameId/422553
 en:2015/16:265:5,422553,Kasper Schmeichel @ Leicester City,Kasper Schmeichel,starter,wy:player:8480,https://www.espn.com/soccer/match/_/gameId/422553
@@ -3023,6 +3025,7 @@ en:2020/21:85:0,578362,Fraser Forster @ Southampton,Fraser Forster,starter,wy:pl
 en:2020/21:90:6,578489,Emiliano Martínez @ Aston Villa,Emiliano Martínez,starter,en:bdf:84032,https://www.espn.com/soccer/match/_/gameId/578489
 en:2020/21:96:8,578388,Hugo Lloris @ Tottenham Hotspur,Hugo Lloris,starter,wy:player:25381,https://www.espn.com/soccer/match/_/gameId/578388
 en:2020/21:99:2,578386,Alphonse Areola @ Fulham,Alphonse Areola,starter,OP00553,https://www.espn.com/soccer/match/_/gameId/578386
+en:2020/21:9:5,578286,Rui Patrício @ Wolverhampton Wanderers,Rui Patrício,starter,en:bdf:70059,https://www.espn.com/soccer/match/_/gameId/578286
 en:2021/22:100:3,605751,Kasper Schmeichel @ Leicester City,Kasper Schmeichel,starter,wy:player:8480,https://www.espn.com/soccer/match/_/gameId/605751
 en:2021/22:106:3,605756,David de Gea @ Manchester United,David de Gea,starter,wy:player:7910,https://www.espn.com/soccer/match/_/gameId/605756
 en:2021/22:107:8,605750,Nick Pope @ Burnley,Nick Pope,starter,wy:player:12242,https://www.espn.com/soccer/match/_/gameId/605750
@@ -3226,6 +3229,7 @@ es:2005/06:191:4,188670,Iñaki Lafuente @ Athletic Bilbao,Iñaki Lafuente,starte
 es:2005/06:217:5,188385,Daniel Aranzubía @ Athletic Bilbao,Daniel Aranzubía,starter,gk:daniel-aranzubia,https://www.espn.com/soccer/match/_/gameId/188385
 es:2005/06:218:10,188640,Armando @ Cádiz,Armando,starter,gk:armando,https://www.espn.com/soccer/match/_/gameId/188640
 es:2005/06:21:3,188379,Dudu Aouate @ Racing Santander,Dudu Aouate,starter,gk:dudu-aouate,https://www.espn.com/soccer/match/_/gameId/188379
+es:2005/06:229:3,188582,Esteban @ Celta Vigo,Esteban,substitute,gk:esteban,https://www.espn.com/soccer/match/_/gameId/188582
 es:2005/06:250:5,188559,Dudu Aouate @ Racing Santander,Dudu Aouate,starter,gk:dudu-aouate,https://www.espn.com/soccer/match/_/gameId/188559
 es:2005/06:253:6,188685,Toni Doblas @ Real Betis,Toni Doblas,starter,gk:toni-doblas,https://www.espn.com/soccer/match/_/gameId/188685
 es:2005/06:254:3,188730,Franco Costanzo @ Alavés,Franco Costanzo,starter,gk:franco-costanzo,https://www.espn.com/soccer/match/_/gameId/188730
@@ -3534,7 +3538,6 @@ es:2008/09:172:10,252744,Leo Franco @ Atletico Madrid,Leo Franco,starter,gk:leon
 es:2008/09:173:c79,252955,Ricardo @ Real Betis,Ricardo,starter,gk:ricardo-2007,https://www.espn.com/soccer/match/_/gameId/252955
 es:2008/09:174:c76,252903,Dudu Aouate @ Mallorca,Dudu Aouate,starter,gk:dudu-aouate,https://www.espn.com/soccer/match/_/gameId/252903
 es:2008/09:175:c74,252870,Daniel Aranzubía @ Deportivo La Coruña,Daniel Aranzubía,starter,gk:daniel-aranzubia,https://www.espn.com/soccer/match/_/gameId/252870
-es:2008/09:176:11,252968,Carlos Kameni @ Espanyol,Carlos Kameni,starter,gk:carlos-kameni,https://www.espn.com/soccer/match/_/gameId/252968
 es:2008/09:177:3,252839,Víctor Valdés @ Barcelona,Víctor Valdés,starter,gk:victor-valdes,https://www.espn.com/soccer/match/_/gameId/252839
 es:2008/09:182:11,252760,Iñaki Lafuente @ Sporting Gijón,Iñaki Lafuente,starter,gk:inaki-lafuente,https://www.espn.com/soccer/match/_/gameId/252760
 es:2008/09:185:2,252898,Vicente Guaita @ Valencia,Vicente Guaita,starter,OP00601,https://www.espn.com/soccer/match/_/gameId/252898
@@ -3584,6 +3587,7 @@ es:2008/09:289:11,252966,Iker Casillas @ Real Madrid,Iker Casillas,starter,gk:ik
 es:2008/09:289:4,252966,Francesc Arnau @ Málaga,Francesc Arnau,starter,gk:francesco-arnau,https://www.espn.com/soccer/match/_/gameId/252966
 es:2008/09:289:c78,252966,Francesc Arnau @ Málaga,Francesc Arnau,starter,gk:francesco-arnau,https://www.espn.com/soccer/match/_/gameId/252966
 es:2008/09:292:c10,252944,Ricardo @ Osasuna,Ricardo,starter,gk:ricardo-2005,https://www.espn.com/soccer/match/_/gameId/252944
+es:2008/09:295:13,252829,Juan Pablo Colinas @ Numancia,Juan Pablo Colinas,starter,gk:juan-pablo-colinas,https://www.espn.com/soccer/match/_/gameId/252829
 es:2008/09:296:3,252929,Toño @ Racing Santander,Toño,starter,gk:tono,https://www.espn.com/soccer/match/_/gameId/252929
 es:2008/09:300:4,253112,Iker Casillas @ Real Madrid,Iker Casillas,starter,gk:iker-casillas,https://www.espn.com/soccer/match/_/gameId/253112
 es:2008/09:302:11,252879,Juan Pablo Colinas @ Numancia,Juan Pablo Colinas,starter,gk:juan-pablo-colinas,https://www.espn.com/soccer/match/_/gameId/252879
@@ -3608,6 +3612,7 @@ es:2008/09:367:10,252799,Andrés Palop @ Sevilla,Andrés Palop,starter,gk:andres
 es:2008/09:368:9,252764,Toño @ Racing Santander,Toño,starter,gk:tono,https://www.espn.com/soccer/match/_/gameId/252764
 es:2008/09:369:6,252805,Gregory Coupet @ Atletico Madrid,Gregory Coupet,starter,gk:gregory-coupet,https://www.espn.com/soccer/match/_/gameId/252805
 es:2008/09:372:3,253014,Francesc Arnau @ Málaga,Francesc Arnau,starter,gk:francesco-arnau,https://www.espn.com/soccer/match/_/gameId/253014
+es:2008/09:374:8,252846,Diego López @ Villarreal,Diego López,starter,OP00536,https://www.espn.com/soccer/match/_/gameId/252846
 es:2008/09:376:c45,252981,Andrés Palop @ Sevilla,Andrés Palop,starter,gk:andres-palop,https://www.espn.com/soccer/match/_/gameId/252981
 es:2008/09:39:5,252823,Miguel Ángel Moyà @ Mallorca,Miguel Ángel Moyà,starter,OP00588,https://www.espn.com/soccer/match/_/gameId/252823
 es:2008/09:47:c80,252794,Inaki Goitia @ Málaga,Inaki Goitia,starter,gk:inaki-goitia,https://www.espn.com/soccer/match/_/gameId/252794
@@ -3701,6 +3706,7 @@ es:2009/10:44:5,275821,Gustavo Munua @ Málaga,Gustavo Munua,starter,gk:gustavo-
 es:2009/10:47:1,275667,Daniel Aranzubía @ Deportivo La Coruña,Daniel Aranzubía,starter,gk:daniel-aranzubia,https://www.espn.com/soccer/match/_/gameId/275667
 es:2009/10:56:2,275790,Renan @ Xerez,Renan,starter,gk:renan,https://www.espn.com/soccer/match/_/gameId/275790
 es:2009/10:65:4,275814,Carlos Kameni @ Espanyol,Carlos Kameni,starter,gk:carlos-kameni,https://www.espn.com/soccer/match/_/gameId/275814
+es:2009/10:65:7,275814,Christian Alvarez @ Espanyol,Christian Alvarez,substitute,gk:cristian-alvarez,https://www.espn.com/soccer/match/_/gameId/275814
 es:2009/10:72:2,275625,Diego Alves @ Almería,Diego Alves,starter,gk:diego-alves,https://www.espn.com/soccer/match/_/gameId/275625
 es:2009/10:81:c23,275589,Fabio Coltorti @ Racing Santander,Fabio Coltorti,starter,gk:fabio-coltorti,https://www.espn.com/soccer/match/_/gameId/275589
 es:2009/10:83:10,275660,Ricardo @ Osasuna,Ricardo,starter,gk:ricardo-2005,https://www.espn.com/soccer/match/_/gameId/275660
@@ -3903,6 +3909,7 @@ es:2011/12:4:c71,323692,Mario Fernández @ Racing Santander,Mario Fernández,sta
 es:2011/12:58:0,323725,Víctor Valdés @ Barcelona,Víctor Valdés,starter,gk:victor-valdes,https://www.espn.com/soccer/match/_/gameId/323725
 es:2011/12:58:11,323725,Gustavo Munua @ Levante,Gustavo Munua,starter,gk:gustavo-munua,https://www.espn.com/soccer/match/_/gameId/323725
 es:2011/12:59:2,323731,Iker Casillas @ Real Madrid,Iker Casillas,starter,gk:iker-casillas,https://www.espn.com/soccer/match/_/gameId/323731
+es:2011/12:62:10,323736,Rubén @ Málaga,Rubén,substitute,OP00594,https://www.espn.com/soccer/match/_/gameId/323736
 es:2011/12:63:10,323740,Thibaut Courtois @ Atletico Madrid,Thibaut Courtois,starter,OP00520,https://www.espn.com/soccer/match/_/gameId/323740
 es:2011/12:64:1,325209,Júlio César @ Granada,Júlio César,starter,gk:julio-cesar-2011,https://www.espn.com/soccer/match/_/gameId/325209
 es:2011/12:65:14,323738,Joel Robles @ Rayo Vallecano,Joel Robles,starter,OP00575,https://www.espn.com/soccer/match/_/gameId/323738
@@ -5498,6 +5505,7 @@ fr:2021/22:54:3,609206,Alban Lafont @ Nantes,Alban Lafont,starter,wy:player:4042
 fr:2021/22:54:8,609206,Alban Lafont @ Nantes,Alban Lafont,starter,wy:player:404213,https://www.espn.com/soccer/match/_/gameId/609206
 fr:2021/22:58:1,609203,Julian Pollersbeck @ Lyon,Julian Pollersbeck,starter,gk:julian-pollersbeck,https://www.espn.com/soccer/match/_/gameId/609203
 fr:2021/22:64:5,609218,Pau López @ Marseille,Pau López,starter,OP00533,https://www.espn.com/soccer/match/_/gameId/609218
+fr:2021/22:65:14,609213,Julian Pollersbeck @ Lyon,Julian Pollersbeck,starter,gk:julian-pollersbeck,https://www.espn.com/soccer/match/_/gameId/609213
 fr:2021/22:66:1,609220,Jessy Moulin @ Troyes,Jessy Moulin,starter,wy:player:26216,https://www.espn.com/soccer/match/_/gameId/609220
 fr:2021/22:66:12,609220,Matz Sels @ Strasbourg,Matz Sels,starter,en:bdf:20413,https://www.espn.com/soccer/match/_/gameId/609220
 fr:2021/22:70:3,609217,Mathieu Dreyer @ Lorient,Mathieu Dreyer,starter,gk:matthieu-dreyer,https://www.espn.com/soccer/match/_/gameId/609217

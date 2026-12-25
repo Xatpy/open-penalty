@@ -5013,7 +5013,7 @@ it:2006/07:90:11,sc:cristiano-doni,Cristiano Doni,goals_csv_fullname,Cristiano D
 it:2006/07:90:3,wy:player:20536,Giampaolo Pazzini,goals_csv_fullname,Giampaolo Pazzini,13764
 it:2006/07:93:4,sc:luca-saudati,Luca Saudati,goals_csv_fullname,Luca Saudati,13755
 it:2006/07:96:13,sc:cristiano-lucarelli,Cristiano Lucarelli,goals_csv_fullname,Cristiano Lucarelli,13761
-it:2007/08:0:9,sc:filippo-inzaghi,Filippo Inzaghi,schoch_fullname,,
+it:2007/08:0:9,OP00177,Kaká,correction,,
 it:2007/08:103:1,sc:robert-acquafresca,Robert Acquafresca,goals_csv_fullname,Robert Acquafresca,14724
 it:2007/08:117:2,sc:francesco-totti,Francesco Totti,schoch_name_league,,
 it:2007/08:119:0,OP00182,Zlatan Ibrahimović,goals_csv_fullname,Zlatan Ibrahimović,14672
@@ -5347,7 +5347,7 @@ it:2010/11:288:5,OP00039,Samuel Eto'o,goals_csv_fullname,Samuel Eto'o,17168
 it:2010/11:29:8,sc:fabrizio-miccoli,Fabrizio Miccoli,schoch_name_league,,
 it:2010/11:2:5,sc:antonio-di-natale,Antonio Di Natale,schoch_name_league,,
 it:2010/11:306:5,sc:antonio-di-natale,Antonio Di Natale,goals_csv_fullname,Antonio Di Natale,17145
-it:2010/11:314:3,sc:it:krasic-m,Miloš Krasić,goals_csv_club_season,Miloš Krasić,17084
+it:2010/11:314:3,OP00093,Felipe Melo,correction,,
 it:2010/11:31:0,sc:simone-bentivoglio,Simone Bentivoglio,goals_csv_fullname,Simone Bentivoglio,17823
 it:2010/11:31:7,sc:francesco-totti,Francesco Totti,goals_csv_fullname,Francesco Totti,17826
 it:2010/11:322:5,sc:it:barreto,Barreto,goals_csv_fullname,Barreto,17099

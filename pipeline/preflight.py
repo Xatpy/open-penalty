@@ -45,8 +45,8 @@ def audit_csv(root=ROOT):
     actual = {p.relative_to(root).as_posix() for p in history.glob("*.csv")}
     if actual != required:
         raise ValueError(f"CSV ausentes o sin registrar: {actual ^ required}")
-    if len(actual) != 36:
-        raise ValueError("Se esperaban 36 CSV históricos")
+    if len(actual) != 42:
+        raise ValueError("Se esperaban 42 CSV históricos")
     report = {}
     for rel in sorted(actual):
         path = root / rel
@@ -63,6 +63,8 @@ def audit_csv(root=ROOT):
             key = row.get("event_key") or row.get("former_id") or row.get("person_id")
             if path.name == "aliases.csv":
                 key = tuple(row.values())
+            if key and path.name == "outcome_decisions.csv":  # the taker and the outcome of one penalty
+                key = key, row["field_name"]
             if not key or key in keys:
                 raise ValueError(f"Clave vacía o duplicada: {rel} {key}")
             keys.add(key)

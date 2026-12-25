@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REAL_DB = ROOT / "data/open-penalty.sqlite"
 
 
-LALIGA, PREMIER = 2629, 2153  # penalties with a goalkeeper; all of them since 2017/18
+LALIGA, PREMIER = 2833, 2251  # penalties with a goalkeeper; all of them since 2017/18
 
 class MetricsAndFiltersTests(unittest.TestCase):
     """Acceptance tests M01 through M07 and P03."""
@@ -244,14 +244,15 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
                 parity = build_canonical_v2(db, ROOT)
                 self.assertTrue(parity["parity_ok"])
                 self.assertEqual(parity["v1_all_records"], (2820, 2820))
-                self.assertEqual(parity["v2_attempts_view"], (11484, 11484))  # 2820 v1 + 713 Premier 2018/19-2024/25 + 7067 leagues.json + 294 commentary + 590 of 11footy
+                self.assertEqual(parity["v2_attempts_view"], (12038, 12038))  # 2820 v1 + 713 Premier 2018/19-2024/25 + 7067 leagues.json + 294 commentary + 590 of 11footy + 554 of 2025/26
                 self.assertEqual(parity["missing_in_v2"], 0)
-                self.assertEqual(parity["v2_fixtures"], 40989)  # 10946 v1 + 2660 Premier 2018/19-2024/25 + 27383 leagues.json
+                self.assertEqual(parity["v2_fixtures"], 42741)  # 10946 v1 + 2660 Premier 2018/19-2024/25 + 27383 leagues.json + 1752 of 2025/26
                 self.assertEqual(parity["v2_additive_schoch_leagues"], 7067)
                 self.assertEqual(parity["v2_additive_commentary"], 294)
                 self.assertEqual(parity["v2_additive_event_list"], 590)
+                self.assertEqual(parity["v2_additive_recent_seasons"], 554)
                 self.assertEqual(parity["v2_laliga_with_keeper"], LALIGA)
-                self.assertEqual(parity["v2_premier_total"], 2158)  # 80 (2017/18) + 713 (2018/19-2024/25) + 1143 (2002/03-2016/17) + 89 commentary + 133 of 11footy
+                self.assertEqual(parity["v2_premier_total"], 2251)  # 80 (2017/18) + 713 (2018/19-2024/25) + 1143 (2002/03-2016/17) + 89 commentary + 133 of 11footy + 93 (2025/26)
                 self.assertEqual(parity["v2_premier_with_keeper"], PREMIER)
 
                 # Cross-league unification: Cristiano Ronaldo OP00175 appears in BOTH LaLiga and Premier League
@@ -264,7 +265,7 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
                 pl_saves = db.execute(
                     "SELECT count(*) FROM v2_attempts_view WHERE competition='Premier League' AND season>='2018/19' AND outcome='save_confirmed'"
                 ).fetchone()[0]
-                self.assertEqual(pl_saves, 97)
+                self.assertEqual(pl_saves, 108)  # and 11 of 2025/26
                 retake = db.execute(
                     "SELECT outcome, is_valid, exclusion_reason FROM v2_attempts_view WHERE event_key='en:2020/21:369:6'"
                 ).fetchone()
@@ -340,7 +341,7 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
             # but internal raw names never leave the working model.
             pub_dir = t / "public_out"
             manifest = export_bundle(cand, pub_dir, mode="public-release", root=ROOT)
-            self.assertEqual(manifest["records_exported"], 11484)
+            self.assertEqual(manifest["records_exported"], 12038)
             self.assertEqual(manifest["records_excluded_by_rights"], 0)
             self.assertGreaterEqual(len(manifest.get("historical_aggregates", [])), 16)
             for p in pub_dir.rglob("*"):
@@ -356,7 +357,7 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
             restricted.write_text(json.dumps(reg, ensure_ascii=False), encoding="utf-8")
             pub_dir = t / "public_restricted"
             manifest = export_bundle(cand, pub_dir, mode="public-release", root=ROOT, registry_path=restricted)
-            self.assertEqual(manifest["records_exported"], 541)
+            self.assertEqual(manifest["records_exported"], 1095)  # 541 of Wyscout and the 554 of 2025/26, which come from 11footy
             self.assertEqual(manifest["records_excluded_by_rights"], 10943)
             # Without the Schoch base the rows keep the Wyscout short name, not the name of the record.
             names = {p["person_id"]: p["name"] for p in json.loads((pub_dir / "people_index.json").read_text(encoding="utf-8"))}
@@ -465,16 +466,16 @@ class SchochLeaguesTests(unittest.TestCase):
         bad = self.rows(f"""
             SELECT event_key FROM v2_attempts_view WHERE {scope}
               AND ((keeper_person_id IS NULL) != (keeper_method = 'unknown') OR (keeper_person_id IS NULL) != (keeper_role = 'unknown')
-                   OR keeper_method NOT IN ('unknown','lineup+schoch_subs','lineup_sub+schoch_subs') OR length(trim(taker)) = 0
+                   OR keeper_method NOT IN ('unknown','lineup+schoch_subs','lineup_sub+schoch_subs','documented_report','emergency+documented') OR length(trim(taker)) = 0
                    OR identity_basis NOT IN ('goals_csv_fullname','goals_csv_club_season','schoch_fullname','schoch_name_league',
                                              'schoch_name_only','ambiguous_name','commentary_club_season','commentary_full_name',
                                              'commentary_confirmed','commentary_new_record','11footy_same_id','11footy_club_season',
                                              '11footy_full_name','11footy_confirmed','11footy_new_record')
-                       AND event_key NOT IN ('de:2009/10:178:7','it:2011/12:112:6')
+                       AND event_key NOT IN ('de:2009/10:178:7','it:2007/08:0:9','it:2010/11:314:3','it:2011/12:112:6')
                    OR (identity_basis = 'ambiguous_name') != (taker_person_id IS NULL))""")
         self.assertEqual(bad, [])
         self.assertEqual(self.rows("SELECT event_key, taker_person_id FROM v2_attempts_view WHERE identity_basis='correction' AND event_key NOT LIKE 'es:%' ORDER BY 1"),
-                         [("de:2009/10:178:7", "sc:ivica-banovic"), ("it:2011/12:112:6", "sc:claudio-terzi")])
+                         [("de:2009/10:178:7", "sc:ivica-banovic"), ("it:2007/08:0:9", "OP00177"), ("it:2010/11:314:3", "OP00093"), ("it:2011/12:112:6", "sc:claudio-terzi")])
         # Homonyms that cannot be told apart keep the source name only.
         self.assertEqual(self.rows(f"SELECT count(*) FROM v2_attempts_view WHERE {scope} AND taker_person_id IS NULL"), [(1,)])
         # A row whose full name comes from the goals CSV cites that CSV.

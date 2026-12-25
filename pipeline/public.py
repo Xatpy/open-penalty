@@ -1,9 +1,11 @@
 """Public data contract. Never copy a mixed historical row to the public site."""
+from .recent import INCIDENTS, MATCHES, PENALTIES, SOURCE_ID
 from .rights import EVENTS, LEAGUE, SPORT, allowed
-from .match_keepers import KEEPER_SOURCES, METHODS, keeper_of
-from .zones import ZONE_FIELDS, ZONE_SOURCES, dive, miss_outcome, resolve
+from .match_keepers import KEEPER_SOURCES, METHODS, keeper_allowed
+from .zones import ZONE_FIELDS, ZONE_SOURCES, dive, miss_ending, resolve
 
 SCHOCH_ID = "schoch_football_data_6ba5e7e"
+BASES = (SCHOCH_ID, SOURCE_ID)  # who can give the match of a row
 
 # Conservative union for computed fields. All declared dependencies must pass.
 FIELDS = {
@@ -112,15 +114,18 @@ def without_withdrawn_zones(all_rows, observations, mapping, zones):
 
     Each of those sources is allowed or withdrawn by itself. Without it the shot stays, with what the
     others say; the outcome goes back to the one deduced from the score if nobody else tells it. A
-    penalty that only that source tells (ADDED_METHODS) goes away with it.
+    penalty that only that source tells (ADDED_METHODS) goes away with it, and so does a season that only
+    pipeline/recent.py gives.
     """
-    permitted_events = allowed(mapping, [FOOTY_PENALTIES])
+    permitted_events, permitted_recent = allowed(mapping, [FOOTY_PENALTIES]), allowed(mapping, [MATCHES, INCIDENTS, PENALTIES])
     permitted = {s for s in ZONE_SOURCES if allowed(mapping, [s])}
     observations = {key: [o for o in obs if o["source_id"] not in ZONE_SOURCES or o["source_id"] in permitted]
                     for key, obs in observations.items()}
     rows = []
     for r in all_rows:
         if r["outcome_method"] == "event_list_only" and not permitted_events:
+            continue
+        if not permitted_recent and any(o["source_id"] == MATCHES for o in observations[r["execution_id"]]):
             continue
         if r["outcome_method"] == "commentary_only" and not any(o["field_name"] == "outcome" for o in observations[r["execution_id"]]):
             continue
@@ -129,12 +134,11 @@ def without_withdrawn_zones(all_rows, observations, mapping, zones):
             zone = resolve(told) or dict.fromkeys(ZONE_FIELDS)
             r = {**r, "provider_side": zone["side"], "height": zone["height"], "foot": zone["foot"],
                  "target": zone["target"], "keeper_direction": dive(told)}
-            if r["outcome_method"] == "match_commentary":
+            if r["outcome_method"] in ("match_commentary", "shot_coordinates", "event_list") and any(
+                    o["field_name"] == "outcome" and o["normalized_value"] == "not_scored_inferred" for o in observations[r["execution_id"]]):
                 before = [o["method"] for o in observations[r["execution_id"]]
                           if o["field_name"] == "outcome" and o["normalized_value"] == "not_scored_inferred"]
-                outcome = miss_outcome(told)
-                r["outcome"] = outcome or "not_scored_inferred"
-                r["outcome_method"] = "match_commentary" if outcome else before[-1]
+                r["outcome"], r["outcome_method"] = miss_ending(told) or ("not_scored_inferred", before[-1])
         rows.append(r)
     return rows, observations
 
@@ -149,8 +153,9 @@ def without_withdrawn_keepers(rows, observations, mapping, keepers):
     kept = []
     for r in rows:
         if r["keeper_method"] in METHODS.values():
-            told = keeper_of({s: k for s, k in keepers[r["event_key"]].items() if s in permitted})
-            r = {**r, "keeper_method": told[1]} if told else {
+            told = keeper_allowed(keepers[r["event_key"]], permitted)
+            status = r["keeper_status"] if told and told[1] == r["keeper_method"] else "inferred_intervals"
+            r = {**r, "keeper_method": told[1], "keeper_status": status} if told else {
                 **r, "keeper_person_id": None, "keeper": None, "keeper_role": "unknown", "keeper_method": "unknown",
                 "keeper_status": "insufficient_source"}
         kept.append(r)
@@ -158,10 +163,10 @@ def without_withdrawn_keepers(rows, observations, mapping, keepers):
 
 
 def public_history_attempts(all_rows, observations, mapping, columns):
-    """Historical league rows (Schoch ODC-By base + documented keepers/outcomes), row by row.
+    """Historical league rows (Schoch ODC-By base, or 11footy in the last season, + documented keepers/outcomes), row by row.
 
     A row is published only if every source behind its observations allows row display and
-    re-export, and at least one observation comes from the Schoch base that supplies the
+    re-export, and at least one observation comes from the base (BASES) that supplies the
     fixture, clock and taker facts. Evidence keeps field, source, method and reference URL.
     Shot descriptions are filtered before (without_withdrawn_zones): they never cost the row.
     """
@@ -173,7 +178,7 @@ def public_history_attempts(all_rows, observations, mapping, columns):
             continue
         obs = observations.get(r["execution_id"], [])
         deps = sorted({o["source_id"] for o in obs})
-        if not obs or not any(mapping.get(d, {}).get("id") == SCHOCH_ID for d in deps):
+        if not obs or not any(mapping.get(d, {}).get("id") in BASES for d in deps):
             continue
         if not allowed(mapping, deps):
             continue

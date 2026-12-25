@@ -35,6 +35,11 @@
 ],
 "stints":[
 [
+"Atlético Madrid",
+"2002",
+"2004"
+],
+[
 "CD Alavés",
 "1998",
 "1998"
@@ -1083,6 +1088,11 @@
 ],
 "stints":[
 [
+"FC Barcelona",
+"2002",
+"2005"
+],
+[
 "Villarreal CF",
 "2003",
 "2005"
@@ -1267,9 +1277,19 @@
 "2005"
 ],
 [
+"Racing Santander",
+"2007",
+"2008"
+],
+[
 "Valencia CF",
 "2003",
 "2007"
+],
+[
+"Villarreal CF",
+"1999",
+"2003"
 ]
 ],
 "birth":"unknown",
@@ -1521,6 +1541,11 @@
 ],
 "stints":[
 [
+"Arsenal",
+"2006",
+"2007"
+],
+[
 "Málaga CF",
 "2011",
 "2013"
@@ -1673,6 +1698,16 @@
 "Racing Santander",
 "2001",
 "2005"
+],
+[
+"Recreativo Huelva",
+"2006",
+"2007"
+],
+[
+"Recreativo Huelva",
+"2007",
+"2009"
 ]
 ],
 "birth":"unknown",
@@ -2118,6 +2153,11 @@
 "Getafe CF",
 "2003",
 "2006"
+],
+[
+"Recreativo Huelva",
+"2002",
+"2003"
 ]
 ],
 "birth":"unknown",
@@ -2138,6 +2178,11 @@
 "CD Numancia",
 "2004",
 "2006"
+],
+[
+"UD Las Palmas",
+"1999",
+"2002"
 ]
 ],
 "birth":"unknown",
@@ -2403,6 +2448,11 @@
 ],
 "stints":[
 [
+"Juventus",
+"2009",
+"2013"
+],
+[
 "Racing Santander",
 "2005",
 "2007"
@@ -2611,6 +2661,11 @@
 "Sávio Bortoloni Pimentel"
 ],
 "stints":[
+[
+"Real Sociedad",
+"2007",
+"2007"
+],
 [
 "Real Zaragoza",
 "2003",
@@ -2931,6 +2986,11 @@
 "Edu"
 ],
 "stints":[
+[
+"RC Celta",
+"2000",
+"2004"
+],
 [
 "Real Betis",
 "2004",
@@ -3851,6 +3911,16 @@
 "Athletic Bilbao",
 "2007",
 "2012"
+],
+[
+"CA Osasuna",
+"2000",
+"2001"
+],
+[
+"CA Osasuna",
+"2004",
+"2007"
 ]
 ],
 "birth":"unknown",
@@ -4323,6 +4393,11 @@
 "RCD Mallorca",
 "2008",
 "2015"
+],
+[
+"Sevilla FC",
+"2003",
+"2008"
 ]
 ],
 "birth":"unknown",
@@ -4448,6 +4523,11 @@
 "Getafe CF",
 "2006",
 "2012"
+],
+[
+"Sevilla FC",
+"2000",
+"2005"
 ]
 ],
 "birth":"unknown",
@@ -5712,6 +5792,11 @@
 "Racing Santander",
 "2011",
 "2012"
+],
+[
+"Reggina Calcio",
+"2008",
+"2013"
 ]
 ],
 "birth":"same",
@@ -6166,6 +6251,11 @@
 "Granada CF",
 "2012",
 "2016"
+],
+[
+"Nantes",
+"2025",
+"2026"
 ]
 ],
 "birth":"unknown",
@@ -7333,6 +7423,11 @@
 "Deportivo La Coruña",
 "2014",
 "2016"
+],
+[
+"Real Valladolid",
+"2008",
+"2010"
 ]
 ],
 "birth":"unknown",
@@ -8600,6 +8695,11 @@
 "Eibar",
 "2015",
 ""
+],
+[
+"Racing Santander",
+"2010",
+"2012"
 ]
 ],
 "birth":"same",
@@ -8658,6 +8758,11 @@
 "Arsenal",
 "2008",
 "2011"
+],
+[
+"Olympique Marseille",
+"2004",
+"2008"
 ],
 [
 "Sevilla FC",
@@ -9001,6 +9106,11 @@
 "Nani"
 ],
 "stints":[
+[
+"Manchester United",
+"2007",
+"2015"
+],
 [
 "Valencia CF",
 "2016",
@@ -9726,6 +9836,11 @@
 "Huesca",
 "2017",
 "2019"
+],
+[
+"Real Betis",
+"2025",
+""
 ]
 ],
 "birth":"unknown",
@@ -9862,6 +9977,21 @@
 "2019"
 ],
 [
+"RC Celta",
+"2014",
+"2018"
+],
+[
+"RC Celta",
+"2024",
+"2025"
+],
+[
+"RC Celta",
+"2025",
+""
+],
+[
 "Real Betis",
 "2019",
 "2025"
@@ -9883,6 +10013,11 @@
 "RC Celta",
 "2018",
 "2022"
+],
+[
+"Real Sociedad",
+"2022",
+"2026"
 ]
 ],
 "birth":"unknown",
@@ -9979,6 +10114,11 @@
 "Huesca",
 "2017",
 "2019"
+],
+[
+"Real Betis",
+"2024",
+"2026"
 ]
 ],
 "birth":"unknown",
@@ -10119,6 +10259,16 @@
 "Atlético Madrid",
 "2020",
 "2024"
+],
+[
+"Como Calcio",
+"2025",
+"2026"
+],
+[
+"Como Calcio",
+"2026",
+""
 ],
 [
 "Juventus",
@@ -10894,6 +11044,11 @@
 "2021"
 ],
 [
+"Espanyol Barcelona",
+"2025",
+""
+],
+[
 "Leganés",
 "2024",
 "2025"
@@ -11416,6 +11571,11 @@
 ],
 "stints":[
 [
+"Valencia CF",
+"2025",
+""
+],
+[
 "Villarreal CF",
 "2021",
 "2025"
@@ -11736,6 +11896,11 @@
 "Lucas Boyé"
 ],
 "stints":[
+[
+"CD Alavés",
+"2025",
+""
+],
 [
 "Elche",
 "2020",
@@ -12117,6 +12282,11 @@
 "Granada CF",
 "2021",
 "2024"
+],
+[
+"RC Celta",
+"2025",
+"2026"
 ]
 ],
 "birth":"unknown",
@@ -12363,6 +12533,11 @@
 "Eintracht Frankfurt",
 "2020",
 "2021"
+],
+[
+"Elche",
+"2025",
+"2026"
 ],
 [
 "RB Leipzig",
@@ -14093,6 +14268,11 @@
 "Granada CF",
 "2018",
 "2022"
+],
+[
+"Real Oviedo",
+"2024",
+""
 ]
 ],
 "birth":"same",
@@ -14428,6 +14608,11 @@
 ],
 "stints":[
 [
+"Olympique Lyonnais",
+"2025",
+""
+],
+[
 "RCD Mallorca",
 "2021",
 "2025"
@@ -14516,6 +14701,11 @@
 ],
 "stints":[
 [
+"Liverpool",
+"2024",
+""
+],
+[
 "Valencia CF",
 "2021",
 "2024"
@@ -14576,6 +14766,11 @@
 "Iñaki Peña"
 ],
 "stints":[
+[
+"Elche",
+"2025",
+""
+],
 [
 "FC Barcelona",
 "2022",
@@ -14667,6 +14862,11 @@
 "Espanyol Barcelona",
 "2022",
 "2025"
+],
+[
+"FC Barcelona",
+"2025",
+""
 ]
 ],
 "birth":"same",
@@ -14787,6 +14987,11 @@
 [
 "Athletic Bilbao",
 "2021",
+"2026"
+],
+[
+"Valencia CF",
+"2025",
 "2026"
 ]
 ],
@@ -14943,6 +15148,11 @@
 "2021"
 ],
 [
+"Levante UD",
+"2025",
+""
+],
+[
 "RC Lens",
 "2025",
 "2025"
@@ -15089,6 +15299,11 @@
 "Como Calcio",
 "2024",
 "2025"
+],
+[
+"FC Barcelona",
+"2000",
+"2002"
 ],
 [
 "Lazio",
@@ -15653,6 +15868,11 @@
 "Leicester City",
 "2019",
 "2023"
+],
+[
+"Villarreal CF",
+"2024",
+""
 ]
 ],
 "birth":"unknown",
@@ -15951,6 +16171,11 @@
 ],
 "stints":[
 [
+"Bayer Leverkusen",
+"2025",
+""
+],
+[
 "Brentford",
 "2023",
 "2025"
@@ -15985,6 +16210,11 @@
 [
 "Ipswich Town",
 "2024",
+""
+],
+[
+"Sassuolo",
+"2025",
 ""
 ]
 ],
@@ -16289,6 +16519,11 @@
 ],
 "stints":[
 [
+"Brentford",
+"2025",
+""
+],
+[
 "Liverpool",
 "2019",
 "2025"
@@ -16313,6 +16548,16 @@
 "Arsenal",
 "2022",
 "2026"
+],
+[
+"Hamburger SV",
+"2025",
+"2026"
+],
+[
+"Hamburger SV",
+"2026",
+""
 ]
 ],
 "birth":"unknown",
@@ -16704,6 +16949,11 @@
 "Everton",
 "2016",
 "2025"
+],
+[
+"Leeds United",
+"2025",
+""
 ]
 ],
 "birth":"unknown",
@@ -16746,6 +16996,11 @@
 "2026"
 ],
 [
+"Atlético Madrid",
+"2026",
+""
+],
+[
 "Fulham",
 "2020",
 "2021"
@@ -16773,6 +17028,11 @@
 "Arsenal",
 "2021",
 "2024"
+],
+[
+"Newcastle United",
+"2025",
+""
 ],
 [
 "Sheffield United",
@@ -17206,6 +17466,11 @@
 ],
 "stints":[
 [
+"Crystal Palace",
+"2024",
+""
+],
+[
 "Rennes",
 "2017",
 "2019"
@@ -17481,6 +17746,16 @@
 "Burnley",
 "2023",
 "2025"
+],
+[
+"Manchester City",
+"2020",
+"2023"
+],
+[
+"Manchester City",
+"2025",
+""
 ]
 ],
 "birth":"same",
@@ -18069,6 +18344,11 @@
 "Burnley",
 "2021",
 "2022"
+],
+[
+"Genoa",
+"2025",
+"2026"
 ]
 ],
 "birth":"unknown",
@@ -18158,6 +18438,11 @@
 "Nottingham Forest",
 "2023",
 "2024"
+],
+[
+"Sevilla FC",
+"2025",
+""
 ],
 [
 "Stuttgart",
@@ -18601,6 +18886,11 @@
 "Manchester United",
 "2022",
 "2025"
+],
+[
+"Wolfsburg",
+"2025",
+"2026"
 ]
 ],
 "birth":"unknown",
@@ -18805,6 +19095,11 @@
 "Manchester City",
 "2015",
 "2025"
+],
+[
+"Napoli",
+"2025",
+""
 ]
 ],
 "birth":"unknown",
@@ -18829,6 +19124,11 @@
 "Aston Villa",
 "2008",
 "2010"
+],
+[
+"Brighton & Hove Albion",
+"2023",
+"2026"
 ],
 [
 "Liverpool",
@@ -19334,6 +19634,24 @@
 "image":"Sam Johnstone (cropped).jpg"
 }
 ],
+"gk:abdoulaye-keita":[
+{
+"id":"Q31992",
+"names":[
+"Abdoulaye Keita"
+],
+"stints":[
+[
+"Bordeaux",
+"2008",
+"2013"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Abdoulaye Keita.jpg"
+}
+],
 "gk:achille-coser":[
 {
 "id":"Q3604358",
@@ -19396,6 +19714,19 @@
 "birth":"same",
 "categories":[],
 "image":"AdamFederici.jpg"
+}
+],
+"gk:adrian-semper":[
+{
+"id":"Q25425746",
+"names":[
+"Adrian Šemper",
+"Semper"
+],
+"stints":[],
+"birth":"same",
+"categories":[],
+"image":""
 }
 ],
 "gk:adriano-zancope":[
@@ -19539,6 +19870,25 @@
 "image":""
 }
 ],
+"gk:alberto-paleari":[
+{
+"id":"Q20895984",
+"names":[
+"A. Alberto Paleari",
+"A. Andrea Paleari",
+"Alberto A. Paleari",
+"Alberto Andrea Paleari",
+"Alberto Paleari",
+"Andrea A. Paleari",
+"Andrea Alberto Paleari",
+"Andrea Paleari"
+],
+"stints":[],
+"birth":"same",
+"categories":[],
+"image":"Albertoandreapaleari1.jpg"
+}
+],
 "gk:alberto-pelagotti":[
 {
 "id":"Q16232849",
@@ -19560,6 +19910,29 @@
 "Empoli FC",
 "2009",
 "2014"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
+"gk:alessandro-cesaretti":[
+{
+"id":"Q1613350",
+"names":[
+"Alessandro Cesaretti"
+],
+"stints":[
+[
+"FC Messina",
+"2002",
+"2003"
+],
+[
+"FC Messina",
+"2007",
+"2007"
 ]
 ],
 "birth":"unknown",
@@ -19743,6 +20116,26 @@
 "image":"Alexander Stephan.png"
 }
 ],
+"gk:alexander-tettey":[
+{
+"id":"Q714282",
+"names":[
+"Alexander Banor Tettey",
+"Alexander Tettey",
+"Tettey"
+],
+"stints":[
+[
+"Rennes",
+"2009",
+"2012"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Alexander Tettey 2026.jpg"
+}
+],
 "gk:alexandre-olliero":[
 {
 "id":"Q47499553",
@@ -19827,6 +20220,29 @@
 "birth":"same",
 "categories":[],
 "image":"De Lucia.jpg"
+}
+],
+"gk:alfredo-argenso":[
+{
+"id":"Q8195338",
+"names":[
+"Alfred Argenso Salla",
+"Alfred Argensó Salla",
+"Alfredo Argenso",
+"Alfredo Argenso Salla",
+"Alfredo Argensó",
+"Alfredo Argensó Salla"
+],
+"stints":[
+[
+"Espanyol Barcelona",
+"",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
 }
 ],
 "gk:ali-ahamada":[
@@ -19954,6 +20370,24 @@
 "image":""
 }
 ],
+"gk:andrea-ivan":[
+{
+"id":"Q1098721",
+"names":[
+"Andrea Ivan"
+],
+"stints":[
+[
+"Atalanta",
+"2005",
+"2008"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
 "gk:andreas-hirzel":[
 {
 "id":"Q20752754",
@@ -20052,6 +20486,11 @@
 "2020"
 ],
 [
+"RC Celta",
+"2025",
+""
+],
+[
 "US Cremonese",
 "2022",
 "2023"
@@ -20113,6 +20552,29 @@
 "image":"Angelo Peruzzi.JPG"
 }
 ],
+"gk:anthony-basso":[
+{
+"id":"Q680260",
+"names":[
+"Anthony Basso"
+],
+"stints":[
+[
+"AJ Auxerre",
+"1999",
+"2001"
+],
+[
+"AJ Auxerre",
+"2006",
+"2007"
+]
+],
+"birth":"same",
+"categories":[],
+"image":""
+}
+],
 "gk:anthony-mfa-mezui":[
 {
 "id":"Q553206",
@@ -20154,6 +20616,24 @@
 "birth":"same",
 "categories":[],
 "image":"Lens - Dijon (21-02-2021) 62.jpg"
+}
+],
+"gk:antonin-kinsky":[
+{
+"id":"Q124647398",
+"names":[
+"Antonín Kinský"
+],
+"stints":[
+[
+"Tottenham Hotspur",
+"2025",
+""
+]
+],
+"birth":"same",
+"categories":[],
+"image":""
 }
 ],
 "gk:antonio-chimenti":[
@@ -20349,6 +20829,50 @@
 "image":""
 }
 ],
+"gk:arnau-tenas":[
+{
+"id":"Q111972634",
+"names":[
+"Marc Tenas",
+"Marc Tenas Ureña"
+],
+"stints":[],
+"birth":"same",
+"categories":[],
+"image":""
+},
+{
+"id":"Q76460067",
+"names":[
+"Arnau Francisco Tenas Bazan",
+"Arnau Tenas",
+"Arnau Tenas Bazan",
+"Arnau Tenas Ureña"
+],
+"stints":[
+[
+"Villarreal CF",
+"2025",
+""
+]
+],
+"birth":"same",
+"categories":[],
+"image":"Arnau Tenas.jpg"
+}
+],
+"gk:arnaud-bodart":[
+{
+"id":"Q41353848",
+"names":[
+"Arnaud Bodart"
+],
+"stints":[],
+"birth":"same",
+"categories":[],
+"image":""
+}
+],
 "gk:arthur-desmas":[
 {
 "id":"Q33193394",
@@ -20435,6 +20959,26 @@
 "image":"Bartłomiej Drągowski Match Football Spezia Calcio x US Sassuolo Calcio Stade Alberto Picco - La Spezia (IT42) - 2022-08-27 - 10 (cropped).jpg"
 }
 ],
+"gk:ben-alnwick":[
+{
+"id":"Q554336",
+"names":[
+"Ben Alnwick",
+"Benjamin Robert \"Ben\" Alnwick",
+"Benjamin Robert Alnwick"
+],
+"stints":[
+[
+"Sunderland AFC",
+"2004",
+"2007"
+]
+],
+"birth":"same",
+"categories":[],
+"image":"Ben Alnwick, Joe Mattock & Zsolt Laczkó.jpg"
+}
+],
 "gk:ben-roberts":[
 {
 "id":"Q4886366",
@@ -20488,6 +21032,37 @@
 "birth":"same",
 "categories":[],
 "image":"Benjamin Leroy portrait.jpg"
+}
+],
+"gk:benoit-benvegnu":[
+{
+"id":"Q539924",
+"names":[
+"Benoit Benvegnu",
+"Benoît Benvegnu"
+],
+"stints":[
+[
+"Toulouse",
+"1998",
+"2007"
+]
+],
+"birth":"same",
+"categories":[],
+"image":""
+}
+],
+"gk:berke-ozer":[
+{
+"id":"Q30111941",
+"names":[
+"Berke Özer"
+],
+"stints":[],
+"birth":"same",
+"categories":[],
+"image":"Berke Özer (2021-22 Süper Lig).png"
 }
 ],
 "gk:bertrand-laquait":[
@@ -20695,6 +21270,11 @@
 "Liverpool",
 "2010",
 "2015"
+],
+[
+"Middlesbrough FC",
+"2001",
+"2010"
 ]
 ],
 "birth":"same",
@@ -20936,6 +21516,16 @@
 "César Sánchez Domínguez"
 ],
 "stints":[
+[
+"Real Madrid",
+"2000",
+"2005"
+],
+[
+"Real Madrid",
+"2011",
+"2012"
+],
 [
 "Real Zaragoza",
 "2005",
@@ -21527,6 +22117,38 @@
 "image":"Daniel aranzubia.jpg"
 }
 ],
+"gk:daniel-batz":[
+{
+"id":"Q1160026",
+"names":[
+"Daniel Batz"
+],
+"stints":[],
+"birth":"same",
+"categories":[],
+"image":""
+}
+],
+"gk:daniel-bentley":[
+{
+"id":"Q5216541",
+"names":[
+"Dan Bentley",
+"Daniel Bentley",
+"Daniel Ian Bentley"
+],
+"stints":[
+[
+"Wolverhampton Wanderers",
+"2023",
+""
+]
+],
+"birth":"same",
+"categories":[],
+"image":"Daniel Bentley 28-01-2017 1.jpg"
+}
+],
 "gk:daniel-davari":[
 {
 "id":"Q577804",
@@ -21601,6 +22223,11 @@
 "Daniel Heuer Fernandes"
 ],
 "stints":[
+[
+"Hamburger SV",
+"2019",
+""
+],
 [
 "SV Darmstadt 98",
 "2016",
@@ -21864,6 +22491,11 @@
 "Arsenal",
 "1990",
 "2003"
+],
+[
+"Manchester City",
+"2003",
+"2004"
 ]
 ],
 "birth":"same",
@@ -21950,6 +22582,11 @@
 "Charlton Athletic",
 "1999",
 "2006"
+],
+[
+"Portsmouth FC",
+"2006",
+"2007"
 ]
 ],
 "birth":"same",
@@ -22074,6 +22711,24 @@
 "birth":"same",
 "categories":[],
 "image":""
+}
+],
+"gk:diant-ramaj":[
+{
+"id":"Q104177308",
+"names":[
+"Diant Ramaj"
+],
+"stints":[
+[
+"1. FC Heidenheim 1846",
+"2019",
+"2021"
+]
+],
+"birth":"same",
+"categories":[],
+"image":"Diant Ramaj 15-10-2026 (cropped).jpg"
 }
 ],
 "gk:dida":[
@@ -22360,6 +23015,30 @@
 "image":"Awat.png"
 }
 ],
+"gk:edoardo-corvi":[
+{
+"id":"Q108694799",
+"names":[
+"Edoardo Corvi"
+],
+"stints":[],
+"birth":"same",
+"categories":[],
+"image":""
+}
+],
+"gk:edoardo-motta":[
+{
+"id":"Q137906799",
+"names":[
+"Edoardo Motta"
+],
+"stints":[],
+"birth":"same",
+"categories":[],
+"image":""
+}
+],
 "gk:eduardo":[
 {
 "id":"Q2451217",
@@ -22630,6 +23309,11 @@
 "Espanyol Barcelona",
 "2003",
 "2005"
+],
+[
+"Racing Santander",
+"1999",
+"2003"
 ]
 ],
 "birth":"same",
@@ -22649,9 +23333,24 @@
 ],
 "stints":[
 [
+"Atlético Madrid",
+"2002",
+"2003"
+],
+[
 "RC Celta",
 "2006",
 "2008"
+],
+[
+"Real Oviedo",
+"1997",
+"2002"
+],
+[
+"Real Oviedo",
+"2014",
+""
 ],
 [
 "Sevilla FC",
@@ -22869,6 +23568,24 @@
 "birth":"same",
 "categories":[],
 "image":"Fabio Coltorti RB Leipzig 23-05-2015.jpg"
+}
+],
+"gk:fabrizio-casazza":[
+{
+"id":"Q944147",
+"names":[
+"Fabrizio Casazza"
+],
+"stints":[
+[
+"Lazio",
+"2003",
+"2005"
+]
+],
+"birth":"same",
+"categories":[],
+"image":"Casazza e Cavallo.JPG"
 }
 ],
 "gk:fanis-katergiannakis":[
@@ -23288,6 +24005,24 @@
 "image":"Francesco Benussi.jpg"
 }
 ],
+"gk:francesco-galeoto":[
+{
+"id":"Q3750021",
+"names":[
+"Francesco Galeoto"
+],
+"stints":[
+[
+"Treviso FBC",
+"2002",
+"2006"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
 "gk:francesco-toldo":[
 {
 "id":"Q234532",
@@ -23305,6 +24040,25 @@
 "birth":"same",
 "categories":[],
 "image":"Francesco Toldo - Inter Mailand (1).jpg"
+}
+],
+"gk:francisco-borja":[
+{
+"id":"Q729167",
+"names":[
+"Borja Enrique Ayesa",
+"Francisco Borja Enrique Ayesa"
+],
+"stints":[
+[
+"Racing Santander",
+"1998",
+"2007"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
 }
 ],
 "gk:franco-costanzo":[
@@ -23325,6 +24079,25 @@
 "birth":"same",
 "categories":[],
 "image":"Franco Costanzo 5875.jpg"
+}
+],
+"gk:franco-israel":[
+{
+"id":"Q60842316",
+"names":[
+"Franco Israel",
+"Franco Israel Wibmer"
+],
+"stints":[
+[
+"Torino",
+"2025",
+""
+]
+],
+"birth":"same",
+"categories":[],
+"image":""
 }
 ],
 "gk:francois-joseph-sollacaro":[
@@ -23671,6 +24444,35 @@
 "image":"Gerhard Tremmel.JPG"
 }
 ],
+"gk:german-burgos":[
+{
+"id":"Q350288",
+"names":[
+"\"El Mono\" Burgos",
+"\"Mono\" Burgos",
+"El Mono Burgos",
+"German Adrian Burgos",
+"German Adrian Ramon Burgos",
+"German Adrian Ramón Burgos",
+"German Adrián Burgos",
+"German Adrián Ramon Burgos",
+"German Adrián Ramón Burgos",
+"German Burgos",
+"Germán Adrián Burgos",
+"Germán Adrián Ramon Burgos"
+],
+"stints":[
+[
+"Atlético Madrid",
+"2001",
+"2004"
+]
+],
+"birth":"same",
+"categories":[],
+"image":"Germán Burgos - 01.jpg"
+}
+],
 "gk:german-lux":[
 {
 "id":"Q313441",
@@ -23871,6 +24673,18 @@
 "image":"GiorgioFrezzolini.JPG"
 }
 ],
+"gk:gregoire-coudert":[
+{
+"id":"Q45949331",
+"names":[
+"Grégoire Coudert"
+],
+"stints":[],
+"birth":"same",
+"categories":[],
+"image":"Coudert asse sb 2425.png"
+}
+],
 "gk:gregor-kobel":[
 {
 "id":"Q36184031",
@@ -24049,6 +24863,31 @@
 "birth":"same",
 "categories":[],
 "image":"Mex-Kor (1) (cropped).jpg"
+}
+],
+"gk:guillermo-rodriguez":[
+{
+"id":"Q2323723",
+"names":[
+"Guillermo Daniel Rodriguez",
+"Guillermo Daniel Rodriguez Perez",
+"Guillermo Daniel Rodriguez Pérez",
+"Guillermo Daniel Rodríguez",
+"Guillermo Daniel Rodríguez Perez",
+"Guillermo Daniel Rodríguez Pérez",
+"Guillermo Rodriguez",
+"Guillermo Rodríguez"
+],
+"stints":[
+[
+"AC Cesena",
+"2011",
+"2012"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Guillermo Daniel Rodríguez.jpg"
 }
 ],
 "gk:guillermo-sara":[
@@ -24450,6 +25289,32 @@
 "image":"Jacobo Sanz.jpg"
 }
 ],
+"gk:jacques-songoo":[
+{
+"id":"Q460521",
+"names":[
+"Jacques Celestin Songo'o",
+"Jacques Celestine Songo’o",
+"Jacques Songo'o",
+"Jacques Songo’o"
+],
+"stints":[
+[
+"Deportivo La Coruña",
+"1996",
+"2001"
+],
+[
+"Deportivo La Coruña",
+"2003",
+"2004"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"SONGHO JACQUES (cropped).jpg"
+}
+],
 "gk:jaime-jimenez":[
 {
 "id":"Q2332106",
@@ -24578,6 +25443,42 @@
 "image":""
 }
 ],
+"gk:jan-rosenthal":[
+{
+"id":"Q128784",
+"names":[
+"Jan Rosenthal"
+],
+"stints":[
+[
+"Hannover 96",
+"2005",
+"2010"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"JanRosenthal0333.JPG"
+}
+],
+"gk:jan-zimmermann":[
+{
+"id":"Q589006",
+"names":[
+"Jan Zimmermann"
+],
+"stints":[
+[
+"Eintracht Frankfurt",
+"2004",
+"2010"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"2022128144823 2022-05-08 Fussball Eintracht Frankfurt vs Borussia Mönchengladbach - Sven - 1D X MK II - 0105 - B70I6216.jpg"
+}
+],
 "gk:janis-blaswich":[
 {
 "id":"Q20435757",
@@ -24646,6 +25547,11 @@
 "Hertha BSC",
 "2007",
 "2010"
+],
+[
+"VfL Bochum",
+"2007",
+"2007"
 ],
 [
 "Werder Bremen",
@@ -24763,6 +25669,11 @@
 "Javier Sánchez Broto"
 ],
 "stints":[
+[
+"Getafe CF",
+"2004",
+"2005"
+],
 [
 "Real Murcia",
 "2003",
@@ -25129,6 +26040,11 @@
 ],
 "stints":[
 [
+"Grenoble Foot 38",
+"2009",
+"2011"
+],
+[
 "Saint-Étienne",
 "2005",
 "2009"
@@ -25229,6 +26145,19 @@
 "image":"Ruddy2012.jpg"
 }
 ],
+"gk:john-victor":[
+{
+"id":"Q66685965",
+"names":[
+"John Victor",
+"John Victor Maciel Furtado"
+],
+"stints":[],
+"birth":"same",
+"categories":[],
+"image":"John-Santos-Corinthians-jun-2022.jpg"
+}
+],
 "gk:johny-placide":[
 {
 "id":"Q2749342",
@@ -25277,6 +26206,32 @@
 "birth":"same",
 "categories":[],
 "image":"Jonas Omlin 2019.jpg"
+}
+],
+"gk:jonas-urbig":[
+{
+"id":"Q116752839",
+"names":[
+"Jonas Kurt Urbig",
+"Jonas Urbig"
+],
+"stints":[],
+"birth":"same",
+"categories":[],
+"image":"FC RB Salzburg gegen FC Bayern München (2026-01-06 Testspiel) 14.jpg"
+}
+],
+"gk:jonathan-fischer":[
+{
+"id":"Q124518682",
+"names":[
+"Jonathan Fischer",
+"Jonathan Frost Fischer"
+],
+"stints":[],
+"birth":"same",
+"categories":[],
+"image":""
 }
 ],
 "gk:jonathan-ligali":[
@@ -25419,6 +26374,61 @@
 "birth":"same",
 "categories":[],
 "image":"Albert Jorquera 18abr2007.jpg"
+}
+],
+"gk:jose-antonio-luque":[
+{
+"id":"Q362405",
+"names":[
+"Jose Antonio Luque Ramirez",
+"Jose Antonio Luque Ramírez",
+"Jose Luque",
+"José Antonio Luque Ramirez",
+"José Antonio Luque Ramírez",
+"José Luque",
+"Luque",
+"Luque Ramirez",
+"Luque Ramírez"
+],
+"stints":[
+[
+"Recreativo Huelva",
+"2000",
+"2008"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
+"gk:jose-ceballos":[
+{
+"id":"Q9014378",
+"names":[
+"Jose Ceballos",
+"Jose Ceballos Vega",
+"Jose Maria Ceballos",
+"Jose Maria Ceballos Vega",
+"Jose María Ceballos",
+"Jose María Ceballos Vega",
+"José Ceballos",
+"José Ceballos Vega",
+"José Maria Ceballos",
+"José Maria Ceballos Vega",
+"José María Ceballos",
+"José María Ceballos Vega"
+],
+"stints":[
+[
+"Racing Santander",
+"1988",
+"2003"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"JoseCeballos.JPG"
 }
 ],
 "gk:jose-manuel-pinto":[
@@ -25568,6 +26578,35 @@
 "image":"Juan Carlos.jpg"
 }
 ],
+"gk:juan-carlos-unzue":[
+{
+"id":"Q560712",
+"names":[
+"Juan Carlos Unzue",
+"Juan Carlos Unzue Labiana",
+"Juan Carlos Unzué",
+"Juan Carlos Unzué Labiana",
+"Juan Carlos Unzué Labiano",
+"Unzue",
+"Unzué"
+],
+"stints":[
+[
+"CA Osasuna",
+"1986",
+"1988"
+],
+[
+"CA Osasuna",
+"2001",
+"2003"
+]
+],
+"birth":"same",
+"categories":[],
+"image":"FCB de Navidad 2012 (6641546505).jpg"
+}
+],
 "gk:juan-jesus-calatayud":[
 {
 "id":"Q519569",
@@ -25596,6 +26635,11 @@
 "Málaga CF",
 "2003",
 "2006"
+],
+[
+"Racing Santander",
+"2006",
+"2008"
 ]
 ],
 "birth":"same",
@@ -25616,6 +26660,16 @@
 "Atalanta",
 "2021",
 "2025"
+],
+[
+"Atlético Madrid",
+"2024",
+"2025"
+],
+[
+"Atlético Madrid",
+"2025",
+""
 ],
 [
 "Udinese",
@@ -25701,6 +26755,24 @@
 "image":"Juan Pablo Colinas.jpg"
 }
 ],
+"gk:juanito":[
+{
+"id":"Q216282",
+"names":[
+"Juanito"
+],
+"stints":[
+[
+"Real Betis",
+"2000",
+"2009"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Juanito (Betis) 2008 01.jpg"
+}
+],
 "gk:juanma-barrero":[
 {
 "id":"Q2196257",
@@ -25734,6 +26806,11 @@
 ],
 "stints":[
 [
+"Deportivo La Coruña",
+"2002",
+"2003"
+],
+[
 "Real Murcia",
 "2003",
 "2007"
@@ -25752,6 +26829,27 @@
 "birth":"unknown",
 "categories":[],
 "image":""
+}
+],
+"gk:julen-lopetegui":[
+{
+"id":"Q115119",
+"names":[
+"Julen Lopetegui",
+"Julen Lopetegui Agote",
+"Julen Lopetegui Argote",
+"Lopetegui"
+],
+"stints":[
+[
+"Rayo Vallecano",
+"1997",
+"2002"
+]
+],
+"birth":"same",
+"categories":[],
+"image":"Julen Lopetegui 2017 (head shot).jpg"
 }
 ],
 "gk:jules-goda":[
@@ -26060,6 +27158,27 @@
 "image":""
 }
 ],
+"gk:julio-iglesias":[
+{
+"id":"Q3824826",
+"names":[
+"Julio Iglesias",
+"Julio Iglesias Rouget",
+"Julio Jose Iglesias Rouget",
+"Julio José Iglesias Rouget"
+],
+"stints":[
+[
+"CD Tenerife",
+"2000",
+"2002"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
 "gk:julio-sergio":[
 {
 "id":"Q463751",
@@ -26135,6 +27254,24 @@
 "birth":"same",
 "categories":[],
 "image":"Jussi JääskeläinenWHU.JPG"
+}
+],
+"gk:justin-bijlow":[
+{
+"id":"Q36318897",
+"names":[
+"Justin Bijlow"
+],
+"stints":[
+[
+"Genoa",
+"2026",
+""
+]
+],
+"birth":"same",
+"categories":[],
+"image":"Go Ahead Eagles - Feyenoord - 53679350950 (Justin Bijlow).jpg"
 }
 ],
 "gk:justo-villar":[
@@ -26271,6 +27408,26 @@
 "birth":"same",
 "categories":[],
 "image":""
+}
+],
+"gk:kevin-grosskreutz":[
+{
+"id":"Q158367",
+"names":[
+"Grosskreutz",
+"Kevin Grosskreutz",
+"Kevin Großkreutz"
+],
+"stints":[
+[
+"Borussia Dortmund",
+"2009",
+"2015"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Kevin grosskreutz.jpg"
 }
 ],
 "gk:kevin-muller":[
@@ -26416,6 +27573,18 @@
 "birth":"same",
 "categories":[],
 "image":"Lars Unnerstall 2011-08-03.jpg"
+}
+],
+"gk:lasse-riess":[
+{
+"id":"Q131321561",
+"names":[
+"Lasse Rieß"
+],
+"stints":[],
+"birth":"same",
+"categories":[],
+"image":""
 }
 ],
 "gk:laurent-pionnier":[
@@ -26883,6 +28052,11 @@
 "Lille",
 "2021",
 "2025"
+],
+[
+"PSG",
+"2025",
+""
 ]
 ],
 "birth":"same",
@@ -26898,6 +28072,11 @@
 "Lucas Perri"
 ],
 "stints":[
+[
+"Leeds United",
+"2025",
+""
+],
 [
 "Olympique Lyonnais",
 "2024",
@@ -26944,6 +28123,24 @@
 "birth":"same",
 "categories":[],
 "image":"Luigi Sepe 2015.jpg"
+}
+],
+"gk:luigi-turci":[
+{
+"id":"Q1092166",
+"names":[
+"Luigi Turci"
+],
+"stints":[
+[
+"Sampdoria",
+"2002",
+"2005"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
 }
 ],
 "gk:lukas-kruse":[
@@ -27031,6 +28228,18 @@
 "image":"Maarten Stekelenburg (2010).jpg"
 }
 ],
+"gk:maarten-vandevoordt":[
+{
+"id":"Q60791064",
+"names":[
+"Maarten Vandevoordt"
+],
+"stints":[],
+"birth":"same",
+"categories":[],
+"image":"Maarten Vandevoordt USMNT v Belgium Mar 28 2026-26 (cropped).jpg"
+}
+],
 "gk:maduka-okoye":[
 {
 "id":"Q66700393",
@@ -27092,6 +28301,24 @@
 "birth":"same",
 "categories":[],
 "image":"Maik Taylor 11 11 2007.jpg"
+}
+],
+"gk:mamadou-sakho":[
+{
+"id":"Q312183",
+"names":[
+"Mamadou Sakho"
+],
+"stints":[
+[
+"PSG",
+"2007",
+"2013"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Mamadou Sakho 2014.jpg"
 }
 ],
 "gk:manu-fernandez":[
@@ -27185,26 +28412,6 @@
 "birth":"same",
 "categories":[],
 "image":"Manuel Neuer Ecuador v Germany 25 June 2026-148.jpg"
-}
-],
-"gk:manuel-riemann":[
-{
-"id":"Q1521799",
-"names":[
-"Manu Riemann",
-"Manuel Riemann",
-"Manuel Riemann-Lorenzen"
-],
-"stints":[
-[
-"VfL Bochum",
-"2015",
-""
-]
-],
-"birth":"same",
-"categories":[],
-"image":"ManuelRiemann.jpg"
 }
 ],
 "gk:manuel-salz":[
@@ -27480,6 +28687,11 @@
 ],
 "stints":[
 [
+"Aston Villa",
+"2025",
+""
+],
+[
 "Stade Brestois 29",
 "2021",
 "2025"
@@ -27530,6 +28742,11 @@
 "AC Siena",
 "2003",
 "2006"
+],
+[
+"Cagliari",
+"2006",
+"2007"
 ]
 ],
 "birth":"same",
@@ -28422,6 +29639,39 @@
 "image":"Max Grün 2012.jpg"
 }
 ],
+"gk:max-weiss":[
+{
+"id":"Q119598523",
+"names":[
+"Max Oliver Weiss",
+"Max Oliver Weiß",
+"Max Weiss",
+"Max Weiß"
+],
+"stints":[],
+"birth":"same",
+"categories":[],
+"image":"Max Weiß 21032026 (1).jpg"
+}
+],
+"gk:melli":[
+{
+"id":"Q632132",
+"names":[
+"Melli"
+],
+"stints":[
+[
+"Real Betis",
+"2002",
+"2010"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
 "gk:melvin-zinga":[
 {
 "id":"Q74046843",
@@ -28697,6 +29947,45 @@
 "image":"RC Lens - FC Lorient (23-04-2019) 41.jpg"
 }
 ],
+"gk:mike-penders":[
+{
+"id":"Q113515002",
+"names":[
+"Mike Louis Penders",
+"Mike Penders"
+],
+"stints":[
+[
+"Strasbourg",
+"2025",
+"2026"
+]
+],
+"birth":"same",
+"categories":[],
+"image":"Mike Penders Belgium v USA 6 July 2026-155.jpg"
+}
+],
+"gk:miki-garro":[
+{
+"id":"Q11936915",
+"names":[
+"Miki Garro",
+"Miquel Garro Gomila",
+"Miquel Garro i Gomila"
+],
+"stints":[
+[
+"RCD Mallorca",
+"2001",
+"2004"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
 "gk:mile-svilar":[
 {
 "id":"Q38245742",
@@ -28713,6 +30002,18 @@
 "birth":"same",
 "categories":[],
 "image":"Web Summit 2017 - Press Conferences CG1 7321 (38213808892) (cropped).jpg"
+}
+],
+"gk:mio-backhaus":[
+{
+"id":"Q120763210",
+"names":[
+"Mio Backhaus"
+],
+"stints":[],
+"birth":"same",
+"categories":[],
+"image":"Mio backhaus-1695107703 (cropped).jpeg"
 }
 ],
 "gk:miro-varvodic":[
@@ -28757,6 +30058,24 @@
 "birth":"same",
 "categories":[],
 "image":"1.FC Union Berlin - 1.FC Kaiserslautern 0-0 (16788145076).jpg"
+}
+],
+"gk:moreno-torricelli":[
+{
+"id":"Q371904",
+"names":[
+"Moreno Torricelli"
+],
+"stints":[
+[
+"Espanyol Barcelona",
+"2003",
+"2004"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Moreno Torricelli 2020.jpg"
 }
 ],
 "gk:morgan-de-sanctis":[
@@ -29089,6 +30408,30 @@
 "image":"NicolasNavarro.JPG"
 }
 ],
+"gk:nicolas-pareja":[
+{
+"id":"Q357766",
+"names":[
+"Nico Pareja",
+"Nicolas Martin Pareja",
+"Nicolas Martín Pareja",
+"Nicolas Pareja",
+"Nicolás Martin Pareja",
+"Nicolás Martín Pareja",
+"Nicolás Pareja"
+],
+"stints":[
+[
+"Espanyol Barcelona",
+"2008",
+"2010"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Nicolás Pareja 637.jpg"
+}
+],
 "gk:nicolas-penneteau":[
 {
 "id":"Q81586",
@@ -29192,6 +30535,19 @@
 "birth":"same",
 "categories":[],
 "image":"Noah Atubolu.jpg"
+}
+],
+"gk:obed-nkambadio":[
+{
+"id":"Q124744501",
+"names":[
+"Obed Alpha Nkambadio",
+"Obed Nkambadio"
+],
+"stints":[],
+"birth":"same",
+"categories":[],
+"image":""
 }
 ],
 "gk:oka-nikolov":[
@@ -29309,6 +30665,26 @@
 "image":"Olivier Sorin1.jpg"
 }
 ],
+"gk:orlando-quintana":[
+{
+"id":"Q3324622",
+"names":[
+"Orlando Quintana",
+"Orlando Quintana Garcia",
+"Orlando Quintana García"
+],
+"stints":[
+[
+"UD Las Palmas",
+"2001",
+"2004"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
 "gk:oscar-limia":[
 {
 "id":"Q3823461",
@@ -29366,6 +30742,7 @@
 {
 "id":"Q7121557",
 "names":[
+"Pablo Alcolea",
 "Pablo Alcolea Guerrero"
 ],
 "stints":[
@@ -29604,6 +30981,23 @@
 ],
 "gk:paul-jones":[
 {
+"id":"Q16196085",
+"names":[
+"Paul Anthony Jones",
+"Paul Jones"
+],
+"stints":[
+[
+"Wolverhampton Wanderers",
+"1989",
+"1991"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+},
+{
 "id":"Q2245403",
 "names":[
 "Paul Jones",
@@ -29619,6 +31013,16 @@
 "Southampton",
 "1997",
 "2004"
+],
+[
+"Wolverhampton Wanderers",
+"1991",
+"1996"
+],
+[
+"Wolverhampton Wanderers",
+"2004",
+"2006"
 ]
 ],
 "birth":"unknown",
@@ -30272,6 +31676,11 @@
 "2013"
 ],
 [
+"Manchester United",
+"2002",
+"2005"
+],
+[
 "Racing Santander",
 "2003",
 "2004"
@@ -30550,6 +31959,46 @@
 "image":"Roberto Fernández Alvarellos.jpg"
 }
 ],
+"gk:robin-risser":[
+{
+"id":"Q124745247",
+"names":[
+"Robin Francois Philippe Risser",
+"Robin François Philippe Risser",
+"Robin Risser",
+"Robin Risser Birckel"
+],
+"stints":[
+[
+"RC Lens",
+"2025",
+""
+]
+],
+"birth":"same",
+"categories":[],
+"image":"Robin Risser France v Senegal 16 June 2026-403 (cropped).jpg"
+}
+],
+"gk:robin-roefs":[
+{
+"id":"Q122789696",
+"names":[
+"Robin Gerardus Petrus Roefs",
+"Robin Roefs"
+],
+"stints":[
+[
+"Sunderland AFC",
+"2025",
+""
+]
+],
+"birth":"same",
+"categories":[],
+"image":"Robin Roefs 05092026 (1).jpg"
+}
+],
 "gk:rodolphe-roche":[
 {
 "id":"Q1828836",
@@ -30735,6 +32184,58 @@
 "image":"Roy Carroll 2012.jpg"
 }
 ],
+"gk:ruben-falcon":[
+{
+"id":"Q3571191",
+"names":[
+"Ruben Falcon",
+"Ruben Falcon Minguez",
+"Ruben Falcon Mínguez",
+"Ruben Falcón",
+"Ruben Falcón Minguez",
+"Ruben Falcón Mínguez",
+"Rubén Falcon",
+"Rubén Falcon Minguez",
+"Rubén Falcon Mínguez",
+"Rubén Falcón",
+"Rubén Falcón Minguez",
+"Rubén Falcón Mínguez"
+],
+"stints":[
+[
+"Real Zaragoza",
+"2005",
+"2005"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
+"gk:ruben-mino":[
+{
+"id":"Q367835",
+"names":[
+"Ruben Mino",
+"Ruben Mino Peralta",
+"Ruben Miño Peralta",
+"Rubén Mino Peralta",
+"Rubén Miño",
+"Rubén Miño Peralta"
+],
+"stints":[
+[
+"RCD Mallorca",
+"2012",
+"2015"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
 "gk:rubinho":[
 {
 "id":"Q642934",
@@ -30742,6 +32243,11 @@
 "Rubinho"
 ],
 "stints":[
+[
+"AS Livorno",
+"2010",
+"2010"
+],
 [
 "Genoa",
 "2006",
@@ -30922,6 +32428,24 @@
 "image":"Samir Ujkani.JPG"
 }
 ],
+"gk:sander-tangvik":[
+{
+"id":"Q105754161",
+"names":[
+"Sander Tangvik"
+],
+"stints":[
+[
+"Hamburger SV",
+"2026",
+""
+]
+],
+"birth":"same",
+"categories":[],
+"image":"Sander Tangvik Morocco v Norway 7 June 2026-46.jpg"
+}
+],
 "gk:sander-westerveld":[
 {
 "id":"Q342572",
@@ -30975,6 +32499,11 @@
 "Sascha Burchert"
 ],
 "stints":[
+[
+"Hertha BSC",
+"2008",
+"2016"
+],
 [
 "SpVgg Greuther Fürth",
 "2016",
@@ -31154,6 +32683,24 @@
 "image":"FC Salzburg gegen Paris St Germain (UEFA Youth League-21 Februar 2017) 24.jpg"
 }
 ],
+"gk:senne-lammens":[
+{
+"id":"Q98100512",
+"names":[
+"Senne Lammens"
+],
+"stints":[
+[
+"Manchester United",
+"2025",
+""
+]
+],
+"birth":"same",
+"categories":[],
+"image":"Senne Lammens Belgium v USA 6 July 2026-012.jpg"
+}
+],
 "gk:sergey-chernik":[
 {
 "id":"Q591724",
@@ -31172,6 +32719,45 @@
 "birth":"same",
 "categories":[],
 "image":"RC Lens - AS Nancy-Lorraine (19-01-2019) 24.jpg"
+}
+],
+"gk:sergio-aragones":[
+{
+"id":"Q3298061",
+"names":[
+"Sergio Aragoneses",
+"Sergio Aragoneses Almeida"
+],
+"stints":[
+[
+"Atlético Madrid",
+"2004",
+"2005"
+],
+[
+"CD Tenerife",
+"2000",
+"2003"
+],
+[
+"CD Tenerife",
+"2008",
+"2014"
+],
+[
+"Getafe CF",
+"2003",
+"2003"
+],
+[
+"Getafe CF",
+"2005",
+"2005"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
 }
 ],
 "gk:sergio-marcon":[
@@ -31590,6 +33176,11 @@
 "Stephan Maigaard Andersen"
 ],
 "stints":[
+[
+"Charlton Athletic",
+"2004",
+"2006"
+],
 [
 "Évian Thonon Gaillard",
 "2011",
@@ -32393,6 +33984,24 @@
 "image":"Antonio Tono Rodríguez Martínez 2009.jpg"
 }
 ],
+"gk:tony-heurtebis":[
+{
+"id":"Q636405",
+"names":[
+"Tony Heurtebis"
+],
+"stints":[
+[
+"Nantes",
+"2005",
+"2010"
+]
+],
+"birth":"same",
+"categories":[],
+"image":"Tony Heurtebis, 2007.jpg"
+}
+],
 "gk:tony-sylva":[
 {
 "id":"Q504393",
@@ -32522,6 +34131,16 @@
 "Vanja Milinković-Savić"
 ],
 "stints":[
+[
+"Napoli",
+"2025",
+"2026"
+],
+[
+"Napoli",
+"2026",
+""
+],
 [
 "Torino",
 "",
@@ -33349,6 +34968,26 @@
 "image":"Guinea v Gambie, 19 JanuaryAblie Jallow.jpg"
 }
 ],
+"sc:achraf-hakimi":[
+{
+"id":"Q26932598",
+"names":[
+"Achraf Hakimi",
+"Achraf Hakimi Mouh",
+"Hakimi"
+],
+"stints":[
+[
+"PSG",
+"2021",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Achraf Hakimi Morocco v Norway 7 June 2026-16.jpg"
+}
+],
 "sc:adailton-bolzan":[
 {
 "id":"Q352726",
@@ -33543,6 +35182,49 @@
 "image":"Admir Mehmedi Switzerland.jpg"
 }
 ],
+"sc:adrian-benedyczak":[
+{
+"id":"Q58756956",
+"names":[
+"Adrian Benedyczak",
+"Adrian Dawid Benedyczak"
+],
+"stints":[
+[
+"Parma FC",
+"2021",
+"2026"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Adrian Benedyczak 2021.jpg"
+}
+],
+"sc:adrian-de-la-fuente":[
+{
+"id":"Q59915026",
+"names":[
+"Adrian de la Fuente",
+"Adrián de la Fuente",
+"Adrián de la Fuente Barquilla"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"Levante UD players",
+"Primera Federación players",
+"Real Madrid Castilla footballers",
+"Segunda División B players",
+"Segunda División players",
+"Spain men's youth international footballers",
+"Spanish men's footballers",
+"Villarreal CF B players",
+"Villarreal CF players"
+],
+"image":""
+}
+],
 "sc:adrian-grbic":[
 {
 "id":"Q21033347",
@@ -33573,6 +35255,27 @@
 "VfB Stuttgart players"
 ],
 "image":"FC Liefering gegen Floridsdorfer AC ( August 2016) 14.jpg"
+}
+],
+"sc:adrian-ilie":[
+{
+"id":"Q359484",
+"names":[
+"Adrian Bucurel Ilie",
+"Adrian Ilie",
+"Bucurel Adrian Ilie",
+"Ilie"
+],
+"stints":[
+[
+"CD Alavés",
+"2002",
+"2003"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Adrian Ilie at Sports Festival 2025.jpg"
 }
 ],
 "sc:adrian-mutu":[
@@ -33766,6 +35469,52 @@
 "image":"Miles asse ol 2425.png"
 }
 ],
+"sc:aiyegun-tosin":[
+{
+"id":"Q42269390",
+"names":[
+"Aiyegun Tosin",
+"Tosin Aiyegun"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"2025 Africa Cup of Nations players",
+"Benin men's international footballers",
+"Beninese expatriate men's footballers",
+"Beninese men's footballers",
+"FC Zürich players",
+"FK Ventspils players",
+"Latvian Higher League players",
+"Ligue 1 players",
+"Ligue 2 players",
+"Nigerian expatriate men's footballers",
+"Nigerian men's footballers",
+"Real Sapphire F.C. players",
+"Swiss Super League players"
+],
+"image":""
+}
+],
+"sc:akor-adams":[
+{
+"id":"Q62059870",
+"names":[
+"Akor Adams",
+"Akor Jerome Adams"
+],
+"stints":[
+[
+"Sevilla FC",
+"2025",
+"2026"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Akor Adams 2023.jpg"
+}
+],
 "sc:alan-shearer":[
 {
 "id":"Q483583",
@@ -33948,6 +35697,30 @@
 "image":""
 }
 ],
+"sc:alejandro-grimaldo":[
+{
+"id":"Q921324",
+"names":[
+"Alejandro \"Alex\" Grimaldo Garcia",
+"Alejandro \"Álex\" Grimaldo García",
+"Alejandro Grimaldo",
+"Alejandro Grimaldo Garcia",
+"Alejandro Grimaldo García",
+"Alex Grimaldo",
+"Álex Grimaldo"
+],
+"stints":[
+[
+"Bayer Leverkusen",
+"2023",
+"2026"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Alex Grimaldo Argentina v Spain 19 July 2026-314.jpg"
+}
+],
 "sc:alejandro-rodriguez":[
 {
 "id":"Q4714652",
@@ -34091,6 +35864,11 @@
 ],
 "stints":[
 [
+"AS Bari",
+"2008",
+"2011"
+],
+[
 "FC Messina",
 "2003",
 "2008"
@@ -34223,6 +36001,33 @@
 "birth":"unknown",
 "categories":[],
 "image":"Alexander Meier.jpg"
+}
+],
+"sc:alexis-claude-maurice":[
+{
+"id":"Q35537374",
+"names":[
+"Alexis Claude Maurice",
+"Alexis Claude-Maurice"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"Bundesliga players",
+"FC Augsburg players",
+"FC Lorient players",
+"France men's under-21 international footballers",
+"France men's youth international footballers",
+"French expatriate men's footballers",
+"French men's footballers",
+"Ligue 1 players",
+"Ligue 2 players",
+"Ligue 3 players",
+"OGC Nice players",
+"RC Lens players",
+"US Torcy players"
+],
+"image":"RC Lens - FC Lorient (23-04-2019) 26.jpg"
 }
 ],
 "sc:alexis-flips":[
@@ -34406,6 +36211,24 @@
 "birth":"unknown",
 "categories":[],
 "image":"RC Lens - OGC Nice (10-04-2022) 25 Amine Gouiri.jpg"
+}
+],
+"sc:amine-sbai":[
+{
+"id":"Q114841915",
+"names":[
+"Amine Sbaï"
+],
+"stints":[
+[
+"Angers SCO",
+"2025",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Amine Sbai Brazil V Morocco 13 June 2026-64.jpg"
 }
 ],
 "sc:amr-zaki":[
@@ -34777,6 +36600,37 @@
 "image":""
 }
 ],
+"sc:andreas-hountondji":[
+{
+"id":"Q106456426",
+"names":[
+"Andréas Hountondji",
+"Andréas William Edwin Hountondji"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"Belgian Pro League players",
+"Benin men's international footballers",
+"Beninese men's footballers",
+"Bundesliga players",
+"Burnley F.C. players",
+"Championnat National 1 players",
+"Championnat National 2 players",
+"English Football League players",
+"FC St. Pauli players",
+"French men's footballers",
+"Ligue 2 players",
+"Ligue 3 players",
+"Rodez AF players",
+"Stade Malherbe Caen players",
+"Standard Liège players",
+"US Orléans players",
+"US Quevilly-Rouen Métropole players"
+],
+"image":"Andréas Hountondji 28112026 (3).jpg"
+}
+],
 "sc:andreas-wolf":[
 {
 "id":"Q501304",
@@ -34983,6 +36837,11 @@
 "Lille",
 "2020",
 "2025"
+],
+[
+"Wolverhampton Wanderers",
+"2026",
+"2026"
 ]
 ],
 "birth":"unknown",
@@ -35039,6 +36898,50 @@
 "birth":"unknown",
 "categories":[],
 "image":"Palombo (2).jpg"
+}
+],
+"sc:angelo-stiller":[
+{
+"id":"Q68676722",
+"names":[
+"Angelo Nicolas Stiller",
+"Angelo Stiller"
+],
+"stints":[
+[
+"Stuttgart",
+"2023",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Angelo Stiller Ecuador v Germany 25 June 2026-233 (cropped).jpg"
+}
+],
+"sc:ansu-fati":[
+{
+"id":"Q66743376",
+"names":[
+"Anssumane Fati",
+"Anssumane Fati Vieira",
+"Ansu Fati"
+],
+"stints":[
+[
+"Monaco",
+"2025",
+"2026"
+],
+[
+"Monaco",
+"2026",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Матч «Динамо» - «Барселона» 0-1. 2 листопада 2021 року — 1289339 (cropped).jpg"
 }
 ],
 "sc:ante-vukusic":[
@@ -35134,6 +37037,25 @@
 "image":"Anthony-Mounier.JPG"
 }
 ],
+"sc:antoine-semenyo":[
+{
+"id":"Q52990659",
+"names":[
+"Antoine Semenyo",
+"Antoine Serlom Semenyo"
+],
+"stints":[
+[
+"AFC Bournemouth",
+"2023",
+"2026"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Antoine Semenyo England v Ghana 23 June 2026-209 (cropped2).jpg"
+}
+],
 "sc:antoine-sibierski":[
 {
 "id":"Q516985",
@@ -35156,6 +37078,43 @@
 "birth":"unknown",
 "categories":[],
 "image":"Antoine Sibierski 2024.jpg"
+}
+],
+"sc:anton-stach":[
+{
+"id":"Q66712655",
+"names":[
+"Anton Levi Stach",
+"Anton Stach"
+],
+"stints":[
+[
+"Mainz 05",
+"2021",
+"2023"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Anton Stach 13092025 (1).jpg"
+}
+],
+"sc:antonee-robinson":[
+{
+"id":"Q35778151",
+"names":[
+"Antonee Robinson"
+],
+"stints":[
+[
+"Fulham",
+"2020",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Antonee Robinson Australia v USA 19 June 2026-24 (cropped).jpg"
 }
 ],
 "sc:antonin-barak":[
@@ -35324,6 +37283,11 @@
 "Karlsruher SC",
 "2008",
 "2010"
+],
+[
+"Stuttgart",
+"2006",
+"2008"
 ]
 ],
 "birth":"unknown",
@@ -35392,6 +37356,24 @@
 "image":"Antonio Nocerino – A.C. Milan.jpg"
 }
 ],
+"sc:antonio-ramiro-perez":[
+{
+"id":"Q3334420",
+"names":[
+"Antonio Ramiro Pérez"
+],
+"stints":[
+[
+"Racing Santander",
+"2005",
+"2006"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Antonnito-XerezCD-p1040354.jpg"
+}
+],
 "sc:arber-zeneli":[
 {
 "id":"Q16467589",
@@ -35435,6 +37417,36 @@
 ],
 "birth":"unknown",
 "categories":[],
+"image":""
+}
+],
+"sc:arijon-ibrahimovic":[
+{
+"id":"Q114288689",
+"names":[
+"Arijon Ibrahimovic",
+"Arijon Ibrahimović"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"1. FC Heidenheim players",
+"1. FC Nürnberg players",
+"Bundesliga players",
+"FC Augsburg players",
+"FC Bayern Munich II players",
+"FC Bayern Munich footballers",
+"Frosinone Calcio players",
+"German expatriate men's footballers",
+"German men's footballers",
+"Germany men's under-21 international footballers",
+"Germany men's youth international footballers",
+"Kosovan men's footballers",
+"Regionalliga players",
+"SS Lazio players",
+"Serie A players",
+"SpVgg Greuther Fürth players"
+],
 "image":""
 }
 ],
@@ -35562,6 +37574,25 @@
 "birth":"unknown",
 "categories":[],
 "image":"FC Lorient 2010-211 - Arnold Mvuemba.jpg"
+}
+],
+"sc:aron-donnum":[
+{
+"id":"Q35314083",
+"names":[
+"Aron Dønnum",
+"Aron Leonard Dønnum"
+],
+"stints":[
+[
+"Toulouse",
+"2023",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"TFC-FC Metz (2023-10-01) Aron Dønnum (cropped).jpg"
 }
 ],
 "sc:aron-johannsson":[
@@ -35800,6 +37831,24 @@
 "image":"2019-07-12 Fußball; Freundschaftsspiel RB Leipzig - FC Zürich 1DX 0964 by Stepro.jpg"
 }
 ],
+"sc:azzedine-ounahi":[
+{
+"id":"Q108109586",
+"names":[
+"Azzedine Ounahi"
+],
+"stints":[
+[
+"Girona",
+"2025",
+"2026"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Azzedine Ounahi Brazil V Morocco 13 June 2026-159 (cropped).jpg"
+}
+],
 "sc:babacar-gueye":[
 {
 "id":"Q456816",
@@ -35840,6 +37889,11 @@
 "Olympique Marseille",
 "2016",
 "2017"
+],
+[
+"Saint-Étienne",
+"2004",
+"2009"
 ],
 [
 "Swansea City",
@@ -36128,6 +38182,32 @@
 "birth":"unknown",
 "categories":[],
 "image":"Moukandjoreims.JPG"
+}
+],
+"sc:benjamin-mwaruwari":[
+{
+"id":"Q326502",
+"names":[
+"Beniamin Mwaruwari",
+"Benjamin Mwaruwari",
+"Benjani Mwaruwari",
+"Mwaruwari"
+],
+"stints":[
+[
+"Portsmouth FC",
+"2006",
+"2008"
+],
+[
+"Portsmouth FC",
+"2011",
+"2012"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Benjani Mwaruwari Manchester City v. Arsenal 1.png"
 }
 ],
 "sc:benjamin-nivet":[
@@ -36486,6 +38566,16 @@
 ],
 "stints":[
 [
+"Angers SCO",
+"2026",
+""
+],
+[
+"Angers SCO",
+"2026",
+"2026"
+],
+[
 "Toulouse",
 "2020",
 "2023"
@@ -36561,6 +38651,11 @@
 ],
 "stints":[
 [
+"Newcastle United",
+"2022",
+"2026"
+],
+[
 "Olympique Lyonnais",
 "2020",
 "2022"
@@ -36569,6 +38664,25 @@
 "birth":"unknown",
 "categories":[],
 "image":"Bruno Guimaraes Brazil V Morocco 13 June 2026-78 (cropped).jpg"
+}
+],
+"sc:bruno-marioni":[
+{
+"id":"Q993538",
+"names":[
+"Bruno Marioni",
+"Bruno Marioni Giménez"
+],
+"stints":[
+[
+"CD Tenerife",
+"2001",
+"2003"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
 }
 ],
 "sc:bryan-bergougnoux":[
@@ -36642,6 +38756,25 @@
 "image":"Frosinone benito stirpe camillo ciano.jpg"
 }
 ],
+"sc:can-uzun":[
+{
+"id":"Q118799181",
+"names":[
+"Can Uzun",
+"Can Yilmaz Uzun"
+],
+"stints":[
+[
+"Eintracht Frankfurt",
+"2024",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
 "sc:carlos-eduardo":[
 {
 "id":"Q372643",
@@ -36659,6 +38792,27 @@
 "birth":"unknown",
 "categories":[],
 "image":"Carlos Eduardo 33.jpg"
+}
+],
+"sc:carlos-martins":[
+{
+"id":"Q360213",
+"names":[
+"Carlos Jorge Martins Neto",
+"Carlos Jorge Neto Martins",
+"Carlos Martins",
+"Carlos Martins el granaino"
+],
+"stints":[
+[
+"Recreativo Huelva",
+"2007",
+"2008"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Argentine - Portugal - Carlos Jorge Neto Martins.jpg"
 }
 ],
 "sc:carlos-tevez":[
@@ -37125,6 +39279,16 @@
 "FC Messina",
 "2006",
 "2007"
+],
+[
+"Levante UD",
+"2007",
+"2007"
+],
+[
+"Levante UD",
+"2007",
+"2008"
 ]
 ],
 "birth":"unknown",
@@ -37194,6 +39358,24 @@
 "image":"Christof Babatz, 2006.jpg"
 }
 ],
+"sc:christoph-baumgartner":[
+{
+"id":"Q55999670",
+"names":[
+"Christoph Baumgartner"
+],
+"stints":[
+[
+"RB Leipzig",
+"2023",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Austria national under-21 football team - Teamcamp October 2019 (60).jpg"
+}
+],
 "sc:christophe-jallet":[
 {
 "id":"Q442457",
@@ -37252,6 +39434,11 @@
 ],
 "stints":[
 [
+"Milan",
+"2025",
+""
+],
+[
 "RB Leipzig",
 "2019",
 "2023"
@@ -37285,6 +39472,30 @@
 "birth":"unknown",
 "categories":[],
 "image":"FC서울 2016 K리그 우승! 황선홍감독 박주영, 다카하기 인터뷰 0.51 minutes Scene.jpg"
+}
+],
+"sc:claude-makelele":[
+{
+"id":"Q184362",
+"names":[
+"Claude Makelele",
+"Claude Makelele Sinda",
+"Claude Makelélé",
+"Claude Makélélé",
+"Claude Makélélé Sinda",
+"Makelele",
+"Makélélé"
+],
+"stints":[
+[
+"Chelsea",
+"2003",
+"2008"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Claude Makélélé (53557564951) (cropped).jpg"
 }
 ],
 "sc:claudio-beauvue":[
@@ -37402,6 +39613,16 @@
 ],
 "stints":[
 [
+"Bayern München",
+"2001",
+"2007"
+],
+[
+"Bayern München",
+"2012",
+"2015"
+],
+[
 "Werder Bremen",
 "1999",
 "2020"
@@ -37470,6 +39691,25 @@
 "birth":"unknown",
 "categories":[],
 "image":"Claudiu Keșerü 2019.jpg"
+}
+],
+"sc:claus-jensen":[
+{
+"id":"Q697271",
+"names":[
+"Claus Jensen",
+"Claus William Jensen"
+],
+"stints":[
+[
+"Charlton Athletic",
+"2000",
+"2004"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Claus Jensen 29032025 (1).jpg"
 }
 ],
 "sc:clint-dempsey":[
@@ -37764,6 +40004,36 @@
 "image":"Cristian Buonaiuto al Padova.jpg"
 }
 ],
+"sc:cristian-casseres":[
+{
+"id":"Q1455138",
+"names":[
+"Cristian Casseres",
+"Cristian Cásseres"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"1999 Copa América players",
+"2001 Copa América players",
+"2004 Copa América players",
+"Atlas F.C. footballers",
+"Atlético Venezuela C.F. players",
+"C.F. La Piedad footballers",
+"Deportivo La Guaira F.C. players",
+"Deportivo Miranda F.C. players",
+"Deportivo Táchira F.C. players",
+"Liga Dominicana de Fútbol players",
+"Liga MX players",
+"Unión Atlético Maracaibo players",
+"Venezuela men's international footballers",
+"Venezuelan Primera División players",
+"Venezuelan expatriate men's footballers",
+"Venezuelan men's footballers"
+],
+"image":""
+}
+],
 "sc:cristian-ledesma":[
 {
 "id":"Q316457",
@@ -37862,6 +40132,16 @@
 "AS Livorno",
 "2009",
 "2010"
+],
+[
+"Parma FC",
+"1996",
+"1996"
+],
+[
+"Parma FC",
+"2008",
+"2012"
 ]
 ],
 "birth":"unknown",
@@ -37907,6 +40187,35 @@
 "birth":"unknown",
 "categories":[],
 "image":"2022128173756 2022-05-08 Fussball Eintracht Frankfurt vs Borussia Mönchengladbach - Sven - 1D X MK II - 0725 - AK8I7460 (Daichi Kamada cropped).jpg"
+}
+],
+"sc:danel-sinani":[
+{
+"id":"Q38306003",
+"names":[
+"Danel Sinani"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"2. Bundesliga players",
+"Belgian Pro League players",
+"Bundesliga players",
+"English Football League players",
+"F91 Dudelange players",
+"FC St. Pauli players",
+"Huddersfield Town A.F.C. players",
+"Luxembourg Division of Honour players",
+"Luxembourg National Division players",
+"Luxembourg men's international footballers",
+"Luxembourgian expatriate men's footballers",
+"Luxembourgian men's footballers",
+"Norwich City F.C. players",
+"Racing FC Union Luxembourg players",
+"SK Beveren players",
+"Wigan Athletic F.C. players"
+],
+"image":"2025-04-23 - FC St Pauli - Daniel Sinani.jpg"
 }
 ],
 "sc:dani-schahin":[
@@ -38059,6 +40368,11 @@
 ],
 "stints":[
 [
+"AC Siena",
+"2006",
+"2009"
+],
+[
 "US Lecce",
 "2008",
 "2008"
@@ -38159,6 +40473,25 @@
 "image":"Данілу Авелар.jpg"
 }
 ],
+"sc:danilo-cataldi":[
+{
+"id":"Q15951287",
+"names":[
+"Cataldi Danilo",
+"Danilo Cataldi"
+],
+"stints":[
+[
+"Lazio",
+"2013",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Danilo Cataldi 2020.jpg"
+}
+],
 "sc:danny-graham":[
 {
 "id":"Q10569",
@@ -38228,6 +40561,30 @@
 "image":"Danny Murphy Fulham.jpg"
 }
 ],
+"sc:danny-webber":[
+{
+"id":"Q3015330",
+"names":[
+"Daniel Vaughn Webber",
+"Danny Webber"
+],
+"stints":[
+[
+"Sheffield United",
+"2005",
+"2005"
+],
+[
+"Sheffield United",
+"2005",
+"2009"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Danny Webber 12-04-2014 1.jpg"
+}
+],
 "sc:dario-benedetto":[
 {
 "id":"Q5799498",
@@ -38285,6 +40642,29 @@
 "image":"Dario-Cvitanich.jpg"
 }
 ],
+"sc:dario-silva":[
+{
+"id":"Q359804",
+"names":[
+"Dario Dobray Silva Pereira",
+"Dario Silva",
+"Darìo Silva",
+"Darío Debray Silva Pereira",
+"Darío Silva",
+"Darío Silva Pereira"
+],
+"stints":[
+[
+"Málaga CF",
+"1999",
+"2003"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
 "sc:darius-henderson":[
 {
 "id":"Q3016183",
@@ -38317,6 +40697,11 @@
 "Aston Villa",
 "1998",
 "2005"
+],
+[
+"Manchester City",
+"2005",
+"2009"
 ]
 ],
 "birth":"unknown",
@@ -38500,6 +40885,11 @@
 "2015"
 ],
 [
+"Torino",
+"2007",
+"2010"
+],
+[
 "US Lecce",
 "2010",
 "2010"
@@ -38664,6 +41054,46 @@
 "image":"Universidad de Chile - Deportes Antofagasta, 2018-03-04 - David Pizarro - 02.jpg"
 }
 ],
+"sc:david-raum":[
+{
+"id":"Q28540571",
+"names":[
+"David Raum"
+],
+"stints":[
+[
+"RB Leipzig",
+"2022",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"David Raum Ecuador v Germany 25 June 2026-117.jpg"
+}
+],
+"sc:david-silva":[
+{
+"id":"Q161069",
+"names":[
+"David Jimenez Silva",
+"David Jiménez Silva",
+"David Josue Jimenez Silva",
+"David Josué Jiménez Silva",
+"David Silva"
+],
+"stints":[
+[
+"Manchester City",
+"2010",
+"2020"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"David Silva 2017.jpg"
+}
+],
 "sc:david-suazo":[
 {
 "id":"Q212756",
@@ -38707,6 +41137,11 @@
 "Portsmouth FC",
 "2004",
 "2005"
+],
+[
+"Sheffield United",
+"2005",
+"2007"
 ],
 [
 "Wigan Athletic",
@@ -38787,6 +41222,11 @@
 "Aílton goncalves da silva"
 ],
 "stints":[
+[
+"Schalke 04",
+"2004",
+"2005"
+],
 [
 "Werder Bremen",
 "1998",
@@ -39302,6 +41742,11 @@
 ],
 "stints":[
 [
+"Juventus",
+"2009",
+"2010"
+],
+[
 "Werder Bremen",
 "2006",
 "2009"
@@ -39536,6 +41981,35 @@
 "birth":"unknown",
 "categories":[],
 "image":"20160326 AUT ALB 2.jpg"
+}
+],
+"sc:de:ilic-a":[
+{
+"id":"Q97924313",
+"names":[
+"Andrej Ilic",
+"Andrej Ilić"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"1. FC Union Berlin players",
+"Bundesliga players",
+"Eliteserien players",
+"FK Javor Ivanjica players",
+"FK Napredak Kruševac players",
+"FK RFS players",
+"Latvian Higher League players",
+"Ligue 1 players",
+"Lille OSC players",
+"Serbia men's international footballers",
+"Serbia men's under-21 international footballers",
+"Serbian SuperLiga players",
+"Serbian expatriate men's footballers",
+"Serbian men's footballers",
+"Vålerenga Fotball players"
+],
+"image":""
 }
 ],
 "sc:de:ishak-m":[
@@ -39848,6 +42322,11 @@
 ],
 "stints":[
 [
+"Genoa",
+"2023",
+"2026"
+],
+[
 "Mainz 05",
 "2019",
 "2023"
@@ -39965,7 +42444,7 @@
 ""
 ]
 ],
-"birth":"unknown",
+"birth":"same",
 "categories":[],
 "image":"ManuelRiemann.jpg"
 }
@@ -40210,6 +42689,11 @@
 "Augsburg",
 "2023",
 "2026"
+],
+[
+"Mainz 05",
+"2026",
+""
 ]
 ],
 "birth":"unknown",
@@ -40303,6 +42787,11 @@
 ],
 "stints":[
 [
+"Newcastle United",
+"2025",
+""
+],
+[
 "Stuttgart",
 "2024",
 "2025"
@@ -40377,6 +42866,11 @@
 ],
 "stints":[
 [
+"Atlético Madrid",
+"2002",
+"2003"
+],
+[
 "Lazio",
 "2003",
 "2004"
@@ -40385,6 +42879,28 @@
 "birth":"unknown",
 "categories":[],
 "image":"Demetrio Albertini.JPG"
+}
+],
+"sc:denilson-de-oliveira":[
+{
+"id":"Q311641",
+"names":[
+"Denilson de Oliveira",
+"Denilson de Oliveira Araujo",
+"Denílson de Oliveira",
+"Denílson de Oliveira Araujo",
+"Denílson de Oliveira Araújo"
+],
+"stints":[
+[
+"Real Betis",
+"1998",
+"2005"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"CASA ONZE - DENILSON.jpg"
 }
 ],
 "sc:denis-bouanga":[
@@ -40425,6 +42941,62 @@
 "birth":"unknown",
 "categories":[],
 "image":"Denny Landzaat.jpg"
+}
+],
+"sc:derrick-kohn":[
+{
+"id":"Q70206730",
+"names":[
+"Derrick Arthur Köhn",
+"Derrick Köhn"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"1. FC Union Berlin players",
+"2. Bundesliga players",
+"3. Liga players",
+"Bundesliga players",
+"Eredivisie players",
+"FC Bayern Munich II players",
+"FC Bayern Munich footballers",
+"Galatasaray S.K. footballers",
+"German expatriate men's footballers",
+"German men's footballers",
+"Germany men's youth international footballers",
+"Ghana men's international footballers",
+"Ghanaian expatriate men's footballers",
+"Ghanaian men's footballers",
+"Hamburger SV players",
+"Hannover 96 players",
+"Regionalliga players",
+"SV Werder Bremen players",
+"Süper Lig players",
+"Willem II Tilburg players"
+],
+"image":"FC Liefering gegen FC Bayern München UDreiundzwanzig 37.jpg"
+}
+],
+"sc:desire-doue":[
+{
+"id":"Q112170256",
+"names":[
+"Desire Doue",
+"Desire Nonka-Maho Doue",
+"Doué, Désiré",
+"Désiré Doué",
+"Désiré Nonka-Maho Doué"
+],
+"stints":[
+[
+"PSG",
+"2024",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Desire Doue France v Norway 26 June 26-032.jpg"
 }
 ],
 "sc:didier-drogba":[
@@ -40523,6 +43095,25 @@
 "US Sassuolo Calcio players"
 ],
 "image":"Diego Falcinelli (cropped).jpg"
+}
+],
+"sc:diego-klimowicz":[
+{
+"id":"Q47029",
+"names":[
+"Diego Fernando Klimowicz",
+"Diego Klimowicz"
+],
+"stints":[
+[
+"Wolfsburg",
+"2001",
+"2007"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Diego Klimowicz.jpg"
 }
 ],
 "sc:diego-rigonato":[
@@ -40656,6 +43247,11 @@
 "Modena FC",
 "2001",
 "2004"
+],
+[
+"West Bromwich Albion",
+"2005",
+"2007"
 ]
 ],
 "birth":"unknown",
@@ -40786,6 +43382,25 @@
 "image":"Djibril Cissé 1.jpg"
 }
 ],
+"sc:djibril-sidibe":[
+{
+"id":"Q66737676",
+"names":[
+"Djibril Sidibe",
+"Djibril Sidibé"
+],
+"stints":[
+[
+"Toulouse",
+"2024",
+"2026"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Djibril Sidibé.jpg"
+}
+],
 "sc:domenico-criscito":[
 {
 "id":"Q215527",
@@ -40834,6 +43449,11 @@
 ],
 "stints":[
 [
+"Liverpool",
+"2023",
+""
+],
+[
 "RB Leipzig",
 "2021",
 "2023"
@@ -40842,6 +43462,29 @@
 "birth":"unknown",
 "categories":[],
 "image":"Dominik Szoboszlai 04012026 (1).jpg"
+}
+],
+"sc:donyell-malen":[
+{
+"id":"Q24084301",
+"names":[
+"Donyell Malen"
+],
+"stints":[
+[
+"Roma",
+"2026",
+""
+],
+[
+"Roma",
+"2026",
+"2026"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"DONYELL MALEN – 2023.08.12 (02).jpg"
 }
 ],
 "sc:duncan-ferguson":[
@@ -40915,6 +43558,16 @@
 "Atalanta",
 "2020",
 "2024"
+],
+[
+"Torino",
+"2023",
+"2024"
+],
+[
+"Torino",
+"2024",
+""
 ],
 [
 "Udinese",
@@ -41048,6 +43701,26 @@
 "birth":"unknown",
 "categories":[],
 "image":"Eder Citadin.jpg"
+}
+],
+"sc:edgaras-jankauskas":[
+{
+"id":"Q380024",
+"names":[
+"Edgar Jankauskas",
+"Edgaras Jankauskas",
+"Jankauskas"
+],
+"stints":[
+[
+"Real Sociedad",
+"2000",
+"2002"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Azerbaijan v Lithuania Nations League, 4 Oct 2026 Edgaras Jankauskas 01.jpg"
 }
 ],
 "sc:edin-dzeko":[
@@ -41241,6 +43914,26 @@
 "birth":"unknown",
 "categories":[],
 "image":"Elif Elmas 2021.jpg"
+}
+],
+"sc:elliot-anderson":[
+{
+"id":"Q104762954",
+"names":[
+"Elliot Anderson",
+"Elliot Junior Anderson",
+"Elliott Anderson"
+],
+"stints":[
+[
+"Nottingham Forest",
+"2024",
+"2026"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Elliot Anderson England v Ghana 23 June 2026-059 (cropped).jpg"
 }
 ],
 "sc:elliot-grandin":[
@@ -41774,6 +44467,11 @@
 ],
 "stints":[
 [
+"Atlético Madrid",
+"2005",
+"2006"
+],
+[
 "Chelsea",
 "2004",
 "2005"
@@ -42036,6 +44734,36 @@
 "image":""
 }
 ],
+"sc:enzo-le-fee":[
+{
+"id":"Q64009974",
+"names":[
+"Enzo Jeremy Le Fee",
+"Enzo Jérémy Le Fée",
+"Enzo Le Fee",
+"Enzo Le Fée"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"AS Roma players",
+"Championnat National 1 players",
+"English Football League players",
+"FC Lorient players",
+"France men's under-21 international footballers",
+"France men's youth international footballers",
+"French expatriate men's footballers",
+"French men's footballers",
+"Ligue 1 players",
+"Ligue 2 players",
+"Premier League players",
+"Serie A players",
+"Stade Rennais FC players",
+"Sunderland A.F.C. players"
+],
+"image":"Lens - Stade Rennais (20-08-2023) 54.jpg"
+}
+],
 "sc:enzo-millot":[
 {
 "id":"Q66424662",
@@ -42245,27 +44973,43 @@
 "image":"2018-09-17 Eintracht Frankfurt Golf Open Ervin Skela-8825.jpg"
 }
 ],
-"sc:es:adrian":[
+"sc:es:benjamin":[
 {
-"id":"Q377945",
+"id":"Q2348987",
 "names":[
-"Adrian Gonzalez",
-"Adrian Gonzalez Morales",
-"Adrian González",
-"Adrian González Morales",
-"Adrián González",
-"Adrián González Morales"
+"Benjamin Zarandona",
+"Benjamin Zarandona Esono",
+"Benjamín Zarandona",
+"Benjamín Zarandona Esono"
 ],
 "stints":[
 [
-"Racing Santander",
-"2010",
-"2012"
+"Real Betis",
+"1998",
+"2007"
 ]
 ],
 "birth":"unknown",
 "categories":[],
-"image":"Adrián González Morales.jpg"
+"image":""
+}
+],
+"sc:es:catanha":[
+{
+"id":"Q2441504",
+"names":[
+"Catanha"
+],
+"stints":[
+[
+"RC Celta",
+"2000",
+"2004"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
 }
 ],
 "sc:es:nino":[
@@ -42316,6 +45060,27 @@
 "birth":"unknown",
 "categories":[],
 "image":"SimaoSabrosaBJK.JPG"
+}
+],
+"sc:esteban-fuertes":[
+{
+"id":"Q2664476",
+"names":[
+"Bichi Fuertes",
+"Esteban Fuertes",
+"Esteban Oscar Fuertes",
+"Oscar Esteban Fuertes"
+],
+"stints":[
+[
+"CD Tenerife",
+"2001",
+"2002"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Bichifuertes.jpg"
 }
 ],
 "sc:esteban-solari":[
@@ -42484,6 +45249,24 @@
 "birth":"unknown",
 "categories":[],
 "image":"Klos, Fabian BIE 13-14 WP.JPG"
+}
+],
+"sc:fabian-rieder":[
+{
+"id":"Q101033685",
+"names":[
+"Fabian Rieder"
+],
+"stints":[
+[
+"Augsburg",
+"2025",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
 }
 ],
 "sc:fabio-borini":[
@@ -42683,6 +45466,11 @@
 ],
 "stints":[
 [
+"Bologna",
+"2025",
+""
+],
+[
 "Fiorentina",
 "2013",
 "2017"
@@ -42816,6 +45604,25 @@
 "image":"Federico Santander.jpg"
 }
 ],
+"sc:federico-vinas":[
+{
+"id":"Q62594816",
+"names":[
+"Federico Sebastián Viñas Barboza",
+"Federico Viñas"
+],
+"stints":[
+[
+"Real Oviedo",
+"2024",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Federico Viñas and Abdullah Al-Khaibari (Saudi Arabia v Uruguay, World Cup 2026) (Federico Viñas).jpg"
+}
+],
 "sc:felipe-anderson":[
 {
 "id":"Q794628",
@@ -42838,6 +45645,31 @@
 "birth":"unknown",
 "categories":[],
 "image":"Felipe Anderson 2021.jpg"
+}
+],
+"sc:felix-nmecha":[
+{
+"id":"Q60889488",
+"names":[
+"Felix Kalu Nmecha",
+"Felix Nmecha"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"2026 FIFA World Cup players",
+"Borussia Dortmund players",
+"Bundesliga players",
+"England men's youth international footballers",
+"English men's footballers",
+"German men's footballers",
+"Germany men's international footballers",
+"Germany men's under-21 international footballers",
+"Germany men's youth international footballers",
+"Manchester City F.C. players",
+"VfL Wolfsburg players"
+],
+"image":"Felix Nmecha Ecuador v Germany 25 June 2026-150.jpg"
 }
 ],
 "sc:fernando-cavenaghi":[
@@ -42937,25 +45769,6 @@
 "birth":"unknown",
 "categories":[],
 "image":"Filip Daems.jpg"
-}
-],
-"sc:filippo-inzaghi":[
-{
-"id":"Q126503",
-"names":[
-"Filippo Inzaghi",
-"Pippo Inzaghi"
-],
-"stints":[
-[
-"Milan",
-"2001",
-"2012"
-]
-],
-"birth":"unknown",
-"categories":[],
-"image":"Filippo Inzaghi 2011.jpg"
 }
 ],
 "sc:florent-balmont":[
@@ -43984,6 +46797,27 @@
 "image":"FC Liefering gegen SK Sturm Graz II (2022-08-26) 16 (cropped).jpg"
 }
 ],
+"sc:fr:endrick":[
+{
+"id":"Q110644260",
+"names":[
+"Endrick",
+"Endrick Felipe",
+"Endrick Felipe Moreira de Sousa",
+"Endrick Felipe Moreira de Sousa Pessoa"
+],
+"stints":[
+[
+"Olympique Lyonnais",
+"2025",
+"2026"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Team Brazil at 2026 FIFA World Cup by YantsImages (Endrick).jpg"
+}
+],
 "sc:fr:enza-yamissi-e":[
 {
 "id":"Q60550",
@@ -44029,6 +46863,25 @@
 "image":"Steven Fletcher 2015.jpg"
 }
 ],
+"sc:fr:fred":[
+{
+"id":"Q312772",
+"names":[
+"Fred",
+"Fred (Fußballspieler, 1983)"
+],
+"stints":[
+[
+"Olympique Lyonnais",
+"2005",
+"2009"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Fred Silver Boot, Confederations Cup 2013.jpg"
+}
+],
 "sc:fr:gakpe-s":[
 {
 "id":"Q721625",
@@ -44039,6 +46892,11 @@
 "Serge Gakpé"
 ],
 "stints":[
+[
+"Monaco",
+"2004",
+"2011"
+],
 [
 "Nantes",
 "2011",
@@ -44366,6 +47224,11 @@
 ],
 "stints":[
 [
+"AJ Auxerre",
+"2006",
+"2010"
+],
+[
 "Metz",
 "2012",
 ""
@@ -44384,6 +47247,11 @@
 "Jérôme Leroy"
 ],
 "stints":[
+[
+"FC Sochaux",
+"2006",
+"2007"
+],
 [
 "Rennes",
 "2007",
@@ -45089,6 +47957,27 @@
 "image":"Francesco Acerbi 2021.jpg"
 }
 ],
+"sc:francesco-camarda":[
+{
+"id":"Q117263625",
+"names":[
+"Francesco Camarda"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"AC Milan players",
+"Italian men's footballers",
+"Italy men's international footballers",
+"Italy men's youth international footballers",
+"Milan Futuro players",
+"Serie A players",
+"Serie C players",
+"US Lecce players"
+],
+"image":""
+}
+],
 "sc:francesco-caputo":[
 {
 "id":"Q738065",
@@ -45115,6 +48004,11 @@
 "Francesco Cozza"
 ],
 "stints":[
+[
+"AC Siena",
+"2005",
+"2007"
+],
 [
 "Reggina Calcio",
 "1999",
@@ -45308,6 +48202,16 @@
 "Reggina Calcio",
 "2008",
 "2010"
+],
+[
+"US Palermo",
+"2000",
+"2008"
+],
+[
+"US Palermo",
+"2012",
+"2013"
 ]
 ],
 "birth":"unknown",
@@ -45377,6 +48281,30 @@
 "image":"Frank Lampard 2019.jpg"
 }
 ],
+"sc:frank-magri":[
+{
+"id":"Q110739840",
+"names":[
+"Frank Magri"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"2023 Africa Cup of Nations players",
+"2025 Africa Cup of Nations players",
+"Cameroon men's international footballers",
+"Cameroonian men's footballers",
+"Championnat National 1 players",
+"Championnat National 2 players",
+"French men's footballers",
+"Ligue 1 players",
+"Ligue 2 players",
+"SC Bastia players",
+"Toulouse FC players"
+],
+"image":"Magri asse tfc 2425.png"
+}
+],
 "sc:frederic-piquionne":[
 {
 "id":"Q380140",
@@ -45429,6 +48357,25 @@
 "image":"RC Lens - Dijon FCO (30-05-2019) 6.jpg"
 }
 ],
+"sc:gabriel-amato":[
+{
+"id":"Q3289181",
+"names":[
+"Gabriel Amato",
+"Gabriel Omar Amato"
+],
+"stints":[
+[
+"Real Betis",
+"2000",
+"2002"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
 "sc:gabriel-strefezza":[
 {
 "id":"Q30070507",
@@ -45470,6 +48417,11 @@
 "SC Bastia",
 "2015",
 ""
+],
+[
+"Troyes",
+"2005",
+"2008"
 ],
 [
 "Valenciennes FC",
@@ -45546,6 +48498,29 @@
 "image":"Gaetano D'Agostino.jpg"
 }
 ],
+"sc:gaetano-fontana":[
+{
+"id":"Q3094280",
+"names":[
+"Gaetano Fontana"
+],
+"stints":[
+[
+"Ascoli Calcio",
+"2000",
+"2003"
+],
+[
+"Ascoli Calcio",
+"2006",
+"2007"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
 "sc:gareth-barry":[
 {
 "id":"Q191855",
@@ -45619,6 +48594,25 @@
 "image":"Gary Speed 2011.jpg"
 }
 ],
+"sc:gaston-casas":[
+{
+"id":"Q2888892",
+"names":[
+"Gaston Casas",
+"Gastón Casas"
+],
+"stints":[
+[
+"Real Betis",
+"2001",
+"2004"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
 "sc:gaston-ramirez":[
 {
 "id":"Q437673",
@@ -45640,6 +48634,29 @@
 "birth":"unknown",
 "categories":[],
 "image":"Gastón Ramírez against Chile.jpg"
+}
+],
+"sc:gauthier-hein":[
+{
+"id":"Q27015963",
+"names":[
+"Gauthier Hein"
+],
+"stints":[
+[
+"Metz",
+"2016",
+"2020"
+],
+[
+"Metz",
+"2024",
+"2026"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Valenciennes - Lens (29-11-2019) 40.jpg"
 }
 ],
 "sc:gavin-mccann":[
@@ -45729,6 +48746,24 @@
 "birth":"unknown",
 "categories":[],
 "image":"Georgios Samaras (cropped2).jpg"
+}
+],
+"sc:gergely-rudolf":[
+{
+"id":"Q556809",
+"names":[
+"Gergely Rudolf"
+],
+"stints":[
+[
+"AS Bari",
+"2011",
+"2011"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Rudolf Gergely.JPG"
 }
 ],
 "sc:german-denis":[
@@ -45848,6 +48883,11 @@
 ],
 "stints":[
 [
+"Atalanta",
+"2023",
+""
+],
+[
 "Genoa",
 "2020",
 "2021"
@@ -45880,6 +48920,35 @@
 "birth":"unknown",
 "categories":[],
 "image":"Gianpaolo Bellini.jpg"
+}
+],
+"sc:gift-orban":[
+{
+"id":"Q112963287",
+"names":[
+"Gift Emmanuel Orban",
+"Gift Orban"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"Amed S.F.K. footballers",
+"Belgian Pro League players",
+"Bundesliga players",
+"Hellas Verona FC players",
+"KAA Gent players",
+"Ligue 1 players",
+"Nigerian expatriate men's footballers",
+"Nigerian men's footballers",
+"Norwegian First Division players",
+"Norwegian Third Division players",
+"Olympique Lyonnais players",
+"Serie A players",
+"Stabæk Fotball players",
+"Süper Lig players",
+"TSG 1899 Hoffenheim players"
+],
+"image":""
 }
 ],
 "sc:gilberto-silva":[
@@ -46025,6 +49094,43 @@
 "birth":"unknown",
 "categories":[],
 "image":""
+}
+],
+"sc:goduine-koyalipou":[
+{
+"id":"Q47482438",
+"names":[
+"Goduine Koyalipou"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"Angers SCO players",
+"Central African Republic expatriate men's footballers",
+"Central African Republic men's footballers",
+"Central African Republic men's international footballers",
+"Challenge League (Switzerland) players",
+"Challenger Pro League players",
+"Chamois Niortais FC players",
+"Championnat National 2 players",
+"FC Lausanne-Sport players",
+"First Professional Football League (Bulgaria) players",
+"France men's youth international footballers",
+"French expatriate men's footballers",
+"French men's footballers",
+"KV Kortrijk players",
+"La Liga players",
+"Levante UD players",
+"Ligue 1 players",
+"Ligue 2 players",
+"Ligue 3 players",
+"PFC CSKA Sofia players",
+"RC Lens players",
+"SK Beveren players",
+"Swiss Super League players",
+"US Avranches players"
+],
+"image":"Koyalipou rcl asse 2425.png"
 }
 ],
 "sc:goncalo-paciencia":[
@@ -46410,6 +49516,25 @@
 "image":"Guillaume Hoarau 20110724.jpg"
 }
 ],
+"sc:gustavo-reggi":[
+{
+"id":"Q2273754",
+"names":[
+"Gustavo Enrique Reggi",
+"Gustavo Reggi"
+],
+"stints":[
+[
+"Levante UD",
+"2003",
+"2007"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Reggi Llevant.jpg"
+}
+],
 "sc:habib-bamogo":[
 {
 "id":"Q194224",
@@ -46641,6 +49766,25 @@
 "image":"Haris Seferović 2018.jpg"
 }
 ],
+"sc:haris-tabakovic":[
+{
+"id":"Q15257381",
+"names":[
+"Haris Tabakovic",
+"Haris Tabaković"
+],
+"stints":[
+[
+"Borussia M'gladbach",
+"2025",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"FC Red Bull Salzburg gegen TSV Hartberg (Bundesliga 2026-27 Erste Runde) 05.jpg"
+}
+],
 "sc:harry-kewell":[
 {
 "id":"Q204429",
@@ -46778,6 +49922,11 @@
 "Wigan Athletic",
 "2005",
 "2009"
+],
+[
+"Wolverhampton Wanderers",
+"2003",
+"2005"
 ]
 ],
 "birth":"unknown",
@@ -47289,6 +50438,30 @@
 "image":"Ighli Vannucchi 1.jpg"
 }
 ],
+"sc:ignatius-ganago":[
+{
+"id":"Q39170064",
+"names":[
+"Ignatius Ganago",
+"Ignatius Kpene Ganago"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"2021 Africa Cup of Nations players",
+"Cameroon men's international footballers",
+"Cameroonian expatriate men's footballers",
+"Cameroonian men's footballers",
+"Championnat National 1 players",
+"FC Nantes players",
+"Ligue 1 players",
+"New England Revolution players",
+"OGC Nice players",
+"RC Lens players"
+],
+"image":"Entraînement du RC Lens - 15 juillet 2020 22.jpg"
+}
+],
 "sc:igor-balis":[
 {
 "id":"Q2482726",
@@ -47317,6 +50490,11 @@
 ],
 "stints":[
 [
+"AC Cesena",
+"2010",
+"2011"
+],
+[
 "Parma FC",
 "2006",
 "2008"
@@ -47325,6 +50503,44 @@
 "birth":"unknown",
 "categories":[],
 "image":"Igor Budan.JPG"
+}
+],
+"sc:igor-jesus":[
+{
+"id":"Q65030995",
+"names":[
+"Igor Jesus",
+"Igor Jesus Maciel da Cruz"
+],
+"stints":[
+[
+"Nottingham Forest",
+"2025",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Igor Jesus Shabab Al Ahli.png"
+}
+],
+"sc:igor-matanovic":[
+{
+"id":"Q102399064",
+"names":[
+"Igor Matanovic",
+"Igor Matanović"
+],
+"stints":[
+[
+"Freiburg",
+"2025",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Igor Matanovic Croatia v Portugal 2 July 2026-016.jpg"
 }
 ],
 "sc:igor-protti":[
@@ -47348,6 +50564,25 @@
 "birth":"unknown",
 "categories":[],
 "image":"Igor Protti in 2020 at Stadio San Nicola in Bari.jpg"
+}
+],
+"sc:igor-thiago":[
+{
+"id":"Q83639138",
+"names":[
+"Igor Thiago",
+"Igor Thiago Nascimento Rodrigues"
+],
+"stints":[
+[
+"Brentford",
+"2024",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Igor Thiago Brazil V Morocco 13 June 2026-120 (cropped).jpg"
 }
 ],
 "sc:ihlas-bebou":[
@@ -47413,6 +50648,34 @@
 "image":"Ike Ugbo 2022.jpg"
 }
 ],
+"sc:ilan-kebbal":[
+{
+"id":"Q98609820",
+"names":[
+"Ilan Kais Kebbal",
+"Ilan Kebbal"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"2025 Africa Cup of Nations players",
+"Algeria men's international footballers",
+"Algerian men's footballers",
+"Championnat National 1 players",
+"Championnat National 2 players",
+"FC Girondins de Bordeaux players",
+"French men's footballers",
+"Ligue 1 players",
+"Ligue 2 players",
+"Ligue 3 players",
+"Marignane Gignac Côte Bleue FC players",
+"Paris FC players",
+"Stade de Reims players",
+"USL Dunkerque players"
+],
+"image":""
+}
+],
 "sc:ilija-nestorovski":[
 {
 "id":"Q3796417",
@@ -47467,6 +50730,28 @@
 "birth":"unknown",
 "categories":[],
 "image":"Innocent Emeghara - Switzerland vs. Argentina, 29th February 2012.jpg"
+}
+],
+"sc:ioan-viorel-ganea":[
+{
+"id":"Q527672",
+"names":[
+"Ioan Ganea",
+"Ioan Viorel Ganea",
+"Ionel Ganea",
+"Vio Ganea",
+"Viorel Ganea"
+],
+"stints":[
+[
+"Wolverhampton Wanderers",
+"2004",
+"2006"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Ionel Ganea - 16 June 2018 (cropped).jpg"
 }
 ],
 "sc:ioannis-amanatidis":[
@@ -47613,6 +50898,53 @@
 "image":"BennacerLeB2022.jpg"
 }
 ],
+"sc:ismael-ruiz":[
+{
+"id":"Q931182",
+"names":[
+"Ismael Ruiz",
+"Ismael Ruiz Salmon",
+"Ismael Ruiz Salmón"
+],
+"stints":[
+[
+"Racing Santander",
+"1995",
+"2003"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
+"sc:issa-soumare":[
+{
+"id":"Q73456589",
+"names":[
+"Issa Soumaré"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"AJ Auxerre players",
+"Belgian Pro League players",
+"K Beerschot VA players",
+"Le Havre AC players",
+"Ligue 1 players",
+"Ligue 2 players",
+"Ligue 3 players",
+"Senegal men's international footballers",
+"Senegal men's youth international footballers",
+"Senegalese expatriate men's footballers",
+"Senegalese men's footballers",
+"Stade Rennais FC players",
+"US Orléans players",
+"US Quevilly-Rouen Métropole players"
+],
+"image":"Lens - Orléans (09-03-2020) 46.jpg"
+}
+],
 "sc:issam-jemaa":[
 {
 "id":"Q533507",
@@ -47623,6 +50955,11 @@
 "Jemâa"
 ],
 "stints":[
+[
+"Caen",
+"2007",
+"2008"
+],
 [
 "RC Lens",
 "2005",
@@ -47762,6 +51099,24 @@
 "birth":"unknown",
 "categories":[],
 "image":"Amauri.jpg"
+}
+],
+"sc:it:asllani-k":[
+{
+"id":"Q106313163",
+"names":[
+"Kristjan Asllani"
+],
+"stints":[
+[
+"Internazionale",
+"",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Kristjan Asllani, FC Salzburg gegen Inter Mailand (UEFA Championsleague 2023-11-08) 63 (cropped).jpg"
 }
 ],
 "sc:it:barreto":[
@@ -48028,6 +51383,73 @@
 "birth":"unknown",
 "categories":[],
 "image":"Norway Italy - June 2025 A 26 (cropped).jpg"
+}
+],
+"sc:it:ederson":[
+{
+"id":"Q14628966",
+"names":[
+"Ederson Alves Ribeiro Silva",
+"Éderson",
+"Éderson Alves Ribeiro Silva"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"ABC Futebol Clube players",
+"Al Wasl F.C. players",
+"Associação Chapecoense de Futebol players",
+"Botafogo Futebol Clube (PB) players",
+"Brazilian expatriate men's footballers",
+"Brazilian men's footballers",
+"CR Vasco da Gama players",
+"Campeonato Brasileiro Série A players",
+"Campeonato Brasileiro Série B players",
+"Campeonato Brasileiro Série C players",
+"Campeonato Brasileiro Série D players",
+"Ceará Sporting Club players",
+"Club Athletico Paranaense players",
+"Clube Recreativo e Atlético Catalano players",
+"Esporte Clube São Luiz players",
+"Fortaleza Esporte Clube players",
+"J1 League players",
+"Kashiwa Reysol players",
+"Lagarto Futebol Clube players",
+"UAE Pro League players"
+],
+"image":""
+},
+{
+"id":"Q59150057",
+"names":[
+"Ederson",
+"Ederson José dos Santos Lourenço",
+"Éderson",
+"Éderson José dos Santos Lourenço da Silva",
+"Éderson Silva",
+"Éderson dos Santos"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"2024 Copa América players",
+"2026 FIFA World Cup players",
+"Atalanta BC players",
+"Brazil men's international footballers",
+"Brazil men's youth international footballers",
+"Brazilian expatriate men's footballers",
+"Brazilian men's footballers",
+"Campeonato Brasileiro Série A players",
+"Cruzeiro EC players",
+"Desportivo Brasil players",
+"Fortaleza Esporte Clube players",
+"SC Corinthians Paulista players",
+"Serie A players",
+"Shandong Taishan F.C. players",
+"UEFA Europa League–winning players",
+"US Salernitana 1919 players"
+],
+"image":"Team Brazil at 2026 FIFA World Cup by YantsImages (Éderson Silva) (cropped).jpg"
 }
 ],
 "sc:it:el-kaddouri-o":[
@@ -48442,29 +51864,6 @@
 "image":""
 }
 ],
-"sc:it:krasic-m":[
-{
-"id":"Q201910",
-"names":[
-"Krasic",
-"Krasić",
-"Milos Krasic",
-"Milos Krasić",
-"Miloš Krasic",
-"Miloš Krasić"
-],
-"stints":[
-[
-"Juventus",
-"2010",
-"2012"
-]
-],
-"birth":"unknown",
-"categories":[],
-"image":"MilosKrasic.jpg"
-}
-],
 "sc:it:kucka-j":[
 {
 "id":"Q314093",
@@ -48599,6 +51998,16 @@
 "Atalanta",
 "2019",
 "2023"
+],
+[
+"Genoa",
+"2023",
+"2024"
+],
+[
+"Genoa",
+"2024",
+"2026"
 ]
 ],
 "birth":"unknown",
@@ -48625,6 +52034,32 @@
 "birth":"unknown",
 "categories":[],
 "image":"Mancini (Brazilian footballer) - Inter Mailand (5).jpg"
+}
+],
+"sc:it:mandragora-r":[
+{
+"id":"Q18402294",
+"names":[
+"Rolando Mandragora"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"ACF Fiorentina players",
+"Delfino Pescara 1936 players",
+"FC Crotone players",
+"Genoa CFC players",
+"Italian men's footballers",
+"Italy men's international footballers",
+"Italy men's under-21 international footballers",
+"Italy men's youth international footballers",
+"Juventus FC players",
+"Serie A players",
+"Serie B players",
+"Torino FC players",
+"Udinese Calcio players"
+],
+"image":"Mandragora Udinese (cropped).png"
 }
 ],
 "sc:it:matos":[
@@ -48820,6 +52255,11 @@
 "Simone Pepe"
 ],
 "stints":[
+[
+"Cagliari",
+"2006",
+"2007"
+],
 [
 "Juventus",
 "2010",
@@ -49128,6 +52568,36 @@
 "image":"Ivan Perisic Croatia v Portugal 2 July 2026-033.jpg"
 }
 ],
+"sc:ivan-romero":[
+{
+"id":"Q6100172",
+"names":[
+"Ivan Romero",
+"Ivan Romero Mingo",
+"Iván Romero",
+"Iván Romero Mingo"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"Atlético Madrid footballers",
+"Atlético Madrileño players",
+"Gimnàstic de Tarragona footballers",
+"La Liga players",
+"Polideportivo Ejido footballers",
+"RSD Alcalá players",
+"Racing de Ferrol footballers",
+"Rayo Vallecano B players",
+"Real Jaén footballers",
+"SD Eibar footballers",
+"Segunda División B players",
+"Segunda División players",
+"Spanish men's footballers",
+"Tercera División players"
+],
+"image":""
+}
+],
 "sc:ivica-banovic":[
 {
 "id":"Q461995",
@@ -49311,6 +52781,25 @@
 "image":"Colo Colo - San Luis, 2018-08-12 - Jaime Valdés - 01 (cropped).jpg"
 }
 ],
+"sc:jamal-musiala":[
+{
+"id":"Q96072055",
+"names":[
+"Jamal Musiala",
+"Jamil Musiala"
+],
+"stints":[
+[
+"Bayern München",
+"2020",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Jamal Musiala Ecuador v Germany 25 June 2026-174 (cropped).jpg"
+}
+],
 "sc:james-beattie":[
 {
 "id":"Q350807",
@@ -49466,6 +52955,11 @@
 "Jan Schlaudraff"
 ],
 "stints":[
+[
+"Alemannia Aachen",
+"2005",
+"2007"
+],
 [
 "Hannover 96",
 "2008",
@@ -49659,6 +53153,26 @@
 "image":"Audi quattro-Cup (11-07-2015) 26.JPG"
 }
 ],
+"sc:javier-calleja":[
+{
+"id":"Q1332523",
+"names":[
+"Calleja Revilla",
+"Javier Calleja",
+"Javier Calleja Revilla"
+],
+"stints":[
+[
+"Villarreal CF",
+"1999",
+"2006"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Wiki Calleja levante.jpg"
+}
+],
 "sc:javier-martinez":[
 {
 "id":"Q201752",
@@ -49683,6 +53197,27 @@
 "birth":"unknown",
 "categories":[],
 "image":"2019147183047 2019-05-27 Fussball 1.FC Kaiserslautern vs FC Bayern München - Sven - 1D X MK II - 0041 - AK8I1654 (cropped).jpg"
+}
+],
+"sc:javier-pastore":[
+{
+"id":"Q276434",
+"names":[
+"Javier Matias Pastore",
+"Javier Matías Pastore",
+"Javier Pastore",
+"Pastore"
+],
+"stints":[
+[
+"US Palermo",
+"2009",
+"2011"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"PSG-Shakhter15 (12).jpg"
 }
 ],
 "sc:javier-pinola":[
@@ -49710,6 +53245,30 @@
 "birth":"unknown",
 "categories":[],
 "image":"Palestino - River Plate 20190424 15.jpg"
+}
+],
+"sc:javier-saviola":[
+{
+"id":"Q186071",
+"names":[
+"Javier Pedro Saviola",
+"Javier Pedro Saviola Fernandez",
+"Javier Pedro Saviola Fernández",
+"Javier Saviola",
+"Javier Saviola Fernandez",
+"Javier Saviola Fernández",
+"Saviola"
+],
+"stints":[
+[
+"Sevilla FC",
+"2005",
+"2006"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Javier Saviola - S.L. Benfica player.jpg"
 }
 ],
 "sc:jay-jay-okocha":[
@@ -49754,6 +53313,72 @@
 "birth":"unknown",
 "categories":[],
 "image":"Jean-Claude Darcheville (Valenciennes).jpg"
+}
+],
+"sc:jean-luc-dompe":[
+{
+"id":"Q17476763",
+"names":[
+"Jean-Luc Dompé",
+"Jean-Luc Mamadou Diarra Dompé"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"2. Bundesliga players",
+"Amiens SC players",
+"Belgian Pro League players",
+"Bundesliga players",
+"France men's youth international footballers",
+"French expatriate men's footballers",
+"French men's footballers",
+"Hamburger SV players",
+"KAA Gent players",
+"Konyaspor footballers",
+"LB Châteauroux players",
+"Ligue 1 players",
+"Ligue 2 players",
+"SV Zulte Waregem players",
+"Sint-Truidense VV players",
+"Standard Liège players",
+"Valenciennes FC players",
+"Évry FC players"
+],
+"image":"2025-05-16 Hamburger SV Jean-Luc Dompé.jpg"
+}
+],
+"sc:jean-philippe-krasso":[
+{
+"id":"Q97349446",
+"names":[
+"Jean Philippe Krasso",
+"Jean-Philippe Krasso"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"2023 Africa Cup of Nations players",
+"2025 Africa Cup of Nations players",
+"AC Ajaccio players",
+"AS Saint-Étienne players",
+"Africa Cup of Nations–winning players",
+"Championnat National 1 players",
+"FC Lorient players",
+"German men's footballers",
+"Ivorian expatriate men's footballers",
+"Ivorian men's footballers",
+"Ivory Coast men's international footballers",
+"Ivory Coast men's under-20 international footballers",
+"Le Mans FC players",
+"Ligue 1 players",
+"Ligue 2 players",
+"Ligue 3 players",
+"Red Star Belgrade footballers",
+"SAS Épinal players",
+"SC Schiltigheim players",
+"Serbian SuperLiga players"
+],
+"image":"Lens - Saint-Etienne (03-10-2020) 43.jpg"
 }
 ],
 "sc:jean-sebastien-jaures":[
@@ -50249,6 +53874,27 @@
 "image":"João Moutinho 2018 (cropped).jpg"
 }
 ],
+"sc:joao-tomas":[
+{
+"id":"Q1375418",
+"names":[
+"Joao Henrique Pataco Tomas",
+"Joao Tomas",
+"João Henrique Pataco Tomás",
+"João Tomás"
+],
+"stints":[
+[
+"Real Betis",
+"2001",
+"2004"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
 "sc:joaquin-correa":[
 {
 "id":"Q17477978",
@@ -50271,6 +53917,30 @@
 "birth":"unknown",
 "categories":[],
 "image":"Joaquín Correa in 2023.jpg"
+}
+],
+"sc:joaquin-panichelli":[
+{
+"id":"Q118177624",
+"names":[
+"Joaquín Panichelli"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"Argentina men's international footballers",
+"Argentine expatriate men's footballers",
+"Argentine men's footballers",
+"CD Mirandés footballers",
+"Deportivo Alavés B players",
+"Deportivo Alavés players",
+"La Liga players",
+"Ligue 1 players",
+"RC Strasbourg Alsace players",
+"Segunda División players",
+"Segunda Federación players"
+],
+"image":"Joaquín Panichelli 2023.jpg"
 }
 ],
 "sc:joel-pohjanpalo":[
@@ -50418,6 +54088,11 @@
 "2013"
 ],
 [
+"Portsmouth FC",
+"2007",
+"2011"
+],
+[
 "RC Lens",
 "2002",
 "2005"
@@ -50537,6 +54212,11 @@
 ],
 "stints":[
 [
+"Eintracht Frankfurt",
+"2025",
+""
+],
+[
 "Mainz 05",
 "2018",
 "2025"
@@ -50555,6 +54235,11 @@
 "Jonathan David"
 ],
 "stints":[
+[
+"Juventus",
+"2025",
+""
+],
 [
 "Lille",
 "2020",
@@ -50710,6 +54395,31 @@
 "image":"Schalke JoergBoehme01.jpg"
 }
 ],
+"sc:jorge-larena":[
+{
+"id":"Q1703860",
+"names":[
+"Jorge Larena",
+"Jorge Larena Avellaneda Roig",
+"Jorge Larena-Avellaneda Roig"
+],
+"stints":[
+[
+"UD Las Palmas",
+"2000",
+"2002"
+],
+[
+"UD Las Palmas",
+"2008",
+"2011"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Jorge wiki2.jpg"
+}
+],
 "sc:jorge-martinez":[
 {
 "id":"Q371588",
@@ -50731,6 +54441,27 @@
 "birth":"unknown",
 "categories":[],
 "image":""
+}
+],
+"sc:jorgen-strand-larsen":[
+{
+"id":"Q28933132",
+"names":[
+"Jorgen Larsen",
+"Jorgen Strand Larsen",
+"Jørgen Larsen",
+"Jørgen Strand Larsen"
+],
+"stints":[
+[
+"Wolverhampton Wanderers",
+"2024",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Jorgen Strand Larsen France v Norway 26 June 26-152.jpg"
 }
 ],
 "sc:joseba-garmendia":[
@@ -50771,6 +54502,16 @@
 "CS Sedan",
 "2006",
 "2007"
+],
+[
+"Middlesbrough FC",
+"2000",
+"2006"
+],
+[
+"Nice",
+"2007",
+"2008"
 ]
 ],
 "birth":"unknown",
@@ -50865,6 +54606,35 @@
 "image":"Josip Juranovic 2022.jpg"
 }
 ],
+"sc:josue-casimir":[
+{
+"id":"Q100792937",
+"names":[
+"Josué Casimir"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"2026 FIFA World Cup players",
+"AJ Auxerre players",
+"Championnat National 1 players",
+"Championnat National 2 players",
+"FC Dynamo Moscow players",
+"French expatriate men's footballers",
+"French men's footballers",
+"Guadeloupe men's youth international footballers",
+"Guadeloupean men's footballers",
+"Haiti men's international footballers",
+"Haitian expatriate men's footballers",
+"Haitian men's footballers",
+"Le Havre AC players",
+"Ligue 1 players",
+"Ligue 2 players",
+"Russian Premier League players"
+],
+"image":""
+}
+],
 "sc:juan-cuadrado":[
 {
 "id":"Q509374",
@@ -50883,6 +54653,11 @@
 "Juventus",
 "2017",
 "2023"
+],
+[
+"Pisa",
+"2025",
+"2026"
 ]
 ],
 "birth":"unknown",
@@ -51059,6 +54834,25 @@
 "image":"Entrainement SRFC St-Malo 2013 (75bis).jpg"
 }
 ],
+"sc:julio-alvarez-mosquera":[
+{
+"id":"Q1371567",
+"names":[
+"Julio Alvarez Mosquera",
+"Julio Álvarez Mosquera"
+],
+"stints":[
+[
+"Rayo Vallecano",
+"2002",
+"2003"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Julio Alvarez.jpg"
+}
+],
 "sc:julio-cruz":[
 {
 "id":"Q297397",
@@ -51081,6 +54875,79 @@
 "birth":"unknown",
 "categories":[],
 "image":"Julio Ricardo Cruz.jpg"
+}
+],
+"sc:julio-dely-valdes":[
+{
+"id":"Q553353",
+"names":[
+"Dely Valdes",
+"Dely Valdés",
+"Julio Cesar Dely Valdes",
+"Julio Cesar Dely Valdès",
+"Julio César Dely Valdes",
+"Julio César Dely Valdés",
+"Julio Dely Valdes",
+"Julio Dely Valdés"
+],
+"stints":[
+[
+"Málaga CF",
+"2000",
+"2003"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Dely valdes.jpg"
+}
+],
+"sc:julio-enciso":[
+{
+"id":"Q85872272",
+"names":[
+"Julio César Enciso",
+"Julio César Enciso Espínola",
+"Julio Enciso"
+],
+"stints":[
+[
+"Strasbourg",
+"2025",
+"2026"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Julio Enciso France v Paraguay 4 July 2026-039.jpg"
+}
+],
+"sc:juninho-paulista":[
+{
+"id":"Q318184",
+"names":[
+"Juninho Paulista"
+],
+"stints":[
+[
+"Middlesbrough FC",
+"1995",
+"1997"
+],
+[
+"Middlesbrough FC",
+"1999",
+"2000"
+],
+[
+"Middlesbrough FC",
+"2002",
+"2004"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Juninho Paulista 2026.png"
 }
 ],
 "sc:juninho-pernambucano":[
@@ -51179,6 +55046,31 @@
 "birth":"unknown",
 "categories":[],
 "image":"PSV Eindhoven, Teamcamp Bad Erlach, July 2014 (082).jpg"
+}
+],
+"sc:justin-devenny":[
+{
+"id":"Q122089959",
+"names":[
+"Justin Devenny"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"Airdrieonians F.C. players",
+"Crystal Palace F.C. players",
+"English Football League players",
+"Kilmarnock F.C. players",
+"Lowland Football League players",
+"Northern Ireland men's international footballers",
+"Northern Ireland men's under-21 international footballers",
+"Premier League players",
+"Scottish Professional Football League players",
+"Scottish men's footballers",
+"Stoke City F.C. players",
+"UEFA Conference League–winning players"
+],
+"image":"Fredrikstad Fotballklubb v Crystal Palace FC, 28 August 2025 B28 (Justin Devenny).jpg"
 }
 ],
 "sc:kaba-diawara":[
@@ -51328,6 +55220,32 @@
 "image":"Kasper Dolberg - RSCA (2024) (cropped).jpg"
 }
 ],
+"sc:keinan-davis":[
+{
+"id":"Q28465214",
+"names":[
+"Keinan Davis",
+"Keinan Vincent Joseph Davis"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"Aston Villa F.C. players",
+"Biggleswade Town F.C. players",
+"England men's youth international footballers",
+"English Football League players",
+"English expatriate men's footballers",
+"English men's footballers",
+"Nottingham Forest F.C. players",
+"Premier League players",
+"Serie A players",
+"Stevenage F.C. players",
+"Udinese Calcio players",
+"Watford F.C. players"
+],
+"image":""
+}
+],
 "sc:keita-balde":[
 {
 "id":"Q14945895",
@@ -51368,6 +55286,25 @@
 "image":"Keith Andrews, Brentford F.C. head coach, August 2025.jpg"
 }
 ],
+"sc:kenan-yildiz":[
+{
+"id":"Q113184832",
+"names":[
+"Kenan Yildiz",
+"Kenan Yıldız"
+],
+"stints":[
+[
+"Juventus",
+"2023",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Kenan Yıldız in the international match (March 2025) (cropped).jpg"
+}
+],
 "sc:kenwyne-jones":[
 {
 "id":"Q312983",
@@ -51387,6 +55324,31 @@
 "image":"Kenwyne Jones.jpg"
 }
 ],
+"sc:keven-schlotterbeck":[
+{
+"id":"Q56712044",
+"names":[
+"Keven Matteo Schlotterbeck",
+"Keven Schlotterbeck"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"1. FC Union Berlin players",
+"Bundesliga players",
+"English Football League players",
+"FC Augsburg players",
+"German expatriate men's footballers",
+"German men's footballers",
+"Regionalliga players",
+"SC Freiburg II players",
+"SC Freiburg players",
+"Southampton F.C. players",
+"VfL Bochum players"
+],
+"image":""
+}
+],
 "sc:kevin-davies":[
 {
 "id":"Q311340",
@@ -51404,6 +55366,39 @@
 "birth":"unknown",
 "categories":[],
 "image":"Kevin Davies August 2011 (cropped).jpg"
+}
+],
+"sc:kevin-diks":[
+{
+"id":"Q17602824",
+"names":[
+"Kevin Diks",
+"Kevin Diks Bakarbessy"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"ACF Fiorentina players",
+"Aarhus Gymnastikforening players",
+"Borussia Mönchengladbach players",
+"Bundesliga players",
+"Danish Superliga players",
+"Dutch expatriate men's footballers",
+"Dutch men's footballers",
+"Empoli FC players",
+"Eredivisie players",
+"F.C. Copenhagen players",
+"Feyenoord players",
+"Indonesia men's international footballers",
+"Indonesian expatriate men's footballers",
+"Indonesian men's footballers",
+"Naturalised association football players",
+"Netherlands men's under-21 international footballers",
+"Netherlands men's youth international footballers",
+"SBV Vitesse players",
+"Serie A players"
+],
+"image":"Kevin Diks FC København 2023.jpg"
 }
 ],
 "sc:kevin-doyle":[
@@ -51508,6 +55503,31 @@
 "birth":"unknown",
 "categories":[],
 "image":"Prince Boateng.jpg"
+}
+],
+"sc:kevin-schade":[
+{
+"id":"Q103845834",
+"names":[
+"Kevin Schade"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"3. Liga players",
+"Brentford F.C. players",
+"Bundesliga players",
+"German expatriate men's footballers",
+"German men's footballers",
+"Germany men's international footballers",
+"Germany men's under-21 international footballers",
+"Germany men's youth international footballers",
+"Premier League players",
+"Regionalliga players",
+"SC Freiburg II players",
+"SC Freiburg players"
+],
+"image":"Kevin Schade 02082025 (1).jpg"
 }
 ],
 "sc:kevin-stoger":[
@@ -51625,6 +55645,30 @@
 "image":"Kevin-Volland-August2018.jpg"
 }
 ],
+"sc:khalilou-fadiga":[
+{
+"id":"Q381378",
+"names":[
+"Fadiga",
+"Khalilou Fadiga"
+],
+"stints":[
+[
+"Bolton Wanderers",
+"2004",
+"2005"
+],
+[
+"Bolton Wanderers",
+"2005",
+"2006"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
 "sc:khvicha-kvaratskhelia":[
 {
 "id":"Q61780902",
@@ -51638,11 +55682,36 @@
 "Napoli",
 "2022",
 "2025"
+],
+[
+"PSG",
+"2025",
+""
 ]
 ],
 "birth":"unknown",
 "categories":[],
 "image":"Kvaratskhelia asse psg 2425.png"
+}
+],
+"sc:kiki-musampa":[
+{
+"id":"Q462340",
+"names":[
+"Kiki Musampa",
+"Kizito Musampa",
+"Musampa"
+],
+"stints":[
+[
+"Málaga CF",
+"1999",
+"2003"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"KikiMusampa.jpg"
 }
 ],
 "sc:kim-kallstrom":[
@@ -51756,6 +55825,26 @@
 "image":"Konstantin Rausch 2018.jpg"
 }
 ],
+"sc:krisztian-lisztes":[
+{
+"id":"Q655664",
+"names":[
+"Krisztian Lisztes",
+"Krisztián Lisztes",
+"Krisztián Lisztes (Fußballspieler, 1976)"
+],
+"stints":[
+[
+"Werder Bremen",
+"2001",
+"2005"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Lisztes Krisztián.jpg"
+}
+],
 "sc:krzysztof-piatek":[
 {
 "id":"Q21523936",
@@ -51812,6 +55901,25 @@
 "birth":"unknown",
 "categories":[],
 "image":"14-06-03-Česko-Rakousko-Olomouc-nr19-1.jpg"
+}
+],
+"sc:lamine-yamal":[
+{
+"id":"Q113704154",
+"names":[
+"Lamine Yamal",
+"Lamine Yamal Nasraoui Ebana"
+],
+"stints":[
+[
+"FC Barcelona",
+"2023",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Lamine Yamal Argentina v Spain 19 July 2026-214 (new cropped).jpg"
 }
 ],
 "sc:landry-n-guemo":[
@@ -52221,6 +56329,30 @@
 "image":"Leonardo Ulloa 20140705 (cropped).jpg"
 }
 ],
+"sc:leopold-querfeld":[
+{
+"id":"Q100894027",
+"names":[
+"Leopold Querfeld"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"1. FC Union Berlin players",
+"2. Liga (Austria) players",
+"Austria men's international footballers",
+"Austria men's under-21 international footballers",
+"Austria men's youth international footballers",
+"Austrian Football Bundesliga players",
+"Austrian Regionalliga players",
+"Austrian expatriate men's footballers",
+"Austrian men's footballers",
+"SK Rapid Wien players",
+"UEFA Euro 2024 players"
+],
+"image":"FC Red Bull Salzburg vs. SK Rapid Wien (2022-09-18) 25a (cropped) (cropped).jpg"
+}
+],
 "sc:levan-kobiashvili":[
 {
 "id":"Q155477",
@@ -52295,6 +56427,11 @@
 ],
 "stints":[
 [
+"Caen",
+"2005",
+"2008"
+],
+[
 "Saint-Étienne",
 "2002",
 "2005"
@@ -52321,6 +56458,16 @@
 [
 "Bordeaux",
 "2004",
+"2008"
+],
+[
+"Nice",
+"2003",
+"2004"
+],
+[
+"Nice",
+"2007",
 "2008"
 ]
 ],
@@ -52426,22 +56573,20 @@
 "names":[
 "Lorenzo Colombo"
 ],
-"stints":[],
-"birth":"unknown",
-"categories":[
-"AC Milan players",
-"AC Monza players",
-"Empoli FC players",
-"Genoa CFC players",
-"Italian men's footballers",
-"Italy men's under-21 international footballers",
-"Italy men's youth international footballers",
-"SPAL players",
-"Serie A players",
-"Serie B players",
-"US Cremonese players",
-"US Lecce players"
+"stints":[
+[
+"Genoa",
+"2025",
+"2026"
 ],
+[
+"Genoa",
+"2026",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
 "image":""
 }
 ],
@@ -53098,6 +57243,24 @@
 "image":"Luiz Adriano at Beşiktaş vs Antalyaspor 20220206.jpg"
 }
 ],
+"sc:luka-vuskovic":[
+{
+"id":"Q115162374",
+"names":[
+"Luka Vušković"
+],
+"stints":[
+[
+"Hamburger SV",
+"2025",
+"2026"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Luka Vuskovic Croatia v Portugal 2 July 2026-020.jpg"
+}
+],
 "sc:lukas-hinterseer":[
 {
 "id":"Q698326",
@@ -53114,6 +57277,38 @@
 "birth":"unknown",
 "categories":[],
 "image":"Lukas Hinterseer - FC Wacker Innsbruck (1).jpg"
+}
+],
+"sc:lukas-nmecha":[
+{
+"id":"Q39082413",
+"names":[
+"Lukas Nmecha",
+"Lukas Okechukwu Nmecha"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"Belgian Pro League players",
+"Bundesliga players",
+"England men's under-21 international footballers",
+"England men's youth international footballers",
+"English Football League players",
+"English expatriate men's footballers",
+"English men's footballers",
+"German expatriate men's footballers",
+"German men's footballers",
+"Germany men's international footballers",
+"Germany men's under-21 international footballers",
+"Leeds United F.C. players",
+"Manchester City F.C. players",
+"Middlesbrough F.C. players",
+"Premier League players",
+"Preston North End F.C. players",
+"RSC Anderlecht players",
+"VfL Wolfsburg players"
+],
+"image":"Youth League FC Salzburg gegen Manchester City FC (8. Februar 2017) 01.jpg"
 }
 ],
 "sc:lukas-podolski":[
@@ -53281,6 +57476,25 @@
 "image":"2022128173751 2022-05-08 Fussball Eintracht Frankfurt vs Borussia Mönchengladbach - Sven - 1D X MK II - 0713 - AK8I7448 (Makoto Hasebe cropped).jpg"
 }
 ],
+"sc:malcolm-christie":[
+{
+"id":"Q2437243",
+"names":[
+"Malcolm Christie",
+"Malcolm Neil Christie"
+],
+"stints":[
+[
+"Middlesbrough FC",
+"2003",
+"2007"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
 "sc:mama-balde":[
 {
 "id":"Q16914022",
@@ -53351,6 +57565,33 @@
 "birth":"unknown",
 "categories":[],
 "image":"Mamadou Niang 2011 (1).jpg"
+}
+],
+"sc:manuel-de-luca":[
+{
+"id":"Q51093880",
+"names":[
+"Manuel De Luca"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"AC ChievoVerona players",
+"AC Perugia Calcio players",
+"AC Renate players",
+"Italian men's footballers",
+"Italy men's youth international footballers",
+"Modena FC 2018 players",
+"Serie A players",
+"Serie B players",
+"Serie C players",
+"Torino FC players",
+"UC Sampdoria players",
+"US Alessandria Calcio 1912 players",
+"US Cremonese players",
+"Virtus Entella players"
+],
+"image":""
 }
 ],
 "sc:manuel-locatelli":[
@@ -53920,6 +58161,28 @@
 "image":""
 }
 ],
+"sc:marcus-tavernier":[
+{
+"id":"Q37996874",
+"names":[
+"Marcus Joseph Tavernier",
+"Marcus Tavernier"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"AFC Bournemouth players",
+"England men's youth international footballers",
+"English Football League players",
+"English men's footballers",
+"Middlesbrough F.C. players",
+"Milton Keynes Dons F.C. players",
+"Newcastle United F.C. players",
+"Premier League players"
+],
+"image":"Marcus Tavernier 2022.jpg"
+}
+],
 "sc:marcus-thuram":[
 {
 "id":"Q19903718",
@@ -53996,6 +58259,44 @@
 "birth":"unknown",
 "categories":[],
 "image":"Marek Mintal.jpg"
+}
+],
+"sc:mariano-toedtli":[
+{
+"id":"Q3776450",
+"names":[
+"Mariano Ramón Toedtli Leones",
+"Mariano Toedtli",
+"Toedtli"
+],
+"stints":[
+[
+"Sevilla FC",
+"2001",
+"2003"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
+"sc:mario-frick":[
+{
+"id":"Q315787",
+"names":[
+"Mario Frick"
+],
+"stints":[
+[
+"AC Siena",
+"2006",
+"2009"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Mario Frick (footballer).jpg"
 }
 ],
 "sc:mario-gotze":[
@@ -54081,6 +58382,25 @@
 "birth":"unknown",
 "categories":[],
 "image":"Mario Vrancic (cropped).jpg"
+}
+],
+"sc:marius-broholm":[
+{
+"id":"Q111907468",
+"names":[
+"Marius Broholm",
+"Marius Sivertsen Broholm"
+],
+"stints":[
+[
+"Lille",
+"",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
 }
 ],
 "sc:marius-bulter":[
@@ -54334,6 +58654,34 @@
 "image":"Chamakh Emirates Cup cropped.jpg"
 }
 ],
+"sc:martijn-kaars":[
+{
+"id":"Q56257822",
+"names":[
+"Martijn Kaars"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"1. FC Magdeburg players",
+"2. Bundesliga players",
+"AFC Ajax players",
+"Bundesliga players",
+"Derde Divisie players",
+"Dutch expatriate men's footballers",
+"Dutch men's footballers",
+"Eerste Divisie players",
+"FC St. Pauli players",
+"FC Volendam players",
+"Helmond Sport players",
+"Jong Ajax players",
+"Netherlands men's youth international footballers",
+"Tweede Divisie players",
+"VV Monnickendam players"
+],
+"image":"Austria U-18 vs. Netherlands U-18 2017-03-23 (101).jpg"
+}
+],
 "sc:martin-max":[
 {
 "id":"Q703757",
@@ -54462,6 +58810,29 @@
 "image":""
 }
 ],
+"sc:massimo-donati":[
+{
+"id":"Q533727",
+"names":[
+"Massimo Donati"
+],
+"stints":[
+[
+"AS Bari",
+"2009",
+"2012"
+],
+[
+"AS Bari",
+"2014",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Massimo Donati.jpg"
+}
+],
 "sc:massimo-loviso":[
 {
 "id":"Q1907707",
@@ -54555,6 +58926,28 @@
 "birth":"unknown",
 "categories":[],
 "image":"Oddo Perugia (cropped).jpg"
+}
+],
+"sc:mateo-pellegrino":[
+{
+"id":"Q106308522",
+"names":[
+"Mateo Pellegrino"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"ACF Fiorentina players",
+"Argentine Primera División players",
+"Argentine expatriate men's footballers",
+"Argentine men's footballers",
+"Club Atlético Platense footballers",
+"Club Atlético Vélez Sarsfield footballers",
+"Estudiantes de La Plata footballers",
+"Parma Calcio 1913 players",
+"Serie A players"
+],
+"image":""
 }
 ],
 "sc:mateo-retegui":[
@@ -54725,6 +59118,25 @@
 "image":"Mathieu Valbuena 2019.jpg"
 }
 ],
+"sc:matias-fernandez-pardo":[
+{
+"id":"Q117041294",
+"names":[
+"Matias Fernandez Pardo",
+"Matias Fernandez-Pardo"
+],
+"stints":[
+[
+"Lille",
+"2024",
+"2026"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Matias Fernandez-Pardo Belgium v USA 6 July 2026-248.jpg"
+}
+],
 "sc:matias-soule":[
 {
 "id":"Q107075915",
@@ -54750,6 +59162,25 @@
 "Serie C players"
 ],
 "image":"Entrenamiento Argentina Sub20 previo al mundial - BugWarp (49) - Matías Soulé (cropped).jpg"
+}
+],
+"sc:matt-derbyshire":[
+{
+"id":"Q376404",
+"names":[
+"Matt Derbyshire",
+"Matthew Anthony Derbyshire"
+],
+"stints":[
+[
+"Blackburn Rovers",
+"2003",
+"2009"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Mattderbyshire.JPG"
 }
 ],
 "sc:matteo-contini":[
@@ -54836,6 +59267,24 @@
 "birth":"unknown",
 "categories":[],
 "image":"Matteo Pessina (cropped).jpg"
+}
+],
+"sc:matteo-tramoni":[
+{
+"id":"Q41464806",
+"names":[
+"Matteo Tramoni"
+],
+"stints":[
+[
+"Pisa",
+"2022",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"RC Lens - AC Ajaccio (22-12-2018) 65.jpg"
 }
 ],
 "sc:matthew-etherington":[
@@ -55020,6 +59469,11 @@
 "Napoli",
 "2006",
 "2008"
+],
+[
+"Udinese",
+"2008",
+"2016"
 ]
 ],
 "birth":"unknown",
@@ -55210,6 +59664,27 @@
 "SC Freiburg players"
 ],
 "image":""
+}
+],
+"sc:maximilian-mittelstadt":[
+{
+"id":"Q22998602",
+"names":[
+"Maxi Mittelstädt",
+"Maximilian Mittelstadt",
+"Maximilian Mittelstädt",
+"Mittelstädt, Maximilian"
+],
+"stints":[
+[
+"Stuttgart",
+"2023",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Maxi mittelstaedt.jpg"
 }
 ],
 "sc:mehdi-abeid":[
@@ -55481,6 +59956,24 @@
 "image":"Ricketts, Michael.jpg"
 }
 ],
+"sc:michael-tarnat":[
+{
+"id":"Q142283",
+"names":[
+"Michael Tarnat"
+],
+"stints":[
+[
+"Hannover 96",
+"2004",
+"2009"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
 "sc:michael-thurk":[
 {
 "id":"Q427454",
@@ -55541,6 +60034,16 @@
 ],
 "stints":[
 [
+"Ascoli Calcio",
+"",
+""
+],
+[
+"Ascoli Calcio",
+"2004",
+"2007"
+],
+[
 "Cagliari",
 "2007",
 "2009"
@@ -55574,6 +60077,24 @@
 "image":"Michele Marcolini 01.jpg"
 }
 ],
+"sc:michele-paolucci":[
+{
+"id":"Q511055",
+"names":[
+"Michele Paolucci"
+],
+"stints":[
+[
+"AC Siena",
+"2009",
+"2014"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Michele Paolucci.jpg"
+}
+],
 "sc:michy-batshuayi":[
 {
 "id":"Q2301910",
@@ -55583,6 +60104,11 @@
 "Michy Batshuayi-Atunga"
 ],
 "stints":[
+[
+"Eintracht Frankfurt",
+"2025",
+"2026"
+],
 [
 "Olympique Marseille",
 "2014",
@@ -55642,6 +60168,16 @@
 "Miguel Veloso"
 ],
 "stints":[
+[
+"Genoa",
+"2010",
+"2012"
+],
+[
+"Genoa",
+"2016",
+"2019"
+],
 [
 "Hellas Verona",
 "2019",
@@ -56046,6 +60582,29 @@
 "birth":"unknown",
 "categories":[],
 "image":"Mladen Petric.jpg"
+}
+],
+"sc:modeste-m-bami":[
+{
+"id":"Q443684",
+"names":[
+"M'Bami",
+"M'bami",
+"Mbami",
+"Modeste M'Bami",
+"Modeste Mbami",
+"M’Bami"
+],
+"stints":[
+[
+"Olympique Marseille",
+"2006",
+"2009"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Modeste M'bami.jpg"
 }
 ],
 "sc:modibo-maiga":[
@@ -56491,6 +61050,27 @@
 "birth":"unknown",
 "categories":[],
 "image":"Mohammed abdellaoue.jpg"
+}
+],
+"sc:moises-arteaga":[
+{
+"id":"Q4797387",
+"names":[
+"Arteaga",
+"Arteaga (futbolista)",
+"Moises Arteaga",
+"Moisés Arteaga"
+],
+"stints":[
+[
+"Rayo Vallecano",
+"",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
 }
 ],
 "sc:moncef-zerka":[
@@ -57023,6 +61603,58 @@
 "image":"Nelson Valdez.jpg"
 }
 ],
+"sc:nicky-shorey":[
+{
+"id":"Q349962",
+"names":[
+"Nicholas Robert Shorey",
+"Nicholas Shorey",
+"Nicky Shorey"
+],
+"stints":[
+[
+"Reading FC",
+"2001",
+"2008"
+],
+[
+"Reading FC",
+"2012",
+"2013"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Shorey, Nicky.jpg"
+}
+],
+"sc:nico-williams":[
+{
+"id":"Q104414736",
+"names":[
+"Nicholas Williams Arthuer",
+"Nico Williams",
+"Nico Williams Arthuer",
+"Nicolas Williams Arthuer",
+"Williams Jr."
+],
+"stints":[
+[
+"Athletic Bilbao",
+"2013",
+"2019"
+],
+[
+"Athletic Bilbao",
+"2021",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Nico Williams Argentina v Spain 19 July 2026-196 (cropped).jpg"
+}
+],
 "sc:nicola-amoruso":[
 {
 "id":"Q62244",
@@ -57092,11 +61724,36 @@
 "AC Siena",
 "2003",
 "2004"
+],
+[
+"Torino",
+"2007",
+"2009"
 ]
 ],
 "birth":"unknown",
 "categories":[],
 "image":"Nicola Ventola.png"
+}
+],
+"sc:nicolae-stanciu":[
+{
+"id":"Q464694",
+"names":[
+"Nicolae Claudiu Stanciu",
+"Nicolae Stanciu",
+"Nicușor Stanciu"
+],
+"stints":[
+[
+"Genoa",
+"2025",
+"2026"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"NICOLAE STANCIU - SWE vs ROU - 2019.03.23.jpg"
 }
 ],
 "sc:nicolas-anelka":[
@@ -57108,6 +61765,11 @@
 "Nicolas Sébastien Anelka"
 ],
 "stints":[
+[
+"Bolton Wanderers",
+"2006",
+"2008"
+],
 [
 "Manchester City",
 "2002",
@@ -57223,6 +61885,26 @@
 "birth":"unknown",
 "categories":[],
 "image":"Nikica Jelavić - SK Rapid Wien (1).jpg"
+}
+],
+"sc:niko-kranjcar":[
+{
+"id":"Q84272",
+"names":[
+"Nico Kranjcar",
+"Niko Kranjcar",
+"Niko Kranjčar"
+],
+"stints":[
+[
+"Portsmouth FC",
+"2006",
+"2009"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Niko Kranjčar.jpg"
 }
 ],
 "sc:nikola-kalinic":[
@@ -57344,6 +62026,30 @@
 "image":"Solano.JPG"
 }
 ],
+"sc:nuno-mendes":[
+{
+"id":"Q96396963",
+"names":[
+"Nuno Alexandre Tavares Mendes",
+"Nuno Mendes"
+],
+"stints":[
+[
+"PSG",
+"2021",
+"2022"
+],
+[
+"PSG",
+"2022",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Nuno Mendes Croatia v Portugal 2 July 2026-135 (cropped).jpg"
+}
+],
 "sc:nuri-sahin":[
 {
 "id":"Q75857",
@@ -57371,6 +62077,26 @@
 "birth":"unknown",
 "categories":[],
 "image":"Nuri Şahin at Antalyaspor vs Trabzonspor 20211211 (6) (cropped).jpg"
+}
+],
+"sc:nwankwo-kanu":[
+{
+"id":"Q599675",
+"names":[
+"Nwankwo Christian Kanu",
+"Nwankwo Christian Nwosu Kanu",
+"Nwankwo Kanu"
+],
+"stints":[
+[
+"Portsmouth FC",
+"2006",
+"2012"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"1 nwankwo kanu 2017 (edited).jpg"
 }
 ],
 "sc:obafemi-martins":[
@@ -57445,6 +62171,11 @@
 "Arsenal",
 "2012",
 "2018"
+],
+[
+"Lille",
+"2025",
+""
 ],
 [
 "Milan",
@@ -57628,6 +62359,24 @@
 "image":"2021-08-08 FC Carl Zeiss Jena gegen 1. FC Köln (DFB-Pokal) by Sandro Halank–291.jpg"
 }
 ],
+"sc:orlando-silvestri":[
+{
+"id":"Q3356459",
+"names":[
+"Orlando Silvestri"
+],
+"stints":[
+[
+"Valenciennes FC",
+"2002",
+"2007"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
 "sc:oscar-serrano":[
 {
 "id":"Q293463",
@@ -57649,6 +62398,35 @@
 "birth":"unknown",
 "categories":[],
 "image":"Óscar Serrano Rodríguez 2009.jpg"
+}
+],
+"sc:oumar-solet":[
+{
+"id":"Q42907495",
+"names":[
+"Oumar Mickaël Solet Bomawoko",
+"Oumar Solet",
+"Oumar Solet Bomawoko"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"Austrian Football Bundesliga players",
+"Central African Republic men's footballers",
+"FC Red Bull Salzburg players",
+"France men's youth international footballers",
+"French expatriate men's footballers",
+"French men's footballers",
+"Ivorian men's footballers",
+"Ivory Coast men's international footballers",
+"Ligue 1 players",
+"Ligue 3 players",
+"Olympique Lyonnais players",
+"Serie A players",
+"Stade Lavallois players",
+"Udinese Calcio players"
+],
+"image":"FC RB Salzburg gegen WSG Tirol ( mit Meistertellerübergabe 22. Mai 2021) 05.jpg"
 }
 ],
 "sc:ousmane-dembele":[
@@ -57708,6 +62486,24 @@
 "image":""
 }
 ],
+"sc:pablo-pagis":[
+{
+"id":"Q115466263",
+"names":[
+"Pablo Pagis"
+],
+"stints":[
+[
+"FC Lorient",
+"",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Pablo a l'entrainement du FC Lorient.jpg"
+}
+],
 "sc:pablo-rosario":[
 {
 "id":"Q20972416",
@@ -57739,6 +62535,24 @@
 "Primeira Liga players"
 ],
 "image":"Rosario asse ogcn 2425.png"
+}
+],
+"sc:paolo-castellini":[
+{
+"id":"Q1608309",
+"names":[
+"Paolo Castellini"
+],
+"stints":[
+[
+"Parma FC",
+"2006",
+"2012"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Castellini (2).jpg"
 }
 ],
 "sc:paolo-di-canio":[
@@ -57790,6 +62604,26 @@
 "birth":"unknown",
 "categories":[],
 "image":""
+}
+],
+"sc:pape-gueye":[
+{
+"id":"Q45935395",
+"names":[
+"Pape Alassane Gueye",
+"Pape Gueye",
+"Pape-Alassane Gueye"
+],
+"stints":[
+[
+"Villarreal CF",
+"",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Pape Gueye France v Senegal 16 June 2026-359 (cropped).jpg"
 }
 ],
 "sc:papiss-demba-cisse":[
@@ -58198,6 +63032,25 @@
 "image":"Chelsea 3 Stoke 0 (13677350585) - Peter Crouch (cropped).jpg"
 }
 ],
+"sc:peter-madsen":[
+{
+"id":"Q700558",
+"names":[
+"Peter Madsen",
+"Peter Planch Madsen"
+],
+"stints":[
+[
+"VfL Bochum",
+"2003",
+"2005"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Peter Madsen 20120507.JPG"
+}
+],
 "sc:peter-odemwingie":[
 {
 "id":"Q311329",
@@ -58497,6 +63350,27 @@
 "image":"RAFAEL BORRE (cropped2).jpg"
 }
 ],
+"sc:rafael-leao":[
+{
+"id":"Q30055335",
+"names":[
+"Rafael Alexandre da Conceicao Leao",
+"Rafael Alexandre da Conceição Leão",
+"Rafael Leao",
+"Rafael Leão"
+],
+"stints":[
+[
+"Milan",
+"2019",
+"2026"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Rafael Leao Croatia v Portugal 2 July 2026-187 (cropped).jpg"
+}
+],
 "sc:rafael-van-der-vaart":[
 {
 "id":"Q163974",
@@ -58582,6 +63456,11 @@
 ],
 "stints":[
 [
+"Borussia Dortmund",
+"2023",
+""
+],
+[
 "Borussia M'gladbach",
 "2019",
 "2023"
@@ -58625,6 +63504,32 @@
 "image":"Randal Kolo Muani 2020.jpg"
 }
 ],
+"sc:ransford-konigsdorffer":[
+{
+"id":"Q79800632",
+"names":[
+"Ransford Königsdörffer",
+"Ransford-Yeboah Königsdörffer"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"1. FSV Mainz 05 players",
+"2. Bundesliga players",
+"2023 Africa Cup of Nations players",
+"3. Liga players",
+"Bundesliga players",
+"Dynamo Dresden players",
+"German men's footballers",
+"Germany men's under-21 international footballers",
+"Ghana men's international footballers",
+"Ghanaian men's footballers",
+"Hamburger SV players",
+"Hertha BSC players"
+],
+"image":"2021-05-12 SG Dynamo Dresden gegen Bischofswerdaer FV 08 (Wernesgrüner Sachsenpokal 2020-21) by Sandro Halank–160.jpg"
+}
+],
 "sc:raphael-guerreiro":[
 {
 "id":"Q4241680",
@@ -58643,6 +63548,86 @@
 "birth":"unknown",
 "categories":[],
 "image":"Raphaël Guerreiro (cropped).jpg"
+}
+],
+"sc:rasmus-hojlund":[
+{
+"id":"Q66467324",
+"names":[
+"Rasmus Höjlund",
+"Rasmus Højlund",
+"Rasmus Winther Højlund"
+],
+"stints":[
+[
+"Napoli",
+"2025",
+"2026"
+],
+[
+"Napoli",
+"2026",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Rasmus Højlund with a fan.jpg"
+}
+],
+"sc:raul-molina":[
+{
+"id":"Q5485806",
+"names":[
+"Raul Molina Alcocer",
+"Raúl Molina Alcocer"
+],
+"stints":[
+[
+"Recreativo Huelva",
+"2001",
+"2003"
+],
+[
+"Recreativo Huelva",
+"2004",
+"2004"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
+"sc:rayan-philippe":[
+{
+"id":"Q67157835",
+"names":[
+"Rayan Philippe"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"2. Bundesliga players",
+"AS Nancy Lorraine players",
+"Bundesliga players",
+"Championnat National 2 players",
+"Dijon FCO players",
+"Eintracht Braunschweig players",
+"FC Swift Hesperange players",
+"France men's youth international footballers",
+"French expatriate men's footballers",
+"French men's footballers",
+"Hamburger SV players",
+"Ligue 1 players",
+"Ligue 2 players",
+"Ligue 3 players",
+"Luxembourg National Division players",
+"Rapid de Menton players",
+"SC Paderborn 07 players",
+"SC Toulon players"
+],
+"image":"Lens - Dijon (15-08-2020) 17.jpg"
 }
 ],
 "sc:razak-boukari":[
@@ -59026,6 +64011,26 @@
 "image":"Rickie Lambert 2023.png"
 }
 ],
+"sc:rob-hulse":[
+{
+"id":"Q785933",
+"names":[
+"Rob Hulse",
+"Robert William \"Rob\" Hulse",
+"Robert William Hulse"
+],
+"stints":[
+[
+"Sheffield United",
+"2006",
+"2008"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Rob Hulse.png"
+}
+],
 "sc:robbie-blake":[
 {
 "id":"Q1093679",
@@ -59149,6 +64154,11 @@
 "Birmingham City",
 "2002",
 "2005"
+],
+[
+"Blackburn Rovers",
+"2005",
+"2008"
 ]
 ],
 "birth":"unknown",
@@ -59207,6 +64217,40 @@
 "birth":"unknown",
 "categories":[],
 "image":"Robearnshaw.jpg"
+}
+],
+"sc:robert-glatzel":[
+{
+"id":"Q15859325",
+"names":[
+"Robert Glatzel",
+"Robert Nesta Glatzel",
+"Robert-Nesta Glatzel"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"1. FC Heidenheim players",
+"1. FC Kaiserslautern II players",
+"1. FC Kaiserslautern players",
+"1. FSV Mainz 05 players",
+"2. Bundesliga players",
+"3. Liga players",
+"Bayernliga players",
+"Bundesliga players",
+"Cardiff City F.C. players",
+"English Football League players",
+"German expatriate men's footballers",
+"German men's footballers",
+"Hamburger SV players",
+"Regionalliga players",
+"SV Heimstetten players",
+"SV Wacker Burghausen players",
+"SpVgg Unterhaching II players",
+"TSV 1860 Munich II players",
+"VfL Wolfsburg players"
+],
+"image":"2025-03-05 Robert Glatzel HSV pic1.jpg"
 }
 ],
 "sc:robert-pires":[
@@ -59301,6 +64345,53 @@
 "birth":"unknown",
 "categories":[],
 "image":"Robert Vittek 2008.jpg"
+}
+],
+"sc:roberto-fernandez":[
+{
+"id":"Q108120357",
+"names":[
+"Roberto Fernández Jaén"
+],
+"stints":[
+[
+"Espanyol Barcelona",
+"2025",
+""
+],
+[
+"Espanyol Barcelona",
+"2025",
+"2025"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+},
+{
+"id":"Q2734704",
+"names":[
+"Roberto Eladio Fernandez Bonillo",
+"Roberto Eladio Fernández Bonillo",
+"Roberto Eladio Fernández Roa",
+"Roberto Fernandez",
+"Roberto Fernández",
+"Roberto Gato Fernandez",
+"Roberto Gato Fernández",
+"Roberto «Gato» Fernandez",
+"Roberto «Gato» Fernández"
+],
+"stints":[
+[
+"Espanyol Barcelona",
+"1976",
+"1983"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
 }
 ],
 "sc:roberto-piccoli":[
@@ -59449,6 +64540,27 @@
 "birth":"unknown",
 "categories":[],
 "image":"Palacio in the final of the World Cup 2014 -2014-07-13 (40).jpg"
+}
+],
+"sc:roger-garcia":[
+{
+"id":"Q943194",
+"names":[
+"Roger Garcia",
+"Roger Garcia Junyent",
+"Roger García",
+"Roger García Junyent"
+],
+"stints":[
+[
+"Espanyol Barcelona",
+"1999",
+"2003"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
 }
 ],
 "sc:roland-sallai":[
@@ -59639,6 +64751,26 @@
 "image":"Roman Pavlyuchenko 2017.jpg"
 }
 ],
+"sc:romulo-cardoso":[
+{
+"id":"Q110970778",
+"names":[
+"Romulo Jose Cardoso da Cruz",
+"Rômulo Cardoso",
+"Rômulo José Cardoso da Cruz"
+],
+"stints":[
+[
+"RB Leipzig",
+"2025",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"SÉRIE A - PALMEIRAS 0 X 2 ATHLETICO PARANAENSE - Rômulo (cropped).jpg"
+}
+],
 "sc:ross-barkley":[
 {
 "id":"Q326240",
@@ -59702,11 +64834,59 @@
 "Bayern München",
 "2003",
 "2007"
+],
+[
+"Deportivo La Coruña",
+"1999",
+"2003"
 ]
 ],
 "birth":"unknown",
 "categories":[],
 "image":"Roy Makaay 001.jpg"
+}
+],
+"sc:ruben-baraja":[
+{
+"id":"Q299488",
+"names":[
+"Baraja",
+"Ruben Baraja",
+"Ruben Baraja Vegas",
+"Rubén Baraja",
+"Rubén Baraja Vegas"
+],
+"stints":[
+[
+"Valencia CF",
+"2000",
+"2010"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Rubén Baraja 01 (cropped).jpg"
+}
+],
+"sc:ruben-vargas":[
+{
+"id":"Q38053896",
+"names":[
+"Ruben Estephan Vargas Martinez",
+"Ruben Vargas",
+"Rubén Estephan Vargas Martínez",
+"Rubén Vargas"
+],
+"stints":[
+[
+"Sevilla FC",
+"2025",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Ruben Vargas SFV 2019.jpg"
 }
 ],
 "sc:ryad-boudebouz":[
@@ -59787,6 +64967,25 @@
 "image":"Ryan Giggs in 2008.jpg"
 }
 ],
+"sc:ryan-taylor":[
+{
+"id":"Q529034",
+"names":[
+"Ryan Anthony Taylor",
+"Ryan Taylor"
+],
+"stints":[
+[
+"Wigan Athletic",
+"2005",
+"2009"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Ryan Taylor - Wigan Athletic.jpg"
+}
+],
 "sc:saber-khalifa":[
 {
 "id":"Q44689",
@@ -59827,6 +65026,54 @@
 "birth":"unknown",
 "categories":[],
 "image":"Sadio Mane France v Senegal 16 June 2026-450.jpg"
+}
+],
+"sc:said-el-mala":[
+{
+"id":"Q125549770",
+"names":[
+"Said El Mala",
+"Said El-Mala",
+"Saïd El Mala"
+],
+"stints":[
+[
+"Köln",
+"",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
+"sc:salomon-rondon":[
+{
+"id":"Q357613",
+"names":[
+"Jose Salomon Rondon",
+"Jose Salomon Rondon Gimenez",
+"Jose Salomon Rondón",
+"Jose Salomón Rondón",
+"José Rondón",
+"José Salomon Rondon",
+"José Salomon Rondón",
+"José Salomón Rondón",
+"José Salomón Rondón Giménez",
+"Salomon Rondon",
+"Salomón Rondón"
+],
+"stints":[
+[
+"Real Oviedo",
+"2025",
+"2025"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Salomón Rondón 2021.jpg"
 }
 ],
 "sc:salvatore-fresi":[
@@ -59870,6 +65117,33 @@
 "birth":"unknown",
 "categories":[],
 "image":"AUT vs. WAL 2016-10-06 (177).jpg"
+}
+],
+"sc:sambou-soumano":[
+{
+"id":"Q109227402",
+"names":[
+"Sambou Soumano"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"Belgian Pro League players",
+"Championnat National 1 players",
+"Championnat National 2 players",
+"FC Lorient players",
+"KAS Eupen players",
+"Ligue 1 players",
+"Ligue 2 players",
+"Ligue 3 players",
+"Pau FC players",
+"Rodez AF players",
+"Senegalese expatriate men's footballers",
+"Senegalese men's footballers",
+"Stade de Reims players",
+"US Quevilly-Rouen Métropole players"
+],
+"image":""
 }
 ],
 "sc:sami-allagui":[
@@ -59961,6 +65235,29 @@
 "image":""
 }
 ],
+"sc:sasa-bjelanovic":[
+{
+"id":"Q1353985",
+"names":[
+"Bjelanovic",
+"Bjelanović",
+"Sasa Bjelanovic",
+"Sasa Bjelanović",
+"Saša Bjelanovic",
+"Saša Bjelanović"
+],
+"stints":[
+[
+"Ascoli Calcio",
+"2005",
+"2007"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Saša Bjelanović (2007).jpg"
+}
+],
 "sc:sasa-kalajdzic":[
 {
 "id":"Q34058084",
@@ -60028,6 +65325,25 @@
 "image":"SaschaMölders.jpg"
 }
 ],
+"sc:scott-mctominay":[
+{
+"id":"Q29624459",
+"names":[
+"Scott Francis McTominay",
+"Scott McTominay"
+],
+"stints":[
+[
+"Napoli",
+"2024",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Scott McTominay Scotland v Bolivia 6 June 2026-41.jpg"
+}
+],
 "sc:scott-sinclair":[
 {
 "id":"Q310402",
@@ -60090,6 +65406,11 @@
 "Sebastian Giovinco"
 ],
 "stints":[
+[
+"Empoli FC",
+"2007",
+"2008"
+],
 [
 "Juventus",
 "2006",
@@ -60188,6 +65509,11 @@
 "Sebastiano Esposito"
 ],
 "stints":[
+[
+"Cagliari",
+"2025",
+""
+],
 [
 "Empoli FC",
 "2024",
@@ -60378,6 +65704,26 @@
 "image":"Sergej Barbarez 04 (cropped).jpg"
 }
 ],
+"sc:sergio-almiron":[
+{
+"id":"Q387003",
+"names":[
+"Sergio Almiron",
+"Sergio Bernardo Almiron",
+"Sergio Bernardo Almirón"
+],
+"stints":[
+[
+"Empoli FC",
+"2004",
+"2007"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Sergio Almiron.jpg"
+}
+],
 "sc:sergio-da-silva-pinto":[
 {
 "id":"Q66294",
@@ -60410,6 +65756,11 @@
 "Sergio Floccari"
 ],
 "stints":[
+[
+"Atalanta",
+"2007",
+"2009"
+],
 [
 "Genoa",
 "2002",
@@ -60893,6 +66244,11 @@
 "2023"
 ],
 [
+"Le Havre AC",
+"2026",
+"2026"
+],
+[
 "Lille",
 "2015",
 "2016"
@@ -60901,6 +66257,50 @@
 "birth":"unknown",
 "categories":[],
 "image":"XXIII Memorial Quinocho (RC Celta vs Mainz 05) - 23 (cropped).jpg"
+}
+],
+"sc:sofiane-diop":[
+{
+"id":"Q56033749",
+"names":[
+"Sofiane Diop"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"AS Monaco FC players",
+"Championnat National 1 players",
+"Championnat National 2 players",
+"FC Sochaux-Montbéliard players",
+"France men's youth international footballers",
+"French men's footballers",
+"Ligue 1 players",
+"Ligue 2 players",
+"Moroccan men's footballers",
+"Morocco men's international footballers",
+"OGC Nice players",
+"Stade Rennais FC players",
+"Tours FC players"
+],
+"image":"Diop asse ogcn 2425.png"
+}
+],
+"sc:sofiane-feghouli":[
+{
+"id":"Q334890",
+"names":[
+"Sofiane Feghouli"
+],
+"stints":[
+[
+"Grenoble Foot 38",
+"2007",
+"2010"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Algérie - Arménie - 20140531 - Sofiane Feghouli.jpg"
 }
 ],
 "sc:sofyan-amrabat":[
@@ -61065,6 +66465,24 @@
 "image":"Stefano Mauri 2009.jpg"
 }
 ],
+"sc:stefano-moreo":[
+{
+"id":"Q40466455",
+"names":[
+"Stefano Moreo"
+],
+"stints":[
+[
+"Pisa",
+"2023",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Stefano Moreo con in mano il premio Miglior Giocatore del match, in Serie A.jpg"
+}
+],
 "sc:stefano-okaka":[
 {
 "id":"Q342228",
@@ -61218,6 +66636,25 @@
 "birth":"unknown",
 "categories":[],
 "image":"Stephen Hunt 2011.jpg"
+}
+],
+"sc:steve-howard":[
+{
+"id":"Q2457386",
+"names":[
+"Steve Howard",
+"Steven John Howard"
+],
+"stints":[
+[
+"Derby County",
+"2006",
+"2008"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Howard, Steve.jpg"
 }
 ],
 "sc:steve-mounie":[
@@ -61454,6 +66891,24 @@
 "image":"Schalke Vermant03.jpg"
 }
 ],
+"sc:svetoslav-todorov":[
+{
+"id":"Q724028",
+"names":[
+"Svetoslav Todorov"
+],
+"stints":[
+[
+"Wigan Athletic",
+"2006",
+"2007"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Svetoslav Todorov.jpg"
+}
+],
 "sc:sylvain-marveaux":[
 {
 "id":"Q29454",
@@ -61562,6 +67017,27 @@
 "birth":"unknown",
 "categories":[],
 "image":"Tanguy Coulibaly (cropped).jpg"
+}
+],
+"sc:tasos-douvikas":[
+{
+"id":"Q55357101",
+"names":[
+"Anastasios Douvikas",
+"Anastásios Douvíkas",
+"Tasos Douvikas",
+"Tásos Douvíkas"
+],
+"stints":[
+[
+"Como Calcio",
+"2025",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Anastasios Douvikas 2 (06-09-2022).jpg"
 }
 ],
 "sc:taye-taiwo":[
@@ -61892,6 +67368,24 @@
 "image":""
 }
 ],
+"sc:thomas-hitzlsperger":[
+{
+"id":"Q57152",
+"names":[
+"Thomas Hitzlsperger"
+],
+"stints":[
+[
+"Stuttgart",
+"2005",
+"2010"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Hart aber fair - 2022-11-14-4140.jpg"
+}
+],
 "sc:thomas-kahlenberg":[
 {
 "id":"Q213616",
@@ -61971,6 +67465,29 @@
 "image":"Thorben Marx.jpg"
 }
 ],
+"sc:tim-borowski":[
+{
+"id":"Q76753",
+"names":[
+"Tim Borowski"
+],
+"stints":[
+[
+"Werder Bremen",
+"2000",
+"2008"
+],
+[
+"Werder Bremen",
+"2009",
+"2012"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Tim Borowski 2007 kleiner.jpg"
+}
+],
 "sc:tim-kleindienst":[
 {
 "id":"Q15627096",
@@ -62007,6 +67524,29 @@
 "birth":"unknown",
 "categories":[],
 "image":"Kleindienst, Tim Heidenheim 16-17 (3) WP.jpg"
+}
+],
+"sc:tim-lemperle":[
+{
+"id":"Q96678433",
+"names":[
+"Tim Lemperle"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"1. FC Köln II players",
+"1. FC Köln players",
+"2. Bundesliga players",
+"Bundesliga players",
+"German men's footballers",
+"Germany men's under-21 international footballers",
+"Germany men's youth international footballers",
+"Regionalliga players",
+"SpVgg Greuther Fürth players",
+"TSG 1899 Hoffenheim players"
+],
+"image":"2021-08-08 FC Carl Zeiss Jena gegen 1. FC Köln (DFB-Pokal) by Sandro Halank–100.jpg"
 }
 ],
 "sc:timmy-simons":[
@@ -62080,6 +67620,59 @@
 "birth":"unknown",
 "categories":[],
 "image":"Tobias werner.jpg"
+}
+],
+"sc:toifilou-maoulida":[
+{
+"id":"Q27696",
+"names":[
+"Maoulida",
+"Toifilou Maoulida"
+],
+"stints":[
+[
+"AJ Auxerre",
+"2007",
+"2007"
+],
+[
+"AJ Auxerre",
+"2007",
+"2008"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
+"sc:tolu-arokodare":[
+{
+"id":"Q98509530",
+"names":[
+"Tolu Arokodare",
+"Toluwalase Arokodare",
+"Toluwalase Emmanuel Arokodare"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"1. FC Köln players",
+"AFC Ajax players",
+"Amiens SC players",
+"Belgian Pro League players",
+"Bundesliga players",
+"Eredivisie players",
+"KRC Genk players",
+"Latvian Higher League players",
+"Ligue 2 players",
+"Nigeria men's international footballers",
+"Nigerian expatriate men's footballers",
+"Nigerian men's footballers",
+"Valmiera FC players",
+"Wolverhampton Wanderers F.C. players"
+],
+"image":"Tolu Arokodare 2026.jpg"
 }
 ],
 "sc:tom-huddlestone":[
@@ -62179,6 +67772,11 @@
 ],
 "stints":[
 [
+"Arsenal",
+"2006",
+"2016"
+],
+[
 "Borussia Dortmund",
 "2001",
 "2006"
@@ -62266,6 +67864,40 @@
 "birth":"unknown",
 "categories":[],
 "image":"Rocchi Tommaso.jpg"
+}
+],
+"sc:toni-martinez":[
+{
+"id":"Q7822898",
+"names":[
+"Antonio Martinez Lopez",
+"Antonio Martínez López",
+"Toni Martínez",
+"Tony Martínez"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"CD Lugo players",
+"CF Rayo Majadahonda players",
+"Deportivo Alavés players",
+"English Football League players",
+"F.C. Famalicão players",
+"FC Porto B players",
+"FC Porto players",
+"Oxford United F.C. players",
+"Primeira Liga players",
+"Real Murcia CF players",
+"Real Valladolid players",
+"Segunda División B players",
+"Segunda División players",
+"Spain men's youth international footballers",
+"Spanish expatriate men's footballers",
+"Spanish men's footballers",
+"Valencia CF Mestalla footballers",
+"West Ham United F.C. players"
+],
+"image":"Toni Martinez 2015 SBS Cup.jpg"
 }
 ],
 "sc:torben-hoffmann":[
@@ -62678,6 +68310,26 @@
 "image":"Valter Birsa 2009.jpg"
 }
 ],
+"sc:vicente-engonga":[
+{
+"id":"Q2442188",
+"names":[
+"Vicente Engonga",
+"Vicente Engonga Mate",
+"Vicente Engonga Maté"
+],
+"stints":[
+[
+"RCD Mallorca",
+"1997",
+"2002"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
 "sc:victor-boniface":[
 {
 "id":"Q61968862",
@@ -62784,6 +68436,48 @@
 "birth":"unknown",
 "categories":[],
 "image":"Victor-osimhen-nigeria-2024-3-4.jpg"
+}
+],
+"sc:victor-sanchez-del-amo":[
+{
+"id":"Q545968",
+"names":[
+"Victor Sanchez del Amo",
+"Victor Sánchez del Amo",
+"Víctor Sanchez del Amo",
+"Víctor Sánchez del Amo"
+],
+"stints":[
+[
+"Deportivo La Coruña",
+"1999",
+"2006"
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":""
+}
+],
+"sc:viktor-gyokeres":[
+{
+"id":"Q47075606",
+"names":[
+"Viktor Einar Gyokeres",
+"Viktor Einar Gyökeres",
+"Viktor Gyokeres",
+"Viktor Gyökeres"
+],
+"stints":[
+[
+"Arsenal",
+"2025",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Viktor Gyokeres France v Sweden 6.30.26-123 (cropped).jpg"
 }
 ],
 "sc:viktor-skrypnyk":[
@@ -63116,6 +68810,25 @@
 "image":"Vladimír Weiss.jpg"
 }
 ],
+"sc:vladyslav-vanat":[
+{
+"id":"Q106781889",
+"names":[
+"Vladyslav Andrijovyč Vanat",
+"Vladyslav Vanat"
+],
+"stints":[
+[
+"Girona",
+"2025",
+""
+]
+],
+"birth":"unknown",
+"categories":[],
+"image":"Владислав Ванат. 1 вересня 2024 року — 1555370 (cropped).jpg"
+}
+],
 "sc:walid-cheddira":[
 {
 "id":"Q69580745",
@@ -63154,6 +68867,16 @@
 "Birmingham City",
 "2005",
 "2006"
+],
+[
+"Deportivo La Coruña",
+"2000",
+"2005"
+],
+[
+"RCD Mallorca",
+"2002",
+"2003"
 ]
 ],
 "birth":"unknown",
@@ -63210,6 +68933,31 @@
 "birth":"unknown",
 "categories":[],
 "image":"Wilfried Bony cropped.JPG"
+}
+],
+"sc:willem-geubbels":[
+{
+"id":"Q40848615",
+"names":[
+"Willem Davnis Louis Didier Geubbels",
+"Willem Geubbels"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"AS Monaco FC players",
+"FC Nantes players",
+"FC St. Gallen players",
+"France men's youth international footballers",
+"French expatriate men's footballers",
+"French men's footballers",
+"Ligue 1 players",
+"Olympique Lyonnais players",
+"Paris FC players",
+"Serie A players",
+"Swiss Super League players"
+],
+"image":"Willem Geubbels (2017).jpg"
 }
 ],
 "sc:wout-weghorst":[
@@ -63373,6 +69121,29 @@
 "birth":"unknown",
 "categories":[],
 "image":"Yakubu in 2013 (cropped).jpg"
+}
+],
+"sc:yanis-zouaoui":[
+{
+"id":"Q127569639",
+"names":[
+"Yanis Zouaoui"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"ACS Foresta Suceava players",
+"Championnat National 1 players",
+"FC Martigues players",
+"French expatriate men's footballers",
+"French men's footballers",
+"Le Havre AC players",
+"Ligue 1 players",
+"Ligue 3 players",
+"Montpellier HSC players",
+"SC Toulon players"
+],
+"image":""
 }
 ],
 "sc:yann-bodiger":[
@@ -63932,6 +69703,32 @@
 "image":"ZE ROBERTO-PALMEIRAS (34911500143) (cropped).jpg"
 }
 ],
+"sc:zian-flemming":[
+{
+"id":"Q40451970",
+"names":[
+"Zian Flemming"
+],
+"stints":[],
+"birth":"unknown",
+"categories":[
+"Burnley F.C. players",
+"Dutch expatriate men's footballers",
+"Dutch men's footballers",
+"Eerste Divisie players",
+"English Football League players",
+"Eredivisie players",
+"Fortuna Sittard players",
+"Ipswich Town F.C. players",
+"Jong Ajax players",
+"Millwall F.C. players",
+"NEC Nijmegen players",
+"PEC Zwolle players",
+"Premier League players"
+],
+"image":"Zian Flemming with a fan.jpg"
+}
+],
 "sc:zinedine-ferhat":[
 {
 "id":"Q8072365",
@@ -64053,6 +69850,11 @@
 "Martin Dúbravka"
 ],
 "stints":[
+[
+"Burnley",
+"2025",
+"2026"
+],
 [
 "Newcastle United",
 "2018",
@@ -64537,6 +70339,11 @@
 "2023"
 ],
 [
+"Lille",
+"2023",
+""
+],
+[
 "Schalke 04",
 "2016",
 "2017"
@@ -64574,6 +70381,11 @@
 "Hannover 96",
 "2016",
 "2019"
+],
+[
+"Milan",
+"2026",
+"2026"
 ],
 [
 "Werder Bremen",
@@ -65201,6 +71013,11 @@
 "PSG",
 "2015",
 "2019"
+],
+[
+"Paris FC",
+"2025",
+""
 ]
 ],
 "birth":"same",
@@ -65915,6 +71732,11 @@
 "Quagliarella"
 ],
 "stints":[
+[
+"Napoli",
+"2009",
+"2010"
+],
 [
 "Sampdoria",
 "2006",
@@ -66689,6 +72511,11 @@
 ],
 "stints":[
 [
+"Cagliari",
+"2025",
+"2026"
+],
+[
 "Roma",
 "2022",
 "2024"
@@ -67421,6 +73248,11 @@
 "Nice",
 "2022",
 "2023"
+],
+[
+"Villarreal CF",
+"2024",
+""
 ]
 ],
 "birth":"same_year",
@@ -68022,6 +73854,11 @@
 ],
 "stints":[
 [
+"Nantes",
+"2005",
+"2007"
+],
+[
 "Olympique Marseille",
 "2013",
 "2015"
@@ -68186,6 +74023,11 @@
 "Olympique Marseille",
 "2017",
 "2021"
+],
+[
+"RC Lens",
+"2025",
+""
 ],
 [
 "SC Bastia",
@@ -68461,6 +74303,11 @@
 "Montpellier",
 "2010",
 "2014"
+],
+[
+"Nantes",
+"2026",
+"2026"
 ],
 [
 "Saint-Étienne",
@@ -69286,6 +75133,11 @@
 "Olympique Marseille",
 "2022",
 "2023"
+],
+[
+"Sevilla FC",
+"2025",
+"2026"
 ]
 ],
 "birth":"same",
@@ -69420,6 +75272,11 @@
 "Gianluigi Donnarumma"
 ],
 "stints":[
+[
+"Manchester City",
+"2025",
+""
+],
 [
 "Milan",
 "2015",
@@ -70036,6 +75893,11 @@
 "Eintracht Frankfurt",
 "2015",
 "2018"
+],
+[
+"Monaco",
+"2025",
+""
 ]
 ],
 "birth":"same",
@@ -70915,6 +76777,11 @@
 "2022"
 ],
 [
+"Manchester City",
+"2005",
+"2009"
+],
+[
 "Nice",
 "2022",
 "2023"
@@ -71199,6 +77066,11 @@
 "Karl Darlow"
 ],
 "stints":[
+[
+"Leeds United",
+"2023",
+""
+],
 [
 "Newcastle United",
 "2014",

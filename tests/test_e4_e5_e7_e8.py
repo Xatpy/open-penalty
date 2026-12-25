@@ -259,7 +259,7 @@ class WorldCupAndReleaseIntegrationTests(unittest.TestCase):
             t = Path(tmp)
             rel = build_public_release(REAL_DB, RAW, t / "site", t / "public.zip", root=ROOT)
             self.assertTrue(rel["p0_gate"]["passed"])
-            self.assertEqual(rel["league_records"], 11484)
+            self.assertEqual(rel["league_records"], 12038)
             self.assertEqual(rel["wc2018_shootout_kicks"], 39)
             self.assertEqual(rel["all_shootouts_count"], 108)
             self.assertEqual(rel["all_shootout_kicks"], 1054)
