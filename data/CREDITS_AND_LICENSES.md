@@ -1,6 +1,6 @@
 # Open Penalty · Créditos y licencias (public-release)
 
-Versión: `2026.12.24-v7` · Presupuesto de adquisición/servicio: `0 €`
+Versión: `2026.12.24-v8` · Presupuesto de adquisición/servicio: `0 €`
 
 > **Proyección pública autorizada:** Incluye únicamente registros y evidencias cuyos artefactos cuentan con permiso explícito de publicación y reexportación en `config/rights/sources_rights.json`. Se han excluido automáticamente los registros dependientes de fuentes restringidas o pendientes.
 
@@ -24,5 +24,9 @@ Versión: `2026.12.24-v7` · Presupuesto de adquisición/servicio: `0 €`
 - **David Cariboo (Football Data from Transfermarkt)** (`transfermarkt_lineups`, versión `679`): David Cariboo (Football Data from Transfermarkt), Kaggle davidcariboo/player-scores, versión 679 · URL: https://www.kaggle.com/datasets/davidcariboo/player-scores
 - **Joseph Mohr (European Club Football Dataset, recopilado de ESPN)** (`espn_lineups_european_clubs`, versión `29`): Joseph Mohr (European Club Football Dataset, recopilado de ESPN), Kaggle josephvm/european-club-football-dataset, versión 29 · URL: https://www.kaggle.com/datasets/josephvm/european-club-football-dataset
 - **11footy (fm-devlab)** (`11footy_lineups`, versión `11footy-2026-11-10`): 11footy (https://github.com/fm-devlab/11footy-dataset), versión 11footy-2026-11-10, CC BY-NC 4.0 · URL: https://github.com/fm-devlab/11footy-dataset
+- **Crónicas y fichas de partido** (`keeper_reports`, versión `2026-12-24`): Soccer-Spain, LazioWiki, Foot Mercato, Trivela, Maxifoot, clubes y prensa. Enlace por penalti en el campo evidence.url. · URL: https://www.soccer-spain.com/
 - **11footy (fm-devlab)** (`11footy_penalties`, versión `11footy-2026-11-10`): 11footy (https://github.com/fm-devlab/11footy-dataset), versión 11footy-2026-11-10, CC BY-NC 4.0 · URL: https://github.com/fm-devlab/11footy-dataset
+- **11footy (fm-devlab)** (`11footy_recent_seasons`, versión `11footy-2026-11-10`): 11footy (https://github.com/fm-devlab/11footy-dataset), versión 11footy-2026-11-10, CC BY-NC 4.0 · URL: https://github.com/fm-devlab/11footy-dataset
+- **11footy (fm-devlab)** (`11footy_shot_details`, versión `11footy-2026-11-10`): 11footy (https://github.com/fm-devlab/11footy-dataset), versión 11footy-2026-11-10, CC BY-NC 4.0 · URL: https://github.com/fm-devlab/11footy-dataset
+- **FotMob, recopilado por Jason Zivkovic (worldfootballR_data)** (`fotmob_worldfootballr`, versión `fotmob_match_details, ficheros del 2024-09-18`): FotMob, a través de worldfootballR_data de Jason Zivkovic (https://github.com/JaseZiv/worldfootballR_data) · URL: https://github.com/JaseZiv/worldfootballR_data/releases/tag/fotmob_match_details
 Cambios sobre [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): selección, normalización, cruces, correcciones e inferencias. Las demás fuentes conservan sus condiciones.

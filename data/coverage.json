@@ -72,7 +72,7 @@
     "matches_score_complete": 252,
     "attempts": 77,
     "goals_including_inferred": 59,
-    "with_keeper": 76,
+    "with_keeper": 77,
     "with_zone": 74,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -85,7 +85,7 @@
     "matches_score_complete": 305,
     "attempts": 55,
     "goals_including_inferred": 43,
-    "with_keeper": 54,
+    "with_keeper": 55,
     "with_zone": 53,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -111,7 +111,7 @@
     "matches_score_complete": 306,
     "attempts": 76,
     "goals_including_inferred": 66,
-    "with_keeper": 73,
+    "with_keeper": 75,
     "with_zone": 74,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -124,7 +124,7 @@
     "matches_score_complete": 306,
     "attempts": 83,
     "goals_including_inferred": 63,
-    "with_keeper": 82,
+    "with_keeper": 83,
     "with_zone": 82,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -164,7 +164,7 @@
     "attempts": 86,
     "goals_including_inferred": 68,
     "with_keeper": 86,
-    "with_zone": 82,
+    "with_zone": 83,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -203,7 +203,7 @@
     "attempts": 91,
     "goals_including_inferred": 74,
     "with_keeper": 91,
-    "with_zone": 87,
+    "with_zone": 88,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -229,7 +229,7 @@
     "attempts": 111,
     "goals_including_inferred": 86,
     "with_keeper": 111,
-    "with_zone": 108,
+    "with_zone": 111,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -242,7 +242,7 @@
     "attempts": 85,
     "goals_including_inferred": 70,
     "with_keeper": 85,
-    "with_zone": 82,
+    "with_zone": 84,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -255,7 +255,7 @@
     "attempts": 109,
     "goals_including_inferred": 85,
     "with_keeper": 109,
-    "with_zone": 0,
+    "with_zone": 109,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -268,7 +268,7 @@
     "attempts": 101,
     "goals_including_inferred": 78,
     "with_keeper": 101,
-    "with_zone": 0,
+    "with_zone": 101,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -281,7 +281,20 @@
     "attempts": 83,
     "goals_including_inferred": 58,
     "with_keeper": 83,
-    "with_zone": 82,
+    "with_zone": 83,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Bundesliga",
+    "season": "2025/26",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 306,
+    "attempts": 109,
+    "goals_including_inferred": 86,
+    "with_keeper": 109,
+    "with_zone": 104,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -293,7 +306,7 @@
     "matches_score_complete": 4,
     "attempts": 15,
     "goals_including_inferred": 14,
-    "with_keeper": 0,
+    "with_keeper": 14,
     "with_zone": 0,
     "with_keeper_direction": 0,
     "misses_underrecorded": true
@@ -306,7 +319,7 @@
     "matches_score_complete": 8,
     "attempts": 95,
     "goals_including_inferred": 95,
-    "with_keeper": 71,
+    "with_keeper": 95,
     "with_zone": 0,
     "with_keeper_direction": 0,
     "misses_underrecorded": true
@@ -332,7 +345,7 @@
     "matches_score_complete": 380,
     "attempts": 102,
     "goals_including_inferred": 102,
-    "with_keeper": 100,
+    "with_keeper": 102,
     "with_zone": 0,
     "with_keeper_direction": 0,
     "misses_underrecorded": true
@@ -345,7 +358,7 @@
     "matches_score_complete": 360,
     "attempts": 72,
     "goals_including_inferred": 69,
-    "with_keeper": 67,
+    "with_keeper": 72,
     "with_zone": 0,
     "with_keeper_direction": 0,
     "misses_underrecorded": true
@@ -358,7 +371,7 @@
     "matches_score_complete": 354,
     "attempts": 94,
     "goals_including_inferred": 72,
-    "with_keeper": 93,
+    "with_keeper": 94,
     "with_zone": 0,
     "with_keeper_direction": 0,
     "misses_underrecorded": true
@@ -371,7 +384,7 @@
     "matches_score_complete": 360,
     "attempts": 114,
     "goals_including_inferred": 86,
-    "with_keeper": 112,
+    "with_keeper": 114,
     "with_zone": 5,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -384,7 +397,7 @@
     "matches_score_complete": 343,
     "attempts": 113,
     "goals_including_inferred": 89,
-    "with_keeper": 111,
+    "with_keeper": 113,
     "with_zone": 53,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -397,8 +410,8 @@
     "matches_score_complete": 286,
     "attempts": 135,
     "goals_including_inferred": 97,
-    "with_keeper": 128,
-    "with_zone": 121,
+    "with_keeper": 135,
+    "with_zone": 123,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -410,7 +423,7 @@
     "matches_score_complete": 380,
     "attempts": 79,
     "goals_including_inferred": 61,
-    "with_keeper": 76,
+    "with_keeper": 79,
     "with_zone": 77,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -423,7 +436,7 @@
     "matches_score_complete": 380,
     "attempts": 115,
     "goals_including_inferred": 91,
-    "with_keeper": 112,
+    "with_keeper": 115,
     "with_zone": 106,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -436,7 +449,7 @@
     "matches_score_complete": 375,
     "attempts": 101,
     "goals_including_inferred": 80,
-    "with_keeper": 97,
+    "with_keeper": 100,
     "with_zone": 96,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -449,8 +462,8 @@
     "matches_score_complete": 380,
     "attempts": 110,
     "goals_including_inferred": 93,
-    "with_keeper": 109,
-    "with_zone": 105,
+    "with_keeper": 110,
+    "with_zone": 106,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -462,8 +475,8 @@
     "matches_score_complete": 380,
     "attempts": 115,
     "goals_including_inferred": 80,
-    "with_keeper": 113,
-    "with_zone": 106,
+    "with_keeper": 115,
+    "with_zone": 107,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -501,7 +514,7 @@
     "matches_score_complete": 380,
     "attempts": 121,
     "goals_including_inferred": 88,
-    "with_keeper": 120,
+    "with_keeper": 121,
     "with_zone": 119,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -528,7 +541,7 @@
     "attempts": 130,
     "goals_including_inferred": 106,
     "with_keeper": 130,
-    "with_zone": 126,
+    "with_zone": 127,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -554,7 +567,7 @@
     "attempts": 141,
     "goals_including_inferred": 105,
     "with_keeper": 141,
-    "with_zone": 138,
+    "with_zone": 141,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -567,7 +580,7 @@
     "attempts": 133,
     "goals_including_inferred": 99,
     "with_keeper": 133,
-    "with_zone": 128,
+    "with_zone": 132,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -580,7 +593,7 @@
     "attempts": 115,
     "goals_including_inferred": 83,
     "with_keeper": 115,
-    "with_zone": 0,
+    "with_zone": 115,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -593,7 +606,7 @@
     "attempts": 107,
     "goals_including_inferred": 80,
     "with_keeper": 107,
-    "with_zone": 0,
+    "with_zone": 107,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -606,6 +619,19 @@
     "attempts": 130,
     "goals_including_inferred": 106,
     "with_keeper": 130,
+    "with_zone": 130,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "LaLiga",
+    "season": "2025/26",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 134,
+    "goals_including_inferred": 104,
+    "with_keeper": 134,
     "with_zone": 130,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -644,7 +670,7 @@
     "matches_score_complete": 377,
     "attempts": 94,
     "goals_including_inferred": 77,
-    "with_keeper": 93,
+    "with_keeper": 94,
     "with_zone": 0,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -657,7 +683,7 @@
     "matches_score_complete": 363,
     "attempts": 82,
     "goals_including_inferred": 61,
-    "with_keeper": 79,
+    "with_keeper": 81,
     "with_zone": 0,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -696,7 +722,7 @@
     "matches_score_complete": 380,
     "attempts": 77,
     "goals_including_inferred": 56,
-    "with_keeper": 76,
+    "with_keeper": 77,
     "with_zone": 0,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -709,8 +735,8 @@
     "matches_score_complete": 378,
     "attempts": 125,
     "goals_including_inferred": 100,
-    "with_keeper": 123,
-    "with_zone": 110,
+    "with_keeper": 125,
+    "with_zone": 111,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -722,7 +748,7 @@
     "matches_score_complete": 380,
     "attempts": 87,
     "goals_including_inferred": 64,
-    "with_keeper": 85,
+    "with_keeper": 87,
     "with_zone": 85,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -748,8 +774,8 @@
     "matches_score_complete": 380,
     "attempts": 129,
     "goals_including_inferred": 102,
-    "with_keeper": 128,
-    "with_zone": 126,
+    "with_keeper": 129,
+    "with_zone": 127,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -762,7 +788,7 @@
     "attempts": 93,
     "goals_including_inferred": 66,
     "with_keeper": 93,
-    "with_zone": 81,
+    "with_zone": 82,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -827,7 +853,7 @@
     "attempts": 161,
     "goals_including_inferred": 133,
     "with_keeper": 161,
-    "with_zone": 155,
+    "with_zone": 161,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -839,8 +865,8 @@
     "matches_score_complete": 380,
     "attempts": 122,
     "goals_including_inferred": 108,
-    "with_keeper": 121,
-    "with_zone": 114,
+    "with_keeper": 122,
+    "with_zone": 122,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -852,8 +878,8 @@
     "matches_score_complete": 380,
     "attempts": 143,
     "goals_including_inferred": 114,
-    "with_keeper": 142,
-    "with_zone": 0,
+    "with_keeper": 143,
+    "with_zone": 143,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -866,7 +892,7 @@
     "attempts": 105,
     "goals_including_inferred": 85,
     "with_keeper": 105,
-    "with_zone": 0,
+    "with_zone": 104,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -879,7 +905,20 @@
     "attempts": 114,
     "goals_including_inferred": 93,
     "with_keeper": 114,
-    "with_zone": 111,
+    "with_zone": 112,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Ligue 1",
+    "season": "2025/26",
+    "matches_total": 306,
+    "matches_with_events": 306,
+    "matches_score_complete": 306,
+    "attempts": 112,
+    "goals_including_inferred": 78,
+    "with_keeper": 112,
+    "with_zone": 106,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -891,8 +930,8 @@
     "matches_score_complete": 370,
     "attempts": 63,
     "goals_including_inferred": 56,
-    "with_keeper": 61,
-    "with_zone": 0,
+    "with_keeper": 63,
+    "with_zone": 1,
     "with_keeper_direction": 0,
     "misses_underrecorded": true
   },
@@ -904,8 +943,8 @@
     "matches_score_complete": 378,
     "attempts": 89,
     "goals_including_inferred": 69,
-    "with_keeper": 88,
-    "with_zone": 0,
+    "with_keeper": 89,
+    "with_zone": 6,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -931,7 +970,7 @@
     "attempts": 74,
     "goals_including_inferred": 57,
     "with_keeper": 74,
-    "with_zone": 0,
+    "with_zone": 3,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -944,7 +983,7 @@
     "attempts": 112,
     "goals_including_inferred": 87,
     "with_keeper": 112,
-    "with_zone": 0,
+    "with_zone": 4,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -957,7 +996,7 @@
     "attempts": 88,
     "goals_including_inferred": 68,
     "with_keeper": 88,
-    "with_zone": 0,
+    "with_zone": 22,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -969,8 +1008,8 @@
     "matches_score_complete": 378,
     "attempts": 85,
     "goals_including_inferred": 67,
-    "with_keeper": 84,
-    "with_zone": 69,
+    "with_keeper": 85,
+    "with_zone": 70,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -983,7 +1022,7 @@
     "attempts": 112,
     "goals_including_inferred": 87,
     "with_keeper": 112,
-    "with_zone": 85,
+    "with_zone": 92,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -996,7 +1035,7 @@
     "attempts": 105,
     "goals_including_inferred": 81,
     "with_keeper": 105,
-    "with_zone": 67,
+    "with_zone": 73,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -1009,7 +1048,7 @@
     "attempts": 100,
     "goals_including_inferred": 73,
     "with_keeper": 100,
-    "with_zone": 69,
+    "with_zone": 76,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -1022,7 +1061,7 @@
     "attempts": 86,
     "goals_including_inferred": 68,
     "with_keeper": 86,
-    "with_zone": 64,
+    "with_zone": 69,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -1060,7 +1099,7 @@
     "matches_score_complete": 380,
     "attempts": 91,
     "goals_including_inferred": 74,
-    "with_keeper": 90,
+    "with_keeper": 91,
     "with_zone": 86,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -1126,7 +1165,7 @@
     "attempts": 126,
     "goals_including_inferred": 102,
     "with_keeper": 126,
-    "with_zone": 120,
+    "with_zone": 125,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -1139,7 +1178,7 @@
     "attempts": 103,
     "goals_including_inferred": 84,
     "with_keeper": 103,
-    "with_zone": 95,
+    "with_zone": 103,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -1152,7 +1191,7 @@
     "attempts": 99,
     "goals_including_inferred": 74,
     "with_keeper": 99,
-    "with_zone": 0,
+    "with_zone": 99,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -1183,6 +1222,19 @@
     "misses_underrecorded": false
   },
   {
+    "competition": "Premier League",
+    "season": "2025/26",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 93,
+    "goals_including_inferred": 77,
+    "with_keeper": 93,
+    "with_zone": 89,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
     "competition": "Serie A",
     "season": "2003/04",
     "matches_total": 306,
@@ -1190,7 +1242,7 @@
     "matches_score_complete": 306,
     "attempts": 73,
     "goals_including_inferred": 70,
-    "with_keeper": 69,
+    "with_keeper": 70,
     "with_zone": 0,
     "with_keeper_direction": 0,
     "misses_underrecorded": true
@@ -1203,7 +1255,7 @@
     "matches_score_complete": 374,
     "attempts": 88,
     "goals_including_inferred": 84,
-    "with_keeper": 76,
+    "with_keeper": 80,
     "with_zone": 0,
     "with_keeper_direction": 0,
     "misses_underrecorded": true
@@ -1216,7 +1268,7 @@
     "matches_score_complete": 371,
     "attempts": 103,
     "goals_including_inferred": 99,
-    "with_keeper": 93,
+    "with_keeper": 103,
     "with_zone": 0,
     "with_keeper_direction": 0,
     "misses_underrecorded": true
@@ -1229,7 +1281,7 @@
     "matches_score_complete": 372,
     "attempts": 133,
     "goals_including_inferred": 100,
-    "with_keeper": 125,
+    "with_keeper": 133,
     "with_zone": 0,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -1242,7 +1294,7 @@
     "matches_score_complete": 374,
     "attempts": 125,
     "goals_including_inferred": 95,
-    "with_keeper": 117,
+    "with_keeper": 124,
     "with_zone": 0,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -1255,7 +1307,7 @@
     "matches_score_complete": 346,
     "attempts": 115,
     "goals_including_inferred": 99,
-    "with_keeper": 113,
+    "with_keeper": 115,
     "with_zone": 0,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -1268,7 +1320,7 @@
     "matches_score_complete": 379,
     "attempts": 122,
     "goals_including_inferred": 90,
-    "with_keeper": 120,
+    "with_keeper": 121,
     "with_zone": 0,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -1281,7 +1333,7 @@
     "matches_score_complete": 379,
     "attempts": 109,
     "goals_including_inferred": 80,
-    "with_keeper": 106,
+    "with_keeper": 109,
     "with_zone": 0,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -1294,7 +1346,7 @@
     "matches_score_complete": 380,
     "attempts": 135,
     "goals_including_inferred": 106,
-    "with_keeper": 132,
+    "with_keeper": 135,
     "with_zone": 126,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -1307,7 +1359,7 @@
     "matches_score_complete": 379,
     "attempts": 132,
     "goals_including_inferred": 98,
-    "with_keeper": 131,
+    "with_keeper": 132,
     "with_zone": 125,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -1320,7 +1372,7 @@
     "matches_score_complete": 380,
     "attempts": 128,
     "goals_including_inferred": 101,
-    "with_keeper": 125,
+    "with_keeper": 128,
     "with_zone": 124,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
@@ -1425,7 +1477,7 @@
     "attempts": 142,
     "goals_including_inferred": 110,
     "with_keeper": 142,
-    "with_zone": 128,
+    "with_zone": 142,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -1438,7 +1490,7 @@
     "attempts": 108,
     "goals_including_inferred": 85,
     "with_keeper": 108,
-    "with_zone": 107,
+    "with_zone": 108,
     "with_keeper_direction": 107,
     "misses_underrecorded": false
   },
@@ -1451,7 +1503,7 @@
     "attempts": 131,
     "goals_including_inferred": 102,
     "with_keeper": 131,
-    "with_zone": 0,
+    "with_zone": 131,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -1465,6 +1517,19 @@
     "goals_including_inferred": 80,
     "with_keeper": 104,
     "with_zone": 103,
+    "with_keeper_direction": 0,
+    "misses_underrecorded": false
+  },
+  {
+    "competition": "Serie A",
+    "season": "2025/26",
+    "matches_total": 380,
+    "matches_with_events": 380,
+    "matches_score_complete": 380,
+    "attempts": 106,
+    "goals_including_inferred": 81,
+    "with_keeper": 106,
+    "with_zone": 104,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   }

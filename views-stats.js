@@ -15,8 +15,8 @@ export async function viewRankings(params) {
   const comps = [...new Set(all.map((r) => r.competition))].sort();
   const aggs = state.manifest.historical_aggregates || [];
 
-  // 1. LaLiga vs Premier League 2017/18–2024/25 parallel comparison (from permitted numeric aggregates)
-  const parallelSeasons = ["2017/18", "2018/19", "2019/20", "2020/21", "2021/22", "2022/23", "2023/24", "2024/25"];
+  // 1. LaLiga vs Premier League 2017/18–2025/26 parallel comparison (from permitted numeric aggregates)
+  const parallelSeasons = ["2017/18", "2018/19", "2019/20", "2020/21", "2021/22", "2022/23", "2023/24", "2024/25", "2025/26"];
   const aggMap = new Map(aggs.map((a) => [`${a.competition}|${a.season}`, a]));
   const compRows = parallelSeasons.map((s) => ({
     season: s,
@@ -154,7 +154,7 @@ export async function viewRankings(params) {
       <section class="card" aria-labelledby="h-evo">
         <h2 id="h-evo">LaLiga y Premier League, temporada a temporada</h2>
         <p class="note">
-          De 2017/18 a 2024/25 las dos ligas tienen portero identificado en todos los tiros.
+          De 2017/18 a 2025/26 las dos ligas tienen portero identificado en todos los tiros.
           LaLiga ${fmtPct(llW?.pct)} (IC 95 % ${fmtCi(llW)}, ${fmtN(llTot.direct_valid)} tiros) · Premier League ${fmtPct(plW?.pct)} (IC 95 % ${fmtCi(plW)}, ${fmtN(plTot.direct_valid)} tiros).
         </p>
         ${renderSeasonLineChart(compRows.map(({ season, ll, pl }) => ({

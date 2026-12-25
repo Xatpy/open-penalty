@@ -1,120 +1,120 @@
 {
-  "version": "2026.12.24-v7",
+  "version": "2026.12.24-v8",
   "mode": "public-release",
   "budget_eur": 0,
-  "records_exported": 11484,
+  "records_exported": 12038,
   "records_excluded_by_rights": 0,
-  "people_count": 3062,
-  "editions_count": 113,
+  "people_count": 3214,
+  "editions_count": 118,
   "overall_metrics": {
     "counts": {
-      "physical_records": 11484,
-      "direct_valid": 11482,
+      "physical_records": 12038,
+      "direct_valid": 12036,
       "excluded": 2,
       "passes": 1,
-      "known_outcome": 11481,
+      "known_outcome": 12035,
       "unknown_outcome": 1,
-      "goals": 9085,
-      "saves": 1574,
-      "saves_confirmed": 1463,
+      "goals": 9511,
+      "saves": 1870,
+      "saves_confirmed": 1759,
       "saves_inferred": 111,
-      "woodwork": 220,
-      "off_target": 295,
-      "keeper_faced_classifiable": 11328
+      "woodwork": 287,
+      "off_target": 351,
+      "keeper_faced_classifiable": 12016
     },
     "rates": {
       "conversion": {
-        "n": 11481,
-        "k": 9085,
-        "pct": 79.1,
-        "low_pct": 78.4,
-        "high_pct": 79.9
+        "n": 12035,
+        "k": 9511,
+        "pct": 79.0,
+        "low_pct": 78.3,
+        "high_pct": 79.7
       },
       "save_per_attempt": {
-        "n": 11481,
-        "k": 1574,
-        "pct": 13.7,
-        "low_pct": 13.1,
-        "high_pct": 14.4
+        "n": 12035,
+        "k": 1870,
+        "pct": 15.5,
+        "low_pct": 14.9,
+        "high_pct": 16.2
       },
       "save_among_goals_and_saves": {
-        "n": 10659,
-        "k": 1574,
-        "pct": 14.8,
-        "low_pct": 14.1,
-        "high_pct": 15.5
+        "n": 11381,
+        "k": 1870,
+        "pct": 16.4,
+        "low_pct": 15.8,
+        "high_pct": 17.1
       },
       "keeper_save_per_faced": {
-        "n": 11328,
-        "k": 1564,
-        "pct": 13.8,
-        "low_pct": 13.2,
-        "high_pct": 14.5
+        "n": 12016,
+        "k": 1869,
+        "pct": 15.6,
+        "low_pct": 14.9,
+        "high_pct": 16.2
       },
       "keeper_save_among_goals_and_saves": {
-        "n": 10512,
-        "k": 1564,
-        "pct": 14.9,
-        "low_pct": 14.2,
-        "high_pct": 15.6
+        "n": 11363,
+        "k": 1869,
+        "pct": 16.4,
+        "low_pct": 15.8,
+        "high_pct": 17.1
       },
       "lateral_coincidence": {
-        "n": 297,
-        "k": 138,
-        "pct": 46.5,
-        "low_pct": 40.9,
-        "high_pct": 52.1
+        "n": 286,
+        "k": 136,
+        "pct": 47.6,
+        "low_pct": 41.8,
+        "high_pct": 53.3
       }
     },
     "coverage": {
       "ball_side": {
-        "known": 7373,
-        "eligible": 11482
+        "known": 8943,
+        "eligible": 12036
       },
       "ball_height": {
-        "known": 6326,
-        "eligible": 11482
+        "known": 8187,
+        "eligible": 12036
       },
       "keeper_identified": {
-        "known": 11328,
-        "eligible": 11482
+        "known": 12016,
+        "eligible": 12036
       },
       "keeper_direction": {
         "known": 364,
-        "eligible": 11482
+        "eligible": 12036
       },
       "lateral_pairs": {
-        "known": 297,
-        "eligible": 11482
+        "known": 286,
+        "eligible": 12036
       }
     },
     "distributions": {
       "perspective": "taker",
       "ball_side": {
-        "left": 3247,
-        "center": 1314,
-        "right": 2812
+        "left": 3971,
+        "center": 1601,
+        "right": 3371
       },
       "ball_side_pct": {
-        "left": 44.0,
-        "center": 17.8,
-        "right": 38.1
+        "left": 44.4,
+        "center": 17.9,
+        "right": 37.7
       },
       "cells_3x3": {
-        "low_left": 2563,
-        "low_right": 2181,
-        "high_left": 404,
-        "high_center": 343,
-        "high_right": 396,
+        "high_center": 417,
+        "high_right": 477,
+        "low_left": 3200,
+        "low_right": 2704,
+        "high_left": 504,
+        "low_center": 369,
         "center_right": 47,
         "center_center": 34,
-        "low_center": 59,
         "center_left": 68
       },
       "targets": {
-        "goal": 7112,
-        "out": 229,
-        "post": 176
+        "goal": 9174,
+        "out": 293,
+        "post": 260
       },
       "keeper_direction": {
         "left": 184,
@@ -122,20 +122,22 @@
         "right": 168
       },
       "joint_3x3": {
-        "right_vs_right": 65,
-        "center_vs_right": 25,
-        "left_vs_left": 73,
-        "right_vs_left": 81,
-        "center_vs_center": 4,
-        "left_vs_right": 78,
-        "center_vs_left": 30,
+        "right_vs_right": 64,
+        "center_vs_right": 30,
+        "left_vs_left": 72,
+        "right_vs_left": 76,
+        "center_vs_center": 3,
+        "left_vs_right": 74,
+        "center_vs_left": 36,
         "right_vs_center": 5,
-        "left_vs_center": 3
+        "left_vs_center": 4
       },
       "keeper_methods": {
-        "unknown": 154,
-        "lineup+schoch_subs": 8996,
-        "lineup_sub+schoch_subs": 174,
+        "documented_report": 106,
+        "unknown": 20,
+        "lineup+schoch_subs": 9552,
+        "lineup_sub+schoch_subs": 182,
+        "emergency+documented": 18,
         "lineup+event": 504,
         "emergency+event": 1,
         "lineup": 36,
@@ -197,11 +199,11 @@
       "season": "2006/07",
       "direct_valid": 67,
       "goals": 46,
-      "saves_confirmed": 17,
+      "saves_confirmed": 18,
       "saves_inferred": 0,
       "woodwork": 1,
       "off_target": 1,
-      "not_scored_unclassified": 2,
+      "not_scored_unclassified": 1,
       "with_keeper": 67,
       "conversion_pct": 68.7,
       "misses_underrecorded": false
@@ -230,7 +232,7 @@
       "woodwork": 1,
       "off_target": 5,
       "not_scored_unclassified": 0,
-      "with_keeper": 76,
+      "with_keeper": 77,
       "conversion_pct": 76.6,
       "misses_underrecorded": false
     },
@@ -244,7 +246,7 @@
       "woodwork": 2,
       "off_target": 0,
       "not_scored_unclassified": 0,
-      "with_keeper": 54,
+      "with_keeper": 55,
       "conversion_pct": 78.2,
       "misses_underrecorded": false
     },
@@ -272,7 +274,7 @@
       "woodwork": 0,
       "off_target": 1,
       "not_scored_unclassified": 0,
-      "with_keeper": 73,
+      "with_keeper": 75,
       "conversion_pct": 86.8,
       "misses_underrecorded": false
     },
@@ -286,7 +288,7 @@
       "woodwork": 4,
       "off_target": 2,
       "not_scored_unclassified": 0,
-      "with_keeper": 82,
+      "with_keeper": 83,
       "conversion_pct": 75.9,
       "misses_underrecorded": false
     },
@@ -421,11 +423,11 @@
       "season": "2022/23",
       "direct_valid": 109,
       "goals": 85,
-      "saves_confirmed": 0,
+      "saves_confirmed": 14,
       "saves_inferred": 0,
-      "woodwork": 0,
-      "off_target": 0,
-      "not_scored_unclassified": 24,
+      "woodwork": 6,
+      "off_target": 4,
+      "not_scored_unclassified": 0,
       "with_keeper": 109,
       "conversion_pct": 78.0,
       "misses_underrecorded": false
@@ -435,11 +437,11 @@
       "season": "2023/24",
       "direct_valid": 101,
       "goals": 78,
-      "saves_confirmed": 0,
+      "saves_confirmed": 17,
       "saves_inferred": 0,
-      "woodwork": 0,
-      "off_target": 0,
-      "not_scored_unclassified": 23,
+      "woodwork": 2,
+      "off_target": 4,
+      "not_scored_unclassified": 0,
       "with_keeper": 101,
       "conversion_pct": 77.2,
       "misses_underrecorded": false
@@ -459,6 +461,20 @@
       "misses_underrecorded": false
     },
     {
+      "competition": "Bundesliga",
+      "season": "2025/26",
+      "direct_valid": 109,
+      "goals": 86,
+      "saves_confirmed": 14,
+      "saves_inferred": 0,
+      "woodwork": 2,
+      "off_target": 7,
+      "not_scored_unclassified": 0,
+      "with_keeper": 109,
+      "conversion_pct": 78.9,
+      "misses_underrecorded": false
+    },
+    {
       "competition": "LaLiga",
       "season": "2000/01",
       "direct_valid": 15,
@@ -468,7 +484,7 @@
       "woodwork": 0,
       "off_target": 0,
       "not_scored_unclassified": 0,
-      "with_keeper": 0,
+      "with_keeper": 14,
       "conversion_pct": 93.3,
       "misses_underrecorded": true
     },
@@ -482,7 +498,7 @@
       "woodwork": 0,
       "off_target": 0,
       "not_scored_unclassified": 0,
-      "with_keeper": 71,
+      "with_keeper": 95,
       "conversion_pct": 100.0,
       "misses_underrecorded": true
     },
@@ -510,7 +526,7 @@
       "woodwork": 0,
       "off_target": 0,
       "not_scored_unclassified": 0,
-      "with_keeper": 100,
+      "with_keeper": 102,
       "conversion_pct": 100.0,
       "misses_underrecorded": true
     },
@@ -519,12 +535,12 @@
       "season": "2004/05",
       "direct_valid": 72,
       "goals": 69,
-      "saves_confirmed": 0,
+      "saves_confirmed": 2,
       "saves_inferred": 0,
-      "woodwork": 0,
+      "woodwork": 1,
       "off_target": 0,
-      "not_scored_unclassified": 3,
-      "with_keeper": 67,
+      "not_scored_unclassified": 0,
+      "with_keeper": 72,
       "conversion_pct": 95.8,
       "misses_underrecorded": true
     },
@@ -533,12 +549,12 @@
       "season": "2005/06",
       "direct_valid": 94,
       "goals": 72,
-      "saves_confirmed": 14,
+      "saves_confirmed": 18,
       "saves_inferred": 0,
-      "woodwork": 0,
-      "off_target": 0,
-      "not_scored_unclassified": 8,
-      "with_keeper": 93,
+      "woodwork": 2,
+      "off_target": 1,
+      "not_scored_unclassified": 1,
+      "with_keeper": 94,
       "conversion_pct": 76.6,
       "misses_underrecorded": true
     },
@@ -547,12 +563,12 @@
       "season": "2006/07",
       "direct_valid": 114,
       "goals": 86,
-      "saves_confirmed": 17,
+      "saves_confirmed": 22,
       "saves_inferred": 0,
-      "woodwork": 1,
-      "off_target": 3,
-      "not_scored_unclassified": 7,
-      "with_keeper": 112,
+      "woodwork": 2,
+      "off_target": 4,
+      "not_scored_unclassified": 0,
+      "with_keeper": 114,
       "conversion_pct": 75.4,
       "misses_underrecorded": false
     },
@@ -564,9 +580,9 @@
       "saves_confirmed": 13,
       "saves_inferred": 0,
       "woodwork": 4,
-      "off_target": 5,
-      "not_scored_unclassified": 2,
-      "with_keeper": 111,
+      "off_target": 7,
+      "not_scored_unclassified": 0,
+      "with_keeper": 113,
       "conversion_pct": 78.8,
       "misses_underrecorded": false
     },
@@ -580,7 +596,7 @@
       "woodwork": 8,
       "off_target": 3,
       "not_scored_unclassified": 0,
-      "with_keeper": 128,
+      "with_keeper": 135,
       "conversion_pct": 71.9,
       "misses_underrecorded": false
     },
@@ -594,7 +610,7 @@
       "woodwork": 1,
       "off_target": 2,
       "not_scored_unclassified": 0,
-      "with_keeper": 76,
+      "with_keeper": 79,
       "conversion_pct": 77.2,
       "misses_underrecorded": false
     },
@@ -608,7 +624,7 @@
       "woodwork": 5,
       "off_target": 1,
       "not_scored_unclassified": 0,
-      "with_keeper": 112,
+      "with_keeper": 115,
       "conversion_pct": 79.1,
       "misses_underrecorded": false
     },
@@ -622,7 +638,7 @@
       "woodwork": 2,
       "off_target": 2,
       "not_scored_unclassified": 0,
-      "with_keeper": 97,
+      "with_keeper": 100,
       "conversion_pct": 79.2,
       "misses_underrecorded": false
     },
@@ -636,7 +652,7 @@
       "woodwork": 3,
       "off_target": 4,
       "not_scored_unclassified": 0,
-      "with_keeper": 109,
+      "with_keeper": 110,
       "conversion_pct": 84.5,
       "misses_underrecorded": false
     },
@@ -650,7 +666,7 @@
       "woodwork": 5,
       "off_target": 8,
       "not_scored_unclassified": 0,
-      "with_keeper": 113,
+      "with_keeper": 115,
       "conversion_pct": 69.6,
       "misses_underrecorded": false
     },
@@ -692,7 +708,7 @@
       "woodwork": 1,
       "off_target": 3,
       "not_scored_unclassified": 0,
-      "with_keeper": 120,
+      "with_keeper": 121,
       "conversion_pct": 72.7,
       "misses_underrecorded": false
     },
@@ -760,8 +776,8 @@
       "saves_confirmed": 29,
       "saves_inferred": 0,
       "woodwork": 0,
-      "off_target": 3,
-      "not_scored_unclassified": 2,
+      "off_target": 4,
+      "not_scored_unclassified": 1,
       "with_keeper": 133,
       "conversion_pct": 74.4,
       "misses_underrecorded": false
@@ -771,11 +787,11 @@
       "season": "2022/23",
       "direct_valid": 115,
       "goals": 83,
-      "saves_confirmed": 0,
+      "saves_confirmed": 21,
       "saves_inferred": 0,
-      "woodwork": 0,
-      "off_target": 0,
-      "not_scored_unclassified": 32,
+      "woodwork": 7,
+      "off_target": 4,
+      "not_scored_unclassified": 0,
       "with_keeper": 115,
       "conversion_pct": 72.2,
       "misses_underrecorded": false
@@ -806,6 +822,20 @@
       "not_scored_unclassified": 0,
       "with_keeper": 130,
       "conversion_pct": 81.5,
+      "misses_underrecorded": false
+    },
+    {
+      "competition": "LaLiga",
+      "season": "2025/26",
+      "direct_valid": 134,
+      "goals": 104,
+      "saves_confirmed": 18,
+      "saves_inferred": 0,
+      "woodwork": 8,
+      "off_target": 4,
+      "not_scored_unclassified": 0,
+      "with_keeper": 134,
+      "conversion_pct": 77.6,
       "misses_underrecorded": false
     },
     {
@@ -846,7 +876,7 @@
       "woodwork": 1,
       "off_target": 2,
       "not_scored_unclassified": 0,
-      "with_keeper": 93,
+      "with_keeper": 94,
       "conversion_pct": 81.9,
       "misses_underrecorded": false
     },
@@ -860,7 +890,7 @@
       "woodwork": 5,
       "off_target": 1,
       "not_scored_unclassified": 0,
-      "with_keeper": 79,
+      "with_keeper": 81,
       "conversion_pct": 74.4,
       "misses_underrecorded": false
     },
@@ -883,11 +913,11 @@
       "season": "2009/10",
       "direct_valid": 88,
       "goals": 67,
-      "saves_confirmed": 3,
+      "saves_confirmed": 17,
       "saves_inferred": 0,
-      "woodwork": 0,
-      "off_target": 1,
-      "not_scored_unclassified": 17,
+      "woodwork": 2,
+      "off_target": 2,
+      "not_scored_unclassified": 0,
       "with_keeper": 87,
       "conversion_pct": 76.1,
       "misses_underrecorded": false
@@ -897,12 +927,12 @@
       "season": "2010/11",
       "direct_valid": 77,
       "goals": 56,
-      "saves_confirmed": 4,
+      "saves_confirmed": 16,
       "saves_inferred": 0,
-      "woodwork": 0,
-      "off_target": 0,
-      "not_scored_unclassified": 17,
-      "with_keeper": 76,
+      "woodwork": 3,
+      "off_target": 2,
+      "not_scored_unclassified": 0,
+      "with_keeper": 77,
       "conversion_pct": 72.7,
       "misses_underrecorded": false
     },
@@ -911,12 +941,12 @@
       "season": "2011/12",
       "direct_valid": 125,
       "goals": 100,
-      "saves_confirmed": 14,
+      "saves_confirmed": 15,
       "saves_inferred": 0,
       "woodwork": 4,
       "off_target": 6,
-      "not_scored_unclassified": 1,
-      "with_keeper": 123,
+      "not_scored_unclassified": 0,
+      "with_keeper": 125,
       "conversion_pct": 80.0,
       "misses_underrecorded": false
     },
@@ -927,10 +957,10 @@
       "goals": 64,
       "saves_confirmed": 17,
       "saves_inferred": 0,
-      "woodwork": 1,
+      "woodwork": 2,
       "off_target": 4,
-      "not_scored_unclassified": 1,
-      "with_keeper": 85,
+      "not_scored_unclassified": 0,
+      "with_keeper": 87,
       "conversion_pct": 73.6,
       "misses_underrecorded": false
     },
@@ -953,12 +983,12 @@
       "season": "2014/15",
       "direct_valid": 129,
       "goals": 102,
-      "saves_confirmed": 20,
+      "saves_confirmed": 21,
       "saves_inferred": 0,
       "woodwork": 2,
       "off_target": 4,
-      "not_scored_unclassified": 1,
-      "with_keeper": 128,
+      "not_scored_unclassified": 0,
+      "with_keeper": 129,
       "conversion_pct": 79.1,
       "misses_underrecorded": false
     },
@@ -967,11 +997,11 @@
       "season": "2015/16",
       "direct_valid": 93,
       "goals": 66,
-      "saves_confirmed": 18,
+      "saves_confirmed": 21,
       "saves_inferred": 0,
       "woodwork": 3,
-      "off_target": 2,
-      "not_scored_unclassified": 4,
+      "off_target": 3,
+      "not_scored_unclassified": 0,
       "with_keeper": 93,
       "conversion_pct": 71.0,
       "misses_underrecorded": false
@@ -981,11 +1011,11 @@
       "season": "2016/17",
       "direct_valid": 125,
       "goals": 98,
-      "saves_confirmed": 14,
+      "saves_confirmed": 20,
       "saves_inferred": 0,
-      "woodwork": 3,
-      "off_target": 2,
-      "not_scored_unclassified": 8,
+      "woodwork": 4,
+      "off_target": 3,
+      "not_scored_unclassified": 0,
       "with_keeper": 125,
       "conversion_pct": 78.4,
       "misses_underrecorded": false
@@ -1051,12 +1081,12 @@
       "season": "2021/22",
       "direct_valid": 122,
       "goals": 108,
-      "saves_confirmed": 10,
+      "saves_confirmed": 11,
       "saves_inferred": 0,
       "woodwork": 0,
       "off_target": 3,
-      "not_scored_unclassified": 1,
-      "with_keeper": 121,
+      "not_scored_unclassified": 0,
+      "with_keeper": 122,
       "conversion_pct": 88.5,
       "misses_underrecorded": false
     },
@@ -1065,12 +1095,12 @@
       "season": "2022/23",
       "direct_valid": 143,
       "goals": 114,
-      "saves_confirmed": 0,
+      "saves_confirmed": 22,
       "saves_inferred": 0,
-      "woodwork": 0,
-      "off_target": 0,
-      "not_scored_unclassified": 29,
-      "with_keeper": 142,
+      "woodwork": 5,
+      "off_target": 2,
+      "not_scored_unclassified": 0,
+      "with_keeper": 143,
       "conversion_pct": 79.7,
       "misses_underrecorded": false
     },
@@ -1079,11 +1109,11 @@
       "season": "2023/24",
       "direct_valid": 105,
       "goals": 85,
-      "saves_confirmed": 0,
+      "saves_confirmed": 15,
       "saves_inferred": 0,
-      "woodwork": 0,
-      "off_target": 0,
-      "not_scored_unclassified": 20,
+      "woodwork": 2,
+      "off_target": 3,
+      "not_scored_unclassified": 0,
       "with_keeper": 105,
       "conversion_pct": 81.0,
       "misses_underrecorded": false
@@ -1103,16 +1133,30 @@
       "misses_underrecorded": false
     },
     {
+      "competition": "Ligue 1",
+      "season": "2025/26",
+      "direct_valid": 112,
+      "goals": 78,
+      "saves_confirmed": 23,
+      "saves_inferred": 0,
+      "woodwork": 6,
+      "off_target": 5,
+      "not_scored_unclassified": 0,
+      "with_keeper": 112,
+      "conversion_pct": 69.6,
+      "misses_underrecorded": false
+    },
+    {
       "competition": "Premier League",
       "season": "2002/03",
       "direct_valid": 63,
       "goals": 56,
-      "saves_confirmed": 3,
+      "saves_confirmed": 5,
       "saves_inferred": 0,
       "woodwork": 0,
-      "off_target": 1,
-      "not_scored_unclassified": 3,
-      "with_keeper": 61,
+      "off_target": 2,
+      "not_scored_unclassified": 0,
+      "with_keeper": 63,
       "conversion_pct": 88.9,
       "misses_underrecorded": true
     },
@@ -1126,7 +1170,7 @@
       "woodwork": 0,
       "off_target": 2,
       "not_scored_unclassified": 0,
-      "with_keeper": 88,
+      "with_keeper": 89,
       "conversion_pct": 77.5,
       "misses_underrecorded": false
     },
@@ -1135,11 +1179,11 @@
       "season": "2004/05",
       "direct_valid": 84,
       "goals": 66,
-      "saves_confirmed": 13,
+      "saves_confirmed": 14,
       "saves_inferred": 0,
       "woodwork": 0,
-      "off_target": 3,
-      "not_scored_unclassified": 2,
+      "off_target": 4,
+      "not_scored_unclassified": 0,
       "with_keeper": 84,
       "conversion_pct": 78.6,
       "misses_underrecorded": false
@@ -1149,11 +1193,11 @@
       "season": "2005/06",
       "direct_valid": 74,
       "goals": 57,
-      "saves_confirmed": 12,
+      "saves_confirmed": 13,
       "saves_inferred": 0,
       "woodwork": 0,
       "off_target": 4,
-      "not_scored_unclassified": 1,
+      "not_scored_unclassified": 0,
       "with_keeper": 74,
       "conversion_pct": 77.0,
       "misses_underrecorded": false
@@ -1163,11 +1207,11 @@
       "season": "2006/07",
       "direct_valid": 112,
       "goals": 87,
-      "saves_confirmed": 19,
+      "saves_confirmed": 20,
       "saves_inferred": 0,
       "woodwork": 0,
       "off_target": 5,
-      "not_scored_unclassified": 1,
+      "not_scored_unclassified": 0,
       "with_keeper": 112,
       "conversion_pct": 77.7,
       "misses_underrecorded": false
@@ -1196,7 +1240,7 @@
       "woodwork": 2,
       "off_target": 3,
       "not_scored_unclassified": 0,
-      "with_keeper": 84,
+      "with_keeper": 85,
       "conversion_pct": 78.8,
       "misses_underrecorded": false
     },
@@ -1205,11 +1249,11 @@
       "season": "2009/10",
       "direct_valid": 112,
       "goals": 87,
-      "saves_confirmed": 22,
+      "saves_confirmed": 23,
       "saves_inferred": 0,
       "woodwork": 1,
       "off_target": 1,
-      "not_scored_unclassified": 1,
+      "not_scored_unclassified": 0,
       "with_keeper": 112,
       "conversion_pct": 77.7,
       "misses_underrecorded": false
@@ -1219,11 +1263,11 @@
       "season": "2010/11",
       "direct_valid": 105,
       "goals": 81,
-      "saves_confirmed": 12,
+      "saves_confirmed": 14,
       "saves_inferred": 0,
       "woodwork": 1,
       "off_target": 9,
-      "not_scored_unclassified": 2,
+      "not_scored_unclassified": 0,
       "with_keeper": 105,
       "conversion_pct": 77.1,
       "misses_underrecorded": false
@@ -1247,11 +1291,11 @@
       "season": "2012/13",
       "direct_valid": 86,
       "goals": 68,
-      "saves_confirmed": 11,
+      "saves_confirmed": 15,
       "saves_inferred": 0,
       "woodwork": 1,
-      "off_target": 1,
-      "not_scored_unclassified": 5,
+      "off_target": 2,
+      "not_scored_unclassified": 0,
       "with_keeper": 86,
       "conversion_pct": 79.1,
       "misses_underrecorded": false
@@ -1294,7 +1338,7 @@
       "woodwork": 1,
       "off_target": 5,
       "not_scored_unclassified": 0,
-      "with_keeper": 90,
+      "with_keeper": 91,
       "conversion_pct": 81.3,
       "misses_underrecorded": false
     },
@@ -1425,16 +1469,30 @@
       "misses_underrecorded": false
     },
     {
+      "competition": "Premier League",
+      "season": "2025/26",
+      "direct_valid": 93,
+      "goals": 77,
+      "saves_confirmed": 11,
+      "saves_inferred": 0,
+      "woodwork": 3,
+      "off_target": 2,
+      "not_scored_unclassified": 0,
+      "with_keeper": 93,
+      "conversion_pct": 82.8,
+      "misses_underrecorded": false
+    },
+    {
       "competition": "Serie A",
       "season": "2003/04",
       "direct_valid": 73,
       "goals": 70,
-      "saves_confirmed": 0,
+      "saves_confirmed": 2,
       "saves_inferred": 0,
       "woodwork": 0,
       "off_target": 0,
-      "not_scored_unclassified": 3,
-      "with_keeper": 69,
+      "not_scored_unclassified": 1,
+      "with_keeper": 70,
       "conversion_pct": 95.9,
       "misses_underrecorded": true
     },
@@ -1443,12 +1501,12 @@
       "season": "2004/05",
       "direct_valid": 88,
       "goals": 84,
-      "saves_confirmed": 0,
+      "saves_confirmed": 1,
       "saves_inferred": 0,
       "woodwork": 0,
       "off_target": 0,
-      "not_scored_unclassified": 4,
-      "with_keeper": 76,
+      "not_scored_unclassified": 3,
+      "with_keeper": 80,
       "conversion_pct": 95.5,
       "misses_underrecorded": true
     },
@@ -1462,7 +1520,7 @@
       "woodwork": 0,
       "off_target": 0,
       "not_scored_unclassified": 4,
-      "with_keeper": 93,
+      "with_keeper": 103,
       "conversion_pct": 96.1,
       "misses_underrecorded": true
     },
@@ -1476,7 +1534,7 @@
       "woodwork": 4,
       "off_target": 5,
       "not_scored_unclassified": 0,
-      "with_keeper": 125,
+      "with_keeper": 133,
       "conversion_pct": 75.2,
       "misses_underrecorded": false
     },
@@ -1485,12 +1543,12 @@
       "season": "2007/08",
       "direct_valid": 125,
       "goals": 95,
-      "saves_confirmed": 17,
+      "saves_confirmed": 21,
       "saves_inferred": 0,
       "woodwork": 5,
       "off_target": 4,
-      "not_scored_unclassified": 4,
-      "with_keeper": 117,
+      "not_scored_unclassified": 0,
+      "with_keeper": 124,
       "conversion_pct": 76.0,
       "misses_underrecorded": false
     },
@@ -1504,7 +1562,7 @@
       "woodwork": 1,
       "off_target": 4,
       "not_scored_unclassified": 0,
-      "with_keeper": 113,
+      "with_keeper": 115,
       "conversion_pct": 86.1,
       "misses_underrecorded": false
     },
@@ -1513,12 +1571,12 @@
       "season": "2009/10",
       "direct_valid": 122,
       "goals": 90,
-      "saves_confirmed": 13,
+      "saves_confirmed": 22,
       "saves_inferred": 0,
       "woodwork": 6,
-      "off_target": 3,
-      "not_scored_unclassified": 10,
-      "with_keeper": 120,
+      "off_target": 4,
+      "not_scored_unclassified": 0,
+      "with_keeper": 121,
       "conversion_pct": 73.8,
       "misses_underrecorded": false
     },
@@ -1527,12 +1585,12 @@
       "season": "2010/11",
       "direct_valid": 109,
       "goals": 80,
-      "saves_confirmed": 17,
+      "saves_confirmed": 21,
       "saves_inferred": 0,
-      "woodwork": 3,
-      "off_target": 3,
-      "not_scored_unclassified": 6,
-      "with_keeper": 106,
+      "woodwork": 4,
+      "off_target": 4,
+      "not_scored_unclassified": 0,
+      "with_keeper": 109,
       "conversion_pct": 73.4,
       "misses_underrecorded": false
     },
@@ -1546,7 +1604,7 @@
       "woodwork": 2,
       "off_target": 4,
       "not_scored_unclassified": 0,
-      "with_keeper": 132,
+      "with_keeper": 135,
       "conversion_pct": 78.5,
       "misses_underrecorded": false
     },
@@ -1560,7 +1618,7 @@
       "woodwork": 5,
       "off_target": 9,
       "not_scored_unclassified": 0,
-      "with_keeper": 131,
+      "with_keeper": 132,
       "conversion_pct": 74.2,
       "misses_underrecorded": false
     },
@@ -1574,7 +1632,7 @@
       "woodwork": 3,
       "off_target": 3,
       "not_scored_unclassified": 0,
-      "with_keeper": 125,
+      "with_keeper": 128,
       "conversion_pct": 78.9,
       "misses_underrecorded": false
     },
@@ -1653,11 +1711,11 @@
       "season": "2019/20",
       "direct_valid": 187,
       "goals": 152,
-      "saves_confirmed": 24,
+      "saves_confirmed": 25,
       "saves_inferred": 0,
       "woodwork": 6,
       "off_target": 4,
-      "not_scored_unclassified": 1,
+      "not_scored_unclassified": 0,
       "with_keeper": 187,
       "conversion_pct": 81.3,
       "misses_underrecorded": false
@@ -1681,11 +1739,11 @@
       "season": "2021/22",
       "direct_valid": 142,
       "goals": 110,
-      "saves_confirmed": 20,
+      "saves_confirmed": 21,
       "saves_inferred": 0,
       "woodwork": 7,
       "off_target": 4,
-      "not_scored_unclassified": 1,
+      "not_scored_unclassified": 0,
       "with_keeper": 142,
       "conversion_pct": 77.5,
       "misses_underrecorded": false
@@ -1695,11 +1753,11 @@
       "season": "2022/23",
       "direct_valid": 108,
       "goals": 85,
-      "saves_confirmed": 0,
+      "saves_confirmed": 17,
       "saves_inferred": 0,
-      "woodwork": 0,
-      "off_target": 0,
-      "not_scored_unclassified": 23,
+      "woodwork": 4,
+      "off_target": 2,
+      "not_scored_unclassified": 0,
       "with_keeper": 108,
       "conversion_pct": 78.7,
       "misses_underrecorded": false
@@ -1709,11 +1767,11 @@
       "season": "2023/24",
       "direct_valid": 131,
       "goals": 102,
-      "saves_confirmed": 0,
+      "saves_confirmed": 18,
       "saves_inferred": 0,
-      "woodwork": 0,
-      "off_target": 0,
-      "not_scored_unclassified": 29,
+      "woodwork": 9,
+      "off_target": 2,
+      "not_scored_unclassified": 0,
       "with_keeper": 131,
       "conversion_pct": 77.9,
       "misses_underrecorded": false
@@ -1730,6 +1788,20 @@
       "not_scored_unclassified": 0,
       "with_keeper": 104,
       "conversion_pct": 76.9,
+      "misses_underrecorded": false
+    },
+    {
+      "competition": "Serie A",
+      "season": "2025/26",
+      "direct_valid": 106,
+      "goals": 81,
+      "saves_confirmed": 22,
+      "saves_inferred": 0,
+      "woodwork": 1,
+      "off_target": 2,
+      "not_scored_unclassified": 0,
+      "with_keeper": 106,
+      "conversion_pct": 76.4,
       "misses_underrecorded": false
     }
   ],
@@ -1951,8 +2023,8 @@
       "records": 67,
       "with_keeper": 67,
       "with_zone": 1,
-      "sha256": "dbb96b8d19bc6d7558afbfbda0f90a481e0226b152e51c323ac58688ee02c610",
-      "bytes": 111491
+      "sha256": "f1a4b47847ce21e2bd231ca329122b29550a338708cf40d0a508e026255378f1",
+      "bytes": 111822
     },
     "bundesliga_2007-08": {
       "path": "editions/bundesliga_2007-08.json",
@@ -1969,20 +2041,20 @@
       "competition": "Bundesliga",
       "season": "2008/09",
       "records": 77,
-      "with_keeper": 76,
+      "with_keeper": 77,
       "with_zone": 74,
-      "sha256": "515543b860b2d53a0520a1ac9182e0055048b2f71cd95a5e594e51cd5350eceb",
-      "bytes": 143789
+      "sha256": "50a7a0f94470d0f3f4dcf4ee8dbb461da02537f9aa9e3b3d76356d1593e2f9de",
+      "bytes": 144013
     },
     "bundesliga_2009-10": {
       "path": "editions/bundesliga_2009-10.json",
       "competition": "Bundesliga",
       "season": "2009/10",
       "records": 55,
-      "with_keeper": 54,
+      "with_keeper": 55,
       "with_zone": 53,
-      "sha256": "b2f63b2b49d0755eaae427b06ea7bade12cd49071f4884c4645a786f73a0b890",
-      "bytes": 101307
+      "sha256": "a5105430ed6fcd07d6f5d51c8ba830f33d8276625156175860c51566ee7309e3",
+      "bytes": 101533
     },
     "bundesliga_2010-11": {
       "path": "editions/bundesliga_2010-11.json",
@@ -1999,20 +2071,20 @@
       "competition": "Bundesliga",
       "season": "2011/12",
       "records": 76,
-      "with_keeper": 73,
+      "with_keeper": 75,
       "with_zone": 74,
-      "sha256": "6d5fe2d8ff7aad43742b18cb90564970854ab8d59b7fffe51010cbc3a6f4ef32",
-      "bytes": 153895
+      "sha256": "ab40da07dab68075f8826bf9283dc456c3862e73ae6d60157c562c635d2a960a",
+      "bytes": 154411
     },
     "bundesliga_2012-13": {
       "path": "editions/bundesliga_2012-13.json",
       "competition": "Bundesliga",
       "season": "2012/13",
       "records": 83,
-      "with_keeper": 82,
+      "with_keeper": 83,
       "with_zone": 82,
-      "sha256": "8871902c63adb9261238c6c12c7b74231a718dac2a11d7c782a884a14d444150",
-      "bytes": 173043
+      "sha256": "b3aabe39ca3a903821e130347675439d67b3a45ee89fb7660c6acc96d556f427",
+      "bytes": 173306
     },
     "bundesliga_2013-14": {
       "path": "editions/bundesliga_2013-14.json",
@@ -2021,8 +2093,8 @@
       "records": 87,
       "with_keeper": 87,
       "with_zone": 87,
-      "sha256": "0e49618f3f151e4f113e29d0f840b4feffa78e9460356b45595481182c25ef37",
-      "bytes": 198304
+      "sha256": "8854869898df228ccc5b0da8ca55258a9bbb1282b75d8ad36e251d4a50c55b9d",
+      "bytes": 198497
     },
     "bundesliga_2014-15": {
       "path": "editions/bundesliga_2014-15.json",
@@ -2040,9 +2112,9 @@
       "season": "2015/16",
       "records": 86,
       "with_keeper": 86,
-      "with_zone": 82,
-      "sha256": "b5de03231d0481cd621f2d9ce90070628a86497d99001e2dfdd94d55448f760f",
-      "bytes": 198558
+      "with_zone": 83,
+      "sha256": "f98a5b8e0ea570c5b84767f07b3d3bc557ef7b143ddc3c8d261915341d714cb5",
+      "bytes": 198962
     },
     "bundesliga_2016-17": {
       "path": "editions/bundesliga_2016-17.json",
@@ -2051,8 +2123,8 @@
       "records": 98,
       "with_keeper": 98,
       "with_zone": 95,
-      "sha256": "d82cd0e95ce926430563a76971c8a7319cfd75b9e7a5d39cfd9c91a9887fa380",
-      "bytes": 214959
+      "sha256": "ab39d0c39fa51d7b743c2b98747ee2d967da3dac3f17f3273ce2e5c029f8cdb0",
+      "bytes": 215130
     },
     "bundesliga_2017-18": {
       "path": "editions/bundesliga_2017-18.json",
@@ -2070,9 +2142,9 @@
       "season": "2018/19",
       "records": 91,
       "with_keeper": 91,
-      "with_zone": 87,
-      "sha256": "24d227ead1aca476db38794caf2222aa767343f8afed3aaa602ad3433e8e2a04",
-      "bytes": 187707
+      "with_zone": 88,
+      "sha256": "1339b4b44c14b62ea4d6e5a349e54e970b01924e70b43dd76a7dae4652e9c220",
+      "bytes": 187908
     },
     "bundesliga_2019-20": {
       "path": "editions/bundesliga_2019-20.json",
@@ -2090,9 +2162,9 @@
       "season": "2020/21",
       "records": 111,
       "with_keeper": 111,
-      "with_zone": 108,
-      "sha256": "77e43e02f9df282cd7e20f2c94319adea7ad2ee3df3d667d987f7fa95d1b7de1",
-      "bytes": 229252
+      "with_zone": 111,
+      "sha256": "587d10fb4b8b8ed52d8b24f957647692ab874c199bcf2d50cc804970640060f4",
+      "bytes": 252810
     },
     "bundesliga_2021-22": {
       "path": "editions/bundesliga_2021-22.json",
@@ -2100,9 +2172,9 @@
       "season": "2021/22",
       "records": 85,
       "with_keeper": 85,
-      "with_zone": 82,
-      "sha256": "abe2b7015c3a354684ed22778418463f4df5c62f3fd45aa70025627a8bc0f123",
-      "bytes": 175958
+      "with_zone": 84,
+      "sha256": "bb9e14544a2e3be05c36d542724970ba5d257f0d3998ba0b8031b28885462dfc",
+      "bytes": 193782
     },
     "bundesliga_2022-23": {
       "path": "editions/bundesliga_2022-23.json",
@@ -2110,9 +2182,9 @@
       "season": "2022/23",
       "records": 109,
       "with_keeper": 109,
-      "with_zone": 0,
-      "sha256": "a1b598364a7f1393165450bae4e85fd48490b9bedf4bc2ce277fbe48d5387f5a",
-      "bytes": 180683
+      "with_zone": 109,
+      "sha256": "7e4aed3965a80076400aafc14b849d845a3d82f6753734fabb248d331409139a",
+      "bytes": 209597
     },
     "bundesliga_2023-24": {
       "path": "editions/bundesliga_2023-24.json",
@@ -2120,9 +2192,9 @@
       "season": "2023/24",
       "records": 101,
       "with_keeper": 101,
-      "with_zone": 0,
-      "sha256": "b897621ab7ddf1488bc4f2171b597436181d79bcf0b112b6e62c862b91e3260d",
-      "bytes": 167755
+      "with_zone": 101,
+      "sha256": "e64b603744c4a1de6c1d45792c4156f9a83a45fc905637fd174e4a99c571a1da",
+      "bytes": 194737
     },
     "bundesliga_2024-25": {
       "path": "editions/bundesliga_2024-25.json",
@@ -2130,29 +2202,39 @@
       "season": "2024/25",
       "records": 83,
       "with_keeper": 83,
-      "with_zone": 82,
-      "sha256": "148e239140ad693241d808b031a99f0aa7dd9d2c1cb9b0c368cf417ca95584c0",
-      "bytes": 155497
+      "with_zone": 83,
+      "sha256": "4aa196b6f574c37705d6923127f1d10d05e526e9300ca8d4336433b999aac0c6",
+      "bytes": 158480
+    },
+    "bundesliga_2025-26": {
+      "path": "editions/bundesliga_2025-26.json",
+      "competition": "Bundesliga",
+      "season": "2025/26",
+      "records": 109,
+      "with_keeper": 109,
+      "with_zone": 104,
+      "sha256": "879150a1fc0094cf31039565036d63bca237f66bdbb145c421bdbee9eb984c96",
+      "bytes": 220692
     },
     "laliga_2000-01": {
       "path": "editions/laliga_2000-01.json",
       "competition": "LaLiga",
       "season": "2000/01",
       "records": 15,
-      "with_keeper": 0,
+      "with_keeper": 14,
       "with_zone": 0,
-      "sha256": "963cd73e0cde46f667b396b414d13620ce1b17c76ad54d7da3f3ba6fb4da794c",
-      "bytes": 16968
+      "sha256": "a91b3bae12d9e9ebbd4ef070e9d305cd1da25eaa9d03c97528054e443b4444d4",
+      "bytes": 20025
     },
     "laliga_2001-02": {
       "path": "editions/laliga_2001-02.json",
       "competition": "LaLiga",
       "season": "2001/02",
       "records": 95,
-      "with_keeper": 71,
+      "with_keeper": 95,
       "with_zone": 0,
-      "sha256": "b60b39069a110c25d3ea6c577f062435fc2acbde894923c85e17cac39536c60d",
-      "bytes": 136325
+      "sha256": "6adf6b48c824be4991f6194322f56ccf0bcfa864dfb8caf601e9794be0a69946",
+      "bytes": 141621
     },
     "laliga_2002-03": {
       "path": "editions/laliga_2002-03.json",
@@ -2169,110 +2251,110 @@
       "competition": "LaLiga",
       "season": "2003/04",
       "records": 102,
-      "with_keeper": 100,
+      "with_keeper": 102,
       "with_zone": 0,
-      "sha256": "ee611c535ec08af13abfa1de8a118fab0b4aceb65a8dd30a36bb68a3a791faa0",
-      "bytes": 134904
+      "sha256": "6e8e87912ebeb58a0271ff30be60d7cbfb6d5d1c79959f1a6d40420f528ceb88",
+      "bytes": 135371
     },
     "laliga_2004-05": {
       "path": "editions/laliga_2004-05.json",
       "competition": "LaLiga",
       "season": "2004/05",
       "records": 72,
-      "with_keeper": 67,
+      "with_keeper": 72,
       "with_zone": 0,
-      "sha256": "9c04a6bb5ad24d054df7f432d67599f583490bb930f8f79fd2b022597448b256",
-      "bytes": 106256
+      "sha256": "cdc839047acd5795fbbb2878cf4f738a4b7449ffdda283739b7a19560db7fdca",
+      "bytes": 107953
     },
     "laliga_2005-06": {
       "path": "editions/laliga_2005-06.json",
       "competition": "LaLiga",
       "season": "2005/06",
       "records": 94,
-      "with_keeper": 93,
+      "with_keeper": 94,
       "with_zone": 0,
-      "sha256": "02a21b27fec65798580a49a95f75d2fa4137875c614d5b0f33786ae5349bca35",
-      "bytes": 142525
+      "sha256": "63b26462a48aa4ece918dacfec9b0c5d85d77749933ed3d8ddfbfbce4bca879b",
+      "bytes": 144808
     },
     "laliga_2006-07": {
       "path": "editions/laliga_2006-07.json",
       "competition": "LaLiga",
       "season": "2006/07",
       "records": 114,
-      "with_keeper": 112,
+      "with_keeper": 114,
       "with_zone": 5,
-      "sha256": "332572e9edc74ce11153fc85d8cf59ab31f34e78f5117fd8d1ac8462f79279f8",
-      "bytes": 175504
+      "sha256": "a7fedfc1d3992a0dc561ba9b40b34bd70ba7e48018d41bfb6ba796f1f856ef3c",
+      "bytes": 178255
     },
     "laliga_2007-08": {
       "path": "editions/laliga_2007-08.json",
       "competition": "LaLiga",
       "season": "2007/08",
       "records": 113,
-      "with_keeper": 111,
+      "with_keeper": 113,
       "with_zone": 53,
-      "sha256": "4ee493437427080661deaad452eb7ebcdbcb5b3a401d9813bacd5f0bd66574b6",
-      "bytes": 183543
+      "sha256": "d514e5c63f7b396537a910460e2e0c7c00143cc9f10a0684a26d0efbe375b7ff",
+      "bytes": 184615
     },
     "laliga_2008-09": {
       "path": "editions/laliga_2008-09.json",
       "competition": "LaLiga",
       "season": "2008/09",
       "records": 135,
-      "with_keeper": 128,
-      "with_zone": 121,
-      "sha256": "3c9f5e3d1a0c4409d9a9e611118a11d548f5a76b3f8038487b117e54901a5f2d",
-      "bytes": 234852
+      "with_keeper": 135,
+      "with_zone": 123,
+      "sha256": "42313bafd9e15a2c2d5a70eef66f41e385e50960b774e5657a3a049f74c310f3",
+      "bytes": 237145
     },
     "laliga_2009-10": {
       "path": "editions/laliga_2009-10.json",
       "competition": "LaLiga",
       "season": "2009/10",
       "records": 79,
-      "with_keeper": 76,
+      "with_keeper": 79,
       "with_zone": 77,
-      "sha256": "f51a0328f3d7ed172d91e4be015d7c836ee5517dace9f4ae0ebbc2af0ceefe2b",
-      "bytes": 135221
+      "sha256": "86cc028636f573793d1b11882ff1a8a7c180243c9727fb4d56f4d316206b5bb5",
+      "bytes": 136073
     },
     "laliga_2010-11": {
       "path": "editions/laliga_2010-11.json",
       "competition": "LaLiga",
       "season": "2010/11",
       "records": 115,
-      "with_keeper": 112,
+      "with_keeper": 115,
       "with_zone": 106,
-      "sha256": "57bbf1c5eee5648d98c5c351f49975b950a5ee40f77d80c36713aaea722c1b56",
-      "bytes": 197740
+      "sha256": "534123ae334768c238d070dfe4ac6daa9a3d3a69dc17a9edb6f07f7219b146ee",
+      "bytes": 198390
     },
     "laliga_2011-12": {
       "path": "editions/laliga_2011-12.json",
       "competition": "LaLiga",
       "season": "2011/12",
       "records": 101,
-      "with_keeper": 97,
+      "with_keeper": 100,
       "with_zone": 96,
-      "sha256": "057b1d5af47bf12ef71ca5b12dbb5d59f77cf45e730a9667eb294fe578f54ec8",
-      "bytes": 192535
+      "sha256": "a6b1ed6e2cf790067f3378a9251a60ab2136a61c6d4a6086fa0f5199aad5c25a",
+      "bytes": 193385
     },
     "laliga_2012-13": {
       "path": "editions/laliga_2012-13.json",
       "competition": "LaLiga",
       "season": "2012/13",
       "records": 110,
-      "with_keeper": 109,
-      "with_zone": 105,
-      "sha256": "734aa9cde68bbe60e5eb79f8f32d3ba480df6343b5e9e6dbcdf152a3294c1685",
-      "bytes": 211205
+      "with_keeper": 110,
+      "with_zone": 106,
+      "sha256": "6236fed9c613b9a95497c288a983ccb1b6bf02777637f817877534771c53750a",
+      "bytes": 211816
     },
     "laliga_2013-14": {
       "path": "editions/laliga_2013-14.json",
       "competition": "LaLiga",
       "season": "2013/14",
       "records": 115,
-      "with_keeper": 113,
-      "with_zone": 106,
-      "sha256": "4b37adda3b6b94e3d1ddfc3a8b3ad1ebd98cd24354ca329b7f4ccd78d11158c0",
-      "bytes": 253565
+      "with_keeper": 115,
+      "with_zone": 107,
+      "sha256": "4c2d9e9f99e1383941bdb8f923e36df38e8e021957c36392667994199fcc65b8",
+      "bytes": 254209
     },
     "laliga_2014-15": {
       "path": "editions/laliga_2014-15.json",
@@ -2299,10 +2381,10 @@
       "competition": "LaLiga",
       "season": "2016/17",
       "records": 121,
-      "with_keeper": 120,
+      "with_keeper": 121,
       "with_zone": 119,
-      "sha256": "ce731bbd5f34c5efd3c47fce051c5fe95ed46010f8e1d5636792c5c71a11af64",
-      "bytes": 251220
+      "sha256": "8418fa0ffbbd687d72e7f7a3aa0ae5d11af84cad2655cf74b3adb16b8b13ac6e",
+      "bytes": 251436
     },
     "laliga_2017-18": {
       "path": "editions/laliga_2017-18.json",
@@ -2320,9 +2402,9 @@
       "season": "2018/19",
       "records": 130,
       "with_keeper": 130,
-      "with_zone": 126,
-      "sha256": "503515e26a4b557a9d703e1daa9add3cb4aac4f549e89d207131f7d86a1f05a0",
-      "bytes": 201937
+      "with_zone": 127,
+      "sha256": "d2870cedf267b3fb4f94ff4f14ac1b3e4e38cd4f66338595ba2248e8c078b340",
+      "bytes": 202137
     },
     "laliga_2019-20": {
       "path": "editions/laliga_2019-20.json",
@@ -2340,9 +2422,9 @@
       "season": "2020/21",
       "records": 141,
       "with_keeper": 141,
-      "with_zone": 138,
-      "sha256": "69af403e2e3c7c728ef8fbc695bf84e7b0c97c5ee2bc961150dead1c54371942",
-      "bytes": 218796
+      "with_zone": 141,
+      "sha256": "d0527b828886cb512ff86767f2e818d49a632768bb8e2a96d3f393de21c435d4",
+      "bytes": 248714
     },
     "laliga_2021-22": {
       "path": "editions/laliga_2021-22.json",
@@ -2350,9 +2432,9 @@
       "season": "2021/22",
       "records": 133,
       "with_keeper": 133,
-      "with_zone": 128,
-      "sha256": "b0ef9c0c9a7dc394ee921caf7149d3cec47fc6441ad936afbf40bc33d2e2faed",
-      "bytes": 206103
+      "with_zone": 132,
+      "sha256": "4ef353cc4714bd2d0883faca76cff1b466dbe6086508e15f485b2274667a1cd0",
+      "bytes": 234329
     },
     "laliga_2022-23": {
       "path": "editions/laliga_2022-23.json",
@@ -2360,9 +2442,9 @@
       "season": "2022/23",
       "records": 115,
       "with_keeper": 115,
-      "with_zone": 0,
-      "sha256": "7c7147dee564a3658894b203cd20090863a6bfd96b0723c509fd4bb765c2371b",
-      "bytes": 150293
+      "with_zone": 115,
+      "sha256": "4d4d9eaa634ff38741f9d6d835298955a0081a0aa1bcad9e421ace7b36440e28",
+      "bytes": 182361
     },
     "laliga_2023-24": {
       "path": "editions/laliga_2023-24.json",
@@ -2370,9 +2452,9 @@
       "season": "2023/24",
       "records": 107,
       "with_keeper": 107,
-      "with_zone": 0,
-      "sha256": "87f5bb27b5a2f38baa8984ff353e14b4219ef288902f33896c58ef819ab9d09b",
-      "bytes": 145622
+      "with_zone": 107,
+      "sha256": "0314a90840b0822faa7e6bbbcbaf1cc0ef0dbdfd92fd2d0dd5f3327326dbd93a",
+      "bytes": 169207
     },
     "laliga_2024-25": {
       "path": "editions/laliga_2024-25.json",
@@ -2381,8 +2463,18 @@
       "records": 130,
       "with_keeper": 130,
       "with_zone": 130,
-      "sha256": "7eb707c4e93ae96cd6885046d8bfc220dcb4d2de1b2e98e3fa7a792a86ab1cb3",
-      "bytes": 201428
+      "sha256": "299924301ba455d7bd428c8d196ddf6d3439080be56ef04729b194e0ba5b3e8b",
+      "bytes": 204186
+    },
+    "laliga_2025-26": {
+      "path": "editions/laliga_2025-26.json",
+      "competition": "LaLiga",
+      "season": "2025/26",
+      "records": 134,
+      "with_keeper": 134,
+      "with_zone": 130,
+      "sha256": "c238d6e98a121ed855cb40deb9fb81cc08d925b0c43018ec926a753112a95e98",
+      "bytes": 266710
     },
     "ligue-1_2004-05": {
       "path": "editions/ligue-1_2004-05.json",
@@ -2409,20 +2501,20 @@
       "competition": "Ligue 1",
       "season": "2006/07",
       "records": 94,
-      "with_keeper": 93,
+      "with_keeper": 94,
       "with_zone": 0,
-      "sha256": "5b2d7b6444c5f0a9ffafd769434f3af85c9802fd996764b9ed3b82c772194cc0",
-      "bytes": 135687
+      "sha256": "3fe9cd27315f82edce392552da8449537e540daf0739f97c1e1ae28650ed48b9",
+      "bytes": 135875
     },
     "ligue-1_2007-08": {
       "path": "editions/ligue-1_2007-08.json",
       "competition": "Ligue 1",
       "season": "2007/08",
       "records": 82,
-      "with_keeper": 79,
+      "with_keeper": 81,
       "with_zone": 0,
-      "sha256": "1298ea76973e9fafc730ee995aa5e35539a9fb198b0dac50c24a9e263041a8b7",
-      "bytes": 118694
+      "sha256": "e0e20f0e254a940c0863e8dedbe64916be1e3b51ff9a102a6b83d32d39478e60",
+      "bytes": 119143
     },
     "ligue-1_2008-09": {
       "path": "editions/ligue-1_2008-09.json",
@@ -2431,8 +2523,8 @@
       "records": 64,
       "with_keeper": 64,
       "with_zone": 0,
-      "sha256": "a18430647ded3287e8f92fc5fdbd065ccf281602d3c47101d2834c38e5f67848",
-      "bytes": 93300
+      "sha256": "84e2b43a9331c352f3303758887ec788e59677cfd4e45f422c1ea650e57e894b",
+      "bytes": 103146
     },
     "ligue-1_2009-10": {
       "path": "editions/ligue-1_2009-10.json",
@@ -2441,38 +2533,38 @@
       "records": 88,
       "with_keeper": 87,
       "with_zone": 0,
-      "sha256": "c7b2b7c69bbe27420dfa6f1f01abfbefadc71d56432400f997bfce53aca93620",
-      "bytes": 124785
+      "sha256": "b03f22dd6ff96aa8032a648cf25fdef4ed42fc43b24da38b32029ac318a891c5",
+      "bytes": 140276
     },
     "ligue-1_2010-11": {
       "path": "editions/ligue-1_2010-11.json",
       "competition": "Ligue 1",
       "season": "2010/11",
       "records": 77,
-      "with_keeper": 76,
+      "with_keeper": 77,
       "with_zone": 0,
-      "sha256": "35ea2fc44f088789401f0663c35f334010720f7be2402423ebe5d741aeca1ee4",
-      "bytes": 108463
+      "sha256": "9987c1ac0038223139956b16c09713cfd6009fb5cb6f833f3d3f3c041af49eeb",
+      "bytes": 124161
     },
     "ligue-1_2011-12": {
       "path": "editions/ligue-1_2011-12.json",
       "competition": "Ligue 1",
       "season": "2011/12",
       "records": 125,
-      "with_keeper": 123,
-      "with_zone": 110,
-      "sha256": "421d81fa2b823842b3ae39cf57cc3750b3e47d70793c45a90269e610a820f398",
-      "bytes": 204914
+      "with_keeper": 125,
+      "with_zone": 111,
+      "sha256": "5055d37cee9575e005f108f162402f13e769a12317588f4355480e2079f12e70",
+      "bytes": 206753
     },
     "ligue-1_2012-13": {
       "path": "editions/ligue-1_2012-13.json",
       "competition": "Ligue 1",
       "season": "2012/13",
       "records": 87,
-      "with_keeper": 85,
+      "with_keeper": 87,
       "with_zone": 85,
-      "sha256": "1bd71137866920aa119ae61665f2a867fcd051e71f17af0fdb04a191afa26ce8",
-      "bytes": 145468
+      "sha256": "58d6995641d5190a149b36fa763c625bb7380377f4b768bba8916fdde17610b8",
+      "bytes": 146075
     },
     "ligue-1_2013-14": {
       "path": "editions/ligue-1_2013-14.json",
@@ -2489,10 +2581,10 @@
       "competition": "Ligue 1",
       "season": "2014/15",
       "records": 129,
-      "with_keeper": 128,
-      "with_zone": 126,
-      "sha256": "924eb414ac03cfdc5320b9eb7571b19ef8e15bfc866a050a7e10b2657c94af69",
-      "bytes": 241223
+      "with_keeper": 129,
+      "with_zone": 127,
+      "sha256": "ae67d61ab2531189513af6b6aa723ec8f46f2e63e7910cc9b98a2894f7d8f278",
+      "bytes": 241852
     },
     "ligue-1_2015-16": {
       "path": "editions/ligue-1_2015-16.json",
@@ -2500,9 +2592,9 @@
       "season": "2015/16",
       "records": 93,
       "with_keeper": 93,
-      "with_zone": 81,
-      "sha256": "79a5003def96b9f16b897cc234ebfab8885927b5bcf1725bdde337e45808ca06",
-      "bytes": 173578
+      "with_zone": 82,
+      "sha256": "a5ee39d7d8fc538385c6a3d387c2a4f2b329897b12eda78bae01570d3786b1f9",
+      "bytes": 175367
     },
     "ligue-1_2016-17": {
       "path": "editions/ligue-1_2016-17.json",
@@ -2511,8 +2603,8 @@
       "records": 125,
       "with_keeper": 125,
       "with_zone": 73,
-      "sha256": "55d0fecb6718e43978c0a402e288372742f90d5c88f83db33aa015e13988bae9",
-      "bytes": 221851
+      "sha256": "7c0425462e08684ca528efffc9ab4d26f0bc6c7a4a8bd140a27d41d3b4e413e1",
+      "bytes": 231280
     },
     "ligue-1_2017-18": {
       "path": "editions/ligue-1_2017-18.json",
@@ -2550,29 +2642,29 @@
       "season": "2020/21",
       "records": 161,
       "with_keeper": 161,
-      "with_zone": 155,
-      "sha256": "9b4d0b659a0aab9994f3556867f32d3bd8c27b68f05579a5274b4481268064f1",
-      "bytes": 327990
+      "with_zone": 161,
+      "sha256": "6ac6704c2062940b8dc329b7c10f42a3e613d3a10f817459f162ed6fb3269acd",
+      "bytes": 362166
     },
     "ligue-1_2021-22": {
       "path": "editions/ligue-1_2021-22.json",
       "competition": "Ligue 1",
       "season": "2021/22",
       "records": 122,
-      "with_keeper": 121,
-      "with_zone": 114,
-      "sha256": "bafb3f0f41697822283b793fc4f110d50cbd701c2666594727fbd758c4622a13",
-      "bytes": 244079
+      "with_keeper": 122,
+      "with_zone": 122,
+      "sha256": "e572d076264080fd27e4a728432d5daaef3503aebe0c7462853f309f4c050525",
+      "bytes": 270854
     },
     "ligue-1_2022-23": {
       "path": "editions/ligue-1_2022-23.json",
       "competition": "Ligue 1",
       "season": "2022/23",
       "records": 143,
-      "with_keeper": 142,
-      "with_zone": 0,
-      "sha256": "f0a94c05704303804389ec8adad66071c6b63250bcc6595d2928f29fed8dacd0",
-      "bytes": 232843
+      "with_keeper": 143,
+      "with_zone": 143,
+      "sha256": "cfe7d1fc7cf334057e45bcd3067f0a118c14a8d467e8de4ed2e3c7b44fda13c2",
+      "bytes": 270733
     },
     "ligue-1_2023-24": {
       "path": "editions/ligue-1_2023-24.json",
@@ -2580,9 +2672,9 @@
       "season": "2023/24",
       "records": 105,
       "with_keeper": 105,
-      "with_zone": 0,
-      "sha256": "366e2f4c90b5e3df285a5903571b04c8835b5a5eb1b63c2c50b2d624c20b9af4",
-      "bytes": 171635
+      "with_zone": 104,
+      "sha256": "0ad36b37ca9e9537d562c1a41d2ba919f840d44ff76420266cca97edcbc79b2d",
+      "bytes": 198839
     },
     "ligue-1_2024-25": {
       "path": "editions/ligue-1_2024-25.json",
@@ -2590,29 +2682,39 @@
       "season": "2024/25",
       "records": 114,
       "with_keeper": 114,
-      "with_zone": 111,
-      "sha256": "8a8b960f95702602b8823b28b742bffb18b639300186faf680d5e7ddb7792605",
-      "bytes": 207117
+      "with_zone": 112,
+      "sha256": "3055a0c45b834ae1e817881c7ae01bcdb7edbbb7822e8a5e37ffb387b9df0291",
+      "bytes": 210496
+    },
+    "ligue-1_2025-26": {
+      "path": "editions/ligue-1_2025-26.json",
+      "competition": "Ligue 1",
+      "season": "2025/26",
+      "records": 112,
+      "with_keeper": 112,
+      "with_zone": 106,
+      "sha256": "a046a94fe8d230a874b45897012d6e2c11c749e911acf61352e61c24be33db34",
+      "bytes": 224085
     },
     "premier-league_2002-03": {
       "path": "editions/premier-league_2002-03.json",
       "competition": "Premier League",
       "season": "2002/03",
       "records": 63,
-      "with_keeper": 61,
-      "with_zone": 0,
-      "sha256": "e91de806de7a2b434a0c76b68c74edc121a9ba0f87a5c7f5096f786a14257962",
-      "bytes": 102199
+      "with_keeper": 63,
+      "with_zone": 1,
+      "sha256": "1a03da4345795d591ace28eb852cd37735af652fcce2b4d08238ee7c9ab89e8f",
+      "bytes": 103535
     },
     "premier-league_2003-04": {
       "path": "editions/premier-league_2003-04.json",
       "competition": "Premier League",
       "season": "2003/04",
       "records": 89,
-      "with_keeper": 88,
-      "with_zone": 0,
-      "sha256": "a5ffc6840dfb11f9a98d76211b3aa72f31b6d0271853e4f40bc1e7c6bfde07b6",
-      "bytes": 146786
+      "with_keeper": 89,
+      "with_zone": 6,
+      "sha256": "e7b886a8b36f937676752a4e3b8cc9c6fe988de3e84f11ef28c7ac0b90b63221",
+      "bytes": 148188
     },
     "premier-league_2004-05": {
       "path": "editions/premier-league_2004-05.json",
@@ -2621,8 +2723,8 @@
       "records": 84,
       "with_keeper": 84,
       "with_zone": 0,
-      "sha256": "9bbdf16e16d722df5c1d75de820a9f1367a62b0ce17db85644f0ba0ee920f0db",
-      "bytes": 138192
+      "sha256": "6e83e01e2382ba5ac26cc6d63a994ea9b2e9fd58094b1174846738539015ce7a",
+      "bytes": 138849
     },
     "premier-league_2005-06": {
       "path": "editions/premier-league_2005-06.json",
@@ -2630,9 +2732,9 @@
       "season": "2005/06",
       "records": 74,
       "with_keeper": 74,
-      "with_zone": 0,
-      "sha256": "0f6bb6d4d8fd483ff50b165e73c3e680ba4865ec297172beb5ad300f883673f1",
-      "bytes": 122416
+      "with_zone": 3,
+      "sha256": "a7abfbb69036d12846345abca8cdc30b5b6e0d71c629929d7f7c3e5a80770ecd",
+      "bytes": 123197
     },
     "premier-league_2006-07": {
       "path": "editions/premier-league_2006-07.json",
@@ -2640,9 +2742,9 @@
       "season": "2006/07",
       "records": 112,
       "with_keeper": 112,
-      "with_zone": 0,
-      "sha256": "91f5e298c393b8c24c6a652f68fa1b2854fc27d262bb2c0f034b0aee59c994b3",
-      "bytes": 185180
+      "with_zone": 4,
+      "sha256": "26be085efe6552ed70141dba156bbca0911a1b8068e21898c56a931e40beb037",
+      "bytes": 186304
     },
     "premier-league_2007-08": {
       "path": "editions/premier-league_2007-08.json",
@@ -2650,19 +2752,19 @@
       "season": "2007/08",
       "records": 88,
       "with_keeper": 88,
-      "with_zone": 0,
-      "sha256": "149bc11003dd6d3e547a2df29ff191c15b5f1df5ad93c4a71e9ef41f057e3bc5",
-      "bytes": 144368
+      "with_zone": 22,
+      "sha256": "80ecbc696d8ca61ff4f46a582c45d14978e76f94e072c2b68cb0b6738fd27abd",
+      "bytes": 148800
     },
     "premier-league_2008-09": {
       "path": "editions/premier-league_2008-09.json",
       "competition": "Premier League",
       "season": "2008/09",
       "records": 85,
-      "with_keeper": 84,
-      "with_zone": 69,
-      "sha256": "930a26805dba8db24b7110c1f4b5e49f2070b2c9cd5a263be3871d6b86ae344e",
-      "bytes": 153781
+      "with_keeper": 85,
+      "with_zone": 70,
+      "sha256": "5cde0fe23947f5df1453eaf8c362fa70f7903a0b5342201c238c20257010d8da",
+      "bytes": 154154
     },
     "premier-league_2009-10": {
       "path": "editions/premier-league_2009-10.json",
@@ -2670,9 +2772,9 @@
       "season": "2009/10",
       "records": 112,
       "with_keeper": 112,
-      "with_zone": 85,
-      "sha256": "ae1b2b880bce8ed9603ace037e7881745f591606191cd597ff93dae0b72e69c3",
-      "bytes": 203055
+      "with_zone": 92,
+      "sha256": "07145ce97b01c4229ff3ebe7462a3369fe5a9e601b8cd73959e9bd78122b7fdb",
+      "bytes": 204626
     },
     "premier-league_2010-11": {
       "path": "editions/premier-league_2010-11.json",
@@ -2680,9 +2782,9 @@
       "season": "2010/11",
       "records": 105,
       "with_keeper": 105,
-      "with_zone": 67,
-      "sha256": "31240f3323ef6be8b3f368152ae537cf40ae0834d22602a5419add9f5b8a74b9",
-      "bytes": 187554
+      "with_zone": 73,
+      "sha256": "38c01cb72c687c0ea4f4363253832e3f725dca0b15c7afaa89c3e63cda8797e9",
+      "bytes": 189406
     },
     "premier-league_2011-12": {
       "path": "editions/premier-league_2011-12.json",
@@ -2690,9 +2792,9 @@
       "season": "2011/12",
       "records": 100,
       "with_keeper": 100,
-      "with_zone": 69,
-      "sha256": "dc18511adef9a8c893da83a3ce31c4cf9a558925e6d99e67c301f94c29b6fb76",
-      "bytes": 182077
+      "with_zone": 76,
+      "sha256": "769d4d071137bdbb09bf6c85994b9909af90d8eb7d137af599a5b2c27b43021e",
+      "bytes": 183469
     },
     "premier-league_2012-13": {
       "path": "editions/premier-league_2012-13.json",
@@ -2700,9 +2802,9 @@
       "season": "2012/13",
       "records": 86,
       "with_keeper": 86,
-      "with_zone": 64,
-      "sha256": "c3cfc140581c42c4c73f1a6625c16a9c0d4e9ff536724b6250b08a2a7ee7ab76",
-      "bytes": 153427
+      "with_zone": 69,
+      "sha256": "d8aa4b30d85a2cdcb4e161395942bba19c173c392855450bc99958b49137d18d",
+      "bytes": 155926
     },
     "premier-league_2013-14": {
       "path": "editions/premier-league_2013-14.json",
@@ -2721,18 +2823,18 @@
       "records": 83,
       "with_keeper": 83,
       "with_zone": 83,
-      "sha256": "b4ecf4cab7fc805c4e154f8f5fee98d11acdd7be9fd8cea40ec4b1152eab5292",
-      "bytes": 190393
+      "sha256": "abccdce2a8f55194229a02d76f14bc48a3b9347b065888f53ceb2cee82ed264f",
+      "bytes": 190595
     },
     "premier-league_2015-16": {
       "path": "editions/premier-league_2015-16.json",
       "competition": "Premier League",
       "season": "2015/16",
       "records": 91,
-      "with_keeper": 90,
+      "with_keeper": 91,
       "with_zone": 86,
-      "sha256": "dacfa7e255b9d9aaeff5e5ac179c49460d08bfa40f478e4bf76d35edbfdf4224",
-      "bytes": 208382
+      "sha256": "dd01a6c69adc16ced3209d923dcd23fc08f2a989b641c4ea666c33c0992f3670",
+      "bytes": 209361
     },
     "premier-league_2016-17": {
       "path": "editions/premier-league_2016-17.json",
@@ -2741,8 +2843,8 @@
       "records": 106,
       "with_keeper": 106,
       "with_zone": 105,
-      "sha256": "c384c324ea9ab1b2666905aa7dab9dd13935d57e810b223ff9cde01e60dc5845",
-      "bytes": 258657
+      "sha256": "cc10f881aeed5ae809b5e46d056af30af5d4095bca7b4f73ae2abb8dfca9b542",
+      "bytes": 258859
     },
     "premier-league_2017-18": {
       "path": "editions/premier-league_2017-18.json",
@@ -2780,9 +2882,9 @@
       "season": "2020/21",
       "records": 126,
       "with_keeper": 126,
-      "with_zone": 120,
-      "sha256": "10013f79be6f720d2e7e4cc9bd5ecf81727ea72daaa5833c109db04ad9d51a21",
-      "bytes": 208294
+      "with_zone": 125,
+      "sha256": "d91951a77d812a4d6c597bc8272cdc6c5e3202a5d877ee85d25d564e748932b8",
+      "bytes": 234834
     },
     "premier-league_2021-22": {
       "path": "editions/premier-league_2021-22.json",
@@ -2790,9 +2892,9 @@
       "season": "2021/22",
       "records": 103,
       "with_keeper": 103,
-      "with_zone": 95,
-      "sha256": "af7bdaea2bcc516bf74fc2792835c602467a96e34b5c434c8c08974a8c98577e",
-      "bytes": 168855
+      "with_zone": 103,
+      "sha256": "2160c85d6818176e958e077e6d363a501abc7642dd5d65103461f74f9bd26fac",
+      "bytes": 190756
     },
     "premier-league_2022-23": {
       "path": "editions/premier-league_2022-23.json",
@@ -2800,9 +2902,9 @@
       "season": "2022/23",
       "records": 99,
       "with_keeper": 99,
-      "with_zone": 0,
-      "sha256": "dc87530fdca1158e1dcf0f47d49ce62639582f292573f674fe94fe6b97b96c0f",
-      "bytes": 145031
+      "with_zone": 99,
+      "sha256": "528104b2af10ac1bec25c6b130168945bd25225e6b5c66f05ca4a79472bd99f6",
+      "bytes": 166882
     },
     "premier-league_2023-24": {
       "path": "editions/premier-league_2023-24.json",
@@ -2811,8 +2913,8 @@
       "records": 107,
       "with_keeper": 107,
       "with_zone": 107,
-      "sha256": "d7c7be0794c613f12367596e3edb944c9e0a6e1ada8cdef091010f91a2d08f5c",
-      "bytes": 198942
+      "sha256": "7f45f0fedc3aa23335b38d5131b4fded8db0dcde4614300505761061db397f55",
+      "bytes": 221784
     },
     "premier-league_2024-25": {
       "path": "editions/premier-league_2024-25.json",
@@ -2821,118 +2923,128 @@
       "records": 83,
       "with_keeper": 83,
       "with_zone": 83,
-      "sha256": "5ba6d96855c73b6670d39dff7e4f29a06ad3e94227d8d40afc7313c75ebc96f9",
-      "bytes": 136895
+      "sha256": "efd74b55fae112d131e778c0629a546cf79751512e61c265008dbc44762c10a5",
+      "bytes": 137956
+    },
+    "premier-league_2025-26": {
+      "path": "editions/premier-league_2025-26.json",
+      "competition": "Premier League",
+      "season": "2025/26",
+      "records": 93,
+      "with_keeper": 93,
+      "with_zone": 89,
+      "sha256": "6cb504c337869899689ebb669e43596a969c44995a172d862fad3e316df4d414",
+      "bytes": 187216
     },
     "serie-a_2003-04": {
       "path": "editions/serie-a_2003-04.json",
       "competition": "Serie A",
       "season": "2003/04",
       "records": 73,
-      "with_keeper": 69,
+      "with_keeper": 70,
       "with_zone": 0,
-      "sha256": "0f0ae655b86b857661e7db7c89e5f4ebe3a13a8c10a99f8598fd2284998a2c8e",
-      "bytes": 101782
+      "sha256": "b1f29fc619099685753cd013b50af4a249aa669373a284b0035d711c7dc5253d",
+      "bytes": 102454
     },
     "serie-a_2004-05": {
       "path": "editions/serie-a_2004-05.json",
       "competition": "Serie A",
       "season": "2004/05",
       "records": 88,
-      "with_keeper": 76,
+      "with_keeper": 80,
       "with_zone": 0,
-      "sha256": "b269e8a6abec580540c4364af5c1b468948c32512efd7cb3e7fa496bd6c7022c",
-      "bytes": 121858
+      "sha256": "12980abfc23598ede3c197ba13d217a1bbbc60ed24af8669771495954afb8e68",
+      "bytes": 123086
     },
     "serie-a_2005-06": {
       "path": "editions/serie-a_2005-06.json",
       "competition": "Serie A",
       "season": "2005/06",
       "records": 103,
-      "with_keeper": 93,
+      "with_keeper": 103,
       "with_zone": 0,
-      "sha256": "eae484be7ebc87f78309e2bac38297f55c285981f04baceb981e341e04aebd12",
-      "bytes": 142348
+      "sha256": "57a56affc5e71b2b515ad77546da2f4bcf0f72f7bb141f91c511902737334c09",
+      "bytes": 144561
     },
     "serie-a_2006-07": {
       "path": "editions/serie-a_2006-07.json",
       "competition": "Serie A",
       "season": "2006/07",
       "records": 133,
-      "with_keeper": 125,
+      "with_keeper": 133,
       "with_zone": 0,
-      "sha256": "d21dfd6872b2d5b9dd8e18e680250976bc22109479f26205338270b6df9aa8df",
-      "bytes": 190021
+      "sha256": "5fec746c8a3c0b1391a9fe003fc676447054015d66a4c4c830116f27fa5e0784",
+      "bytes": 191816
     },
     "serie-a_2007-08": {
       "path": "editions/serie-a_2007-08.json",
       "competition": "Serie A",
       "season": "2007/08",
       "records": 125,
-      "with_keeper": 117,
+      "with_keeper": 124,
       "with_zone": 0,
-      "sha256": "d7f1c1b505d0534f6ae589b1430ec2f41e2703fc3262efa68a59eb9e2ccf6b27",
-      "bytes": 177701
+      "sha256": "385413cc78c2fd8ead2379f7dd604adca760430aec17fb36d972a6b1a35260dc",
+      "bytes": 180556
     },
     "serie-a_2008-09": {
       "path": "editions/serie-a_2008-09.json",
       "competition": "Serie A",
       "season": "2008/09",
       "records": 115,
-      "with_keeper": 113,
+      "with_keeper": 115,
       "with_zone": 0,
-      "sha256": "79baf35bc2102222fa9f121e044121fa1509c901c16fdb16f77a0c3c6c9b74d1",
-      "bytes": 164191
+      "sha256": "1e268ae81b949b1b3c5d8ab70457c48acf4681eb67c4836cd6a9936ed7cb7fe6",
+      "bytes": 183660
     },
     "serie-a_2009-10": {
       "path": "editions/serie-a_2009-10.json",
       "competition": "Serie A",
       "season": "2009/10",
       "records": 122,
-      "with_keeper": 120,
+      "with_keeper": 121,
       "with_zone": 0,
-      "sha256": "6ff6d1b8a535d014a858567beab17920f58f77ca3fc084a3f4fd089a022ae863",
-      "bytes": 173767
+      "sha256": "4b837191b8011be12f0c820acbb29f788fc5f50ec4d47cca989aea50dfdc6223",
+      "bytes": 195619
     },
     "serie-a_2010-11": {
       "path": "editions/serie-a_2010-11.json",
       "competition": "Serie A",
       "season": "2010/11",
       "records": 109,
-      "with_keeper": 106,
+      "with_keeper": 109,
       "with_zone": 0,
-      "sha256": "ad74bb38c2b5788486b1f09c12ee816a669bcadbe8f124c299f24aa799ade37f",
-      "bytes": 155431
+      "sha256": "44f5cb6b425f5324f5c80fd186526ef7178e7f29240cb53d9f34d85c51b18488",
+      "bytes": 175095
     },
     "serie-a_2011-12": {
       "path": "editions/serie-a_2011-12.json",
       "competition": "Serie A",
       "season": "2011/12",
       "records": 135,
-      "with_keeper": 132,
+      "with_keeper": 135,
       "with_zone": 126,
-      "sha256": "bc1fc65ece6b07268e7a1963c706c40ad46f1730351742420287903caf10ec3a",
-      "bytes": 221836
+      "sha256": "f3e8e1a1f0d9c8666f06bf3a840d6006db52aeb346f853e05322c25add3f8eb5",
+      "bytes": 223076
     },
     "serie-a_2012-13": {
       "path": "editions/serie-a_2012-13.json",
       "competition": "Serie A",
       "season": "2012/13",
       "records": 132,
-      "with_keeper": 131,
+      "with_keeper": 132,
       "with_zone": 125,
-      "sha256": "7fa3b9ed84247fe44c5986d1e2e6fa42c33afcfb217cc362761602e9757969e8",
-      "bytes": 218608
+      "sha256": "1b93ca7884a080fd1c7f5ff14247e224c1fb87ab7d77eb569fdd315105dac28c",
+      "bytes": 218852
     },
     "serie-a_2013-14": {
       "path": "editions/serie-a_2013-14.json",
       "competition": "Serie A",
       "season": "2013/14",
       "records": 128,
-      "with_keeper": 125,
+      "with_keeper": 128,
       "with_zone": 124,
-      "sha256": "ea7d3692068ed149128892eb8ffe8e127768aa0dfb5f7c424e35953fa5a36477",
-      "bytes": 236774
+      "sha256": "88e07518d18161c5a4f5c4843899503c410287faa5d3c4659c4dc3d35d21304d",
+      "bytes": 237648
     },
     "serie-a_2014-15": {
       "path": "editions/serie-a_2014-15.json",
@@ -2951,8 +3063,8 @@
       "records": 121,
       "with_keeper": 121,
       "with_zone": 114,
-      "sha256": "ca96b7882cf0b4cd64daa2c5b003704f29abf8afe09025da04c4d126edb23afa",
-      "bytes": 223608
+      "sha256": "9819f517b5aca1458d2419bb9c77e5cf20c72d4b680235d9dfbb096048d07412",
+      "bytes": 224311
     },
     "serie-a_2016-17": {
       "path": "editions/serie-a_2016-17.json",
@@ -2961,8 +3073,8 @@
       "records": 137,
       "with_keeper": 137,
       "with_zone": 132,
-      "sha256": "7cea32caa2f3d73d2875557c7b94fd273a8b7c416583a0877ec23daa08bdbed2",
-      "bytes": 296911
+      "sha256": "b70b7ecf507cef35356f580c962262e3ecd7b5c6eaddba39e5f718d2c939a0c6",
+      "bytes": 297284
     },
     "serie-a_2017-18": {
       "path": "editions/serie-a_2017-18.json",
@@ -2991,8 +3103,8 @@
       "records": 187,
       "with_keeper": 187,
       "with_zone": 178,
-      "sha256": "3bde40e366c2cb0637dc88a03238215cd4fd18ddeb3db90dd18ddaf05f4fd13f",
-      "bytes": 374233
+      "sha256": "d1b58e74dec3465e46f5ccb537f2ef3300312c5d27230d703fd4c3af1ba836a3",
+      "bytes": 374746
     },
     "serie-a_2020-21": {
       "path": "editions/serie-a_2020-21.json",
@@ -3001,8 +3113,8 @@
       "records": 150,
       "with_keeper": 150,
       "with_zone": 150,
-      "sha256": "7dd16f27cd89227fb527ec6b0b9cd815f929cbcc36312c0c43f426fe79855ede",
-      "bytes": 365250
+      "sha256": "6979022a23b2ad430a7579780be76e9333f6c838a4d40968f3feedc4c34e6287",
+      "bytes": 397075
     },
     "serie-a_2021-22": {
       "path": "editions/serie-a_2021-22.json",
@@ -3010,9 +3122,9 @@
       "season": "2021/22",
       "records": 142,
       "with_keeper": 142,
-      "with_zone": 128,
-      "sha256": "8d29db8f172977e3feda0db1ed15c0fd1c81cb6f44216dd010f0d7be8faf56ed",
-      "bytes": 285316
+      "with_zone": 142,
+      "sha256": "8af176336937bdb9c8ce4ca160377b6af2734b36e53b324b031060884d301578",
+      "bytes": 315739
     },
     "serie-a_2022-23": {
       "path": "editions/serie-a_2022-23.json",
@@ -3020,9 +3132,9 @@
       "season": "2022/23",
       "records": 108,
       "with_keeper": 108,
-      "with_zone": 107,
-      "sha256": "df726f8221d939754c178a52d11583039487fc3fa5b71185162090586401097d",
-      "bytes": 221277
+      "with_zone": 108,
+      "sha256": "0ab5d50e3a6b5e81143c00cbb33a75ed2f9a81aa9bfb68869fc86c4682f457b4",
+      "bytes": 249032
     },
     "serie-a_2023-24": {
       "path": "editions/serie-a_2023-24.json",
@@ -3030,9 +3142,9 @@
       "season": "2023/24",
       "records": 131,
       "with_keeper": 131,
-      "with_zone": 0,
-      "sha256": "ddbf1c9493661ec895e6f9628879c29089ab15b4d470aaa8e2be5059f39172b1",
-      "bytes": 213013
+      "with_zone": 131,
+      "sha256": "e09e7a00cebeb1d05dd104c28ccb8f3531e7b34c2d2b702a665970030dafb975",
+      "bytes": 247759
     },
     "serie-a_2024-25": {
       "path": "editions/serie-a_2024-25.json",
@@ -3041,38 +3153,48 @@
       "records": 104,
       "with_keeper": 104,
       "with_zone": 103,
-      "sha256": "43d3e2a642ef1e100e8b8d0e9087d90b16ff0b85572c01ba22703b1277c7afdd",
-      "bytes": 187928
+      "sha256": "a727f2d582a30555746be409d589d426f99990d9b8839d99b4029f54177f5e26",
+      "bytes": 190919
+    },
+    "serie-a_2025-26": {
+      "path": "editions/serie-a_2025-26.json",
+      "competition": "Serie A",
+      "season": "2025/26",
+      "records": 106,
+      "with_keeper": 106,
+      "with_zone": 104,
+      "sha256": "9d8c348b875a838687e847353e67e1d1e399b8412fdaa404ab9c0c93534f9d17",
+      "bytes": 210571
     }
   },
   "files": {
     "people_index.json": {
-      "sha256": "2a5c84d9dbb4b41540d8c2f463f300fe09cf4273b9e899ab9325364ca6efe356",
-      "bytes": 765445
+      "sha256": "0eafbe24e07704cbbd5577cd9e0c508b11a29796c24a4ac265e2b924b0a96706",
+      "bytes": 804835
     },
     "coverage.json": {
-      "sha256": "ed27b72a8031dfd062017dff8a7a19f58fa70c08e8009dbd359677762e3d16d4",
-      "bytes": 36821
+      "sha256": "91ab4c11ddbd711440572c668eec6e89a50ecabedd8eeb6719fad210aff1ccb3",
+      "bytes": 38478
     },
     "coverage.csv": {
-      "sha256": "8df74c53b182730656b1f0bcc02da659f8f0972b8c25e7c92ec517695ef5e625",
-      "bytes": 5918
+      "sha256": "9eb4654fcf6b21302553943250c63648dbdf26c051043354e9a6e6279e39880b",
+      "bytes": 6200
     },
     "attempts.csv": {
-      "sha256": "c78934d5dc941a1da96547b42382a6df06fdb24d5eb6f65f44139245ee602f7c",
-      "bytes": 3901336
+      "sha256": "4c935279af4cf2f10f7ec9c1e96ab5f9ec80bc8c715626947237bcf085ff4e54",
+      "bytes": 4115295
     },
     "data_dictionary.csv": {
-      "sha256": "92fc725451381e16268fa1de3a44d6411012e32e55c169535e4e00680727cbee",
-      "bytes": 8130
+      "sha256": "ae75a3e60431653f148c874ffa8f6f9c7db4a09e3bb6aef305f8b90aecf83903",
+      "bytes": 8470
     },
     "CREDITS_AND_LICENSES.md": {
-      "sha256": "ce52365ff25935f22df4143ee57482e1b60c48a09175d79a7b860de3dcb5b09e",
-      "bytes": 6443
+      "sha256": "7bb3a7144215e861e406244560e30df480e38877fb879b5418a2677a6854b884",
+      "bytes": 7498
     },
     "people_photos.json": {
-      "sha256": "b4f1d4b8ba39a7777f07b550ae350a31e6b0ab3d9ff4dd0fa2673989d44c5c6f",
-      "bytes": 786473
+      "sha256": "2527bba08ccc95ebe1a51b0b88d55b29779b3fb923461d35257c08012e42285f",
+      "bytes": 836984
     },
     "shootouts_all.csv": {
       "sha256": "8b4094bb11ed219121483fa307e10b98d6989080bf25a1c3af10b2aeff3036fa",
@@ -3100,8 +3222,8 @@
     }
   },
   "photos": {
-    "people_with_photo": 2506,
-    "files": 2506
+    "people_with_photo": 2660,
+    "files": 2660
   },
   "shootout_sources": {
     "wc2018": [

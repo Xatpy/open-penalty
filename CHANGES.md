@@ -1,5 +1,15 @@
 # Historial de cambios · Open Penalty
 
+## 2026.12.24-v8
+- Temporada 2025/26 completa en las cinco ligas: 1752 partidos y 554 penaltis (426 goles), todos con portero y 533 con el lado del tiro. Sale de 11footy (CC BY-NC 4.0); la narración de ESPN tiene 552 de los 554 y Transfermarkt, los 426 goles.
+- 8944 penaltis dicen a qué lado fue el balón; antes eran 7374. Se cubre el hueco de 2022/23 y 2023/24 con el punto de la portería que da FotMob, que coincide con la narración en los 1277 tiros que describen las dos.
+- 25 tiros de Serie A 2022/23 y Premier 2023/24 cambian de lado o de pie: la medida sustituye a la anotación hecha a mano.
+- 291 fallos que constaban como `not_scored_inferred` dicen ahora si fueron parada, palo o fuera (`shot_coordinates`, `event_list` o `documented_outcome`). Los goles no cambian. 1550 tiros más tienen el pie del lanzador.
+- 12018 penaltis tienen portero; antes eran 11330. 124 se han resuelto uno a uno con una crónica o una ficha del partido, citada en la evidencia (`documented_report`). En 18 de ellos se puso bajo palos un jugador de campo (`emergency+documented`), como Samuel Eto'o en el Athletic-Mallorca de 2003/04.
+- Corrección del portero en un penalti: Nicolás Pareja, jugador de campo, y no Carlos Kameni, expulsado en la jugada, en el Espanyol-Recreativo de 2008/09.
+- Corrección del lanzador en tres penaltis: Kaká, no Filippo Inzaghi, en el Milan-Udinese de 2007/08; Felipe Melo, no Miloš Krasić, en el Juventus-Lecce de 2010/11, e Isi Palazón, no Óscar Trejo, en el Rayo-Girona de 2022/23. Las fichas `sc:filippo-inzaghi` y `sc:it:krasic-m` desaparecen, porque solo tenían ese.
+- 2660 personas tienen foto; antes eran 2506.
+
 ## 2026.12.24-v7
 - 590 penaltis nuevos, casi todos de 2001/02 a 2010/11, que faltaban: 372 fallados y 218 marcados. Constan en la lista de incidencias de 11footy (CC BY-NC 4.0) y llevan `outcome_method = event_list_only`. Los goles se comprueban además con el goleador y el minuto de la fuente base. Las filas anteriores no cambian de clave.
 - Las temporadas con la marca `misses_underrecorded` pasan de 31 a 15: ya se puede comparar la conversión desde 2003/04 en la Premier y desde 2006/07 en las otras cuatro ligas.
@@ -41,7 +51,7 @@
 - 6898 de 10600 penaltis de liga dicen a qué lado fue el balón. Se rellenan `provider_side`, `height`, `foot` y `target` fuera de 2017/18, y la evidencia de cada tiro enlaza su fuente. Los nombres y el orden de las columnas no cambian.
 
 ## 2026.12.23-v3
-- 2506 fichas de jugador llevan una foto con licencia libre de Wikimedia Commons, con autor, licencia, año y enlace al original (`data/people_photos.json` y `data/photos/`). El resto muestra una silueta.
+- 2660 fichas de jugador llevan una foto con licencia libre de Wikimedia Commons, con autor, licencia, año y enlace al original (`data/people_photos.json` y `data/photos/`). El resto muestra una silueta.
 - Diseño nuevo de la web, con la letra Archivo (SIL OFL 1.1, `fonts/OFL.txt`) servida desde el propio sitio. Las direcciones de las páginas no cambian.
 - Alberto Costa y Tino Costa son la misma persona y comparten ficha (`OP00216`). El ID `sc:alberto-costa` sigue funcionando (`former_ids`). En `attempts.csv` cambian el nombre y el ID del lanzador en sus tres penaltis de Ligue 1 2009/10.
 
@@ -55,5 +65,5 @@
 
 ## 2026.12.16-v2
 - Distribución pública autocontenida y verificada con puerta de calidad P0.
-- Proyección pública filtrada estrictamente por `config/rights/sources_rights.json`: 11484 lanzamientos de liga (CC BY 4.0 y ODC-By 1.0) + 1054 tiros en 108 tandas internacionales (Mundiales masculinos y femeninos, Eurocopas y Copas América, 1976–2026) + 41 penaltis en juego de la Euro 2016 y el Mundial 2018.
+- Proyección pública filtrada estrictamente por `config/rights/sources_rights.json`: 12038 lanzamientos de liga (CC BY 4.0 y ODC-By 1.0) + 1054 tiros en 108 tandas internacionales (Mundiales masculinos y femeninos, Eurocopas y Copas América, 1976–2026) + 41 penaltis en juego de la Euro 2016 y el Mundial 2018.
 - Aplicación web estática accesible con buscador, explorador, rankings y comparativa LaLiga vs Premier, portería interactiva, fichas, cara a cara, tandas paso a paso, propuestas vía GitHub Issues y descargas CSV seguras contra inyección de fórmulas.
