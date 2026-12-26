@@ -70,7 +70,7 @@ class Published(unittest.TestCase):
             path = Path(tmp) / "policy.json"
             path.write_text(json.dumps(policy), encoding="utf-8")
             manifest = export_bundle(DB, Path(tmp) / "out", "public-release", ROOT, path)
-            self.assertEqual(manifest["records_exported"], 11448)
+            self.assertEqual(manifest["records_exported"], 11451)
             self.assertEqual(sum(a["misses_underrecorded"] for a in manifest["historical_aggregates"]), 31)
             for file in (Path(tmp) / "out").rglob("*.json"):
                 if file.name != "manifest.json":

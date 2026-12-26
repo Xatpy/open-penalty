@@ -1,7 +1,7 @@
 """Every penalty kick of StatsBomb Open Data in the competitions of this archive, from one fixed commit.
 
 Reads about 2,600 public match files and keeps only their penalties: the shot, the events tied to it and the
-nicknames of the takers, with the SHA-256 of each file read. It can be stopped and run again.
+nicknames of those players, with the SHA-256 of each file read. It can be stopped and run again.
 The result is data/raw/zones/statsbomb/penalties.json (not in git), which scripts/build_shot_zones.py reads.
 
 StatsBomb's licence does not allow handing out the data: see config/rights/sources_rights.json.
@@ -49,9 +49,9 @@ def penalties(competition: str, season: str, match: dict) -> dict:
              for e in events if e["type"]["name"] == "Shot" and e["shot"]["type"]["name"] == "Penalty"]
     names = {}
     if kicks:
-        takers = {k["shot"]["player"]["id"] for k in kicks}
+        named = {e["player"]["id"] for k in kicks for e in (k["shot"], *k["related"]) if "player" in e}
         names = {str(p["player_id"]): p["player_nickname"] for team in json.loads(get(f"lineups/{match['match_id']}.json"))
-                 for p in team["lineup"] if p["player_id"] in takers and p["player_nickname"]}
+                 for p in team["lineup"] if p["player_id"] in named and p["player_nickname"]}
     found = {"match_id": match["match_id"], "competition": competition, "season": season, "date": match["match_date"],
              "stage": match["competition_stage"]["name"], "home": next(v for k, v in match["home_team"].items() if k.endswith("name")),
              "away": next(v for k, v in match["away_team"].items() if k.endswith("name")),

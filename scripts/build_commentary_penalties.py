@@ -2,7 +2,7 @@
 
 Schoch's incident files barely log missed penalties before 2012/13 and give some scored ones as plain
 goals. The match commentary behind config/history/shot_zones_*.csv (scripts/build_shot_zones.py) tells
-them. A described penalty is added only when all of these hold:
+them, and so do the events of StatsBomb. A described penalty is added only when all of these hold:
   * its two clubs and its day (give or take one) are those of one of our league fixtures, and the final
     score of the dataset, when it has one, is ours;
   * the club it gives the taker is one of the two;
@@ -34,7 +34,7 @@ import sys
 import tempfile
 import zipfile
 from collections import Counter, defaultdict
-from contextlib import closing
+from contextlib import closing, nullcontext
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,6 +42,7 @@ sys.path.insert(0, str(ROOT))
 
 from pipeline.export_static import _ensure_v2_connection  # noqa: E402
 from pipeline.history import read_goals  # noqa: E402
+from pipeline.public import FOOTY_PENALTIES  # noqa: E402
 from scripts import build_shot_zones as zones  # noqa: E402
 from scripts.build_league_people import fold  # noqa: E402
 from scripts.build_person_merges import calendar_conflict  # noqa: E402
@@ -49,7 +50,7 @@ from scripts.build_person_merges import calendar_conflict  # noqa: E402
 OUT = ROOT / "config/history/commentary_penalties.csv"
 FIELDS = ["event_key", "team", "minute", "outcome", "source_player", "person_id", "display_name", "basis",
           "source_id", "source_match_id", "evidence_url", "former_id"]
-SOURCES = ("shot_zones_espn_european.csv", "shot_zones_espn_2024.csv", "shot_zones_football_events.csv")
+SOURCES = ("shot_zones_espn_european.csv", "shot_zones_espn_2024.csv", "shot_zones_football_events.csv", zones.STATSBOMB)
 NAMESAKE_MINUTES, SAME_TEAM_MINUTES, GOAL_MINUTES = 15, 1, 3
 OUTCOMES = {"goal": "save_confirmed", "post": "woodwork", "out": "off_target"}
 CLUB = re.compile(r"\(([^()]+(?:\([^)]*\))?)\)")
@@ -138,6 +139,13 @@ def same_penalty(minute: int, player: str, team: str, scored: bool, row: dict) -
 
 def described(name: str, archive: zipfile.ZipFile):
     """The penalties of a dataset with the club it gives the taker and its final score."""
+    if name == zones.STATSBOMB:  # not a commentary: the club and the score are fields of its own
+        matches = {str(m["match_id"]): m for m in json.loads(archive.read_text(encoding="utf-8"))}
+        kicks = {(m, k["shot"]["minute"], k["shot"]["team"]["name"]): k for m, v in matches.items() for k in v["penalties"]}
+        for (m, _, club), kick in kicks.items():
+            if matches[m]["competition"] in zones.LEAGUES.values() and len(kick["shot"]["shot"]["end_location"]) == 3:
+                yield dict(zones.statsbomb_shot(matches[m], kick), club=club, score=matches[m]["score"])
+        return
     clubs, plain = {}, zones.commentary
 
     def with_club(text, **shot):
@@ -186,19 +194,23 @@ def select(fixtures: dict, archive: list) -> tuple:
     ours = defaultdict(list)
     for r in archive:
         ours[r["local_date"], r["home"], r["away"]].append(r)
+    listed = defaultdict(list)  # what 11footy adds stays with it: StatsBomb only gives the ones that nobody has
+    with (ROOT / FOOTY_PENALTIES).open(encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            listed[r["event_key"].rsplit(":", 1)[0]].append(dict(r, base_minute=int(r["minute"]), taker=r["source_player"]))
     why, accepted, conflicts = Counter(), {}, []
     for name in SOURCES:
         path = zones.RAW / zones.DATASETS[name][0]
         if hashlib.sha256(path.read_bytes()).hexdigest() != zones.DATASETS[name][3]:
             raise ValueError(f"Huella inesperada: {path}")
-        with zipfile.ZipFile(path) as z:
+        with zipfile.ZipFile(path) if path.suffix == ".zip" else nullcontext(path) as z:
             shots = list(described(name, z))
         for s in shots:
             f = fixture_of(s, fixtures)
             if f is None:
                 why["otra competición"] += 1
                 continue
-            rows = ours[f["date"], f["home"], f["away"]]
+            rows = ours[f["date"], f["home"], f["away"]] + (listed[f["prefix"]] if name == zones.STATSBOMB else [])
             side = side_of(s, f)
             team = f[side] if side else None
             hits = [r for r in rows if same_penalty(s["minute"], s["player"], team, s["scored"], r)]

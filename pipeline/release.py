@@ -16,12 +16,12 @@ from .public import ADDED_METHODS, COMMENTARY_PENALTIES, FIELD_SOURCES, FOOTY_PE
 from .recent import INCIDENTS, MATCHES, PENALTIES
 from .sources import digest
 from .tournaments_shootouts import ALL_SHOOTOUT_CSV_COLS, ZONE_COLUMNS, export_all_shootouts
-from .tournament_penalties import CSV_COLS as TOURNAMENT_PENALTY_COLS, export_tournament_penalties
+from .tournament_penalties import CSV_COLS as TOURNAMENT_PENALTY_COLS, STATSBOMB_CSV, STATSBOMB_LICENSE, STATSBOMB_TOTALS, export_tournament_penalties
 from .wc2018_shootouts import export_wc2018_shootouts
 from .match_keepers import KEEPER_SOURCES, METHODS, keeper_allowed, load_match_keepers
 from .zones import SHOOTOUT_ZONES, ZONE_FIELDS, ZONE_SOURCES, dive, load_zones, miss_outcome, resolve
 
-LEAGUE_ROWS = 12038
+LEAGUE_ROWS = 12041
 SCHOCH_ROWS = 10600  # Wyscout and Schoch alone: what is left with every added source withdrawn
 WEB_MODULES = ("app.js", "core.js", "components.js", "views-league.js", "views-stats.js", "views-tournaments.js")
 WEB_FONTS = ("fonts/archivo-latin.woff2", "fonts/archivo-latin-ext.woff2", "fonts/OFL.txt")
@@ -56,7 +56,7 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
   - El lado al que va el portero (`keeper_direction`) solo consta en {dives} tiros: Premier League 2023/24, Serie A 2020/21 y 2022/23 y unos pocos anteriores a 2012. La zona del balón nunca sustituye a la estirada.
   - Los valores tomados del Penalty Kick Dataset de Rodrigo Arede (`shot_zones_arede.csv` en la evidencia de cada tiro) conservan su licencia, CC BY-NC-SA 4.0: con atribución, sin uso comercial y compartiendo igual.
   - Los porteros, los penaltis, los pies y la temporada 2025/26 tomados de 11footy (`match_keepers_11footy.csv`, `penalties_11footy.csv`, `shot_zones_11footy.csv` y `recent_*.csv` en la evidencia de cada tiro) conservan su licencia, CC BY-NC 4.0: con atribución y sin uso comercial.
-  - Las zonas que citan `shot_zones_statsbomb.csv`, y las de tandas con enlace a StatsBomb en `zone_url`, son datos de StatsBomb, publicados con su permiso. Sus condiciones de uso no permiten redistribuirlos sin él: https://github.com/statsbomb/open-data.
+  - Las zonas que citan `shot_zones_statsbomb.csv`, las de tandas con enlace a StatsBomb en `zone_url` y los penaltis de torneos con `source_license` de StatsBomb son datos de StatsBomb, publicados con su permiso. Sus condiciones de uso no permiten redistribuirlos sin él: https://github.com/statsbomb/open-data.
   - El punto de la portería de 2020/21 a 2023/24 (`shot_zones_fotmob.csv` en la evidencia) procede de FotMob a través de un repositorio público sin licencia declarada. Se usan solo hechos sueltos de cada tiro.
   - Perspectiva geométrica de las etiquetas de zona del proveedor pendiente de validación visual asimétrica.
   - No es una plataforma en tiempo real ni actualizada jornada a jornada.
@@ -72,7 +72,7 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
   - **International Tournament Penalty Shootouts (1976–2026):** {all_so_summary['total_kicks']} kicks ({all_so_summary['total_goals']} goals) across {all_so_summary['shootouts_count']} shootouts checked by the local rules engine: men's World Cups 1982–2026, women's World Cups 1995–2023, Euros 1976–2024 and Copa América 1993–2024. Shootouts before 2016, Copa América and World Cup 2026 are documented from Wikipedia lists (CC BY-SA 4.0, pinned revision); misses there are `not_scored` because the source does not tell saves from misses.
   - **International Tournament In-Match Penalties:** {tp_summary['total_kicks']} kicks ({tp_summary['total_goals']} goals) in {', '.join(tp_summary['competitions'])}, kept separate from shootouts.
   - **Records excluded by rights:** {data_manifest['records_excluded_by_rights']}. Outcomes flagged as inferred (`goal_inferred`, `not_scored_inferred`) are deduced from the score, not observed directly.
-- **Known limitations:** in {flagged} older seasons the source barely logs missed penalties (rows flagged `misses_underrecorded = 1`; do not use them for conversion rates); the goalkeeper's dive (`keeper_direction`) is known for {dives} attempts only: Premier League 2023/24, Serie A 2020/21 and 2022/23 and a few before 2012; values taken from Rodrigo Arede's Penalty Kick Dataset (`shot_zones_arede.csv` in the evidence of each attempt) keep its CC BY-NC-SA 4.0 licence (attribution, non-commercial, share-alike); goalkeepers, penalties, kicking feet and the 2025/26 season taken from 11footy (`match_keepers_11footy.csv`, `penalties_11footy.csv`, `shot_zones_11footy.csv` and `recent_*.csv` in the evidence) keep its CC BY-NC 4.0 licence (attribution, non-commercial); the goal-mouth points of 2020/21 to 2023/24 (`shot_zones_fotmob.csv`) come from FotMob through a public repository without a declared licence, as single facts of each shot; zones citing `shot_zones_statsbomb.csv`, and those of shoot-outs whose `zone_url` points to StatsBomb, are StatsBomb data published with its permission and may not be passed on without it (https://github.com/statsbomb/open-data); provider shot zones remain labeled as provider zones pending independent visual orientation validation.
+- **Known limitations:** in {flagged} older seasons the source barely logs missed penalties (rows flagged `misses_underrecorded = 1`; do not use them for conversion rates); the goalkeeper's dive (`keeper_direction`) is known for {dives} attempts only: Premier League 2023/24, Serie A 2020/21 and 2022/23 and a few before 2012; values taken from Rodrigo Arede's Penalty Kick Dataset (`shot_zones_arede.csv` in the evidence of each attempt) keep its CC BY-NC-SA 4.0 licence (attribution, non-commercial, share-alike); goalkeepers, penalties, kicking feet and the 2025/26 season taken from 11footy (`match_keepers_11footy.csv`, `penalties_11footy.csv`, `shot_zones_11footy.csv` and `recent_*.csv` in the evidence) keep its CC BY-NC 4.0 licence (attribution, non-commercial); the goal-mouth points of 2020/21 to 2023/24 (`shot_zones_fotmob.csv`) come from FotMob through a public repository without a declared licence, as single facts of each shot; zones citing `shot_zones_statsbomb.csv`, those of shoot-outs whose `zone_url` points to StatsBomb and tournament penalties with its `source_license` are StatsBomb data published with its permission and may not be passed on without it (https://github.com/statsbomb/open-data); provider shot zones remain labeled as provider zones pending independent visual orientation validation.
 - **Run locally:** unzip and run `python3 -m http.server 8080`, then open `http://localhost:8080/`.
 - **Photos:** {data_manifest['photos']['people_with_photo']} of {data_manifest['people_count']} player records carry a freely licensed photo from Wikimedia Commons; author and licence of each are in `data/people_photos.json`. The licence covers copyright, not personality rights. Photos are withdrawn on request.
 - **Credits & licenses:** see `data/CREDITS_AND_LICENSES.md` and `data/data_dictionary.csv`.
@@ -80,6 +80,11 @@ def _write_transparency_docs(site_dir: Path, data_manifest: dict, wc_summary: di
     changes_md = f"""# Historial de cambios · Open Penalty
 
 ## {EXPORT_VERSION}
+- 115 penaltis en juego de seis torneos más: Mundiales femeninos 2019 y 2023, Euro 2020 y 2024, Mundial 2022 y Copa América 2024. Todos con lado, pie, portero y desenlace. `tournament_penalties.csv` pasa de 41 a 156 filas; en las nuevas, `source_license` es «StatsBomb Open Data» y `taker_id` y `keeper_id` van vacíos.
+- Tres penaltis de LaLiga 2005/06 que faltaban: uno marcado por Samuel Eto'o en el Cádiz-Barcelona y, en el Barcelona-Racing, uno parado a Ronaldinho y otro marcado por Javier Casquero.
+- Las filas anteriores no cambian. Todo procede de StatsBomb Open Data.
+
+## 2026.12.26-v10
 - 192 tiros de 20 tandas dicen ahora a dónde fue el balón, la altura y el pie: Euro 2020 y 2024, Mundial 2022, Mundiales femeninos 2019 y 2023 y Copa América 2024. Antes solo constaba en Euro 2016 y Mundial 2018. La columna nueva `zone_url` de `shootouts_all.csv` enlaza la fuente de la zona.
 - 62 penaltis de liga más tienen lado, casi todos de LaLiga 2004/05-2010/11, Premier 2003/04 y la temporada 2015/16. También se rellenan alturas y pies que faltaban.
 - Un fallo de Ronaldinho en 2005/06 que constaba como `not_scored_inferred` fue fuera (`off_target`).
@@ -184,7 +189,8 @@ def _build_candidate(
     all_so_summary = export_all_shootouts(data_dir, raw_dir=raw_dir, curated_path=root / CURATED,
                                           history_path=root / CURATED_HISTORY,
                                           zones_path=root / SHOOTOUT_ZONES if allowed(artifact_map(load_registry(reg_path)), [SHOOTOUT_ZONES]) else None)
-    tp_summary = export_tournament_penalties(data_dir, raw_dir=raw_dir)
+    tp_summary = export_tournament_penalties(data_dir, raw_dir=raw_dir, statsbomb=root / STATSBOMB_CSV if allowed(
+        artifact_map(load_registry(reg_path)), [STATSBOMB_CSV]) else None)
 
     # Photos are optional: withdrawing their source leaves a site without them, not a blocked site.
     if photos_allowed(load_registry(reg_path)):
@@ -197,7 +203,7 @@ def _build_candidate(
     for path in sorted([*data_dir.glob("shootouts_*"), *data_dir.glob("tournament_penalties.*"), data_dir / PUBLIC_JSON]):
         data_manifest["files"][path.name] = {"sha256": digest(path), "bytes": path.stat().st_size}
     data_manifest["shootout_sources"] = {"wc2018": EVENTS, "curated": [CURATED], "historical": [CURATED_HISTORY]}
-    data_manifest["tournament_penalty_sources"] = EVENTS
+    data_manifest["tournament_penalty_sources"] = [*EVENTS, *([STATSBOMB_CSV] if tp_summary["total_kicks"] > 41 else [])]
     (data_dir / "manifest.json").write_text(json.dumps(data_manifest, indent=2, ensure_ascii=False) + "\n")
 
     # 3. Copy static web shell configured to read "./data" (never "./data/demo")
@@ -325,7 +331,7 @@ def run_p0_gate(site_dir: Path, sentinel: str | None = None, min_league_records:
     return {"passed": all(c["ok"] for c in checks), "checks": checks}
 
 
-LEAGUE_COUNTS = {"LaLiga": 2835, "Premier League": 2251, "Serie A": 2815, "Ligue 1": 2284, "Bundesliga": 1853}
+LEAGUE_COUNTS = {"LaLiga": 2838, "Premier League": 2251, "Serie A": 2815, "Ligue 1": 2284, "Bundesliga": 1853}
 WYSCOUT_ROWS = 541
 SITE_FILES = {"index.html", "styles.css", *WEB_MODULES, *WEB_FONTS, "README.es.md", "README.en.md", "CHANGES.md"}
 DATA_FILES = {"manifest.json", "people_index.json", "coverage.csv", "coverage.json", "attempts.csv",
@@ -380,8 +386,8 @@ def check_collections(site_dir, manifest, meta, registry_path=None) -> list[str]
     expect("ligas", sorted(by_league), sorted(LEAGUE_COUNTS))
     for league, want in LEAGUE_COUNTS.items():
         expect_total(f"filas de {league}", by_league[league], want)
-    expect_total("goles observados", sum(r["outcome"] == "goal" for r in attempts), 1099)
-    expect_total("filas con portero", sum(bool(r["keeper"]) for r in attempts), 12018)
+    expect_total("goles observados", sum(r["outcome"] == "goal" for r in attempts), 1101)
+    expect_total("filas con portero", sum(bool(r["keeper"]) for r in attempts), 12021)
     expect("filas de Wyscout", sum(k.startswith("wy:") for k in keys), WYSCOUT_ROWS)
     reject("filas de 2017/18 que no son de Wyscout, o al revés",
            [r["event_key"] for r in attempts if r["event_key"].startswith("wy:") != (r["season"] == "2017/18")])
@@ -398,8 +404,9 @@ def check_collections(site_dir, manifest, meta, registry_path=None) -> list[str]
     reject("ficheros que sobran", meta["files"].keys() - expected_files)
     expect_total("ediciones", len(manifest["editions"]), 118)
     expect("modo", meta["mode"], "public-release")
+    added, added_goals = map(sum, zip(*STATSBOMB_TOTALS.values())) if allowed(artifact_map(registry), [STATSBOMB_CSV]) else (0, 0)
     for name, want in (("all_shootout_kicks", 1054), ("all_shootouts_count", 108), ("wc2018_shootout_kicks", 39),
-                       ("tournament_penalty_kicks", 41)):
+                       ("tournament_penalty_kicks", 41 + added)):
         expect(name, meta.get(name), want)
     reject("huellas distintas entre el manifiesto y el sitio",
            [name for name, info in manifest["files"].items() if meta["files"].get("data/" + name) != info])
@@ -504,12 +511,12 @@ def check_collections(site_dir, manifest, meta, registry_path=None) -> list[str]
     obj = json.loads((data / "tournament_penalties.json").read_text(encoding="utf-8"))
     in_match_keys = {r["event_key"] for r in in_match}
     permitted = set(TOURNAMENT_PENALTY_COLS) | {"collection", "event_sec"}
-    expect("penaltis de torneos", (len(in_match), len(in_match_keys), len(obj["kicks"])), (41, 41, 41))
-    expect("goles de torneos", sum(r["outcome"] == "goal" for r in in_match), 30)
+    expect("penaltis de torneos", (len(in_match), len(in_match_keys), len(obj["kicks"])), (41 + added,) * 3)
+    expect("goles de torneos", sum(r["outcome"] == "goal" for r in in_match), 30 + added_goals)
     reject("penaltis de torneos distintos entre CSV y JSON", in_match_keys ^ {k["event_key"] for k in obj["kicks"]})
     reject("penaltis de torneos con campos, periodo o licencia no permitidos",
            [k["event_key"] for k in obj["kicks"]
-            if k.keys() - permitted or k["period"] == "P" or k["source_license"] != "CC-BY-4.0"])
+            if k.keys() - permitted or k["period"] == "P" or k["source_license"] != ("CC-BY-4.0" if k["event_key"].startswith("wy:") else STATSBOMB_LICENSE)])
     reject("penaltis que están a la vez en torneos y en tandas",
            in_match_keys & {r["event_key"] for r in records("shootouts_all.csv")})
     return problems

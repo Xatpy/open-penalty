@@ -15,6 +15,7 @@ from pipeline.keeper_pilot import evaluate_holdout
 from pipeline.preflight import ROOT, audit_csv, inputs, keeper_documents
 from pipeline.public import COMMENTARY_PENALTIES, FIELD_SOURCES, SCHOCH_ID
 from pipeline.dictionary import PUBLIC_ATTEMPT_COLUMNS
+from pipeline.tournament_penalties import STATSBOMB_CSV
 from pipeline.zones import SHOOTOUT_ZONES
 from pipeline.release import LEAGUE_ROWS, OPTIONAL_SOURCES, SCHOCH_ROWS, build_public_release, check_collections, restore_release, run_p0_gate
 from pipeline.rights import (CURATED, LEAGUE, SPORT, allowed, artifact_map,
@@ -49,7 +50,7 @@ class CleanCheckout(unittest.TestCase):
 
     def test_inventory(self):
         self.assertEqual(len(inputs()), 122)
-        self.assertEqual(len(audit_csv()), 45)
+        self.assertEqual(len(audit_csv()), 46)
 
     def test_the_licences_page_names_every_source(self):
         page = (ROOT / "LICENCIAS.md").read_text(encoding="utf-8")
@@ -135,7 +136,7 @@ class Distribution(unittest.TestCase):
         """The site is still published, with less: no row, zone, goalkeeper nor aggregate of what was withdrawn."""
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
-            for name, sources_out in (("all", (*OPTIONAL_SOURCES, SHOOTOUT_ZONES)), ("one", (COMMENTARY_PENALTIES,))):
+            for name, sources_out in (("all", (*OPTIONAL_SOURCES, SHOOTOUT_ZONES, STATSBOMB_CSV)), ("one", (COMMENTARY_PENALTIES,))):
                 registry = load_registry()
                 mapping = artifact_map(registry)
                 for artifact in sources_out:
@@ -147,7 +148,7 @@ class Distribution(unittest.TestCase):
                     rows = list(csv.DictReader(stream))
                 manifest = json.loads((folder / name / "data/manifest.json").read_text())
                 counted = sum(r["outcome"] not in ("pass", "annulled_retake", "unknown") for r in rows)
-                self.assertEqual(len(rows), {"all": SCHOCH_ROWS, "one": LEAGUE_ROWS - 294}[name])
+                self.assertEqual(len(rows), {"all": SCHOCH_ROWS, "one": LEAGUE_ROWS - 297}[name])
                 self.assertEqual(sum(a["direct_valid"] for a in manifest["historical_aggregates"]), counted)
                 self.assertEqual(manifest["records_excluded_by_rights"], LEAGUE_ROWS - len(rows))
                 for file in (folder / name / "data").rglob("*.json"):
@@ -156,6 +157,8 @@ class Distribution(unittest.TestCase):
                         self.assertEqual([s for s in sources_out if f'"{s}"' in text], [], file.name)
             with (folder / "all/data/shootouts_all.csv").open(encoding="utf-8", newline="") as stream:
                 self.assertEqual(sum(bool(r["provider_side"]) for r in csv.DictReader(stream)), 76)
+            with (folder / "all/data/tournament_penalties.csv").open(encoding="utf-8", newline="") as stream:
+                self.assertEqual(len(list(csv.DictReader(stream))), 41)
 
     def test_real_gate_rollback_and_shootouts(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -189,8 +192,8 @@ class Distribution(unittest.TestCase):
             next(s for s in other["sources"] if s["id"] == SCHOCH_ID)["artefactos"] = ["otro.json"]
             registry = folder / "other.json"
             registry.write_text(json.dumps(other))
-            self.assertIn("filas históricas sin evidencia de su base: 10943",
+            self.assertIn("filas históricas sin evidencia de su base: 10946",
                           "\n".join(check_collections(site, manifest, meta, registry)))
             lines = (site / "data/attempts.csv").read_text(encoding="utf-8").splitlines(keepends=True)
             (site / "data/attempts.csv").write_text("".join(lines[:-1]), encoding="utf-8")
-            self.assertIn("filas en attempts.csv: 12037, se esperaba 12038", check_collections(site, manifest, meta))
+            self.assertIn("filas en attempts.csv: 12040, se esperaba 12041", check_collections(site, manifest, meta))

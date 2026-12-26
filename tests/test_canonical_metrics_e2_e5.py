@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REAL_DB = ROOT / "data/open-penalty.sqlite"
 
 
-LALIGA, PREMIER = 2833, 2251  # penalties with a goalkeeper; all of them since 2017/18
+LALIGA, PREMIER = 2836, 2251  # penalties with a goalkeeper; all of them since 2017/18
 
 class MetricsAndFiltersTests(unittest.TestCase):
     """Acceptance tests M01 through M07 and P03."""
@@ -244,11 +244,11 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
                 parity = build_canonical_v2(db, ROOT)
                 self.assertTrue(parity["parity_ok"])
                 self.assertEqual(parity["v1_all_records"], (2820, 2820))
-                self.assertEqual(parity["v2_attempts_view"], (12038, 12038))  # 2820 v1 + 713 Premier 2018/19-2024/25 + 7067 leagues.json + 294 commentary + 590 of 11footy + 554 of 2025/26
+                self.assertEqual(parity["v2_attempts_view"], (12041, 12041))  # 2820 v1 + 713 Premier 2018/19-2024/25 + 7067 leagues.json + 297 commentary + 590 of 11footy + 554 of 2025/26
                 self.assertEqual(parity["missing_in_v2"], 0)
                 self.assertEqual(parity["v2_fixtures"], 42741)  # 10946 v1 + 2660 Premier 2018/19-2024/25 + 27383 leagues.json + 1752 of 2025/26
                 self.assertEqual(parity["v2_additive_schoch_leagues"], 7067)
-                self.assertEqual(parity["v2_additive_commentary"], 294)
+                self.assertEqual(parity["v2_additive_commentary"], 297)
                 self.assertEqual(parity["v2_additive_event_list"], 590)
                 self.assertEqual(parity["v2_additive_recent_seasons"], 554)
                 self.assertEqual(parity["v2_laliga_with_keeper"], LALIGA)
@@ -341,7 +341,7 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
             # but internal raw names never leave the working model.
             pub_dir = t / "public_out"
             manifest = export_bundle(cand, pub_dir, mode="public-release", root=ROOT)
-            self.assertEqual(manifest["records_exported"], 12038)
+            self.assertEqual(manifest["records_exported"], 12041)
             self.assertEqual(manifest["records_excluded_by_rights"], 0)
             self.assertGreaterEqual(len(manifest.get("historical_aggregates", [])), 16)
             for p in pub_dir.rglob("*"):
@@ -358,7 +358,7 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
             pub_dir = t / "public_restricted"
             manifest = export_bundle(cand, pub_dir, mode="public-release", root=ROOT, registry_path=restricted)
             self.assertEqual(manifest["records_exported"], 1095)  # 541 of Wyscout and the 554 of 2025/26, which come from 11footy
-            self.assertEqual(manifest["records_excluded_by_rights"], 10943)
+            self.assertEqual(manifest["records_excluded_by_rights"], 10946)
             # Without the Schoch base the rows keep the Wyscout short name, not the name of the record.
             names = {p["person_id"]: p["name"] for p in json.loads((pub_dir / "people_index.json").read_text(encoding="utf-8"))}
             self.assertEqual(names["wy:player:21384"], "C. Immobile")

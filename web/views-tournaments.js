@@ -37,7 +37,7 @@ export async function viewTorneos(params) {
 
   main.innerHTML = `
     <h1>Penaltis en los torneos</h1>
-    <p class="lead">Los ${data.total_kicks} penaltis pitados durante los partidos de la Euro 2016 y el Mundial 2018, sin contar las tandas. Las paradas se deducen de la acción del portero que sigue al tiro.</p>
+    <p class="lead">Los ${data.total_kicks} penaltis pitados durante los partidos de ${data.competitions.length} torneos, sin contar las tandas. Los de la Euro 2016 y el Mundial 2018 son de Wyscout, que deduce las paradas de la acción del portero que sigue al tiro${data.competitions.length > 2 ? "; los demás, de <a href=\"https://github.com/statsbomb/open-data\" target=\"_blank\" rel=\"noopener noreferrer\">StatsBomb</a>" : ""}.</p>
 
     <div class="btn-row" style="margin-bottom:0.5rem;">
       ${btn(qs("", phase), !comp, `Todos (${all.length})`)}

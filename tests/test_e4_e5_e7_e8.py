@@ -130,7 +130,9 @@ class AnnotationAndMLSplitTests(unittest.TestCase):
     def test_T06_tournament_in_match_penalties(self):
         from pipeline.tournament_penalties import build_tournament_penalties
         data = build_tournament_penalties(RAW)
-        self.assertEqual((data["total_kicks"], data["total_goals"]), (41, 30))
+        self.assertEqual((data["total_kicks"], data["total_goals"]), (156, 109))
+        self.assertEqual(sum(not k["provider_side"] for k in data["kicks"]), 0)
+        self.assertEqual(build_tournament_penalties(RAW, None)["total_kicks"], 41)  # without the permission of StatsBomb
         self.assertEqual(data["by_competition"]["Mundial 2018"], {"kicks": 29, "goals": 22})
         self.assertEqual(data["by_competition"]["UEFA Euro 2016"], {"kicks": 12, "goals": 8})
         kicks = data["kicks"]
@@ -259,7 +261,7 @@ class WorldCupAndReleaseIntegrationTests(unittest.TestCase):
             t = Path(tmp)
             rel = build_public_release(REAL_DB, RAW, t / "site", t / "public.zip", root=ROOT)
             self.assertTrue(rel["p0_gate"]["passed"])
-            self.assertEqual(rel["league_records"], 12038)
+            self.assertEqual(rel["league_records"], 12041)
             self.assertEqual(rel["wc2018_shootout_kicks"], 39)
             self.assertEqual(rel["all_shootouts_count"], 108)
             self.assertEqual(rel["all_shootout_kicks"], 1054)

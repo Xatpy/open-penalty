@@ -68,7 +68,7 @@ COLUMNS = [
      {"paired": "evento de Wyscout", "score_event": "el marcador cambia con el penalti",
       "score_balance": "el marcador final no lo incluye", "goals_csv": "está en la lista de goles de la fuente",
       "documented_outcome": "documentado con referencia", "match_commentary": "lo dice la narración del partido",
-      "commentary_only": "el penalti entero consta solo en la narración del partido",
+      "commentary_only": "el penalti entero consta solo en la narración o el registro minuto a minuto del partido",
       "event_list_only": "el penalti entero consta solo en la lista de incidencias del partido de 11footy",
       "event_list": "lista de incidencias del partido de 11footy (toda la temporada 2025/26 y algunos fallos anteriores)",
       "shot_coordinates": "lo dice el registro de coordenadas del tiro", "pass": "pase indirecto", "unknown": "sin evidencia suficiente"}),

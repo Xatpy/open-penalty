@@ -944,14 +944,15 @@
       "id": "statsbomb_open_data",
       "artefactos": [
         "config/history/shot_zones_statsbomb.csv",
-        "config/history/shootout_zones_statsbomb.csv"
+        "config/history/shootout_zones_statsbomb.csv",
+        "config/history/tournament_penalties_statsbomb.csv"
       ],
       "titular": "StatsBomb (Hudl)",
       "url": "https://github.com/statsbomb/open-data",
       "version": "commit 4b73468fc5b0f1950f9f66fada70ad3a4f9327cb (2026-09-07)",
       "fecha_consulta": "2026-12-26",
       "huella_condiciones": "StatsBomb Public Data User Agreement: las cláusulas 1.2.1 y 7 prohíben distribuir los datos sin permiso escrito; la 1.4 exige acreditar a StatsBomb con su logotipo",
-      "alcance": "Punto de la portería, pie y desenlace de penaltis de liga de 2003/04 a 2023/24 y de tandas internacionales.",
+      "alcance": "Punto de la portería, pie y desenlace de penaltis de liga de 2003/04 a 2023/24 y de tandas internacionales, y los penaltis en juego de seis torneos de 2019 a 2024.",
       "acceso_gratuito": true,
       "coste_eur": 0,
       "atribucion": "Datos de StatsBomb Open Data (https://github.com/statsbomb/open-data)",

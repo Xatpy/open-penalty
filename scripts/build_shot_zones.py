@@ -87,7 +87,7 @@ DATASETS = {
         "6faa927faf0654503d35477de0c796ccaf571a7d9a589c6390fe3f0429c38b8e"),
     "shot_zones_fotmob.csv": ("fotmob", "JaseZiv/worldfootballR_data", "fotmob_match_details, 2024-09-18", None),
     "shot_zones_statsbomb.csv": ("statsbomb/penalties.json", "statsbomb/open-data", COMMIT,
-                                 "451d07c9eb09a207c1b3467e77d643e404a272c400065ad34e949b1ef12f0c98"),
+                                 "346d92704a811825b574c907432ebaae0ae5df06d91a4950769a45a3200e688a"),
     "shot_zones_premier_2016.csv": (
         "pl16.zip", "mauryashubham/english-premier-league-penalty-dataset-201617", 1,
         "5a58cfd2f397767c8d0385c1b2a0a0527525cd754c32858dd84c161594f769dc"),

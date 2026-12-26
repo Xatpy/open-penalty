@@ -282,7 +282,7 @@ class Archive(unittest.TestCase):
         with (ROOT / "config/history/commentary_penalties.csv").open(encoding="utf-8", newline="") as f:
             added = {r["event_key"]: r for r in csv.DictReader(f)}
         self.assertEqual({k for k, (_, method) in self.outcomes.items() if method == "commentary_only"}, added.keys())
-        self.assertEqual(len(added), 294)
+        self.assertEqual(len(added), 297)
         # In 2017/18 Wyscout logs every penalty: the commentary has none to add.
         self.assertFalse([k for k in added if ":2017/18:" in k])
         for key, row in added.items():  # the zone files, tied on their own, describe the same shot

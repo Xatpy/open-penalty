@@ -125,7 +125,7 @@ export const OUTCOME_METHOD_ES = {
   goals_csv: "Deducido: aparece en el registro de goles",
   documented_outcome: "Documentado con referencia",
   match_commentary: "Según la narración minuto a minuto del partido",
-  commentary_only: "Penalti que solo consta en la narración minuto a minuto del partido",
+  commentary_only: "Penalti que solo consta en la narración o el registro minuto a minuto del partido",
   shot_coordinates: "Según el registro de coordenadas del tiro",
   event_list: "Según la lista de incidencias del partido de 11footy",
   event_list_only: "Penalti que solo consta en la lista de incidencias del partido de 11footy",

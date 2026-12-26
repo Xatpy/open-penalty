@@ -573,3 +573,17 @@ Petición del promotor: «ya he iniciado sesion en antigravity. me han dado perm
 - **No corregido:** los créditos de `commentary_penalties` nombran sus tres conjuntos de origen aunque se retire uno; es una atribución, no un dato. `es:2023/24:292:3` y `en:2018/19:114:11` siguen con un destino que contradice su desenlace documentado, porque el destino es lo que dice esa fuente.
 - **Límites:** faltan 2.976 tiros de liga con lado, 2.788 de ellos anteriores a 2012/13, y 786 de tandas.
 - **Pruebas:** `check_tests` 153/153 (cinco nuevas), `check_web`, `validate` con `parity_ok`, los ocho `--check`, P0 y simulacro de revocación. Capturas de una tanda, una ficha de portero y la cobertura a 1366 y 390 px, en claro y oscuro. Diff en `data/reports/diff_sesion29.csv` (fuera de git). SQLite intacta (`53cb19c0b0cb`). Versión `2026.12.26-v10`.
+- **CI y despliegue (2026-12-26):** commit `7794883`, [ejecución 51929325936](https://github.com/Xatpy/open-penalty/actions/runs/51929325936) en verde; `gh-pages` en `a837f0a`, con los 2.806 ficheros iguales y los 15 recorridos de clics.
+
+## Sesión 30 · 2026-12-26 · Penaltis en juego de seis torneos más y dirección en chapiware.com
+
+Petición del promotor: «sí sigue, pero también quiero que desde www.chapiware.com/open-penalty haya una redirección o algo para poder ver la web». El mismo día aprobó publicarlo: «si, publica los 118 y haz commit, push y despliegue».
+
+- **Redirección:** `https://www.chapiware.com/open-penalty`, con o sin barra final y también sin `www`, lleva a la web publicada. Son dos líneas en `_redirects` del repositorio `chapiware-homepage` (commit `b77f09f`), con código 302. Si la web cambia de sitio, hay que cambiarlas allí.
+- **Penaltis en juego de torneos:** de 41 a **156**. Los 115 nuevos son de los Mundiales femeninos 2019 (26) y 2023 (27), Euro 2020 (17) y 2024 (12), Mundial 2022 (23) y Copa América 2024 (10), todos con lado, pie, portero y desenlace. Fichero `config/history/tournament_penalties_statsbomb.csv`, de `scripts/build_tournament_penalties.py`, con `--check` en la CI.
+- **Contraste:** el Mundial 2018 de StatsBomb da los mismos 29 penaltis y 22 goles que Wyscout, y el script lo exige. UEFA cuenta también 17 en la Euro 2020 y 12 en la de 2024. Los totales de los otros cuatro torneos no se han contrastado con otra fuente.
+- **Fechas:** StatsBomb fecha en UTC cuatro partidos nocturnos de la Copa América 2024; se guarda la fecha local (`LOCAL_DATES`).
+- **Liga:** de 12.038 a **12.041**, con los tres penaltis de 2005/06 anotados en la Sesión 29 (`es:2005/06:227:c45`, `es:2005/06:250:c4` y `es:2005/06:250:c71`). Entran por las reglas de `build_commentary_penalties.py`, que ahora lee también StatsBomb; los que ya da 11footy se quedan en 11footy. Con lado, 9.065; con portero, 12.021.
+- **Permiso:** todo depende de la entrada `statsbomb_open_data`. Sin ella, quedan 41 penaltis de torneos y salen los tres de liga. Las condiciones del permiso siguen sin aportarse.
+- **No cambia** ninguna fila anterior.
+- **Pruebas:** `check_tests` 153/153, `check_web`, `validate` con `parity_ok`, los nueve `--check`, P0 y simulacro de revocación. Las cifras fijas de las pruebas suben en 3, por los tres penaltis nuevos. Capturas de «Torneos» y de un tiro a 1366 y 390 px, en claro y oscuro. Lista de filas nuevas en `data/reports/diff_sesion30.csv` (fuera de git). SQLite intacta (`53cb19c0b0cb`). Versión `2026.12.26-v11`.

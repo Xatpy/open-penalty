@@ -35,8 +35,8 @@ def validate_snapshot(path):
     with closing(sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True)) as src, closing(sqlite3.connect(":memory:")) as candidate:
         src.backup(candidate)
         result = build_canonical_v2(candidate)
-        reconcile.require(result["v2_attempts_view"] == (12038, 12038), result)
-        reconcile.require(result["v2_laliga_with_keeper"] == 2833 and result["v2_premier_with_keeper"] == 2251, result)
+        reconcile.require(result["v2_attempts_view"] == (12041, 12041), result)
+        reconcile.require(result["v2_laliga_with_keeper"] == 2836 and result["v2_premier_with_keeper"] == 2251, result)
         return result
 
 

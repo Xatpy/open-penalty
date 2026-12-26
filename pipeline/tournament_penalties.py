@@ -1,10 +1,14 @@
-"""In-match penalties of Wyscout tournaments (Euro 2016, World Cup 2018) as a separate CC BY 4.0 collection.
+"""In-match penalties of international tournaments, apart from the leagues.
+
+Euro 2016 and World Cup 2018 come from Wyscout (CC BY 4.0), read here; the later ones from StatsBomb, already in
+config/history/tournament_penalties_statsbomb.csv (scripts/build_tournament_penalties.py). For Wyscout:
 
 Shootout kicks (period 'P') belong to the shootout collection and are excluded here. Every match is
 reconciled twice inside the archive: goals counted from events must equal the final score in
 matches.zip, and each penalty goal must be one of those goals. Keeper identity reuses the league
 rule: active lineup goalkeeper, confirmed by the defending keeper event that follows the kick.
 """
+import csv
 import json
 from collections import Counter
 from pathlib import Path
@@ -20,6 +24,11 @@ PERIOD_OFFSET = {"1H": 1, "2H": 46, "E1": 91, "E2": 106}
 PERIOD_END = {"1H": 45, "2H": 90, "E1": 105, "E2": 120}
 # Publicly documented totals used as acceptance constants (awarded, scored).
 EXPECTED = {"euro2016": (12, 8), "wc2018": (29, 22)}
+# The same, from StatsBomb. UEFA counts 17 at Euro 2020 and 12 at Euro 2024.
+STATSBOMB_CSV = "config/history/tournament_penalties_statsbomb.csv"
+STATSBOMB_LICENSE = "StatsBomb Open Data"
+STATSBOMB_TOTALS = {"Mundial femenino 2019": (26, 18), "UEFA Euro 2020": (17, 9), "Mundial 2022": (23, 17),
+                    "Mundial femenino 2023": (27, 20), "UEFA Euro 2024": (12, 9), "Copa América 2024": (10, 6)}
 CSV_COLS = [
     "event_key", "competition", "season", "stage", "local_date", "match_id", "match_label",
     "home", "away", "team", "defending_team", "period", "minute", "clock",
@@ -137,14 +146,31 @@ def extract_tournament_penalties(prefix: str, raw_dir: Path = DEFAULT_RAW) -> di
     return {"competition": label, "season": season, "kicks": kicks, "total_kicks": total, "total_goals": goals}
 
 
-def build_tournament_penalties(raw_dir: Path = DEFAULT_RAW) -> dict:
+def read_statsbomb(path: Path) -> list[dict]:
+    """[{competition, kicks...}], in the shape of extract_tournament_penalties."""
+    with path.open(encoding="utf-8", newline="") as f:
+        rows = [{**{k: v or None for k, v in r.items()}, "match_id": int(r["match_id"]), "minute": int(r["minute"]),
+                 "collection": "statsbomb_in_match_penalties"} for r in csv.DictReader(f)]
+    parts = []
+    for name, expected in STATSBOMB_TOTALS.items():
+        kicks = [r for r in rows if r["competition"] == name]
+        total, goals = len(kicks), sum(k["outcome"] == "goal" for k in kicks)
+        require((total, goals) == expected, (name, total, goals))
+        parts.append({"competition": name, "season": kicks[0]["season"], "kicks": kicks, "total_kicks": total, "total_goals": goals})
+    require(sum(p["total_kicks"] for p in parts) == len(rows), "torneos sin total esperado")
+    return parts
+
+
+def build_tournament_penalties(raw_dir: Path = DEFAULT_RAW, statsbomb: Path | None = ROOT / STATSBOMB_CSV) -> dict:
+    """`statsbomb` is None when that source may not be published."""
     parts = [extract_tournament_penalties(prefix, raw_dir) for prefix in EXPECTED]
+    parts += read_statsbomb(statsbomb) if statsbomb else []
     kicks = sorted((k for p in parts for k in p["kicks"]), key=lambda k: (k["local_date"], k["event_key"]))
     require(len({k["event_key"] for k in kicks}) == len(kicks), "claves duplicadas")
     return {
-        "collection": "international_tournaments_in_match_2016_2018",
-        "license": "CC-BY-4.0",
-        "source": "Pappalardo & Massucco (2019) Wyscout Open Data · CC BY 4.0",
+        "collection": "international_tournaments_in_match",
+        "license": " / ".join(sorted({k["source_license"] for k in kicks})),
+        "source": "Pappalardo & Massucco (2019) Wyscout Open Data · CC BY 4.0" + (" / StatsBomb Open Data" if statsbomb else ""),
         "competitions": [p["competition"] for p in parts],
         "total_kicks": len(kicks),
         "total_goals": sum(k["outcome"] == "goal" for k in kicks),
@@ -153,8 +179,8 @@ def build_tournament_penalties(raw_dir: Path = DEFAULT_RAW) -> dict:
     }
 
 
-def export_tournament_penalties(out_dir: Path, raw_dir: Path = DEFAULT_RAW) -> dict:
-    data = build_tournament_penalties(raw_dir)
+def export_tournament_penalties(out_dir: Path, raw_dir: Path = DEFAULT_RAW, statsbomb: Path | None = ROOT / STATSBOMB_CSV) -> dict:
+    data = build_tournament_penalties(raw_dir, statsbomb)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "tournament_penalties.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (out_dir / "tournament_penalties.csv").write_text(
