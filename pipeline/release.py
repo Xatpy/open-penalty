@@ -599,11 +599,16 @@ def quarantine_release(site, archive, quarantine_root):
 
 
 def simulate_source_revocation(db_path=DEFAULT_DB, raw_dir=DEFAULT_RAW,
-                               revoked_source_id="pappalardo_massucco_events_v1", root=ROOT):
+                               revoked_source_id="pappalardo_massucco_events_v1", root=ROOT, release=None):
+    """release=(zip, sha256) rehearses with a release already built instead of building the same one again."""
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp)
         site, archive = t / "site", t / "release.zip"
-        original = build_public_release(db_path, raw_dir, site, archive, root)
+        if release:
+            trusted = release[1]
+            restore_release(release[0], site, trusted, zip_path=archive)
+        else:
+            trusted = build_public_release(db_path, raw_dir, site, archive, root)["zip_sha256"]
         reg = load_registry(root / "config/rights/sources_rights.json")
         source = next(s for s in reg["sources"] if s["id"] == revoked_source_id)
         source["operaciones"].update(mostrar_filas="denegada", reexportar="denegada", mostrar_agregados="denegada")
@@ -619,7 +624,7 @@ def simulate_source_revocation(db_path=DEFAULT_DB, raw_dir=DEFAULT_RAW,
         else:
             raise AssertionError("Publicación permitida tras retirada")
         try:
-            restore_release(archive, site, original["zip_sha256"], policy)
+            restore_release(archive, site, trusted, policy)
         except PermissionError:
             pass
         else:
@@ -650,10 +655,17 @@ def main():
         restore_release(args.restore, site, args.sha256, zip_path=archive)
         print(site)
         return
-    drill = simulate_source_revocation() if args.drill_revocation else None
-    out = build_public_release()
-    if drill:
-        out["revocation_drill"] = drill
+    if args.drill_revocation:
+        # Build once, aside: rehearse the withdrawal with that release and promote the same bytes only if it passes.
+        site.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=site.parent) as tmp:
+            staged = Path(tmp) / "release.zip"
+            out = build_public_release(out_site_dir=Path(tmp) / "site", out_zip_path=staged)
+            drill = simulate_source_revocation(release=(staged, out["zip_sha256"]))
+            restore_release(staged, site, out["zip_sha256"], zip_path=archive)
+        out.update(site_dir=str(site), zip_path=str(archive), revocation_drill=drill)
+    else:
+        out = build_public_release()
     print(json.dumps(out, indent=2, ensure_ascii=False))
 
 
