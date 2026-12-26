@@ -47,7 +47,7 @@
     "attempts": 67,
     "goals_including_inferred": 46,
     "with_keeper": 67,
-    "with_zone": 1,
+    "with_zone": 2,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -671,8 +671,8 @@
     "attempts": 94,
     "goals_including_inferred": 77,
     "with_keeper": 94,
-    "with_zone": 0,
-    "with_keeper_direction": 0,
+    "with_zone": 2,
+    "with_keeper_direction": 1,
     "misses_underrecorded": false
   },
   {
@@ -710,7 +710,7 @@
     "attempts": 88,
     "goals_including_inferred": 67,
     "with_keeper": 87,
-    "with_zone": 0,
+    "with_zone": 2,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -931,8 +931,8 @@
     "attempts": 63,
     "goals_including_inferred": 56,
     "with_keeper": 63,
-    "with_zone": 1,
-    "with_keeper_direction": 0,
+    "with_zone": 6,
+    "with_keeper_direction": 1,
     "misses_underrecorded": true
   },
   {
@@ -944,8 +944,8 @@
     "attempts": 89,
     "goals_including_inferred": 69,
     "with_keeper": 89,
-    "with_zone": 6,
-    "with_keeper_direction": 0,
+    "with_zone": 11,
+    "with_keeper_direction": 1,
     "misses_underrecorded": false
   },
   {
@@ -957,8 +957,8 @@
     "attempts": 84,
     "goals_including_inferred": 66,
     "with_keeper": 84,
-    "with_zone": 0,
-    "with_keeper_direction": 0,
+    "with_zone": 6,
+    "with_keeper_direction": 4,
     "misses_underrecorded": false
   },
   {
@@ -970,8 +970,8 @@
     "attempts": 74,
     "goals_including_inferred": 57,
     "with_keeper": 74,
-    "with_zone": 3,
-    "with_keeper_direction": 0,
+    "with_zone": 12,
+    "with_keeper_direction": 5,
     "misses_underrecorded": false
   },
   {
@@ -983,8 +983,8 @@
     "attempts": 112,
     "goals_including_inferred": 87,
     "with_keeper": 112,
-    "with_zone": 4,
-    "with_keeper_direction": 0,
+    "with_zone": 9,
+    "with_keeper_direction": 1,
     "misses_underrecorded": false
   },
   {
@@ -996,7 +996,7 @@
     "attempts": 88,
     "goals_including_inferred": 68,
     "with_keeper": 88,
-    "with_zone": 22,
+    "with_zone": 23,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -1009,7 +1009,7 @@
     "attempts": 85,
     "goals_including_inferred": 67,
     "with_keeper": 85,
-    "with_zone": 70,
+    "with_zone": 71,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -1022,8 +1022,8 @@
     "attempts": 112,
     "goals_including_inferred": 87,
     "with_keeper": 112,
-    "with_zone": 92,
-    "with_keeper_direction": 0,
+    "with_zone": 97,
+    "with_keeper_direction": 2,
     "misses_underrecorded": false
   },
   {
@@ -1035,8 +1035,8 @@
     "attempts": 105,
     "goals_including_inferred": 81,
     "with_keeper": 105,
-    "with_zone": 73,
-    "with_keeper_direction": 0,
+    "with_zone": 75,
+    "with_keeper_direction": 1,
     "misses_underrecorded": false
   },
   {
@@ -1048,8 +1048,8 @@
     "attempts": 100,
     "goals_including_inferred": 73,
     "with_keeper": 100,
-    "with_zone": 76,
-    "with_keeper_direction": 0,
+    "with_zone": 77,
+    "with_keeper_direction": 1,
     "misses_underrecorded": false
   },
   {
@@ -1243,7 +1243,7 @@
     "attempts": 73,
     "goals_including_inferred": 70,
     "with_keeper": 70,
-    "with_zone": 0,
+    "with_zone": 1,
     "with_keeper_direction": 0,
     "misses_underrecorded": true
   },
@@ -1256,7 +1256,7 @@
     "attempts": 88,
     "goals_including_inferred": 84,
     "with_keeper": 80,
-    "with_zone": 0,
+    "with_zone": 2,
     "with_keeper_direction": 0,
     "misses_underrecorded": true
   },
@@ -1282,8 +1282,8 @@
     "attempts": 133,
     "goals_including_inferred": 100,
     "with_keeper": 133,
-    "with_zone": 0,
-    "with_keeper_direction": 0,
+    "with_zone": 2,
+    "with_keeper_direction": 1,
     "misses_underrecorded": false
   },
   {
@@ -1295,7 +1295,7 @@
     "attempts": 125,
     "goals_including_inferred": 95,
     "with_keeper": 124,
-    "with_zone": 0,
+    "with_zone": 2,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -1308,7 +1308,7 @@
     "attempts": 115,
     "goals_including_inferred": 99,
     "with_keeper": 115,
-    "with_zone": 0,
+    "with_zone": 2,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -1321,7 +1321,7 @@
     "attempts": 122,
     "goals_including_inferred": 90,
     "with_keeper": 121,
-    "with_zone": 0,
+    "with_zone": 2,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },

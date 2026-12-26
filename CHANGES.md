@@ -1,5 +1,8 @@
 # Historial de cambios · Open Penalty
 
+## 2026.12.25-v9
+- 56 penaltis de 2002/03 a 2011/12 dicen ahora a qué lado fue el balón, y 18 de ellos también a qué lado fue el portero. Salen de crónicas de partido de webs de aficionados, leídas una a una (`match_report`, `shot_zones_reports.csv` en la evidencia de cada tiro, con su enlace). Ningún otro valor cambia.
+
 ## 2026.12.24-v8
 - Temporada 2025/26 completa en las cinco ligas: 1752 partidos y 554 penaltis (426 goles), todos con portero y 533 con el lado del tiro. Sale de 11footy (CC BY-NC 4.0); la narración de ESPN tiene 552 de los 554 y Transfermarkt, los 426 goles.
 - 8944 penaltis dicen a qué lado fue el balón; antes eran 7374. Se cubre el hueco de 2022/23 y 2023/24 con el punto de la portería que da FotMob, que coincide con la narración en los 1277 tiros que describen las dos.

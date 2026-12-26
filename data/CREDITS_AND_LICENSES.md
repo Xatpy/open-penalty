@@ -1,6 +1,6 @@
 # Open Penalty · Créditos y licencias (public-release)
 
-Versión: `2026.12.24-v8` · Presupuesto de adquisición/servicio: `0 €`
+Versión: `2026.12.25-v9` · Presupuesto de adquisición/servicio: `0 €`
 
 > **Proyección pública autorizada:** Incluye únicamente registros y evidencias cuyos artefactos cuentan con permiso explícito de publicación y reexportación en `config/rights/sources_rights.json`. Se han excluido automáticamente los registros dependientes de fuentes restringidas o pendientes.
 
@@ -28,5 +28,6 @@ Versión: `2026.12.24-v8` · Presupuesto de adquisición/servicio: `0 €`
 - **11footy (fm-devlab)** (`11footy_penalties`, versión `11footy-2026-11-10`): 11footy (https://github.com/fm-devlab/11footy-dataset), versión 11footy-2026-11-10, CC BY-NC 4.0 · URL: https://github.com/fm-devlab/11footy-dataset
 - **11footy (fm-devlab)** (`11footy_recent_seasons`, versión `11footy-2026-11-10`): 11footy (https://github.com/fm-devlab/11footy-dataset), versión 11footy-2026-11-10, CC BY-NC 4.0 · URL: https://github.com/fm-devlab/11footy-dataset
 - **11footy (fm-devlab)** (`11footy_shot_details`, versión `11footy-2026-11-10`): 11footy (https://github.com/fm-devlab/11footy-dataset), versión 11footy-2026-11-10, CC BY-NC 4.0 · URL: https://github.com/fm-devlab/11footy-dataset
+- **Crónicas de partido de webs de aficionados** (`shot_reports`, versión `2026-12-25`): nufc.com, ToffeeWeb, Spurs Odyssey, Richard Tucker (rtfract.com), BOING (baggies.com), schwatzgelb.de, LazioWiki y sitercl.com. Enlace por penalti en el campo evidence.url. · URL: https://www.nufc.com/
 - **FotMob, recopilado por Jason Zivkovic (worldfootballR_data)** (`fotmob_worldfootballr`, versión `fotmob_match_details, ficheros del 2024-09-18`): FotMob, a través de worldfootballR_data de Jason Zivkovic (https://github.com/JaseZiv/worldfootballR_data) · URL: https://github.com/JaseZiv/worldfootballR_data/releases/tag/fotmob_match_details
 Cambios sobre [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): selección, normalización, cruces, correcciones e inferencias. Las demás fuentes conservan sus condiciones.

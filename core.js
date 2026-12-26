@@ -18,7 +18,7 @@ export const HEIGHT_ES = { high: "Alta", center: "Media", low: "Baja" };
 export const TARGET_ES = { goal: "a puerta", post: "al palo", out: "fuera" };
 export const EVIDENCE_METHOD_ES = {
   wyscout: "Dato de Wyscout", goal_log: "Nombre según el registro de goles", provider_tag: "Etiqueta del proveedor",
-  match_commentary: "Narración minuto a minuto del partido", manual_video: "Anotado a mano viendo el vídeo",
+  match_commentary: "Narración minuto a minuto del partido", manual_video: "Anotado a mano viendo el vídeo", match_report: "Leído en una crónica del partido",
   event_list: "Lista de incidencias del partido", shot_coordinates: "Punto de la portería medido en metros", "11footy_fixture": "Fecha, equipos y marcador del partido",
   shortName: "Nombre corto del proveedor", record_name: "Nombre de la ficha en Open Penalty", name: "Nombre del proveedor",
   goals_csv_fullname: "Nombre completo según la lista de goleadores de la misma fuente",
