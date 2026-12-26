@@ -5,6 +5,9 @@ withdrawn by itself in config/rights/sources_rights.json. Sides are the taker's:
 hand-made 2016/17 file states it, and the commentary and Wyscout use the same left and right. The
 hand-made 2020-24 file agrees with the commentary (tests/test_shot_zones.py).
 
+The match reports of 2002 to 2012 were read one by one: a person kept the words that name a side of the
+goalkeeper, turned into the taker's, or the middle.
+
 The coordinates (2020/21 to 2024/25) are metres on the goal line. CENTRE and MIDDLE are where the words of
 the commentary change: with them, each side and height it tells comes out of the coordinates (same tests).
 """
@@ -20,6 +23,7 @@ ZONE_SOURCES = {
     "config/history/shot_zones_fotmob.csv": "shot_coordinates",
     "config/history/shot_zones_premier_2016.csv": "manual_video",
     "config/history/shot_zones_arede.csv": "manual_video",
+    "config/history/shot_zones_reports.csv": "match_report",
     "config/history/shot_zones_11footy.csv": "event_list",
 }
 ZONE_FIELDS = ("side", "height", "foot", "target")

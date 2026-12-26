@@ -15,7 +15,7 @@ from pipeline.zones import DIVE, ZONE_SOURCES, classify, dive, load_zones, miss_
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data/open-penalty.sqlite"
-EUROPEAN, SEASON_2024, EVENTS, FOTMOB, MANUAL, AREDE, FOOTY = ZONE_SOURCES
+EUROPEAN, SEASON_2024, EVENTS, FOTMOB, MANUAL, AREDE, REPORTS, FOOTY = ZONE_SOURCES
 ROWS = ("mostrar_filas", "reexportar", "mostrar_agregados")
 
 spec = importlib.util.spec_from_file_location("build_shot_zones", ROOT / "scripts/build_shot_zones.py")
@@ -198,6 +198,22 @@ class Archive(unittest.TestCase):
         self.assertEqual(seen["left", "left"] + seen["right", "right"], 283)
         self.assertEqual(seen["left", "right"] + seen["right", "left"], 7)  # the commentary or the coordinates are kept
         self.assertEqual(saves, {True: 41, False: 3})
+
+    def test_the_reports_read_by_hand_only_fill_gaps(self):
+        zones = load_zones(ROOT)
+        told = {key: s for key, s in zones.items() if REPORTS in s}
+        self.assertEqual(script.check_reports(zones), len(told))
+        self.assertEqual(len(told), 56)
+        for key, sources in told.items():
+            self.assertEqual(resolve(sources)["side"], sources[REPORTS]["side"], key)
+            if "saved" in sources[REPORTS]["source_zone"] and sources[REPORTS][DIVE]:
+                self.assertEqual(sources[REPORTS][DIVE], sources[REPORTS]["side"], key)  # he reached it
+        key = next(iter(told))
+        for change in ({"side": ""}, {"words": " "}, {DIVE: "up"}, {"evidence_url": ""}):
+            with self.assertRaises(SystemExit):
+                script.check_reports({key: {REPORTS: {**told[key][REPORTS], **change}}})
+        with self.assertRaises(SystemExit):
+            script.check_reports({key: {**told[key], EVENTS: zone("left")}})
 
     def test_the_commentary_agrees_with_the_misses_already_known(self):
         seen = Counter()

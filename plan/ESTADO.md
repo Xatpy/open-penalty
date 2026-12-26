@@ -530,3 +530,20 @@ Petición del promotor: «sigue con la temporada 2025/26. y quiero que sigas y n
 - **Diff:** `data/reports/diff_sesion27.csv` (fuera de git), 7.498 cambios de valor o filas nuevas.
 - **Pruebas:** `check_tests` 147/147 (once nuevas), `check_web`, `validate` con `parity_ok`, los ocho `--check` (siete de ellos también en un clon sin los archivos originales, como en la CI), P0 y simulacro de revocación. Las cifras fijas de las pruebas se cambiaron una a una, cada diferencia explicada por los datos nuevos. Capturas de portada, rankings, explorador, datos, tres tiros y tres fichas a 1366 y 390 px, en claro y oscuro. SQLite intacta (`53cb19c0b0cb`). Versión `2026.12.24-v8`.
 - **CI y despliegue (2026-12-25):** commit `89a10bf`. La primera ejecución de la CI falló porque el servidor de una fuente devolvió 503 durante los diez minutos de reintentos; relanzada sin cambiar nada, [51772058759](https://github.com/Xatpy/open-penalty/actions/runs/51772058759) pasó. `gh-pages` en `e8db1c4`: los 2.806 ficheros publicados coinciden con sus huellas y los 15 recorridos de clics pasan sobre la web en vivo.
+
+## Sesión 28 · 2026-12-25 · Direcciones leídas en crónicas de 2002 a 2012
+
+Petición del promotor: «y sigue buscando». Preparado en local el 2026-12-25; el 2026-12-26 el promotor aprobó publicarlo («si, publica las 56 y haz commit, push y despliegue»).
+
+- **Dirección del tiro:** de 8.944 a **9.000** tiros con lado. Los 56 nuevos son 40 de la Premier, 11 de la Serie A, 4 de la Ligue 1 y 1 de la Bundesliga. En 18 consta también a qué lado fue el portero, y se rellenan 11 alturas.
+- **Fuente:** `config/history/shot_zones_reports.csv`, con enlace y cita corta por tiro. Webs: nufc.com, ToffeeWeb, Spurs Odyssey, rtfract.com, BOING, schwatzgelb.de, LazioWiki y sitercl.com. Permiso propio (`shot_reports`), retirable por separado.
+- **Qué se acepta:** la frase que nombra el lado del portero («to Given's right»), la parada que dice hacia dónde se tiró, o el centro. En los tiros cuya dirección ya se conocía, esas frases acertaron siempre (unos veinte casos). «Left corner» a secas a veces era el lado del portero, así que no se usa.
+- **Qué no se puede regenerar:** es lectura humana. `build_shot_zones.py --check` exige que case con nuestro penalti, que tenga cita y enlace, y que ninguna otra fuente dé ya el lado. Que las 56 citas están en su página se comprobó una vez, al crear el fichero, y no se repite en la CI.
+- **Fuera por dudosos:** una docena larga, entre ellos el de Henry en `en:2003/04:375:2`, donde la crónica dice «centro» y la medida de StatsBomb no.
+- **StatsBomb Open Data:** daría 64 lados más (Messi, Ronaldinho y Henry, sobre todo), pero su licencia no permite redistribuir los datos. No se usa sin permiso escrito.
+- **Descargas:** se respeta `robots.txt`, también cuando solo veta a robots de IA. En langerball.de se abrieron unas 45 páginas antes de ver ese veto; no se ha guardado ningún dato de ellas.
+- **Web:** «Cómo se calcula» menciona ahora FotMob y las crónicas.
+- **No cambia** ningún valor ya publicado: solo se rellenan campos vacíos en esos 56 tiros. Diff en `data/reports/diff_sesion28.csv` (fuera de git).
+- **Límites:** faltan 3.038 tiros con lado, 2.823 de ellos anteriores a 2012/13. No se ha encontrado ningún conjunto de datos público que los cubra.
+- **Revisión externa:** Antigravity sigue sin sesión iniciada en T3 Code.
+- **Pruebas:** `check_tests` 148/148 (una nueva), `check_web`, `validate` con `parity_ok`, los ocho `--check`, P0 y simulacro de revocación. Capturas de un tiro y de «Datos» a 1366 y 390 px, en claro y oscuro. SQLite intacta (`53cb19c0b0cb`). Versión `2026.12.25-v9`.

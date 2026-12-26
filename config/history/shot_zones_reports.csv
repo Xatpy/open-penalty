@@ -1,0 +1,57 @@
+event_key,source_match_id,source_date,source_minute,source_player,source_zone,side,height,foot,target,evidence_url,keeper_side,words
+de:2006/07:227:3,sg,2006-10-28,59,Jaouhar Mnari,centre of the goal,center,,,goal,https://schwatzgelb.de/artikel/2006/maenner/tingeltinga-tingelt-sich-durch,,schoss den Ball in die Mitte des Tores
+en:2002/03:23:4,nufc,2003-04-26,42,Nolberto Solano,kick left,left,,,goal,https://www.nufc.com/html/2002-03html/2003-04-26mackems-a.html,,hit it confidently to Sorensen's right
+en:2002/03:277:14,so,2002-10-26,86,Michael Owen,kick right,right,,,goal,https://spursodyssey.com/0203/li261002.html,,put the ball to Keller's left
+en:2002/03:337:16,so,2002-09-11,84,Steed Malbranque,kick right,right,,,goal,https://spursodyssey.com/0203/fu110902.html,,to Kasey's left and scored
+en:2002/03:61:4,nufc,2003-04-06,65,David Unsworth,centre of the goal,center,,,goal,https://www.nufc.com/html/2002-03html/2003-04-06everton-a.html,right,thumped his kick down the middle while Shay dived to his left
+en:2002/03:70:5,so,2003-03-24,90,Jay Jay Okocha,kick right,right,,,goal,https://spursodyssey.com/0203/bo240303.html,,push the shot to Kasey's left
+en:2003/04:111:c60,so,2004-03-09,60,Massimo Maccarone,bottom left corner,left,low,,goal,https://spursodyssey.com/0304/mi090304.html,left,"low to Keller's right, for the keeper to make the save"
+en:2003/04:239:5,nufc,2003-12-06,63,Alan Shearer,top left corner,left,high,,goal,https://www.nufc.com/html/2003-04html/2003-12-06liverpool-h.html,,thumped the ball in off the bar to Kirkland's right
+en:2003/04:290:6,nufc,2003-10-21,51,Alan Shearer,centre of the goal,center,,,goal,https://www.nufc.com/html/2003-04html/2003-10-21fulham-a.html,,slide his spot kick almost down the centre of the goal
+en:2003/04:321:9,nufc,2003-09-26,80,Thierry Henry,centre of the goal,center,,,goal,https://www.nufc.com/html/2003-04html/2003-09-26arsenal-a.html,,lobbing the ball over him into the centre of the goal
+en:2003/04:373:3,so,2003-08-16,36,David Dunn,kick right,right,,,goal,https://spursodyssey.com/0304/bi160803.html,,pushed the penalty kick to Keller's left
+en:2004/05:158:1,so,2005-01-15,39,Frank Lampard,kick right,right,,,goal,https://spursodyssey.com/0405/ch150105.html,right,hit the shot to Robinson's left. The keeper went the right way
+en:2004/05:251:6,nufc,2004-11-14,74,Ruud van Nistelrooy,bottom left corner,left,low,,goal,https://www.nufc.com/html/2004-05html/2004-11-14manutd-h.html,,hit a powerful low shot to Shay's right
+en:2004/05:262:6,nufc,2004-11-07,71,Steed Malbranque,bottom right corner,right,low,,goal,https://www.nufc.com/html/2004-05html/2004-11-07fulham-h.html,left,hit a low shot to Harper's left while the 'keeper dived the wrong way
+en:2004/05:365:1,tw,2004-08-21,19,Thomas Gravesen,bottom right corner,right,low,,goal,https://www.toffeeweb.com/season/04-05/reports/CrystalPalace(a).asp,,fired home low to the goalkeeper's left hand side
+en:2004/05:79:7,nufc,2005-04-02,73,Gareth Barry,kick right,right,,,goal,https://www.nufc.com/html/2004-05html/2005-04-02astonvilla-h.html,left,"hit a powerful penalty to Shay's left, wrong-footing the 'keeper"
+en:2004/05:79:9,nufc,2005-04-02,80,Gareth Barry,top right corner,right,high,,goal,https://www.nufc.com/html/2004-05html/2005-04-02astonvilla-h.html,left,into Given's top left corner with the keeper diving right again
+en:2005/06:102:3,boing,2006-03-11,49,Mikael Forssell,centre of the goal,center,,,goal,https://www.baggies.com/games/?id=201,,fired the kick straight down the middle
+en:2005/06:224:5,so,2005-12-12,85,Mido,kick right,right,,,goal,https://spursodyssey.com/0506/po121205.html,right,"to the left of Ashdown, who did dive the right way"
+en:2005/06:241:c72,so,2005-12-03,72,Robbie Keane,saved to the left,left,,,goal,https://spursodyssey.com/0506/su031205.html,left,flew to his right and saved well
+en:2005/06:36:4,nufc,2006-04-17,61,Alan Shearer,kick left,left,,,goal,https://www.nufc.com/html/2005-06html/2006-04-17mackems-a.html,left,thumped the ball to the 'keeper's right who guessed correctly
+en:2005/06:46:7,nufc,2006-04-15,28,Alan Shearer,kick left,left,,,goal,https://www.nufc.com/html/2005-06html/2006-04-15wigan-h.html,,place it to the keeper's right
+en:2005/06:73:10,so,2006-03-27,89,Robbie Keane,kick left,left,,,goal,https://spursodyssey.com/0506/wb270306.html,,fired the spot kick to the right of the keeper
+en:2005/06:75:0,nufc,2006-03-26,24,Darren Bent,bottom left corner,left,low,,goal,https://www.nufc.com/html/2005-06html/2006-03-26charlton-a.html,left,low penalty was only just beyond Shay Given's dive to his right
+en:2005/06:83:6,nufc,2006-03-19,52,Djibril Cissé,kick left,left,,,goal,https://www.nufc.com/html/2005-06html/2006-03-19liverpool-h.html,right,hit the penalty to Given's right while the keeper dived left
+en:2005/06:99:11,tw,2006-03-11,86,Collins John,centre of the goal,center,,,goal,https://www.toffeeweb.com/season/05-06/reports/Fulham(h).asp,,converted straight down the middle to beat Richard Wright
+en:2006/07:119:3,nufc,2007-02-10,70,Nolberto Solano,bottom left corner,left,low,,goal,https://www.nufc.com/html/2006-07html/2007-02-10liverpool-h.html,right,low penalty into the corner of the net as Reina guessed wrong and dived to his left
+en:2006/07:168:7,rt,2007-01-01,72,Georgios Samaras,kick right,right,,,goal,https://www.rtfract.com/citjan07.htm,,hit it well past Howard's left hand into the corner
+en:2006/07:304:c74,so,2006-10-14,74,Juan Pablo Ángel,wide to the right,right,,,out,https://spursodyssey.com/0607/av141006.html,,fired a good yard wide of Paul Robinson’s left post
+en:2006/07:72:1,so,2007-04-01,41,Robbie Keane,kick left,left,,,goal,https://spursodyssey.com/0607/re010407.html,,whacked the ball deep beyond Hahnemann’s right hand
+en:2006/07:9:c86,so,2007-05-13,86,Jermain Defoe,centre of the goal,center,,,goal,https://spursodyssey.com/0607/mc130507.html,,hitting it straight down the middle at Isaksson
+en:2007/08:233:3,so,2007-12-02,50,Robbie Keane,kick left,left,,,goal,https://spursodyssey.com/0708/bi021207.html,,planting the ball firmly to the right of Taylor
+en:2008/09:302:1,so,2008-10-19,22,Danny Higginbotham,kick right,right,,,goal,https://spursodyssey.com/0809/st191008.html,,beyond the reach of Gomes’ left hand
+en:2009/10:174:c45,tw,2010-01-16,45,Louis Saha,centre of the goal,center,,,goal,https://www.toffeeweb.com/season/09-10/reports/ManCity(h).asp,right,down the middle of the goal after Given had dived away to his left
+en:2009/10:231:c90,tw,2009-12-06,90,Jermain Defoe,centre of the goal,center,,,goal,https://www.toffeeweb.com/season/09-10/reports/Tottenham(h).asp,,driven straight down the middle of the goal
+en:2009/10:31:10,so,2010-04-24,86,Ryan Giggs,kick right,right,,,goal,https://spursodyssey.com/0910/mu240410.html,,planted this time to the left of Gomes
+en:2009/10:31:2,so,2010-04-24,58,Ryan Giggs,kick left,left,,,goal,https://spursodyssey.com/0910/mu240410.html,,scoring to the right of Gomes
+en:2009/10:321:0,so,2009-09-26,18,Robbie Keane,kick right,right,,,goal,https://spursodyssey.com/0910/bu260909.html,left,sending the keeper the wrong way and planting the ball inside Jensen’s left corner
+en:2010/11:249:5,so,2010-11-20,67,Rafael van der Vaart,kick left,left,,,goal,https://spursodyssey.com/1011/ar201110.html,,fired to the right of the keeper
+en:2010/11:40:1,tw,2011-04-30,36,Mikel Arteta,saved to the right,right,,,goal,https://www.toffeeweb.com/season/10-11/reports/Wigan(a).asp,right,save was almost routine once he'd guessed to dive to his left
+en:2011/12:320:c44,tw,2011-10-01,44,Dirk Kuyt,saved to the right,right,,,goal,https://www.toffeeweb.com/season/11-12/reports/Liverpool(h).asp,right,"Kuyt went to his right, Howard guessed correctly and palmed his shot wide"
+fr:2006/07:122:3,rcl,2007-02-25,24,Seydou Keita,kick right,right,,,goal,https://www.sitercl.com/Matches/2006-07/Champion/Domicile/nancyas.htm,left,"frappe à mi-hauteur sur la gauche de Grégorini, pris à contre-pied"
+fr:2006/07:157:6,rcl,2007-02-03,61,Steve Savidan,kick left,left,,,goal,https://www.sitercl.com/Matches/2006-07/Champion/Ext/valencfc.htm,,tir croisé sur la droite d'Itandje
+fr:2009/10:291:6,rcl,2009-10-18,67,Nenê,high centre of the goal,center,high,,goal,https://www.sitercl.com/Matches/2009-10/Champion/Ext/monacoas.htm,,frappant en force sous la barre au centre du but
+fr:2009/10:336:2,rcl,2009-09-12,39,Tino Costa,high centre of the goal,center,high,,goal,https://www.sitercl.com/Matches/2009-10/Champion/Ext/montpesc.htm,,sous la barre transversale en plein milieu du but
+it:2003/04:132:2,lz,2004-02-08,38,Claudio Lopez,centre of the goal,center,,,goal,"https://www.laziowiki.org/wiki/Domenica_8_febbraio_2004_-_Parma,_Stadio_Ennio_Tardini_-_Parma-Lazio_0-3",,Il rigore centrale di Lopez
+it:2004/05:152:3,lz,2005-02-06,56,Massimo Oddo,kick right,right,,,goal,"https://www.laziowiki.org/wiki/Domenica_6_febbraio_2005_-_Milano,_stadio_Giuseppe_Meazza_-_Milan-Lazio_2-1",,sulla sinistra di Dida
+it:2004/05:229:c14,lz,2004-12-19,14,David Pizarro,kick left,left,,,goal,"https://www.laziowiki.org/wiki/Domenica_19_dicembre_2004_-_Udine,_stadio_Friuli_-_Udinese-Lazio_3-0",,mette il pallone alla destra di Casazza
+it:2006/07:320:c9,lz,2006-10-15,9,Massimo Oddo,saved to the right,right,,,goal,"https://www.laziowiki.org/wiki/Domenica_15_ottobre_2006_-_Roma,_stadio_Olimpico_-_Lazio-Cagliari_0-0",right,volando alla sua sinistra e deviando in angolo
+it:2006/07:338:2,lz,2006-09-30,54,Massimo Oddo,bottom right corner,right,low,,goal,"https://www.laziowiki.org/wiki/Sabato_30_settembre_2006_-_Torino,_stadio_Olimpico_Grande_Torino_-_Torino-Lazio_0-4",,l'angolo basso alla sinistra di Abbiati
+it:2007/08:135:1,lz,2008-02-27,45,Rolando Bianchi,centre of the goal,center,,,goal,"https://www.laziowiki.org/wiki/Mercoled%C3%AC_27_febbraio_2008_-_Roma,_stadio_Olimpico_-_Lazio-Reggina_1-0",,calciando maluccio al centro della porta
+it:2007/08:26:c37,lz,2008-05-04,37,Amauri,centre of the goal,center,,,goal,"https://www.laziowiki.org/wiki/Domenica_4_maggio_2008_-_Roma,_stadio_Olimpico_-_Lazio-Palermo_1-2",,parando il tiro centrale dell'attaccante brasiliano
+it:2008/09:183:c44,lz,2009-01-25,44,Tommaso Rocchi,wide to the right,right,,,out,"https://www.laziowiki.org/wiki/Domenica_25_gennaio_2009_-_Roma,_stadio_Olimpico_-_Lazio-Cagliari_1-4",,a lato del palo alla sinistra di Marchetti
+it:2008/09:206:1,lz,2009-01-11,4,Bernardo Corradi,centre of the goal,center,,,goal,"https://www.laziowiki.org/wiki/Domenica_11_gennaio_2009_-_Reggio_Calabria,_stadio_Oreste_Granillo_-_Reggina-Lazio_2-3",,tiro centrale e ottavo gol stagionale
+it:2009/10:104:10,lz,2010-03-14,77,Aleksandar Kolarov,centre of the goal,center,,,goal,"https://www.laziowiki.org/wiki/Domenica_14_marzo_2010_-_Roma,_stadio_Olimpico_-_Lazio-Bari_0-2",,tira forte ma centrale
+it:2009/10:40:9,lz,2010-04-18,47,Sergio Floccari,centre of the goal,center,,,goal,"https://www.laziowiki.org/wiki/Domenica_18_aprile_2010_-_Roma,_stadio_Olimpico_-_Lazio-Roma_1-2",,"Floccari calcia centrale, Julio Sergio respinge"

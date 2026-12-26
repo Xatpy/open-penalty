@@ -27,6 +27,12 @@ side as the commentary in every shot that both describe. The hand-made file only
 fills gaps: against the commentary it agrees on 63 of 70 left/right shots, while the commentary agrees
 with Wyscout on every one (pipeline/zones.resolve; tests/test_shot_zones.py keeps the figures).
 
+shot_zones_reports.csv is not built here: a person read those shots one by one in match reports of 2002 to 2012,
+each with its address and the words that say it. Only what leaves no doubt about the view is kept: the side of the
+goalkeeper by name ("to Kirkland's right", turned into the taker's), a save that tells the dive, or the middle.
+"The left corner" without more is left out: in reports of shots we know, it was sometimes the goalkeeper's.
+--check demands the rule above and that no other source tells the side.
+
 Usage:
   python3 scripts/build_shot_zones.py           # read data/raw/zones/*.zip and write the CSVs
   python3 scripts/build_shot_zones.py --check   # every row still obeys the rule; if the archives
@@ -92,6 +98,7 @@ FOTMOB_URL = "https://github.com/JaseZiv/worldfootballR_data/releases/tag/fotmob
 HALF_GOAL = 3.66  # metres
 SEASONAL = "shot_zones_arede.csv"
 FOOTY = "shot_zones_11footy.csv"
+REPORTS = "shot_zones_reports.csv"  # read by hand, not built: see check_reports
 FOOTY_URL = "https://github.com/fm-devlab/11footy-dataset"
 FOOTY_WORDS = {"penalty_goal": "scored", "penalty_saved": "saved", "penalty_missed": "missed"}
 # Until this day "missed" without more was always off target (42 of 42 that we knew); later, sometimes the woodwork.
@@ -592,6 +599,20 @@ def build(name: str, rows: list, by_date: dict) -> bytes:
     return out.getvalue().encode("utf-8")
 
 
+def check_reports(zones: dict) -> int:
+    """The shots read by hand only fill gaps, and each carries its page and its words."""
+    n = 0
+    for key, sources in zones.items():
+        for rel, z in sources.items():
+            if rel.endswith(REPORTS):
+                n += 1
+                if any(o["side"] for s, o in sources.items() if s != rel):
+                    raise SystemExit(f"{rel}: {key} ya tiene lado en otra fuente")
+                if not z["side"] or z[DIVE] not in ("", *SIDES.values()) or not z["words"].strip() or not z["evidence_url"].startswith("http"):
+                    raise SystemExit(f"{rel}: {key} está incompleta")
+    return n
+
+
 def check_rows(rows: list) -> None:
     """What can be proved without the archives."""
     ours = {r["event_key"]: r for r in rows}
@@ -621,7 +642,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    if {f"config/history/{n}" for n in DATASETS} != ZONE_SOURCES.keys():
+    if {f"config/history/{n}" for n in (*DATASETS, REPORTS)} != ZONE_SOURCES.keys():
         raise SystemExit("DATASETS y ZONE_SOURCES no coinciden")
     rows = our_rows()
     by_date = defaultdict(list)
@@ -629,6 +650,7 @@ def main():
         by_date[r["local_date"]].append(r)
     if args.check:
         check_rows(rows)
+        print(f"{REPORTS}: {check_reports(load_zones(ROOT))} tiros leídos a mano")
     here = [name for name in DATASETS if not args.check or (RAW / DATASETS[name][0]).exists()]
     with ProcessPoolExecutor(3) as pool:
         built = {name: pool.submit(build, name, rows, by_date) for name in here if name != FOOTY}

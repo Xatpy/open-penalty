@@ -51,7 +51,7 @@ COLUMNS = [
     ("height", "enum", "Altura del balón. La narración solo distingue abajo y arriba: «media» existe únicamente en 2017/18.", "vacío si ninguna fuente lo describe; la narración no la da en los tiros al centro raso o a media altura", {"low": "baja", "center": "media", "high": "alta"}),
     ("target", "enum", "Destino del balón.", "vacío si ninguna fuente lo describe",
      {"goal": "entre los tres palos", "post": "al palo", "out": "fuera"}),
-    ("keeper_direction", "enum", "Lado al que va el portero, visto por el lanzador, como provider_side. Anotado viendo el vídeo; nunca se deduce de la zona del balón.", "vacío si ninguna fuente lo describe: solo consta en Premier League 2023/24 y Serie A 2020/21 y 2022/23",
+    ("keeper_direction", "enum", "Lado al que va el portero, visto por el lanzador, como provider_side. Anotado viendo el vídeo o contado en una crónica; nunca se deduce de la zona del balón.", "vacío si ninguna fuente lo describe: solo consta en Premier League 2023/24, Serie A 2020/21 y 2022/23 y unos pocos tiros anteriores a 2012",
      {"left": "izquierda", "center": "centro", "right": "derecha"}),
     ("execution_type", "enum", "Tipo de ejecución.", ALWAYS,
      {"direct_shot": "tiro directo", "indirect_pass": "pase a un compañero (no cuenta en la conversión)"}),

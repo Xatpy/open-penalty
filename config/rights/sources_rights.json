@@ -879,6 +879,37 @@
       "conclusion": "Misma licencia que 11footy_lineups: permite publicar con atribución, indicando los cambios y sin uso comercial. El fichero shot_zones_11footy.csv y los valores que aporta conservan CC BY-NC 4.0. Publicación aprobada por el promotor el 2026-12-25."
     },
     {
+      "id": "shot_reports",
+      "artefactos": [
+        "config/history/shot_zones_reports.csv"
+      ],
+      "titular": "Crónicas de partido de webs de aficionados",
+      "url": "https://www.nufc.com/",
+      "version": "2026-12-25",
+      "fecha_consulta": "2026-12-25",
+      "huella_condiciones": "Hechos sueltos leídos uno a uno en páginas públicas; no se copia ninguna base de datos ni el texto de las crónicas, salvo una frase corta como cita.",
+      "alcance": "A qué lado fue el balón, y a veces el portero, en penaltis de 2002 a 2012 que ninguna otra fuente describe.",
+      "acceso_gratuito": true,
+      "coste_eur": 0,
+      "atribucion": "nufc.com, ToffeeWeb, Spurs Odyssey, Richard Tucker (rtfract.com), BOING (baggies.com), schwatzgelb.de, LazioWiki y sitercl.com. Enlace por penalti en el campo evidence.url.",
+      "modificaciones": "Permitidas",
+      "compartir_igual": false,
+      "operaciones": {
+        "descargar": "permitida",
+        "guardar": "permitida",
+        "analizar": "permitida",
+        "mostrar_agregados": "permitida",
+        "mostrar_filas": "permitida",
+        "reexportar": "permitida",
+        "uso_comercial": "pendiente",
+        "video": "denegada",
+        "entrenamiento": "denegada"
+      },
+      "caducidad": null,
+      "responsable": "Open Penalty",
+      "conclusion": "Solo páginas cuyo robots.txt no lo impide, ni en general ni a los robots de IA. Publicación aprobada por el promotor el 2026-12-26. Uso comercial pendiente."
+    },
+    {
       "id": "fotmob_worldfootballr",
       "artefactos": [
         "config/history/shot_zones_fotmob.csv"
