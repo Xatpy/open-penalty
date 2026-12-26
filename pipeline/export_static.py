@@ -14,13 +14,14 @@ from .dictionary import HEADER, PUBLIC_ATTEMPT_COLUMNS, dictionary_rows
 from .metrics import compute_metrics, export_filtered_csv
 from .rights import EVENTS, SPORT, allowed, artifact_map, load_registry
 from .match_keepers import load_match_keepers
-from .public import ADDED_METHODS, FIELD_SOURCES, FOOTY_PENALTIES, public_attempts, public_history_attempts, without_withdrawn_keepers, without_withdrawn_zones
+from .public import ADDED_METHODS, COMMENTARY_PENALTIES, FIELD_SOURCES, FOOTY_PENALTIES, public_attempts, public_history_attempts, without_withdrawn_keepers, without_withdrawn_zones
+from .recent import INITIAL, PENALTIES
 from .sources import digest
-from .zones import load_zones
+from .zones import ZONE_SOURCES, load_zones
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "data/open-penalty.sqlite"
-EXPORT_VERSION = "2026.12.25-v9"
+EXPORT_VERSION = "2026.12.26-v10"
 
 MISS_BIAS_PCT = 90.0
 # First season whose commentary covers 95% of the matches or more: from there the misses that Schoch does not
@@ -105,6 +106,13 @@ def export_bundle(
                 former_ids[fr["person_id"]].append(fr["external_id"])
             display_names = {d["person_id"]: d["display_name"] for d in db.execute(
                 "SELECT person_id, display_name FROM v2_people")}
+            if mode == "public-release" and not allowed(mapping, [PENALTIES]):  # the full names it gave go away with it
+                initials = dict(db.execute("SELECT person_id, external_id FROM v2_person_external_ids WHERE source_system=?", (INITIAL,)))
+                display_names |= initials
+                for r in all_rows:
+                    for role in ("taker", "keeper"):
+                        if r[f"{role}_person_id"] in initials:
+                            r[role] = initials[r[f"{role}_person_id"]]
 
             # Fetch field observations per execution for provenance cards & rights filtering
             obs_by_exec: dict[str, list[dict]] = defaultdict(list)
@@ -134,6 +142,7 @@ def export_bundle(
 
             # Filter rows according to mode (strict positive allowlist for public-release, P01/P02)
             selected_rows = []
+            total_rows = len(all_rows)
             if mode == "public-release":
                 all_rows, obs_by_exec = without_withdrawn_zones(all_rows, obs_by_exec, mapping, load_zones(root))
                 all_rows, obs_by_exec = without_withdrawn_keepers(all_rows, obs_by_exec, mapping, load_match_keepers(root))
@@ -160,7 +169,7 @@ def export_bundle(
                     demo_row["reviews"] = reviews_by_exec.get(eid, [])
                     selected_rows.append(demo_row)
 
-            excluded_by_rights = len(all_rows) - len(selected_rows)
+            excluded_by_rights = total_rows - len(selected_rows)
 
             # Filter fixtures to match selected editions (no leaking restricted fixtures in public-release)
             allowed_editions = {(r["competition"], r["season"]) for r in selected_rows}
@@ -183,7 +192,7 @@ def export_bundle(
                     if not out_sources or not allowed(mapping, deps, ("mostrar_agregados",)):
                         blocked_editions.add((r["competition"], r["season"]))
                         continue
-                if r.get("is_valid") == 0 or r.get("outcome") in ("pass", "annulled_retake"):
+                if r.get("is_valid") == 0 or r.get("outcome") in ("pass", "annulled_retake", "unknown"):  # as everywhere: no known result, no denominator
                     continue
                 key = (r["competition"], r["season"])
                 a = agg_by_ed.setdefault(key, {
@@ -229,9 +238,10 @@ def export_bundle(
             miss_flags = flag_underrecorded_misses([
                 {**a, "conversion_pct": 100.0 * logged[a["competition"], a["season"]][0] / n if (n := logged[a["competition"], a["season"]][1]) else None}
                 for a in historical_aggregates])
-            complete_from = FOOTY_FROM if allowed(mapping, [FOOTY_PENALTIES]) else COMMENTARY_FROM
+            complete_from = FOOTY_FROM if allowed(mapping, [FOOTY_PENALTIES]) else COMMENTARY_FROM if allowed(
+                mapping, [COMMENTARY_PENALTIES, *(s for s, how in ZONE_SOURCES.items() if how == "match_commentary")]) else {}
             for a in historical_aggregates:  # seasons that the added penalties complete
-                if a["season"] >= complete_from[a["competition"]] and (a["conversion_pct"] or 100) <= MISS_BIAS_PCT:
+                if a["season"] >= complete_from.get(a["competition"], "9") and (a["conversion_pct"] or 100) <= MISS_BIAS_PCT:
                     miss_flags[a["competition"], a["season"]] = False
             for a in historical_aggregates:
                 a["misses_underrecorded"] = miss_flags[(a["competition"], a["season"])]

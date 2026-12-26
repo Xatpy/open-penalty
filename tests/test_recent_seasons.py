@@ -66,6 +66,10 @@ class Published(unittest.TestCase):
             path.write_text(json.dumps(policy), encoding="utf-8")
             manifest = export_bundle(DB, Path(tmp) / "out", "public-release", ROOT, path)
             self.assertEqual((manifest["records_exported"], len(manifest["editions"])), (11484, 113))
+            people = {p["person_id"]: p["name"] for p in json.loads((Path(tmp) / "out/people_index.json").read_text(encoding="utf-8"))}
+            self.assertEqual(manifest["records_excluded_by_rights"], 554)
+            self.assertEqual([people[p] for p in ("sc:de:woltemade-n", "sc:it:paz-n")], ["N. Woltemade", "N. Paz"])  # its full names go too
+            self.assertNotIn("Woltemade", (Path(tmp) / "out/attempts.csv").read_text(encoding="utf-8").replace("N. Woltemade", ""))
             for file in (Path(tmp) / "out").rglob("*.json"):
                 if file.name != "manifest.json":
                     text = file.read_text(encoding="utf-8")

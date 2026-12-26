@@ -57,6 +57,11 @@ KNOWN = {
     "35156": ("OP00082", "David Cubillo: 11footy da el nombre completo; Recreativo 2002/03 y Getafe 2004/05"),
     "34743": ("OP00083", "Luis García Tevenet: 11footy lo llama Luis Tevenet; Las Palmas 2001/02 y Numancia 2004/05"),
 }
+# Misses of the list that a match report tells otherwise.
+ENDINGS = {
+    # It hit the crossbar: https://arsenal.com/node/93963; StatsBomb measures it at 2.65 m, on the bar.
+    "en:2003/04:322:c90": "woodwork",
+}
 # The full name of a new record when neither source writes it in its usual order.
 NAMES = {
     "26242": "Jorge Larena",
@@ -164,6 +169,7 @@ def build(archive: list) -> tuple:
         key = f"{f['prefix']}:c{s['minute']}"
         if key in accepted:
             raise ValueError(f"Dos penaltis en el mismo minuto: {key}")
+        s["outcome"] = ENDINGS.get(key, s["outcome"])
         accepted[key] = dict(s, team=team, source=SOURCE, url=URL, told=s["player"],
                              player=scorer(s["minute"], s["player"], s["side"], f) if scored else s["player"])
     for s in accepted.values():
@@ -197,6 +203,8 @@ def check_rows(archive: list) -> int:
         prefix, minute = r["event_key"].rsplit(":c", 1)
         f = fixtures[prefix]
         side = "home" if r["team"] == f["home"] else "away"
+        if r["outcome"] not in ("goal", "save_confirmed", "woodwork", "off_target") or Path(r["source_id"]).name != SOURCE:
+            raise SystemExit(f"{r['event_key']}: desenlace o fuente desconocidos")
         if r["team"] != f[side] or minute != r["minute"]:
             raise SystemExit(f"{r['event_key']}: equipo o minuto no son del partido")
         if reason := problem(int(minute), r["source_player"], r["team"], side, r["outcome"] == "goal", f, ours[prefix]):

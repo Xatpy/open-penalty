@@ -127,7 +127,7 @@ def without_withdrawn_zones(all_rows, observations, mapping, zones):
             continue
         if not permitted_recent and any(o["source_id"] == MATCHES for o in observations[r["execution_id"]]):
             continue
-        if r["outcome_method"] == "commentary_only" and not any(o["field_name"] == "outcome" for o in observations[r["execution_id"]]):
+        if r["outcome_method"] == "commentary_only" and (not allowed(mapping, [COMMENTARY_PENALTIES]) or not any(o["field_name"] == "outcome" for o in observations[r["execution_id"]])):
             continue
         if not r["event_key"].startswith("wy:"):
             told = {s: z for s, z in zones.get(r["event_key"], {}).items() if s in permitted}

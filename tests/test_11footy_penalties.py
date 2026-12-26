@@ -53,7 +53,7 @@ class Published(unittest.TestCase):
             rows = {r[0]: r[1:] for r in db.execute(
                 "SELECT event_key, outcome, taker_person_id, keeper_person_id FROM v2_attempts_view WHERE outcome_method='event_list_only'")}
         self.assertEqual({k: v[:2] for k, v in rows.items()}, {k: (r["outcome"], r["person_id"]) for k, r in self.added.items()})
-        self.assertEqual(Counter(v[0] for v in rows.values()), {"save_confirmed": 282, "goal": 218, "off_target": 57, "woodwork": 33})
+        self.assertEqual(Counter(v[0] for v in rows.values()), {"save_confirmed": 282, "goal": 218, "off_target": 56, "woodwork": 34})
         with (ROOT / COMMENTARY_PENALTIES).open(encoding="utf-8", newline="") as f:
             self.assertFalse(self.added.keys() & {r["event_key"] for r in csv.DictReader(f)})
         self.assertEqual(self.added["en:2010/11:25:c75"]["person_id"],

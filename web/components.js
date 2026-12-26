@@ -1,7 +1,7 @@
 // Pieces of page used by several views: charts, goal map, table of shots, menus.
 import {
   DATA_ROOT, GITHUB_REPO, state, SIDE_ES, HEIGHT_ES, TARGET_ES, OUTCOME_LABELS, esc, outcomeBadge, fmtN, fmtPct, fmtCi, fmtDate, dateHtml, clockText, svgEsc,
-  wilson, isDirectValid, displaySide, matchHref,
+  wilson, isDirectValid, displaySide, matchHref, onTarget,
 } from "./core.js";
 
 export function leagueSummary(aggs) {
@@ -176,7 +176,7 @@ export function renderGoalMap(rows, { title = "Dónde van los tiros", cellFilter
     if (r.target === "post" || r.outcome === "woodwork") { woodwork++; continue; }
     if (r.target === "out" || r.outcome === "off_target") { offTarget++; continue; }
     const s = displaySide(r.provider_side, state.perspective);
-    if (!s) continue;
+    if (!s || !onTarget(r)) continue;
     const c = (cells[`${r.height || "none"}_${s}`] ||= { total: 0, goals: 0 });
     c.total++;
     if (r.outcome === "goal" || r.outcome === "goal_inferred") c.goals++;

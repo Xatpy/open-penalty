@@ -21,6 +21,7 @@ ZONE_SOURCES = {
     "config/history/shot_zones_espn_2024.csv": "match_commentary",
     "config/history/shot_zones_football_events.csv": "match_commentary",
     "config/history/shot_zones_fotmob.csv": "shot_coordinates",
+    "config/history/shot_zones_statsbomb.csv": "shot_coordinates",
     "config/history/shot_zones_premier_2016.csv": "manual_video",
     "config/history/shot_zones_arede.csv": "manual_video",
     "config/history/shot_zones_reports.csv": "match_report",
@@ -29,6 +30,8 @@ ZONE_SOURCES = {
 ZONE_FIELDS = ("side", "height", "foot", "target")
 CSV_FIELDS = ("event_key", "source_match_id", "source_date", "source_minute", "source_player",
               "source_zone", *ZONE_FIELDS, "evidence_url")
+# Kicks of international shoot-outs, by the event_key of pipeline/tournaments_shootouts.py.
+SHOOTOUT_ZONES = "config/history/shootout_zones_statsbomb.csv"
 DIVE = "keeper_side"  # extra column of the files that also say where the goalkeeper went
 SIDES = {"left": "left", "right": "right", "centre": "center"}
 ENDED = {"scored": "goal", "saved": "goal", "woodwork": "post", "missed": "out"}  # the event list: no side

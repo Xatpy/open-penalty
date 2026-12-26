@@ -11,6 +11,7 @@ MATCHES = "config/history/recent_matches.csv"
 INCIDENTS = "config/history/recent_incidents.csv"
 PENALTIES = "config/history/recent_penalties.csv"
 SOURCE_ID = "11footy_recent_seasons"  # in the registry of rights
+INITIAL = "name_before_recent_seasons"  # v2_person_external_ids: the name with an initial that this source completed
 
 
 def _rows(path: Path) -> list:

@@ -315,7 +315,7 @@ export function viewDatos() {
         <li><strong>Paradas por intento:</strong> paradas acreditadas / tiros directos válidos con portero y resultado clasificable (incluye madera y fuera). Nunca se calcula como <code>100% − conversión</code>.</li>
         <li><strong>Paradas entre goles y paradas:</strong> paradas / (goles + paradas).</li>
         <li><strong>Incertidumbre:</strong> se acompaña del intervalo de Wilson al 95 % y advertencia cuando <code>n &lt; 10</code>.</li>
-        <li><strong>Dirección del tiro:</strong> en 2017/18 la da Wyscout. En las demás temporadas sale de la narración de cada partido, que dice el lado, si fue abajo o arriba y el pie, del punto de la portería que da FotMob (2020/21 a 2023/24), de anotaciones hechas a mano viendo el vídeo (Premier 2016/17 y 2023/24, Serie A 2020/21 y 2022/23) o, en 56 tiros anteriores a 2012, de crónicas leídas una a una. Izquierda y derecha son las del lanzador. Donde se pueden comparar Wyscout y la narración, nunca se contradicen entre izquierda y derecha; sí a veces entre un lado y el centro. Si dos narraciones no dicen lo mismo, el tiro queda sin dirección.</li>
+        <li><strong>Dirección del tiro:</strong> en 2017/18 la da Wyscout. En las demás temporadas sale de la narración de cada partido, que dice el lado, si fue abajo o arriba y el pie, del punto de la portería que dan FotMob (2020/21 a 2023/24) y StatsBomb (sobre todo LaLiga 2004/05 a 2010/11 y 2015/16), de anotaciones hechas a mano viendo el vídeo (Premier 2016/17 y 2023/24, Serie A 2020/21 y 2022/23) o, en 56 tiros anteriores a 2012, de crónicas leídas una a una. Izquierda y derecha son las del lanzador. Donde se pueden comparar Wyscout y la narración, nunca se contradicen entre izquierda y derecha; sí a veces entre un lado y el centro. Si dos narraciones no dicen lo mismo, el tiro queda sin dirección.</li>
         <li><strong>Movimiento del portero:</strong> solo consta en la Premier 2023/24, la Serie A 2020/21 y 2022/23 y 18 tiros anteriores a 2012 que cuenta una crónica. No se deduce de la dirección del balón.</li>
       </ul>
     </section>
@@ -339,7 +339,7 @@ export function viewDatos() {
                 <td>${c.matches_with_events}${c.matches_with_events < c.matches_total ? ` <span class="badge badge-warn">Parcial</span>` : ""}</td>
                 <td>${c.matches_score_complete}</td>
                 <td>${c.attempts}</td>
-                <td>${c.goals_including_inferred}${c.attempts > 0 && c.goals_including_inferred === c.attempts && c.season === "2003/04" ? ` <span class="badge badge-warn">Solo goles</span>` : ""}</td>
+                <td>${c.goals_including_inferred}${c.misses_underrecorded ? ` <span class="badge badge-warn">${c.goals_including_inferred === c.attempts ? "Solo goles" : "Faltan fallos"}</span>` : ""}</td>
                 <td>${c.with_keeper}</td>
                 <td>${c.with_zone}</td>
               </tr>

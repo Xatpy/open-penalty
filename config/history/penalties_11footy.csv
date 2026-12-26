@@ -54,7 +54,7 @@ en:2003/04:20:c43,Manchester United,43,save_confirmed,Ruud van Nistelrooy,OP0012
 en:2003/04:278:c81,Newcastle United,81,save_confirmed,Alan Shearer,sc:alan-shearer,Alan Shearer,same_id,config/history/penalties_11footy.csv,49450,https://github.com/fm-devlab/11footy-dataset,
 en:2003/04:302:c86,Bolton Wanderers,86,save_confirmed,Juan Pablo Angel,sc:juan-pablo-angel,Juan Pablo Ángel,same_id,config/history/penalties_11footy.csv,49423,https://github.com/fm-devlab/11footy-dataset,
 en:2003/04:304:c42,Leicester City,42,save_confirmed,Steed Malbranque,sc:steed-malbranque,Steed Malbranque,same_id,config/history/penalties_11footy.csv,49415,https://github.com/fm-devlab/11footy-dataset,
-en:2003/04:322:c90,Manchester United,90,off_target,Ruud van Nistelrooy,OP00122,Ruud van Nistelrooy,same_id,config/history/penalties_11footy.csv,49403,https://github.com/fm-devlab/11footy-dataset,
+en:2003/04:322:c90,Manchester United,90,woodwork,Ruud van Nistelrooy,OP00122,Ruud van Nistelrooy,same_id,config/history/penalties_11footy.csv,49403,https://github.com/fm-devlab/11footy-dataset,
 en:2003/04:348:c59,Birmingham City,59,save_confirmed,David Dunn,sc:david-dunn,David Dunn,same_id,config/history/penalties_11footy.csv,49379,https://github.com/fm-devlab/11footy-dataset,
 en:2003/04:376:c63,Middlesbrough FC,63,save_confirmed,Chris Malcolm,sc:malcolm-christie,Malcolm Christie,new_record,config/history/penalties_11footy.csv,49350,https://github.com/fm-devlab/11footy-dataset,
 en:2003/04:378:c71,Manchester United,71,save_confirmed,Ruud van Nistelrooy,OP00122,Ruud van Nistelrooy,same_id,config/history/penalties_11footy.csv,49352,https://github.com/fm-devlab/11footy-dataset,

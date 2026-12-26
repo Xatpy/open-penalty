@@ -315,6 +315,8 @@ def check_rows(archive: list) -> int:
         f = fixtures[r["event_key"].rsplit(":", 1)[0]]
         minute = int(r["minute"])
         side = "home" if r["team"] == f["home"] else "away"
+        if r["outcome"] not in ("goal", "save_confirmed", "woodwork", "off_target") or Path(r["source_id"]).name not in SOURCES:
+            raise SystemExit(f"{r['event_key']}: desenlace o fuente desconocidos")
         if r["team"] != f[side] or r["event_key"].rsplit(":c", 1)[1] != r["minute"]:
             raise SystemExit(f"{r['event_key']}: equipo o minuto no son del partido")
         if r["outcome"] == "goal" and not any(t == side and m is not None and abs(m - minute) <= GOAL_MINUTES and

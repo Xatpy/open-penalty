@@ -13,9 +13,10 @@ from pipeline import canonical, sources
 from pipeline.__main__ import main
 from pipeline.keeper_pilot import evaluate_holdout
 from pipeline.preflight import ROOT, audit_csv, inputs, keeper_documents
-from pipeline.public import FIELD_SOURCES, SCHOCH_ID
+from pipeline.public import COMMENTARY_PENALTIES, FIELD_SOURCES, SCHOCH_ID
 from pipeline.dictionary import PUBLIC_ATTEMPT_COLUMNS
-from pipeline.release import build_public_release, check_collections, restore_release, run_p0_gate
+from pipeline.zones import SHOOTOUT_ZONES
+from pipeline.release import LEAGUE_ROWS, OPTIONAL_SOURCES, SCHOCH_ROWS, build_public_release, check_collections, restore_release, run_p0_gate
 from pipeline.rights import (CURATED, LEAGUE, SPORT, allowed, artifact_map,
                              load_registry, require_release_policy)
 from pipeline.sources import digest
@@ -48,7 +49,13 @@ class CleanCheckout(unittest.TestCase):
 
     def test_inventory(self):
         self.assertEqual(len(inputs()), 122)
-        self.assertEqual(len(audit_csv()), 43)
+        self.assertEqual(len(audit_csv()), 45)
+
+    def test_the_licences_page_names_every_source(self):
+        page = (ROOT / "LICENCIAS.md").read_text(encoding="utf-8")
+        registry = load_registry(ROOT / "config/rights/sources_rights.json")
+        self.assertEqual([s["id"] for s in registry["sources"] if f"| `{s['id']}` |" not in page], [])
+
         self.assertEqual(set(PUBLIC_ATTEMPT_COLUMNS), FIELD_SOURCES.keys())
 
     def test_revoke_each_dependency(self):
@@ -124,6 +131,32 @@ class CleanCheckout(unittest.TestCase):
 
 @unittest.skipUnless((ROOT / "data/open-penalty.sqlite").exists(), "Requiere snapshot")
 class Distribution(unittest.TestCase):
+    def test_every_added_source_can_be_withdrawn(self):
+        """The site is still published, with less: no row, zone, goalkeeper nor aggregate of what was withdrawn."""
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for name, sources_out in (("all", (*OPTIONAL_SOURCES, SHOOTOUT_ZONES)), ("one", (COMMENTARY_PENALTIES,))):
+                registry = load_registry()
+                mapping = artifact_map(registry)
+                for artifact in sources_out:
+                    mapping[artifact]["operaciones"].update(dict.fromkeys(("mostrar_filas", "reexportar", "mostrar_agregados"), "denegada"))
+                path = folder / f"{name}.json"
+                path.write_text(json.dumps(registry))
+                build_public_release(out_site_dir=folder / name, out_zip_path=folder / f"{name}.zip", registry_path=path)
+                with (folder / name / "data/attempts.csv").open(encoding="utf-8", newline="") as stream:
+                    rows = list(csv.DictReader(stream))
+                manifest = json.loads((folder / name / "data/manifest.json").read_text())
+                counted = sum(r["outcome"] not in ("pass", "annulled_retake", "unknown") for r in rows)
+                self.assertEqual(len(rows), {"all": SCHOCH_ROWS, "one": LEAGUE_ROWS - 294}[name])
+                self.assertEqual(sum(a["direct_valid"] for a in manifest["historical_aggregates"]), counted)
+                self.assertEqual(manifest["records_excluded_by_rights"], LEAGUE_ROWS - len(rows))
+                for file in (folder / name / "data").rglob("*.json"):
+                    if file.name != "manifest.json":
+                        text = file.read_text(encoding="utf-8")
+                        self.assertEqual([s for s in sources_out if f'"{s}"' in text], [], file.name)
+            with (folder / "all/data/shootouts_all.csv").open(encoding="utf-8", newline="") as stream:
+                self.assertEqual(sum(bool(r["provider_side"]) for r in csv.DictReader(stream)), 76)
+
     def test_real_gate_rollback_and_shootouts(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)

@@ -284,12 +284,22 @@ def check_rows() -> int:
     matches = load_recent(ROOT)
     check_season(matches)
     by_prefix = {m["prefix"]: m for m in matches}
+    with (ROOT / INCIDENTS).open(encoding="utf-8", newline="") as fh:
+        incidents = list(csv.DictReader(fh))
+    if len({r["event_key"] for r in incidents}) != len(incidents):
+        raise SystemExit("Incidencias repetidas")
+    for r in incidents:
+        if (r["event_key"].rsplit(":", 1)[0] not in by_prefix or r["side"] not in ("home", "away") or not re.fullmatch(r"\d+(\+\d+)?", r["minute"])
+                or r["kind"] not in ("Red Card", "Substitution") or not r["player"] or bool(r["player_in"]) != (r["kind"] == "Substitution")):
+            raise SystemExit(f"{r['event_key']}: incidencia mal formada")
     with (ROOT / PENALTIES).open(encoding="utf-8", newline="") as fh:
         rows = list(csv.DictReader(fh))
     if len({r["event_key"] for r in rows}) != len(rows):
         raise SystemExit("Claves repetidas")
     goals = Counter()
     for r in rows:
+        if r["outcome"] not in ("goal", "save_confirmed", "woodwork", "not_scored_inferred"):
+            raise SystemExit(f"{r['event_key']}: desenlace desconocido")
         prefix, minute = r["event_key"].rsplit(":c", 1)
         m = by_prefix[prefix]
         base_minute, _, added = r["minute"].partition("+")

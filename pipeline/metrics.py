@@ -107,9 +107,9 @@ def transform_attempt_perspective(attempt: dict, target_perspective: str = "take
 
 def is_direct_valid_execution(row: dict) -> bool:
     """True iff row represents a valid direct physical shot (excludes passes, revoked awards, annulled repeats) (M01)."""
-    if row.get("is_valid") is False or row.get("is_valid") == 0:
+    if str(row.get("is_valid")) in ("0", "False"):  # also as read from attempts.csv
         return False
-    if row.get("outcome") in ("pass", "annulled", "revoked"):
+    if row.get("outcome") in ("pass", "annulled", "annulled_retake", "revoked"):
         return False
     if row.get("execution_type") not in DIRECT_VALID_TYPES:
         return False

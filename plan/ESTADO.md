@@ -547,3 +547,29 @@ Petición del promotor: «y sigue buscando». Preparado en local el 2026-12-25; 
 - **Límites:** faltan 3.038 tiros con lado, 2.823 de ellos anteriores a 2012/13. No se ha encontrado ningún conjunto de datos público que los cubra.
 - **Revisión externa:** Antigravity sigue sin sesión iniciada en T3 Code.
 - **Pruebas:** `check_tests` 148/148 (una nueva), `check_web`, `validate` con `parity_ok`, los ocho `--check`, P0 y simulacro de revocación. Capturas de un tiro y de «Datos» a 1366 y 390 px, en claro y oscuro. SQLite intacta (`53cb19c0b0cb`). Versión `2026.12.25-v9`.
+- **CI y despliegue (2026-12-26):** commit `ac626ae`, [ejecución 51918978069](https://github.com/Xatpy/open-penalty/actions/runs/51918978069) en verde; `gh-pages` en `b8e8dca`, con los 2.806 ficheros iguales y los 15 recorridos de clics.
+
+## Sesión 29 · 2026-12-26 · StatsBomb, tandas con dirección y revisión de Antigravity
+
+Petición del promotor: «ya he iniciado sesion en antigravity. me han dado permiso de statsbomb sigue por ahi». El mismo día aprobó publicarlo («si publica todo»). **Pendiente:** guardar la referencia y las condiciones del permiso de StatsBomb, que el promotor dice tener y no ha aportado (qué se puede redistribuir y si exige el logotipo, como dice la cláusula 1.4 de su acuerdo público). De momento se acredita con texto y enlace, sin logotipo.
+
+- **Descarga:** `scripts/fetch_statsbomb.py`, desde el commit fijo `4b73468` del repositorio público: 2.564 partidos leídos, 974 lanzamientos. El resultado queda en `data/raw/` (fuera de git), con su huella en `build_shot_zones.py`.
+- **Liga:** de 9.000 a **9.062** tiros con lado; también 91 alturas y 41 pies. Cristiano Ronaldo pasa de 102 a 105 de 115.
+- **Tandas:** **192 tiros en 20 tandas** (Euro 2020 y 2024, Mundial 2022, Mundiales femeninos 2019 y 2023, Copa América 2024). De 76 a 268 de 1.054 con lado. Una tanda solo se acepta si coinciden el número de tiros, los lanzadores en su orden y los resultados.
+- **Contraste:** en liga, 1 lado contrario en 418 tiros que ambas fuentes ponen a izquierda o derecha (Charlie Daniels, `en:2015/16:164:3`; se deja el de las dos narraciones). En tandas, las del Mundial 2018 coinciden con Wyscout en 37 de 39 y difieren en centro frente a lado en las otras 2. En las paradas, el punto es donde tocó el balón el portero.
+- **Desenlaces:** el penalti de Van Nistelrooy en `en:2003/04:322:c90` fue al larguero, no fuera ([Arsenal](https://arsenal.com/node/93963)). El fallo de Ronaldinho en `es:2005/06:181:4`, sin explicar, fue fuera: quedan 14.
+- **Penaltis que StatsBomb tiene y nosotros no, sin añadir:** Eto'o (Cádiz-Barcelona, 2005-12-17), y Ronaldinho, parado en el minuto 4, y Casquero (Barcelona-Racing, 2005-11-27). En el Zaragoza-Barcelona de 2012-04-07 atribuye a Lafita el penalti que nosotros y otras dos fuentes damos a Aranda; no se cambia.
+- **Revisión de Antigravity** (Gemini Neon, sobre `ac626ae`): revisó las 56 crónicas y no halló ningún lado mal. Corregido, tras comprobar cada caso:
+  - Al retirar los penaltis de la narración, sus 294 tiros seguían en los agregados.
+  - Al retirar la temporada 2025/26, quedaban seis nombres completos que solo ella daba.
+  - La puerta P0 impedía publicar si se retiraba una fuente añadida. Ahora se publica con lo que quede (`test_every_added_source_can_be_withdrawn`).
+  - El recuento de filas excluidas por derechos daba 0, y el aviso de temporadas sin fallos se quitaba aunque faltara la narración.
+  - `LICENCIAS.md` no nombraba once fuentes. Ahora lista todas y una prueba lo exige.
+  - La celda de la portería y su lista no contaban lo mismo si un fallo documentado al palo venía con zona dentro.
+  - Las fichas de portero no avisaban de las temporadas sin fallos (Casillas: 14,6 % en total).
+  - La tabla de cobertura solo marcaba dos de las quince temporadas incompletas.
+  - Los `--check` sin archivos originales no miraban incidencias, papeles ni desenlaces.
+  - Menores: «Destino: goal» sin traducir, cuatro textos del diccionario y `annulled_retake` en `metrics.py`.
+- **No corregido:** los créditos de `commentary_penalties` nombran sus tres conjuntos de origen aunque se retire uno; es una atribución, no un dato. `es:2023/24:292:3` y `en:2018/19:114:11` siguen con un destino que contradice su desenlace documentado, porque el destino es lo que dice esa fuente.
+- **Límites:** faltan 2.976 tiros de liga con lado, 2.788 de ellos anteriores a 2012/13, y 786 de tandas.
+- **Pruebas:** `check_tests` 153/153 (cinco nuevas), `check_web`, `validate` con `parity_ok`, los ocho `--check`, P0 y simulacro de revocación. Capturas de una tanda, una ficha de portero y la cobertura a 1366 y 390 px, en claro y oscuro. Diff en `data/reports/diff_sesion29.csv` (fuera de git). SQLite intacta (`53cb19c0b0cb`). Versión `2026.12.26-v10`.

@@ -12,7 +12,7 @@ from .keepers import MatchClock
 from .match_keepers import DECISIONS, KEEPER_SOURCES, METHODS, PEOPLE, keeper_of, load_match_keepers
 from .reconcile import clock
 from .public import COMMENTARY_PENALTIES, FOOTY_PENALTIES
-from .recent import MATCHES, PENALTIES, load_recent
+from .recent import MATCHES, PENALTIES, INITIAL, load_recent
 from .zones import DIVE, ZONE_SOURCES, dive, load_zones, miss_ending, resolve
 
 COMPETITION_META = {
@@ -980,8 +980,11 @@ class ModelBuilder:
         recent_path = self.root / PENALTIES
         if self.league_takers and recent_path.exists():  # a record known by an initial takes the full name
             with recent_path.open(encoding="utf-8", newline="") as f:
-                self.db.executemany("UPDATE v2_people SET display_name=? WHERE person_id=? AND display_name LIKE '_. %'",
-                                    [(row["display_name"], row["person_id"]) for row in csv.DictReader(f)])
+                full = {row["person_id"]: row["display_name"] for row in csv.DictReader(f)}
+            for pid, name in self.db.execute("SELECT person_id, display_name FROM v2_people WHERE display_name LIKE '_. %'").fetchall():
+                if pid in full:  # the initial is kept: it comes back if this source is withdrawn (export_static)
+                    self.db.execute("INSERT INTO v2_person_external_ids VALUES (?,?,?)", (INITIAL, name, pid))
+                    self.db.execute("UPDATE v2_people SET display_name=? WHERE person_id=?", (full[pid], pid))
 
     def keepers(self) -> None:
         """Goalkeepers of the line-ups (config/history/match_keepers_*.csv) where nobody else gives one."""

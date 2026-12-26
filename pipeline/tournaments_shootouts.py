@@ -3,24 +3,28 @@
 Sources: Wyscout CC BY 4.0 (Euro 2016, WC 2018), curated Euro 2020 / WC 2022 / Euro 2024 and the
 curated historical lists (men's and women's World Cup, Euro, Copa America 1976-2026).
 """
+import csv
 import json
 from pathlib import Path
 
 from .metrics import export_filtered_csv
 from .shootouts import ShootoutExecution, ShootoutTurn, evaluate_shootout
 from .wc2018_shootouts import WYSCOUT_TOURNAMENTS, extract_wyscout_shootouts
+from .zones import SHOOTOUT_ZONES, ZONE_FIELDS
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RAW = ROOT / "data/raw"
 DEFAULT_CURATED = ROOT / "config/shootouts/tournaments_2020_2024.json"
 DEFAULT_HISTORY = ROOT / "config/shootouts/historical_lists.json"
+DEFAULT_ZONES = ROOT / SHOOTOUT_ZONES
+ZONE_COLUMNS = {"side": "provider_side", "evidence_url": "zone_url"}  # names there -> names in the published kick
 
 ALL_SHOOTOUT_CSV_COLS = [
     "shootout_id", "competition", "season", "stage", "local_date", "match_label",
     "global_turn", "series_round", "sudden_death", "team_ordinal", "team",
     "defending_team", "taker", "keeper", "keeper_method",
     "outcome", "score_before", "score_after", "decided_here",
-    "foot", "provider_side", "height", "target", "event_key", "reference_url", "note",
+    "foot", "provider_side", "height", "target", "event_key", "reference_url", "zone_url", "note",
 ]
 
 
@@ -112,6 +116,7 @@ def build_curated_shootouts(curated_path: Path = DEFAULT_CURATED) -> dict:
                 "target": None,
                 "event_key": ek,
                 "reference_url": spec["reference_url"],
+                "zone_url": None,
                 "note": meta["note"],
             }
             enriched_kicks.append(row)
@@ -150,6 +155,7 @@ def build_all_shootouts(
     curated_path: Path = DEFAULT_CURATED,
     include_wc2018: bool = True,
     history_path: Path | None = DEFAULT_HISTORY,
+    zones_path: Path | None = DEFAULT_ZONES,
 ) -> dict:
     """Combine Wyscout shootouts (Euro 2016, WC 2018), curated 2020-2024 and curated historical lists."""
     all_shootouts = []
@@ -166,6 +172,7 @@ def build_all_shootouts(
                     "season": season,
                     "stage": "Fase eliminatoria",
                     "reference_url": "https://doi.org/10.6084/m9.figshare.7770599.v1",
+                    "zone_url": "https://doi.org/10.6084/m9.figshare.7770599.v1",
                     "note": "",
                 }
                 kicks_norm.append(kn)
@@ -204,6 +211,12 @@ def build_all_shootouts(
             raise ValueError("Misma tanda importada desde dos fuentes")
         all_shootouts.extend(hist["shootouts"])
         all_kicks.extend(hist["kicks"])
+    if zones_path is not None:
+        with zones_path.open(encoding="utf-8", newline="") as f:
+            zones = {r["event_key"]: r for r in csv.DictReader(f)}
+        for kick in all_kicks:  # the same objects as in each shoot-out
+            if (z := zones.get(kick["event_key"])) and not kick["provider_side"]:
+                kick.update({ZONE_COLUMNS.get(f, f): z[f] or None for f in (*ZONE_FIELDS, "evidence_url")})
     if (len({s["shootout_id"] for s in all_shootouts}) != len(all_shootouts)
             or len({k["event_key"] for k in all_kicks}) != len(all_kicks)):
         raise ValueError("Tandas o turnos duplicados")
@@ -233,10 +246,11 @@ def export_all_shootouts(
     curated_path: Path = DEFAULT_CURATED,
     include_wc2018: bool = True,
     history_path: Path | None = DEFAULT_HISTORY,
+    zones_path: Path | None = DEFAULT_ZONES,
 ) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     data = build_all_shootouts(raw_dir=raw_dir, curated_path=curated_path, include_wc2018=include_wc2018,
-                               history_path=history_path)
+                               history_path=history_path, zones_path=zones_path)
     (out_dir / "shootouts_all.json").write_text(
         json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )

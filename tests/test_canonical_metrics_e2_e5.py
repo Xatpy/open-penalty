@@ -396,10 +396,6 @@ class CanonicalAndPublicExportTests(unittest.TestCase):
         self.assertLess(gz_bytes, 500 * 1024, f"Primera pantalla supera 500 KB gzip: {gz_bytes} bytes")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 @unittest.skipUnless(REAL_DB.exists(), "Requiere data/open-penalty.sqlite")
 class SchochLeaguesTests(unittest.TestCase):
     """L01-L05: Premier League 2002-2017, Bundesliga, Serie A and Ligue 1 from config/history/leagues.json."""
@@ -665,3 +661,7 @@ class UnderrecordedMissesTests(unittest.TestCase):
         reliable = [a for a in m["historical_aggregates"] if not a["misses_underrecorded"]]
         self.assertTrue(all(a["conversion_pct"] <= 90.0 for a in reliable))
         self.assertEqual(sum(c["misses_underrecorded"] for c in cov), 15)
+
+
+if __name__ == "__main__":
+    unittest.main()

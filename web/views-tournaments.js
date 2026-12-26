@@ -1,6 +1,6 @@
 // Shoot-outs and in-match tournament penalties.
 import {
-  DATA_ROOT, state, SIDE_ES, HEIGHT_ES, esc, outcomeBadge, fmtN, fmtPct, fmtCi, dateHtml, clockText,
+  DATA_ROOT, state, SIDE_ES, HEIGHT_ES, TARGET_ES, esc, outcomeBadge, fmtN, fmtPct, fmtCi, dateHtml, clockText,
   KEEPER_METHOD_ES, human, wilson, displaySide, fetchOptional, whileCurrent, renderNotFound,
 } from "./core.js";
 import { renderGoalMap, renderShootoutBoard, bindPerspectiveButtons } from "./components.js";
@@ -215,7 +215,7 @@ export async function viewTandas(params) {
             <tr><th scope="row">Portero</th><td><strong>${esc(kick.keeper || "Desconocido")}</strong> (${esc(kick.defending_team)}) <span class="muted">· ${esc(human(KEEPER_METHOD_ES, kick.keeper_method))}</span></td></tr>
             <tr><th scope="row">Marcador tanda</th><td>Antes: <span class="num-inline">${esc(kick.score_before)}</span> → después: <strong class="num-inline">${esc(kick.score_after)}</strong> ${kick.decided_here ? `<span class="badge badge-info">Decide la tanda</span>` : ""}</td></tr>
             <tr><th scope="row">Desenlace</th><td>${outcomeBadge(kick.outcome)}${kick.note ? ` · <span class="muted">${esc(kick.note)}</span>` : ""}${kick.foot ? ` · Pie: ${kick.foot === "left" ? "Izquierdo" : "Derecho"}` : ""}</td></tr>
-            <tr><th scope="row">Zona reportada</th><td>${kick.provider_side ? `${SIDE_ES[displaySide(kick.provider_side, state.perspective)] || kick.provider_side} · Altura: ${HEIGHT_ES[kick.height] || kick.height} · Destino: ${esc(kick.target || "—")}` : `<span class="muted">Sin datos de zona (disponible en Euro 2016 y Mundial 2018 CC BY 4.0)</span>`}</td></tr>
+            <tr><th scope="row">Zona reportada</th><td>${kick.provider_side ? `${SIDE_ES[displaySide(kick.provider_side, state.perspective)] || kick.provider_side} · Altura: ${HEIGHT_ES[kick.height] || kick.height} · Destino: ${esc(TARGET_ES[kick.target] || "—")}${kick.zone_url ? ` · <a href="${esc(kick.zone_url)}" target="_blank" rel="noopener noreferrer">${kick.zone_url.includes("/statsbomb/") ? "StatsBomb" : "Wyscout"} ↗</a>` : ""}` : `<span class="muted">Sin datos de zona</span>`}</td></tr>
           </tbody>
         </table>
       </section>

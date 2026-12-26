@@ -1,8 +1,8 @@
 """Build config/history/shot_zones_*.csv: side, height and foot of league penalties.
 
-Seven public datasets describe shots one by one. Three carry the match commentary shown by ESPN
-("converts the penalty with a right footed shot to the bottom left corner"); one, the point of the goal
-in metres that FotMob shows; the other two were made
+Eight public datasets describe shots one by one. Three carry the match commentary shown by ESPN
+("converts the penalty with a right footed shot to the bottom left corner"); two, the point of the goal
+in metres (FotMob and StatsBomb); the other two were made
 by their authors watching the penalties (Premier League 2016/17 and 2023/24, Serie A 2020/21 and
 2022/23). The last one, 11footy, tells no side: only the foot and how a miss ended, and it is only used
 where the others leave them blank. Only the facts are kept (class of zone, foot, minute, player), never the sentences.
@@ -31,7 +31,12 @@ shot_zones_reports.csv is not built here: a person read those shots one by one i
 each with its address and the words that say it. Only what leaves no doubt about the view is kept: the side of the
 goalkeeper by name ("to Kirkland's right", turned into the taker's), a save that tells the dive, or the middle.
 "The left corner" without more is left out: in reports of shots we know, it was sometimes the goalkeeper's.
---check demands the rule above and that no other source tells the side.
+--check demands the rule above and that no other source tells the side, except StatsBomb if it says the same.
+
+shot_zones_statsbomb.csv is StatsBomb Open Data (scripts/fetch_statsbomb.py), in metres like FotMob; when a goalkeeper
+saved the shot, the point is where he touched it. shootout_zones_statsbomb.csv has the kicks of the international
+shoot-outs: a shoot-out is ours only if, that day give or take one, its kicks are the same number, by the same takers in the same
+order and with the same results.
 
 Usage:
   python3 scripts/build_shot_zones.py           # read data/raw/zones/*.zip and write the CSVs
@@ -60,7 +65,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from pipeline.export_static import _ensure_v2_connection  # noqa: E402
-from pipeline.zones import CSV_FIELDS, DIVE, SIDES, ZONE_SOURCES, classify, load_zones, miss_outcome, resolve  # noqa: E402
+from pipeline.tournaments_shootouts import build_all_shootouts  # noqa: E402
+from pipeline.zones import CSV_FIELDS, DIVE, SHOOTOUT_ZONES, SIDES, ZONE_SOURCES, classify, load_zones, miss_outcome, resolve  # noqa: E402
+
+from scripts.fetch_statsbomb import COMMIT, LEAGUES  # noqa: E402
 
 DB = ROOT / "data/open-penalty.sqlite"
 RAW = ROOT / "data/raw/zones"
@@ -78,6 +86,8 @@ DATASETS = {
         "fe.zip", "secareanualin/football-events", 1,
         "6faa927faf0654503d35477de0c796ccaf571a7d9a589c6390fe3f0429c38b8e"),
     "shot_zones_fotmob.csv": ("fotmob", "JaseZiv/worldfootballR_data", "fotmob_match_details, 2024-09-18", None),
+    "shot_zones_statsbomb.csv": ("statsbomb/penalties.json", "statsbomb/open-data", COMMIT,
+                                 "451d07c9eb09a207c1b3467e77d643e404a272c400065ad34e949b1ef12f0c98"),
     "shot_zones_premier_2016.csv": (
         "pl16.zip", "mauryashubham/english-premier-league-penalty-dataset-201617", 1,
         "5a58cfd2f397767c8d0385c1b2a0a0527525cd754c32858dd84c161594f769dc"),
@@ -98,6 +108,7 @@ FOTMOB_URL = "https://github.com/JaseZiv/worldfootballR_data/releases/tag/fotmob
 HALF_GOAL = 3.66  # metres
 SEASONAL = "shot_zones_arede.csv"
 FOOTY = "shot_zones_11footy.csv"
+STATSBOMB = "shot_zones_statsbomb.csv"
 REPORTS = "shot_zones_reports.csv"  # read by hand, not built: see check_reports
 FOOTY_URL = "https://github.com/fm-devlab/11footy-dataset"
 FOOTY_WORDS = {"penalty_goal": "scored", "penalty_saved": "saved", "penalty_missed": "missed"}
@@ -350,6 +361,74 @@ def read_fotmob(folder):
                                 f"{float(e['on_goal_shot_y']) * HALF_GOAL:.2f} m high", url=FOTMOB_URL)
 
 
+def statsbomb_shot(match: dict, kick: dict) -> dict:
+    """Yards of a pitch 80 wide, seen by the taker; the goal is 8 wide and 2.67 high."""
+    shot, detail = kick["shot"], kick["shot"]["shot"]
+    ended = {"Goal": "goal", "Saved": "saved", "Saved to Post": "saved", "Post": "post", "Off T": "out", "Wayward": "out"}
+    across, up = ((v - zero) * 0.9144 for v, zero in zip(detail["end_location"][1:], (40, 0)))
+    player = shot["player"]
+    return dict(match=str(match["match_id"]), date=match["date"], home=match["home"], away=match["away"],
+                minute=min(shot["minute"] + 1, {1: 45, 2: 90}.get(shot["period"], 200)),
+                player=match["nicknames"].get(str(player["id"]), player["name"]), scored=detail["outcome"]["name"] == "Goal",
+                foot={"Left Foot": "left", "Right Foot": "right"}.get(detail["body_part"]["name"], ""),
+                zone=f"{ended[detail['outcome']['name']]}, {abs(across):.2f} m {'left' if across <= 0 else 'right'}, {up:.2f} m high",
+                url=f"https://github.com/statsbomb/open-data/blob/{COMMIT}/data/events/{match['match_id']}.json")
+
+
+def read_statsbomb(path):
+    for match in json.loads(path.read_text(encoding="utf-8")):
+        if match["competition"] in LEAGUES.values():
+            for kick in match["penalties"]:
+                if len(kick["shot"]["shot"]["end_location"]) == 3:  # two saves lack the height, and with it the point
+                    yield statsbomb_shot(match, kick)
+
+
+def shootout_shots(path) -> dict:
+    """{event_key: (our kick, shot)} of the international shoot-outs, those of Wyscout included."""
+    by_date = defaultdict(list)
+    for match in json.loads(path.read_text(encoding="utf-8")):
+        kicks = sorted((k for k in match["penalties"] if k["shot"]["period"] == 5), key=lambda k: k["shot"]["index"])
+        if kicks:
+            by_date[match["date"]].append((match, kicks))
+    found = {}
+    for ours in build_all_shootouts(zones_path=None)["shootouts"]:
+        day = dt.date.fromisoformat(ours["local_date"])  # theirs is a day later in America
+        for match, kicks in (m for k in (-1, 0, 1) for m in by_date.get((day + dt.timedelta(k)).isoformat(), ())):
+            shots = [statsbomb_shot(match, k) for k in kicks]
+            if len(shots) == len(ours["kicks"]) and all(
+                    name_score(s["player"], ALSO.get(k["taker"], k["taker"])) and s["scored"] == (k["outcome"] == "goal")
+                    for s, k in zip(shots, ours["kicks"])):
+                found |= {k["event_key"]: (k, s) for k, s in zip(ours["kicks"], shots)}
+    return found
+
+
+def build_shootouts() -> bytes:
+    out = io.StringIO()
+    w = csv.writer(out, lineterminator="\n")
+    w.writerow(CSV_FIELDS)
+    for key, (kick, s) in sorted(shootout_shots(RAW / DATASETS["shot_zones_statsbomb.csv"][0]).items()):
+        if not key.startswith("wy:"):  # Wyscout already tells those of 2016 and 2018
+            side, height, target = classify(s["zone"], s["scored"])
+            w.writerow([key, s["match"], s["date"], kick["global_turn"], s["player"], s["zone"], side, height, s["foot"], target, s["url"]])
+    return out.getvalue().encode("utf-8")
+
+
+def check_shootouts() -> int:
+    """What can be proved without the archive: the date, the turn, the taker and the result of each kick."""
+    ours = {k["event_key"]: k for k in build_all_shootouts(zones_path=None)["kicks"]}
+    with (ROOT / SHOOTOUT_ZONES).open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    for z in rows:
+        k = ours.get(z["event_key"])
+        if (k is None or k["provider_side"] or int(z["source_minute"]) != k["global_turn"]
+                or abs((dt.date.fromisoformat(z["source_date"]) - dt.date.fromisoformat(k["local_date"])).days) > 1
+                or not name_score(z["source_player"], ALSO.get(k["taker"], k["taker"]))
+                or (k["outcome"] == "goal") != z["source_zone"].startswith("goal,")
+                or (z["side"], z["height"], z["target"]) != classify(z["source_zone"], k["outcome"] == "goal")):
+            raise SystemExit(f"{SHOOTOUT_ZONES}: {z['event_key']} no cumple la regla de cruce")
+    return len(rows)
+
+
 def read_premier_2016(z):
     for e in table(z, "penalty_data.csv", "cp1252"):
         side = {"L": "left", "R": "right", "C": "centre"}.get(e["Kick_Direction"].strip())
@@ -424,15 +503,16 @@ def read_footy(folder):
 def adds(shot: dict, row: dict, others: dict) -> bool:
     """Whether 11footy tells something that the other sources do not."""
     foot = shot["foot"] and not (resolve(others) or {}).get("foot")
-    # "event_list": this very file already told it. The last season has it from its own list of penalties.
-    unexplained = row["outcome"] == "not_scored_inferred" or row["outcome_method"] == "event_list" and shot["date"] < "2025-07-01"
+    # "event_list": this very file already told it; "shot_coordinates": StatsBomb did, which is not among the others. The last season has it from its own list of penalties.
+    unexplained = row["outcome"] == "not_scored_inferred" or row["outcome_method"] in ("event_list", "shot_coordinates") and shot["date"] < "2025-07-01"
     ending = unexplained and not miss_outcome(others) and (
         shot["zone"] != "missed" or shot["date"] < MISSED_IS_OUT)
     return bool(foot and (shot["zone"] != "missed" or shot["date"] < MISSED_IS_OUT) or ending)
 
 
 READERS = {"shot_zones_espn_european.csv": read_espn_european, "shot_zones_espn_2024.csv": read_espn_2024,
-           "shot_zones_football_events.csv": read_football_events, "shot_zones_fotmob.csv": read_fotmob, "shot_zones_premier_2016.csv": read_premier_2016,
+           "shot_zones_football_events.csv": read_football_events, "shot_zones_fotmob.csv": read_fotmob, "shot_zones_statsbomb.csv": read_statsbomb,
+           "shot_zones_premier_2016.csv": read_premier_2016,
            SEASONAL: read_arede, FOOTY: read_footy}
 
 
@@ -577,7 +657,7 @@ def build(name: str, rows: list, by_date: dict) -> bytes:
     for file, expected in ((path, sha),) if sha else ((path / part, h) for part, h in (footy_files() if name == FOOTY else FOTMOB).items()):
         if hashlib.sha256(file.read_bytes()).hexdigest() != expected:
             raise ValueError(f"Huella inesperada: {file}")
-    with zipfile.ZipFile(path) if sha else nullcontext(path) as z:
+    with zipfile.ZipFile(path) if path.suffix == ".zip" else nullcontext(path) as z:
         seen, shots = set(), []
         for shot in READERS[name](z):
             key = shot and (shot["match"], shot["minute"], shot["player"], shot["zone"])
@@ -590,7 +670,8 @@ def build(name: str, rows: list, by_date: dict) -> bytes:
     w.writerow((*CSV_FIELDS, DIVE) if seasonal else CSV_FIELDS)
     pairs = tie_seasons(shots, rows) if seasonal else tie(shots, by_date, DAYS.get(name, 1))
     if name == FOOTY:
-        others = {k: {s: z for s, z in v.items() if not s.endswith(FOOTY)} for k, v in load_zones(ROOT).items()}
+        # Without StatsBomb, so that this file still fills those gaps if that one is withdrawn.
+        others = {k: {s: z for s, z in v.items() if not s.endswith((FOOTY, STATSBOMB))} for k, v in load_zones(ROOT).items()}
         pairs = [(row, s) for row, s in pairs if not row["event_key"].startswith("wy:") and adds(s, row, others.get(row["event_key"], {}))]
     for row, s in sorted(pairs, key=lambda p: p[0]["event_key"]):
         side, height, target = classify(s["zone"], s["scored"])
@@ -606,7 +687,8 @@ def check_reports(zones: dict) -> int:
         for rel, z in sources.items():
             if rel.endswith(REPORTS):
                 n += 1
-                if any(o["side"] for s, o in sources.items() if s != rel):
+                measured = sources.get(f"config/history/{STATSBOMB}")  # came later: it must say the same
+                if any(o["side"] for s, o in sources.items() if s != rel and o is not measured) or measured and measured["side"] != z["side"]:
                     raise SystemExit(f"{rel}: {key} ya tiene lado en otra fuente")
                 if not z["side"] or z[DIVE] not in ("", *SIDES.values()) or not z["words"].strip() or not z["evidence_url"].startswith("http"):
                     raise SystemExit(f"{rel}: {key} está incompleta")
@@ -651,6 +733,7 @@ def main():
     if args.check:
         check_rows(rows)
         print(f"{REPORTS}: {check_reports(load_zones(ROOT))} tiros leídos a mano")
+        print(f"{SHOOTOUT_ZONES}: {check_shootouts()} tiros de tanda")
     here = [name for name in DATASETS if not args.check or (RAW / DATASETS[name][0]).exists()]
     with ProcessPoolExecutor(3) as pool:
         built = {name: pool.submit(build, name, rows, by_date) for name in here if name != FOOTY}
@@ -667,6 +750,12 @@ def main():
             path.write_bytes(data)
         lines = list(csv.DictReader(io.StringIO(data.decode())))
         print(f"{name}: {len(lines)} tiros, {dict(Counter(r['side'] or 'sin lado' for r in lines))}")
+    if "shot_zones_statsbomb.csv" in here:
+        data = build_shootouts()
+        if not args.check:
+            (ROOT / SHOOTOUT_ZONES).write_bytes(data)
+        elif (ROOT / SHOOTOUT_ZONES).read_bytes() != data:
+            raise SystemExit(f"{SHOOTOUT_ZONES} no coincide con lo regenerado")
     print("OK")
 
 

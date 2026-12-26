@@ -722,6 +722,14 @@ def check_rows() -> int:
             changed = in_goal(fixtures[r["local_date"], r["home"], r["away"]][3], side, r["clock"], ("", c["source_player"]), [])
             if c["role"] == "starter" and changed != (("", c["source_player"]), "starter"):
                 raise SystemExit(f"{name} {c['event_key']}: {c['source_player']} ya no estaba")
+            if c["role"] not in ("starter", "substitute"):
+                raise SystemExit(f"{name} {c['event_key']}: papel desconocido «{c['role']}»")
+            # A change of goalkeeper leaves a trace: somebody of that team left before the kick.
+            minute = int(re.match(r"\d+", r["clock"])[0])
+            if c["role"] == "substitute" and not any(
+                    i["team"] == side and i["incident_type"] in ("Substitution", "Red Card", "Yellow Red Card", "Yellow-Red Card", "Second Yellow Card")
+                    and int(re.match(r"\d+", i["minute"])[0]) <= minute + 1 for i in fixtures[r["local_date"], r["home"], r["away"]][3]):
+                raise SystemExit(f"{name} {c['event_key']}: entra {c['source_player']} sin cambio anterior")
             if c["person_id"] not in people:
                 raise SystemExit(f"{name} {c['event_key']}: sin ficha")
         total += len(claims)

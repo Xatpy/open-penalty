@@ -9,7 +9,7 @@ ALWAYS = "no nulo"
 # (column, type, description, nullability, {value: meaning} for closed columns)
 COLUMNS = [
     ("execution_id", "string", "ID persistente del tiro (independiente del orden del proveedor).", ALWAYS, None),
-    ("event_key", "string", "Clave del evento en la fuente: wy:<id de evento> (Wyscout 2017/18) o <liga>:<temporada>:<partido>:<incidencia> (football-data de Schoch), con liga es, en, de, it o fr.", ALWAYS, None),
+    ("event_key", "string", "Clave del evento en la fuente: wy:<id de evento> (Wyscout 2017/18) o <liga>:<temporada>:<partido>:<incidencia> (football-data de Schoch), con liga es, en, de, it o fr. La incidencia es c<minuto> si Schoch no anota ese penalti; en 2025/26 el partido es el número de 11footy.", ALWAYS, None),
     ("competition", "enum", "Nombre de la competición.", ALWAYS,
      {"LaLiga": "España", "Premier League": "Inglaterra", "Bundesliga": "Alemania", "Serie A": "Italia", "Ligue 1": "Francia"}),
     ("season", "string", "Temporada deportiva (p. ej. 2017/18).", ALWAYS, None),
@@ -29,7 +29,7 @@ COLUMNS = [
     ("ordinal", "integer", "Número de ejecución del mismo penalti señalado (1 salvo repetición).", ALWAYS, None),
     ("taker_person_id", "string", "ID de la ficha del lanzador: OP… (LaLiga), wy:player:… (Wyscout), en:bdf:… (Premier 2018-25) o sc:… (Schoch). Los ID retirados al unir fichas siguen en former_ids de people_index.json.", "vacío si no se sabe quién de dos homónimos es o si está en disputa", None),
     ("taker", "string", "Nombre del lanzador, el mismo que en su ficha.", ALWAYS, None),
-    ("keeper_person_id", "string", "ID de la ficha del portero que estaba bajo palos en el momento del tiro.", "vacío si desconocido", None),
+    ("keeper_person_id", "string", "ID de la ficha del portero que estaba bajo palos en el momento del tiro. Empieza por gk: si solo consta como portero.", "vacío si desconocido", None),
     ("keeper", "string", "Nombre del portero, el mismo que en su ficha.", "vacío si desconocido", None),
     ("keeper_role", "enum", "Papel de quien estaba bajo palos.", ALWAYS,
      {"gk": "portero", "emergency_gk": "jugador de campo en portería", "unknown": "desconocido"}),
@@ -46,7 +46,7 @@ COLUMNS = [
      {"corroborated_event": "confirmada por un evento del tiro", "emergency_event": "confirmada por un evento, jugador de campo",
       "inferred_intervals": "deducida de quién estaba en el campo", "documented": "lo dice la crónica o ficha que cita la evidencia", "insufficient_source": "sin fuente"}),
     ("foot", "enum", "Pie con el que se lanza.", "vacío si ninguna fuente lo describe", {"left": "izquierdo", "right": "derecho"}),
-    ("provider_side", "enum", "Lado de la portería al que va el balón, visto por el lanzador. Wyscout en 2017/18; en las demás temporadas, la narración del partido o la anotación en vídeo que cita la evidencia.", "vacío si ninguna fuente lo describe o si dos fuentes se contradicen",
+    ("provider_side", "enum", "Lado de la portería al que va el balón, visto por el lanzador. Wyscout en 2017/18; en las demás temporadas, lo que cita la evidencia: la narración del partido, el punto de la portería en metros (FotMob, StatsBomb), la anotación en vídeo o una crónica.", "vacío si ninguna fuente lo describe o si dos fuentes se contradicen",
      {"left": "izquierda", "center": "centro", "right": "derecha"}),
     ("height", "enum", "Altura del balón. La narración solo distingue abajo y arriba: «media» existe únicamente en 2017/18.", "vacío si ninguna fuente lo describe; la narración no la da en los tiros al centro raso o a media altura", {"low": "baja", "center": "media", "high": "alta"}),
     ("target", "enum", "Destino del balón.", "vacío si ninguna fuente lo describe",
@@ -70,7 +70,7 @@ COLUMNS = [
       "documented_outcome": "documentado con referencia", "match_commentary": "lo dice la narración del partido",
       "commentary_only": "el penalti entero consta solo en la narración del partido",
       "event_list_only": "el penalti entero consta solo en la lista de incidencias del partido de 11footy",
-      "event_list": "lista de incidencias del partido de 11footy (temporada 2025/26)",
+      "event_list": "lista de incidencias del partido de 11footy (toda la temporada 2025/26 y algunos fallos anteriores)",
       "shot_coordinates": "lo dice el registro de coordenadas del tiro", "pass": "pase indirecto", "unknown": "sin evidencia suficiente"}),
     # Appended after the first public version; new columns always go at the end so earlier positions stay valid.
     ("fixture_id", "string", "ID persistente del partido; agrupa los penaltis de un mismo encuentro.", ALWAYS, None),

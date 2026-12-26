@@ -11,11 +11,12 @@ from pathlib import Path
 
 from pipeline.export_static import _ensure_v2_connection, export_bundle
 from pipeline.public import ADDED_METHODS
-from pipeline.zones import DIVE, ZONE_SOURCES, classify, dive, load_zones, miss_ending, miss_outcome, resolve
+from pipeline.tournaments_shootouts import build_all_shootouts
+from pipeline.zones import DIVE, SHOOTOUT_ZONES, ZONE_SOURCES, classify, dive, load_zones, miss_ending, miss_outcome, resolve
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data/open-penalty.sqlite"
-EUROPEAN, SEASON_2024, EVENTS, FOTMOB, MANUAL, AREDE, REPORTS, FOOTY = ZONE_SOURCES
+EUROPEAN, SEASON_2024, EVENTS, FOTMOB, STATSBOMB, MANUAL, AREDE, REPORTS, FOOTY = ZONE_SOURCES
 ROWS = ("mostrar_filas", "reexportar", "mostrar_agregados")
 
 spec = importlib.util.spec_from_file_location("build_shot_zones", ROOT / "scripts/build_shot_zones.py")
@@ -176,6 +177,42 @@ class Archive(unittest.TestCase):
                                 for field in ("side", "height", "foot", "target") if sources[commentary][field])
         self.assertEqual(seen, {("side", True): 1277, ("height", True): 1113, ("foot", True): 1310, ("target", True): 1310})
 
+    def test_statsbomb_never_takes_left_for_right(self):
+        """Measured on its own, so it also proves the view of the others and CENTRE."""
+        sides, feet = Counter(), Counter()
+        for sources in self.zones.values():
+            told = resolve({s: z for s, z in sources.items() if s != STATSBOMB})
+            if STATSBOMB in sources and told and told["side"]:
+                sides[told["side"], sources[STATSBOMB]["side"]] += 1
+                feet[told["foot"] in (None, "", sources[STATSBOMB]["foot"])] += 1
+        self.assertEqual((sides["left", "right"], sides["right", "left"]), (1, 0))  # Charlie Daniels, en:2015/16:164:3: two commentaries say left
+        same = sum(n for (a, b), n in sides.items() if a == b)
+        self.assertGreater(sum(sides.values()), 480)
+        self.assertGreater(same / sum(sides.values()), 0.9)  # the rest, a side against the centre
+        self.assertLessEqual(feet[False], 1)
+
+    def test_the_kicks_of_the_shoot_outs(self):
+        self.assertEqual(script.check_shootouts(), 192)
+        told, silent = (build_all_shootouts(zones_path=z)["kicks"] for z in (ROOT / SHOOTOUT_ZONES, None))
+        self.assertEqual([sum(bool(k["provider_side"]) for k in kicks) for kicks in (told, silent)], [268, 76])
+        zone = {"provider_side", "height", "foot", "target", "zone_url"}
+        for a, b in zip(told, silent):  # withdrawing the source takes away its zones and nothing else
+            self.assertEqual({f: v for f, v in a.items() if f not in zone}, {f: v for f, v in b.items() if f not in zone})
+            if b["provider_side"]:
+                self.assertEqual(a, b)
+        messi = next(k for k in told if k["competition"] == "Mundial 2022" and k["taker"] == "Lionel Messi" and "final" in k["shootout_id"])
+        self.assertIn("/statsbomb/open-data/", messi["zone_url"])
+
+    def test_the_yards_of_statsbomb(self):
+        def told(end, outcome, period=2, minute=93):
+            shot = dict(minute=minute, period=period, player={"id": 1, "name": "Long Name"},
+                        shot=dict(end_location=end, outcome={"name": outcome}, body_part={"name": "Left Foot"}))
+            return script.statsbomb_shot(dict(match_id=7, date="2020-01-01", home="A", away="B", nicknames={"1": "Short"}), {"shot": shot})
+        goal = told([120, 36.5, 1.0], "Goal")
+        self.assertEqual((goal["zone"], goal["minute"], goal["player"], goal["foot"]), ("goal, 3.20 m left, 0.91 m high", 90, "Short", "left"))
+        self.assertEqual(classify(told([120, 45, 3], "Off T")["zone"], False), ("right", "high", "out"))
+        self.assertEqual(classify(told([118, 40, 0.2], "Saved")["zone"], False), ("center", "low", "goal"))
+
     def test_the_hand_made_file_uses_the_view_of_the_taker(self):
         seen = Counter()
         for sources in self.zones.values():
@@ -224,7 +261,7 @@ class Archive(unittest.TestCase):
             told = miss_outcome(sources)
             if told and method not in ("match_commentary", "shot_coordinates", "event_list", *ADDED_METHODS) and outcome in ("save_confirmed", "save_inferred", "woodwork", "off_target"):
                 seen[outcome.replace("inferred", "confirmed"), told] += 1
-        self.assertEqual(seen["save_confirmed", "save_confirmed"], 227)
+        self.assertEqual(seen["save_confirmed", "save_confirmed"], 228)
         self.assertEqual(seen["woodwork", "save_confirmed"], 2)
         self.assertEqual(sum(n for (ours, told), n in seen.items() if ours != told), 5)
 
@@ -263,7 +300,7 @@ class Archive(unittest.TestCase):
     def test_coverage(self):
         self.assertGreater(sum(bool(side) for side, _ in self.rows.values()), 8800)
         ronaldo = [side for side, person in self.rows.values() if person == "OP00175"]
-        self.assertEqual((len(ronaldo), sum(map(bool, ronaldo))), (115, 102))
+        self.assertEqual((len(ronaldo), sum(map(bool, ronaldo))), (115, 105))
 
     def test_each_source_is_allowed_by_itself(self):
         """Without permission the row stays and loses only what that source says."""
