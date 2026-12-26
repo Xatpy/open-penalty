@@ -2,11 +2,13 @@
 
 Tests run in up to TEST_JOBS processes (default 6, or the number of cores), the longest first. A class with setUpClass stays in one process.
 The number of tests run must equal the number discovered.
+They share one v2 model, built once for this run; the tests of the build itself still build their own.
 """
 import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -39,9 +41,10 @@ def groups():
     return out
 
 
-def run(name):
+def run(name, cache):
     start = time.monotonic()
-    p = subprocess.run([sys.executable, "-m", "unittest", "-v", name], cwd=ROOT, capture_output=True, text=True)
+    p = subprocess.run([sys.executable, "-m", "unittest", "-v", name], cwd=ROOT, capture_output=True, text=True,
+                       env={**os.environ, "OPEN_PENALTY_MODEL_CACHE": cache})
     ran = re.search(r"^Ran (\d+) tests?", p.stderr, re.M)
     skipped = re.search(r"skipped=(\d+)", p.stderr)
     return (name, p.returncode, int(ran[1]) if ran else 0, int(skipped[1]) if skipped else 0,
@@ -55,8 +58,9 @@ def main():
     order = sorted(work, key=lambda n: next((i for i, x in enumerate(LONGEST) if x in n), len(LONGEST)))
     ran = skipped = 0
     failed = []
-    with ThreadPoolExecutor(int(os.environ.get("TEST_JOBS", min(6, os.cpu_count() or 1)))) as pool:
-        for name, code, n, skip, secs, output in pool.map(run, order):
+    with (tempfile.TemporaryDirectory() as cache,
+          ThreadPoolExecutor(int(os.environ.get("TEST_JOBS", min(6, os.cpu_count() or 1)))) as pool):
+        for name, code, n, skip, secs, output in pool.map(lambda name: run(name, cache), order):
             ran, skipped = ran + n, skipped + skip
             ok = code == 0 and not skip and n == len(work[name])
             print(f"{'ok   ' if ok else 'FALLO'} {name} ({n}, {secs:.1f} s)", flush=True)

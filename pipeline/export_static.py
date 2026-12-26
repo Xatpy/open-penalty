@@ -1,7 +1,10 @@
 """Static partitioned export for local demo and rights-filtered public release (E3/E5: OP-03.04, OP-05.01, OP-05.02 / P01-P04)."""
 import argparse
 import csv
+import fcntl
+import hashlib
 import json
+import os
 import shutil
 import sqlite3
 import tempfile
@@ -14,6 +17,7 @@ from .dictionary import HEADER, PUBLIC_ATTEMPT_COLUMNS, dictionary_rows
 from .metrics import compute_metrics, export_filtered_csv
 from .rights import EVENTS, SPORT, allowed, artifact_map, load_registry
 from .match_keepers import load_match_keepers
+from .preflight import prepare_all
 from .public import ADDED_METHODS, COMMENTARY_PENALTIES, FIELD_SOURCES, FOOTY_PENALTIES, public_attempts, public_history_attempts, without_withdrawn_keepers, without_withdrawn_zones
 from .recent import INITIAL, PENALTIES
 from .sources import digest
@@ -54,8 +58,44 @@ def flag_underrecorded_misses(aggregates):
     return flags
 
 
+def _model_key(db_path: Path, root: Path) -> str:
+    """Everything the v2 model is built from: the base, the configuration (it pins the hash of each raw file) and the code."""
+    code = Path(__file__).resolve().parent
+    files = [db_path, *sorted(p for p in (root / "config").rglob("*") if p.is_file()),
+             *sorted(p for p in code.rglob("*") if p.suffix in (".py", ".sql"))]
+    lines = [str(root.resolve())] + [f"{p.resolve()} {digest(p)}" for p in files]
+    return hashlib.sha256("\n".join(lines).encode()).hexdigest()
+
+
+def _cached_model(cache: Path, db_path: Path, root: Path, staged: Path) -> None:
+    """Copy the v2 model to staged. Only the first process to ask builds it; the others wait for it."""
+    cache.mkdir(parents=True, exist_ok=True)
+    model = cache / f"{_model_key(db_path, root)}.sqlite"
+    with (cache / "lock").open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if model.is_file():
+            prepare_all(root)  # the raw files are still checked every time
+        else:
+            _build_model(db_path, staged, root)
+            partial = model.with_suffix(".partial")
+            shutil.copyfile(staged, partial)
+            partial.replace(model)
+            return
+    shutil.copyfile(model, staged)
+
+
+def _build_model(db_path: Path, staged: Path, root: Path) -> None:
+    with closing(sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)) as src, closing(sqlite3.connect(staged)) as dst:
+        src.backup(dst)
+        build_canonical_v2(dst, root=root)
+
+
 def _ensure_v2_connection(db_path: Path, tmp_dir: Path, root: Path) -> sqlite3.Connection:
-    """Open db_path; if v2 tables don't exist yet, materialize them in a temporary copy without altering source."""
+    """Open db_path; if v2 tables don't exist yet, materialize them in a temporary copy without altering source.
+
+    With OPEN_PENALTY_MODEL_CACHE=folder, that copy comes from a model shared by every process of a check run.
+    Publishing never sets it: a release always builds its own model.
+    """
     ro = sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)
     has_v2 = ro.execute(
         "SELECT count(*) FROM sqlite_master WHERE type='view' AND name='v2_attempts_view'"
@@ -64,11 +104,12 @@ def _ensure_v2_connection(db_path: Path, tmp_dir: Path, root: Path) -> sqlite3.C
         return ro
     ro.close()
     staged = tmp_dir / "v2_staged.sqlite"
-    with closing(sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)) as src, closing(sqlite3.connect(staged)) as dst:
-        src.backup(dst)
-    conn = sqlite3.connect(staged)
-    build_canonical_v2(conn, root=root)
-    return conn
+    cache = os.environ.get("OPEN_PENALTY_MODEL_CACHE")
+    if cache:
+        _cached_model(Path(cache), db_path, root, staged)
+    else:
+        _build_model(db_path, staged, root)
+    return sqlite3.connect(staged)
 
 
 def export_bundle(
