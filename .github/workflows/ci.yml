@@ -38,6 +38,8 @@ jobs:
           python3 -m pipeline.rights --verify-only
           python3 -m unittest discover -s tests -v
       - name: Rebuild all verified inputs and validate the snapshot
+        env:
+          OPEN_PENALTY_MODEL_CACHE: ${{ runner.temp }}/model  # the parallel --check scripts share one v2 model
         run: |
           python3 -m pipeline fetch
           python3 scripts/import_wiki_shootout_lists.py --fetch --check
