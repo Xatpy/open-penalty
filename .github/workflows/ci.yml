@@ -3,8 +3,10 @@ name: Open Penalty CI
 on:
   push:
     branches: [main]
+    paths-ignore: ["plan/**", "docs/**"]  # nothing the build, the tests or the site read
   pull_request:
     branches: [main]
+    paths-ignore: ["plan/**", "docs/**"]
 
 permissions:
   contents: read
