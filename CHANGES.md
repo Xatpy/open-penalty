@@ -1,5 +1,14 @@
 # Historial de cambios · Open Penalty
 
+## 2026.12.26-v10
+- 192 tiros de 20 tandas dicen ahora a dónde fue el balón, la altura y el pie: Euro 2020 y 2024, Mundial 2022, Mundiales femeninos 2019 y 2023 y Copa América 2024. Antes solo constaba en Euro 2016 y Mundial 2018. La columna nueva `zone_url` de `shootouts_all.csv` enlaza la fuente de la zona.
+- 62 penaltis de liga más tienen lado, casi todos de LaLiga 2004/05-2010/11, Premier 2003/04 y la temporada 2015/16. También se rellenan alturas y pies que faltaban.
+- Un fallo de Ronaldinho en 2005/06 que constaba como `not_scored_inferred` fue fuera (`off_target`).
+- Todo ello procede de StatsBomb Open Data (`shot_zones_statsbomb.csv` y `shootout_zones_statsbomb.csv`).
+- Corrección: el penalti de Ruud van Nistelrooy en el Manchester United-Arsenal de 2003/04 fue al larguero (`woodwork`), no fuera.
+- `direct_valid`, en los agregados de `manifest.json`, ya no cuenta los tiros sin resultado conocido: LaLiga 2000/01 pasa de 15 a 14.
+- Las fichas de portero avisan cuando incluyen temporadas en que la fuente apenas registra fallos.
+
 ## 2026.12.25-v9
 - 56 penaltis de 2002/03 a 2011/12 dicen ahora a qué lado fue el balón, y 18 de ellos también a qué lado fue el portero. Salen de crónicas de partido de webs de aficionados, leídas una a una (`match_report`, `shot_zones_reports.csv` en la evidencia de cada tiro, con su enlace). Ningún otro valor cambia.
 

@@ -142,7 +142,7 @@ export const KEEPER_METHOD_ES = {
   "lineup_sub+schoch_subs": "Suplente de la alineación publicada que ya había entrado",
   documented_report: "Portero según la crónica o ficha del partido",
   "emergency+documented": "Jugador de campo en portería (crónica del partido)",
-  documented_list: "Lista documentada de la tanda",
+  documented_lineup: "Según la alineación del partido", documented_list: "Lista documentada de la tanda",
   unknown: "Sin portero identificado",
 };
 export const FIELD_ES = { fixture: "Partido", outcome: "Resultado", taker: "Lanzador", keeper: "Portero", ball_zone: "Zona del balón", keeper_direction: "Movimiento del portero", names: "Nombres", review: "Revisión" };
@@ -172,6 +172,11 @@ export function wilson(k, n) {
 
 export function isDirectValid(r) {
   return r.is_valid !== 0 && r.is_valid !== false && r.outcome !== "pass" && r.execution_type !== "indirect_pass";
+}
+
+// Whether the shot counts in a cell of the goal: not the ones that hit the frame or went wide, whichever source says so.
+export function onTarget(r) {
+  return isDirectValid(r) && r.target !== "post" && r.target !== "out" && r.outcome !== "woodwork" && r.outcome !== "off_target";
 }
 
 export function displaySide(rawSide, perspective) {

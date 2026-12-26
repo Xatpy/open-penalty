@@ -3,7 +3,7 @@ import {
   DATA_ROOT, state, fetchOptional, SIDE_ES, HEIGHT_ES, TARGET_ES, EVIDENCE_METHOD_ES, NAME_BASED_IDENTITY, OUTCOME_LABELS, GITHUB_REPO,
   esc, normText, outcomeBadge, fmtN, fmtPct, fmtCi, dateHtml, clockText, OUTCOME_METHOD_ES, KEEPER_METHOD_ES,
   FIELD_ES, human, displaySide, summarize, downloadFilteredCsv, whileCurrent, renderNotFound, loadEdition,
-  loadEditions, loadAllRecords, loadPhotos, editionsOfEvent, matchHref,
+  onTarget, loadEditions, loadAllRecords, loadPhotos, editionsOfEvent, matchHref,
 } from "./core.js";
 import {
   leagueSummary, renderLeagueDotChart, bindChartTips, renderGoalMap, sideCounts, renderAttemptsTable, renderPhoto, renderFace,
@@ -152,7 +152,7 @@ export async function viewExplorar(params) {
     if (onlyKeeper && !r.keeper_person_id) return false;
     if (cell) {
       const s = displaySide(r.provider_side, state.perspective);
-      if (`${r.height || "none"}_${s}` !== cell || r.target === "post" || r.target === "out") return false;
+      if (`${r.height || "none"}_${s}` !== cell || !onTarget(r)) return false;
     }
     if (qNorm) {
       const hay = normText(`${r.taker} ${r.keeper || ""} ${r.home} ${r.away} ${r.team} ${r.event_key}`);
@@ -319,11 +319,14 @@ export async function viewPersona(personId, params) {
     </div>
 
     ${(() => {
-      if (defaultTab !== "taker") return "";
       const flagged = new Set((state.manifest.historical_aggregates || []).filter((x) => x.misses_underrecorded).map((x) => `${x.competition}|${x.season}`));
-      const old = asTaker.filter((r) => flagged.has(`${r.competition}|${r.season}`));
+      const old = activeRows.filter((r) => flagged.has(`${r.competition}|${r.season}`));
       if (!old.length) return "";
-      const rel = summarize(asTaker.filter((r) => !flagged.has(`${r.competition}|${r.season}`)));
+      const rel = summarize(activeRows.filter((r) => !flagged.has(`${r.competition}|${r.season}`)));
+      if (defaultTab === "keeper") {
+        return `<div class="alert"><strong>Atención: ${fmtN(old.length)} de ${fmtN(asKeeper.length)} penaltis son de temporadas en que la fuente apenas registra fallos</strong>, así que faltan paradas y el porcentaje de arriba puede quedarse corto.
+        ${rel.saveVsGoal ? `Contando solo temporadas fiables: ${fmtPct(rel.saveVsGoal.pct)} (${rel.saves} de ${rel.saves + rel.goals}${rel.saves + rel.goals < 10 ? ", muestra pequeña" : ""}).` : "No tiene goles ni paradas en temporadas fiables."}</div>`;
+      }
       return `<div class="alert"><strong>Atención: ${fmtN(old.length)} de ${fmtN(asTaker.length)} penaltis son de temporadas en que la fuente apenas registra fallos</strong>, así que la conversión de arriba puede estar inflada.
         ${rel.known ? `Contando solo temporadas fiables: ${fmtPct(rel.conv.pct)} (${rel.goals} de ${rel.known}${rel.known < 10 ? ", muestra pequeña" : ""}).` : "No tiene penaltis en temporadas fiables."}</div>`;
     })()}

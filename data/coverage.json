@@ -164,7 +164,7 @@
     "attempts": 86,
     "goals_including_inferred": 68,
     "with_keeper": 86,
-    "with_zone": 83,
+    "with_zone": 84,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -359,7 +359,7 @@
     "attempts": 72,
     "goals_including_inferred": 69,
     "with_keeper": 72,
-    "with_zone": 0,
+    "with_zone": 1,
     "with_keeper_direction": 0,
     "misses_underrecorded": true
   },
@@ -372,7 +372,7 @@
     "attempts": 94,
     "goals_including_inferred": 72,
     "with_keeper": 94,
-    "with_zone": 0,
+    "with_zone": 6,
     "with_keeper_direction": 0,
     "misses_underrecorded": true
   },
@@ -385,7 +385,7 @@
     "attempts": 114,
     "goals_including_inferred": 86,
     "with_keeper": 114,
-    "with_zone": 5,
+    "with_zone": 14,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -398,7 +398,7 @@
     "attempts": 113,
     "goals_including_inferred": 89,
     "with_keeper": 113,
-    "with_zone": 53,
+    "with_zone": 62,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -437,7 +437,7 @@
     "attempts": 115,
     "goals_including_inferred": 91,
     "with_keeper": 115,
-    "with_zone": 106,
+    "with_zone": 109,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -502,7 +502,7 @@
     "attempts": 97,
     "goals_including_inferred": 69,
     "with_keeper": 97,
-    "with_zone": 92,
+    "with_zone": 97,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -788,7 +788,7 @@
     "attempts": 93,
     "goals_including_inferred": 66,
     "with_keeper": 93,
-    "with_zone": 82,
+    "with_zone": 93,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -944,7 +944,7 @@
     "attempts": 89,
     "goals_including_inferred": 69,
     "with_keeper": 89,
-    "with_zone": 11,
+    "with_zone": 18,
     "with_keeper_direction": 1,
     "misses_underrecorded": false
   },
@@ -1100,7 +1100,7 @@
     "attempts": 91,
     "goals_including_inferred": 74,
     "with_keeper": 91,
-    "with_zone": 86,
+    "with_zone": 89,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
@@ -1399,7 +1399,7 @@
     "attempts": 121,
     "goals_including_inferred": 93,
     "with_keeper": 121,
-    "with_zone": 114,
+    "with_zone": 121,
     "with_keeper_direction": 0,
     "misses_underrecorded": false
   },
