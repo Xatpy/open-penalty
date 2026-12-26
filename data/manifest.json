@@ -1,60 +1,60 @@
 {
-  "version": "2026.12.26-v10",
+  "version": "2026.12.26-v11",
   "mode": "public-release",
   "budget_eur": 0,
-  "records_exported": 12038,
+  "records_exported": 12041,
   "records_excluded_by_rights": 0,
   "people_count": 3214,
   "editions_count": 118,
   "overall_metrics": {
     "counts": {
-      "physical_records": 12038,
-      "direct_valid": 12036,
+      "physical_records": 12041,
+      "direct_valid": 12039,
       "excluded": 2,
       "passes": 1,
-      "known_outcome": 12035,
+      "known_outcome": 12038,
       "unknown_outcome": 1,
-      "goals": 9511,
-      "saves": 1870,
-      "saves_confirmed": 1759,
+      "goals": 9513,
+      "saves": 1871,
+      "saves_confirmed": 1760,
       "saves_inferred": 111,
       "woodwork": 288,
       "off_target": 351,
-      "keeper_faced_classifiable": 12016
+      "keeper_faced_classifiable": 12019
     },
     "rates": {
       "conversion": {
-        "n": 12035,
-        "k": 9511,
+        "n": 12038,
+        "k": 9513,
         "pct": 79.0,
         "low_pct": 78.3,
         "high_pct": 79.7
       },
       "save_per_attempt": {
-        "n": 12035,
-        "k": 1870,
+        "n": 12038,
+        "k": 1871,
         "pct": 15.5,
         "low_pct": 14.9,
         "high_pct": 16.2
       },
       "save_among_goals_and_saves": {
-        "n": 11381,
-        "k": 1870,
+        "n": 11384,
+        "k": 1871,
         "pct": 16.4,
         "low_pct": 15.8,
         "high_pct": 17.1
       },
       "keeper_save_per_faced": {
-        "n": 12016,
-        "k": 1869,
+        "n": 12019,
+        "k": 1870,
         "pct": 15.6,
         "low_pct": 14.9,
         "high_pct": 16.2
       },
       "keeper_save_among_goals_and_saves": {
-        "n": 11363,
-        "k": 1869,
-        "pct": 16.4,
+        "n": 11366,
+        "k": 1870,
+        "pct": 16.5,
         "low_pct": 15.8,
         "high_pct": 17.1
       },
@@ -68,42 +68,42 @@
     },
     "coverage": {
       "ball_side": {
-        "known": 9061,
-        "eligible": 12036
+        "known": 9064,
+        "eligible": 12039
       },
       "ball_height": {
-        "known": 8289,
-        "eligible": 12036
+        "known": 8292,
+        "eligible": 12039
       },
       "keeper_identified": {
-        "known": 12016,
-        "eligible": 12036
+        "known": 12019,
+        "eligible": 12039
       },
       "keeper_direction": {
         "known": 382,
-        "eligible": 12036
+        "eligible": 12039
       },
       "lateral_pairs": {
         "known": 302,
-        "eligible": 12036
+        "eligible": 12039
       }
     },
     "distributions": {
       "perspective": "taker",
       "ball_side": {
-        "left": 4009,
+        "left": 4011,
         "center": 1632,
-        "right": 3420
+        "right": 3421
       },
       "ball_side_pct": {
-        "left": 44.2,
+        "left": 44.3,
         "center": 18.0,
         "right": 37.7
       },
       "cells_3x3": {
-        "low_left": 3215,
+        "low_left": 3217,
         "high_center": 429,
-        "low_right": 2728,
+        "low_right": 2729,
         "low_center": 399,
         "high_left": 511,
         "high_right": 481,
@@ -112,7 +112,7 @@
         "center_left": 68
       },
       "targets": {
-        "goal": 9255,
+        "goal": 9258,
         "post": 261,
         "out": 297
       },
@@ -135,7 +135,7 @@
       "keeper_methods": {
         "documented_report": 106,
         "unknown": 20,
-        "lineup+schoch_subs": 9552,
+        "lineup+schoch_subs": 9555,
         "lineup_sub+schoch_subs": 182,
         "emergency+documented": 18,
         "lineup+event": 504,
@@ -547,15 +547,15 @@
     {
       "competition": "LaLiga",
       "season": "2005/06",
-      "direct_valid": 94,
-      "goals": 72,
-      "saves_confirmed": 18,
+      "direct_valid": 97,
+      "goals": 74,
+      "saves_confirmed": 19,
       "saves_inferred": 0,
       "woodwork": 2,
       "off_target": 2,
       "not_scored_unclassified": 0,
-      "with_keeper": 94,
-      "conversion_pct": 76.6,
+      "with_keeper": 97,
+      "conversion_pct": 76.3,
       "misses_underrecorded": true
     },
     {
@@ -2270,11 +2270,11 @@
       "path": "editions/laliga_2005-06.json",
       "competition": "LaLiga",
       "season": "2005/06",
-      "records": 94,
-      "with_keeper": 94,
-      "with_zone": 6,
-      "sha256": "8f2d07e4b67f313e297bb7f64506c15cde9fdb20d655d74ae454c8e83e631cfb",
-      "bytes": 146543
+      "records": 97,
+      "with_keeper": 97,
+      "with_zone": 9,
+      "sha256": "850001ccb27a985db2005a96ea3689b321bc3717a0ab77e4b1e4877bc6c52518",
+      "bytes": 152855
     },
     "laliga_2006-07": {
       "path": "editions/laliga_2006-07.json",
@@ -3169,27 +3169,27 @@
   },
   "files": {
     "people_index.json": {
-      "sha256": "0eafbe24e07704cbbd5577cd9e0c508b11a29796c24a4ac265e2b924b0a96706",
-      "bytes": 804835
+      "sha256": "f2c79689afd735a14e7b141d3f0d20db94d08c86fc844b70a31fec639896e3be",
+      "bytes": 804881
     },
     "coverage.json": {
-      "sha256": "946a5786c052846e56c3615dcd8001bc4c589d8311cc773901a42e7d335f3764",
+      "sha256": "c6e424af1f2ad928278f4e49d704517d9ce7de97f5d4c39572ebae9ba72affeb",
       "bytes": 38481
     },
     "coverage.csv": {
-      "sha256": "e3b3023d0dcbf0e977bf85aff523f4fd3cf9e7d756ef11b8a6329cd34febbb63",
+      "sha256": "503c20664531dd22971aecb369cb54a831f288f6387b54ac6c7352348fa83894",
       "bytes": 6203
     },
     "attempts.csv": {
-      "sha256": "a23c92311f80609b125e7145a3b89f7ce340960c73be68a8ccf7dcc067158601",
-      "bytes": 4116837
+      "sha256": "a2f9783de1d5663614ea2504ab64b8ef8ff46f353ad04b27dcbca9a37a3f8ccf",
+      "bytes": 4117874
     },
     "data_dictionary.csv": {
-      "sha256": "57f6601fb052751eed765941b99b72e5dc25cb676ba05ad217a1e06448b01562",
-      "bytes": 8796
+      "sha256": "cafa6dabeb8d0c00078a17de94b22c7745d7e33d4b0dfea80678d159e2a67c2f",
+      "bytes": 8826
     },
     "CREDITS_AND_LICENSES.md": {
-      "sha256": "fa55f4ff5eb5bbe8acbab91ffa19dbb7ba0a151437afbf5cc3f11375794b0104",
+      "sha256": "adf100ed2adfeb6d16ef971f38290c2e0839b6ec664260c611e22b9097c029a1",
       "bytes": 8031
     },
     "people_photos.json": {
@@ -3213,12 +3213,12 @@
       "bytes": 78531
     },
     "tournament_penalties.csv": {
-      "sha256": "8d43e6cdf744c59d434599dc4d54a2ec08c8b2a17de3674460f514ae3aca2ef5",
-      "bytes": 11763
+      "sha256": "6060a05738d290373fcf2f760d143ad5c1c338c25fd4bc6ae42890f5bcc12c92",
+      "bytes": 54752
     },
     "tournament_penalties.json": {
-      "sha256": "442e55cbda4a7ba0b6d9632fd2f6e245fa6dc7c14cd54b06f76706ba6008da38",
-      "bytes": 37574
+      "sha256": "a3e2fbf078050f7b0fe3c027815d6e0a1dccc6c9c9f966a5e80a492a40c75a5c",
+      "bytes": 150973
     }
   },
   "photos": {
@@ -3243,6 +3243,7 @@
     "e.zip",
     "matches.zip",
     "tags2name.csv",
-    "players.json#sport_v1"
+    "players.json#sport_v1",
+    "config/history/tournament_penalties_statsbomb.csv"
   ]
 }

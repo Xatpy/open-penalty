@@ -1,5 +1,10 @@
 # Historial de cambios · Open Penalty
 
+## 2026.12.26-v11
+- 115 penaltis en juego de seis torneos más: Mundiales femeninos 2019 y 2023, Euro 2020 y 2024, Mundial 2022 y Copa América 2024. Todos con lado, pie, portero y desenlace. `tournament_penalties.csv` pasa de 41 a 156 filas; en las nuevas, `source_license` es «StatsBomb Open Data» y `taker_id` y `keeper_id` van vacíos.
+- Tres penaltis de LaLiga 2005/06 que faltaban: uno marcado por Samuel Eto'o en el Cádiz-Barcelona y, en el Barcelona-Racing, uno parado a Ronaldinho y otro marcado por Javier Casquero.
+- Las filas anteriores no cambian. Todo procede de StatsBomb Open Data.
+
 ## 2026.12.26-v10
 - 192 tiros de 20 tandas dicen ahora a dónde fue el balón, la altura y el pie: Euro 2020 y 2024, Mundial 2022, Mundiales femeninos 2019 y 2023 y Copa América 2024. Antes solo constaba en Euro 2016 y Mundial 2018. La columna nueva `zone_url` de `shootouts_all.csv` enlaza la fuente de la zona.
 - 62 penaltis de liga más tienen lado, casi todos de LaLiga 2004/05-2010/11, Premier 2003/04 y la temporada 2015/16. También se rellenan alturas y pies que faltaban.
@@ -77,5 +82,5 @@
 
 ## 2026.12.16-v2
 - Distribución pública autocontenida y verificada con puerta de calidad P0.
-- Proyección pública filtrada estrictamente por `config/rights/sources_rights.json`: 12038 lanzamientos de liga (CC BY 4.0 y ODC-By 1.0) + 1054 tiros en 108 tandas internacionales (Mundiales masculinos y femeninos, Eurocopas y Copas América, 1976–2026) + 41 penaltis en juego de la Euro 2016 y el Mundial 2018.
+- Proyección pública filtrada estrictamente por `config/rights/sources_rights.json`: 12041 lanzamientos de liga (CC BY 4.0 y ODC-By 1.0) + 1054 tiros en 108 tandas internacionales (Mundiales masculinos y femeninos, Eurocopas y Copas América, 1976–2026) + 156 penaltis en juego de la Euro 2016 y el Mundial 2018.
 - Aplicación web estática accesible con buscador, explorador, rankings y comparativa LaLiga vs Premier, portería interactiva, fichas, cara a cara, tandas paso a paso, propuestas vía GitHub Issues y descargas CSV seguras contra inyección de fórmulas.
